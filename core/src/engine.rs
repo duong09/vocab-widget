@@ -1,0 +1,684 @@
+//! Luật của app: bộ từ trong ngày, lịch 5 phút, trắc nghiệm trên widget, mốc ghi nhớ.
+//! Mọi hàm chỉ làm việc trên `State` và thời gian truyền vào, nên kiểm được trên máy tính.
+
+use crate::phrases::{self, Phrase};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+pub const SLOT: i64 = 300;
+pub const DEFAULT_GOAL: usize = 10;
+pub const MAX_GOAL: usize = 15;
+const OLD_MIN: usize = 10;
+const OLD_MAX: usize = 40;
+const REST_DAYS: i64 = 7;
+pub const NEEDED: u8 = 3;
+/// Số ngày chờ sau khi lên từng loại, để các mốc rơi vào ngày 3, 7, 30 và 90.
+const GAPS: [i64; 6] = [0, 3, 4, 23, 60, 0];
+pub const LAST_CLASS: u8 = 5;
+
+#[derive(Debug, Clone, Copy)]
+pub struct Clock {
+    pub now: i64,
+    /// Lệch múi giờ, tính bằng giây.
+    pub tz: i64,
+}
+
+impl Clock {
+    pub fn day(&self) -> i64 {
+        day_of(self.now, self.tz)
+    }
+    pub fn slot(&self) -> i64 {
+        self.now.div_euclid(SLOT)
+    }
+}
+
+fn day_of(t: i64, tz: i64) -> i64 {
+    (t + tz).div_euclid(86_400)
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Progress {
+    /// Ba bài: nghĩa, phát âm, đặt câu.
+    pub steps: [bool; 3],
+    /// 0 chưa thuộc, 1 mới thuộc, 2 nhớ 3 ngày, 3 một tuần, 4 một tháng, 5 ba tháng.
+    pub class: u8,
+    pub passed_day: i64,
+    pub due_day: i64,
+    pub streak: u8,
+    pub streak_day: i64,
+    /// Ngày đã đủ 3 lần đúng liên tiếp, hôm đó không hỏi nữa.
+    pub done_day: i64,
+    pub shown_day: i64,
+    pub sentence: String,
+    /// Câu đã viết, chờ chấm.
+    pub waiting: bool,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Plan {
+    pub day: i64,
+    /// Luôn giữ tối đa 15 cụm, để đổi mục tiêu thì không phải chọn lại từ đầu.
+    pub order: Vec<String>,
+    pub old: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Pin {
+    pub slot: i64,
+    pub id: String,
+    pub correct: bool,
+    pub streak: u8,
+    pub advanced: bool,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DayLog {
+    pub passed: u32,
+    pub reviewed: u32,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct State {
+    pub seed: u64,
+    pub onboarded: bool,
+    pub level: String,
+    pub topics: Vec<String>,
+    pub quiz_mode: bool,
+    pub goal: usize,
+    pub goal_day: i64,
+    pub plan: Option<Plan>,
+    pub offset: i64,
+    pub offset_day: i64,
+    pub pin: Option<Pin>,
+    pub progress: BTreeMap<String, Progress>,
+    pub log: BTreeMap<i64, DayLog>,
+}
+
+/// Băm FNV-1a rồi trộn, cho kết quả giống nhau ở app và widget.
+fn hash(seed: u64, s: &str) -> u64 {
+    let mut h = 0xcbf2_9ce4_8422_2325u64 ^ seed;
+    for b in s.bytes() {
+        h = (h ^ b as u64).wrapping_mul(0x0100_0000_01b3);
+    }
+    h ^= h >> 33;
+    h = h.wrapping_mul(0xff51_afd7_ed55_8ccd);
+    h ^ (h >> 33)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Full,
+    Ask,
+    Result,
+}
+
+#[derive(Debug, Clone)]
+pub struct Entry {
+    pub slot: i64,
+    pub phrase: &'static Phrase,
+    pub kind: Kind,
+    pub pin: Option<Pin>,
+}
+
+impl State {
+    pub fn prog(&self, id: &str) -> Progress {
+        self.progress.get(id).cloned().unwrap_or_default()
+    }
+
+    fn prog_mut(&mut self, id: &str) -> &mut Progress {
+        self.progress.entry(id.to_string()).or_default()
+    }
+
+    fn in_topics(&self, p: &Phrase) -> bool {
+        self.topics.is_empty() || self.topics.iter().any(|t| t == p.topic)
+    }
+
+    pub fn goal_for(&self, day: i64) -> (usize, bool) {
+        if self.goal_day == day && self.goal > 0 {
+            (self.goal, true)
+        } else {
+            (DEFAULT_GOAL, false)
+        }
+    }
+
+    pub fn is_due(&self, id: &str, day: i64) -> bool {
+        let p = self.prog(id);
+        p.class > 0 && p.class < LAST_CLASS && p.due_day <= day
+    }
+
+    /// Còn phải hỏi hôm nay để lên mốc.
+    pub fn still_due(&self, id: &str, day: i64) -> bool {
+        self.is_due(id, day) && self.prog(id).done_day != day
+    }
+
+    /// Widget có được hỏi cụm này không.
+    fn askable(&self, id: &str, day: i64) -> bool {
+        let p = self.prog(id);
+        p.class > 0 && p.done_day != day
+    }
+
+    fn build_plan(&self, day: i64) -> Plan {
+        let seed = hash(self.seed, &day.to_string());
+        let rank = phrases::level_rank(&self.level);
+        let mut order: Vec<String> = Vec::new();
+
+        // Cụm đã thuộc hôm nay và cụm đang học dở đi trước.
+        for p in phrases::all() {
+            let g = self.prog(p.id);
+            if g.class > 0 && g.passed_day == day {
+                order.push(p.id.to_string());
+            }
+        }
+        for p in phrases::all() {
+            let g = self.prog(p.id);
+            if g.class == 0 && self.in_topics(p) && (g.waiting || g.steps.contains(&true)) {
+                order.push(p.id.to_string());
+            }
+        }
+
+        // Rồi tới cụm mới, gần trình độ trước. Cụm vừa hiện trong 7 ngày chỉ dùng khi hết cụm khác.
+        for recent in [false, true] {
+            let mut groups: BTreeMap<&str, Vec<&Phrase>> = BTreeMap::new();
+            for p in phrases::all() {
+                let g = self.prog(p.id);
+                let is_recent = g.shown_day > 0 && g.shown_day < day && day - g.shown_day < REST_DAYS;
+                let taken = order.iter().any(|o| o == p.id);
+                if g.class == 0 && self.in_topics(p) && is_recent == recent && !taken {
+                    groups.entry(p.group()).or_default().push(p);
+                }
+            }
+            let mut lists: Vec<Vec<&Phrase>> = groups.into_values().collect();
+            for l in &mut lists {
+                l.sort_by_key(|p| ((phrases::level_rank(p.level) - rank).abs(), hash(seed, p.id)));
+                l.reverse();
+            }
+            while order.len() < MAX_GOAL && lists.iter().any(|l| !l.is_empty()) {
+                for l in &mut lists {
+                    if let Some(p) = l.pop() {
+                        order.push(p.id.to_string());
+                    }
+                }
+            }
+        }
+        order.truncate(MAX_GOAL);
+
+        let mut due: Vec<(&String, i64)> =
+            self.progress.iter().filter(|(id, _)| self.is_due(id, day)).map(|(id, p)| (id, p.due_day)).collect();
+        due.sort_by_key(|(id, d)| (*d, hash(seed, id)));
+        let mut old: Vec<String> = due.into_iter().take(OLD_MAX).map(|(id, _)| id.clone()).collect();
+        let mut rest: Vec<&String> = self
+            .progress
+            .iter()
+            .filter(|(id, p)| p.class > 0 && p.passed_day != day && !old.contains(id))
+            .map(|(id, _)| id)
+            .collect();
+        rest.sort_by_key(|id| hash(seed, id));
+        let missing = OLD_MIN.saturating_sub(old.len());
+        old.extend(rest.into_iter().take(missing).cloned());
+        Plan { day, order, old }
+    }
+
+    pub fn plan_for(&self, day: i64) -> Plan {
+        match &self.plan {
+            Some(p) if p.day == day => p.clone(),
+            _ => self.build_plan(day),
+        }
+    }
+
+    /// Lưu bộ từ của ngày ở lần cần đầu tiên, nên cả ngày không đổi.
+    pub fn ensure_plan(&mut self, day: i64) {
+        if self.plan.as_ref().is_some_and(|p| p.day == day) {
+            return;
+        }
+        self.plan = Some(self.build_plan(day));
+        self.mark_shown(day);
+    }
+
+    fn mark_shown(&mut self, day: i64) {
+        for id in self.new_ids(day) {
+            self.prog_mut(&id).shown_day = day;
+        }
+    }
+
+    pub fn new_ids(&self, day: i64) -> Vec<String> {
+        let (goal, _) = self.goal_for(day);
+        self.plan_for(day).order.into_iter().take(goal).collect()
+    }
+
+    /// Chia bộ từ trong ngày thành cụm đến hạn còn phải hỏi và các cụm khác.
+    fn cycle(&self, day: i64) -> (Vec<String>, Vec<String>) {
+        let new = self.new_ids(day);
+        let old = self.plan_for(day).old;
+        let mut all: Vec<String> = Vec::new();
+        for i in 0..new.len().max(old.len()) {
+            for l in [&new, &old] {
+                if let Some(id) = l.get(i) {
+                    if !all.contains(id) {
+                        all.push(id.clone());
+                    }
+                }
+            }
+        }
+        if !self.quiz_mode {
+            return (Vec::new(), all);
+        }
+        all.into_iter().partition(|id| self.still_due(id, day))
+    }
+
+    /// Cụm ở lượt `i` trong ngày. Cụm đến hạn chưa đủ 3 lần chiếm ít nhất nửa số lượt.
+    fn pick(due: &[String], rest: &[String], i: i64) -> Option<String> {
+        let i = i.max(0) as usize;
+        let from = |l: &[String], k: usize| l.get(k % l.len().max(1)).cloned();
+        if due.is_empty() {
+            from(rest, i)
+        } else if rest.is_empty() {
+            from(due, i)
+        } else if i % 2 == 0 {
+            from(due, i / 2)
+        } else {
+            from(rest, i / 2)
+        }
+    }
+
+    /// Ngày của một lượt 5 phút, và số thứ tự lượt trong ngày đó.
+    fn turn(&self, slot: i64, tz: i64) -> (i64, i64) {
+        let day = day_of(slot * SLOT, tz);
+        let first = (day * 86_400 - tz).div_euclid(SLOT);
+        let offset = if self.offset_day == day { self.offset } else { 0 };
+        (day, slot - first + offset)
+    }
+
+    pub fn timeline(&self, clock: Clock, count: i64) -> Vec<Entry> {
+        let mut out = Vec::new();
+        let mut cached: Option<(i64, Vec<String>, Vec<String>)> = None;
+        for slot in clock.slot()..clock.slot() + count {
+            let (day, turn) = self.turn(slot, clock.tz);
+            if cached.as_ref().is_none_or(|c| c.0 != day) {
+                let (due, rest) = self.cycle(day);
+                cached = Some((day, due, rest));
+            }
+            let Some((_, due, rest)) = &cached else { continue };
+            let pin = self.pin.as_ref().filter(|p| p.slot == slot);
+            let id = pin.map(|p| p.id.clone()).or_else(|| Self::pick(due, rest, turn));
+            let Some(phrase) = id.as_deref().and_then(phrases::get) else { continue };
+            let kind = if !self.quiz_mode {
+                Kind::Full
+            } else if pin.is_some() {
+                Kind::Result
+            } else if self.askable(phrase.id, day) {
+                Kind::Ask
+            } else {
+                Kind::Full
+            };
+            out.push(Entry { slot, phrase, kind, pin: pin.cloned() });
+        }
+        out
+    }
+
+    pub fn current(&self, clock: Clock) -> Option<Entry> {
+        self.timeline(clock, 1).pop()
+    }
+
+    /// Bốn nghĩa cho widget lớn và hai nghĩa cho Màn hình khóa.
+    pub fn options(&self, id: &str, salt: i64) -> (Vec<&'static Phrase>, Vec<&'static Phrase>) {
+        let Some(right) = phrases::get(id) else {
+            return (vec![], vec![]);
+        };
+        let seed = hash(self.seed ^ salt as u64, id);
+        let mut wrong: Vec<&'static Phrase> =
+            phrases::all().iter().filter(|p| p.id != id && p.group() == right.group()).collect();
+        wrong.sort_by_key(|p| (p.kind != right.kind, hash(seed, p.id)));
+        wrong.truncate(3);
+        let mut two = vec![right];
+        two.extend(wrong.first().copied());
+        let mut four = vec![right];
+        four.extend(wrong);
+        two.sort_by_key(|p| hash(seed ^ 7, p.id));
+        four.sort_by_key(|p| hash(seed ^ 11, p.id));
+        (four, two)
+    }
+
+    /// Ghi một lần trả lời. `on_widget` ghim kết quả lên widget tới lần đổi cụm kế tiếp.
+    pub fn answer(&mut self, id: &str, choice: &str, clock: Clock, on_widget: bool) -> Option<Pin> {
+        let day = clock.day();
+        let slot = clock.slot();
+        if on_widget {
+            // Chạm hai lần nhanh thì chỉ tính lần đầu.
+            if let Some(p) = self.pin.as_ref().filter(|p| p.slot == slot && p.id == id) {
+                return Some(p.clone());
+            }
+        }
+        if self.prog(id).class == 0 {
+            return None;
+        }
+        let due = self.still_due(id, day);
+        let correct = choice == id;
+        let g = self.prog_mut(id);
+        if g.streak_day != day {
+            g.streak = 0;
+            g.streak_day = day;
+        }
+        g.streak = if correct { (g.streak + 1).min(NEEDED) } else { 0 };
+        let mut advanced = false;
+        if g.streak == NEEDED && g.done_day != day {
+            g.done_day = day;
+            if due {
+                g.class += 1;
+                g.due_day = day + GAPS[g.class as usize];
+                advanced = true;
+            }
+        }
+        let pin = Pin { slot, id: id.to_string(), correct, streak: g.streak, advanced };
+        if advanced {
+            self.log.entry(day).or_default().reviewed += 1;
+        }
+        if on_widget {
+            self.pin = Some(pin.clone());
+        }
+        Some(pin)
+    }
+
+    /// Sang câu tiếp ngay, không đợi 5 phút.
+    pub fn next(&mut self, clock: Clock) {
+        let day = clock.day();
+        let now = self.current(clock).map(|e| e.phrase.id);
+        if self.offset_day != day {
+            self.offset = 0;
+            self.offset_day = day;
+        }
+        self.pin = None;
+        let (due, rest) = self.cycle(day);
+        let (_, turn) = self.turn(clock.slot(), clock.tz);
+        let span = 2 * (due.len() + rest.len()).max(1) as i64;
+        let step = (1..=span)
+            .find(|k| {
+                Self::pick(&due, &rest, turn + k)
+                    .is_some_and(|id| Some(id.as_str()) != now && (!self.quiz_mode || self.askable(&id, day)))
+            })
+            .unwrap_or(1);
+        self.offset += step;
+    }
+
+    pub fn set_goal(&mut self, n: usize, clock: Clock) {
+        let day = clock.day();
+        self.goal = n.clamp(1, MAX_GOAL);
+        self.goal_day = day;
+        self.ensure_plan(day);
+        self.mark_shown(day);
+    }
+
+    pub fn set_profile(&mut self, level: &str, topics: Vec<String>, clock: Clock) {
+        self.level = level.to_string();
+        self.topics = topics;
+        self.onboarded = true;
+        self.plan = None;
+        self.pin = None;
+        self.ensure_plan(clock.day());
+    }
+
+    /// Kết quả một trong ba bài học. Đủ cả ba thì cụm thành "Mới thuộc".
+    pub fn step(&mut self, id: &str, step: usize, ok: bool, clock: Clock) -> bool {
+        let day = clock.day();
+        if phrases::get(id).is_none() || step > 2 {
+            return false;
+        }
+        let g = self.prog_mut(id);
+        if g.class > 0 {
+            return true;
+        }
+        g.steps[step] = ok;
+        if step == 2 {
+            g.waiting = false;
+        }
+        if g.steps != [true; 3] {
+            return false;
+        }
+        g.class = 1;
+        g.passed_day = day;
+        g.due_day = day + GAPS[1];
+        self.log.entry(day).or_default().passed += 1;
+        true
+    }
+
+    pub fn wait_sentence(&mut self, id: &str, sentence: &str) {
+        let g = self.prog_mut(id);
+        g.sentence = sentence.to_string();
+        g.waiting = g.class == 0;
+    }
+
+    /// Chỉ dùng cho bản thử: coi 10 cụm là đã thuộc và đến hạn hôm nay.
+    pub fn demo(&mut self, clock: Clock) {
+        let day = clock.day();
+        self.ensure_plan(day);
+        let order = self.plan_for(day).order;
+        let mut ids: Vec<&'static str> = phrases::all()
+            .iter()
+            .filter(|p| self.in_topics(p) && self.prog(p.id).class == 0 && !order.iter().any(|t| t == p.id))
+            .map(|p| p.id)
+            .collect();
+        ids.sort_by_key(|id| hash(self.seed ^ 99, id));
+        for id in ids.into_iter().take(10) {
+            let g = self.prog_mut(id);
+            g.steps = [true; 3];
+            g.class = 1;
+            g.passed_day = day - 3;
+            g.due_day = day;
+        }
+        let old = self.build_plan(day).old;
+        self.plan = Some(Plan { day, order, old });
+        self.pin = None;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const DAY0: i64 = 20_000 * 86_400;
+    const TZ: i64 = 25_200;
+
+    /// `secs` giây sau nửa đêm giờ Việt Nam của ngày thứ `day`.
+    fn at(day: i64, secs: i64) -> Clock {
+        Clock { now: DAY0 + day * 86_400 + secs - TZ, tz: TZ }
+    }
+
+    fn fresh() -> State {
+        let mut s = State { seed: 42, ..Default::default() };
+        let topics = ["vstep", "kid_daily", "kid_play"].map(String::from).to_vec();
+        s.set_profile("B1", topics, at(0, 0));
+        s
+    }
+
+    fn learn(s: &mut State, id: &str, c: Clock) {
+        assert!(!s.step(id, 0, true, c));
+        assert!(!s.step(id, 1, true, c));
+        assert!(s.step(id, 2, true, c));
+    }
+
+    #[test]
+    fn default_day_has_ten_new_and_is_stable() {
+        let mut s = fresh();
+        let ids = s.new_ids(at(0, 3600).day());
+        assert_eq!(ids.len(), 10);
+        let kids = ids.iter().filter(|i| phrases::get(i).unwrap().group() == "kid").count();
+        assert_eq!(kids, 5, "chia đều hai mục đích");
+        s.ensure_plan(at(0, 80_000).day());
+        assert_eq!(ids, s.new_ids(at(0, 80_000).day()));
+    }
+
+    #[test]
+    fn changing_goal_keeps_the_first_phrases() {
+        let mut s = fresh();
+        let day = at(0, 0).day();
+        let before = s.new_ids(day);
+        s.set_goal(5, at(0, 100));
+        assert_eq!(s.new_ids(day), before[..5].to_vec());
+        s.set_goal(15, at(0, 200));
+        let after = s.new_ids(day);
+        assert_eq!(after.len(), 15);
+        assert_eq!(after[..10].to_vec(), before);
+    }
+
+    #[test]
+    fn goal_only_lasts_one_day_and_new_phrases_change() {
+        let mut s = fresh();
+        s.set_goal(3, at(0, 0));
+        let first = s.new_ids(at(0, 0).day());
+        s.ensure_plan(at(1, 0).day());
+        let second = s.new_ids(at(1, 0).day());
+        assert_eq!(second.len(), 10);
+        assert!(first.iter().all(|id| !second.contains(id)));
+    }
+
+    #[test]
+    fn timeline_changes_every_five_minutes_and_crosses_midnight() {
+        let s = fresh();
+        let t = s.timeline(at(0, 86_400 - 900), 12);
+        assert_eq!(t.len(), 12);
+        for w in t.windows(2) {
+            assert_eq!(w[1].slot - w[0].slot, 1);
+            assert_ne!(w[0].phrase.id, w[1].phrase.id);
+        }
+        let tomorrow = s.new_ids(at(1, 0).day());
+        assert!(tomorrow.iter().any(|i| i == t[3].phrase.id));
+    }
+
+    #[test]
+    fn full_mode_never_asks_and_repeats_twenty_phrases() {
+        let mut s = fresh();
+        s.demo(at(0, 0));
+        assert!(s.timeline(at(0, 0), 288).iter().all(|e| e.kind == Kind::Full));
+        let mut ids: Vec<_> = s.timeline(at(0, 0), 20).iter().map(|e| e.phrase.id).collect();
+        ids.sort();
+        ids.dedup();
+        assert_eq!(ids.len(), 20);
+    }
+
+    #[test]
+    fn quiz_mode_asks_only_learned_phrases() {
+        let mut s = fresh();
+        s.quiz_mode = true;
+        assert!(s.timeline(at(0, 0), 50).iter().all(|e| e.kind == Kind::Full));
+        s.demo(at(0, 0));
+        for e in s.timeline(at(0, 0), 50) {
+            assert_eq!(e.kind == Kind::Ask, s.prog(e.phrase.id).class > 0);
+        }
+    }
+
+    #[test]
+    fn three_in_a_row_moves_to_the_next_class() {
+        let mut s = fresh();
+        s.quiz_mode = true;
+        s.demo(at(0, 0));
+        let id = s.current(at(0, 0)).unwrap().phrase.id;
+        let r = s.answer(id, id, at(0, 0), true).unwrap();
+        assert!(r.correct && r.streak == 1 && !r.advanced);
+        assert_eq!(s.current(at(0, 60)).unwrap().kind, Kind::Result);
+        // Chạm lại trong cùng lượt không tính thêm.
+        assert_eq!(s.answer(id, id, at(0, 60), true).unwrap().streak, 1);
+        assert_eq!(s.answer(id, "x", at(0, 600), true).unwrap().streak, 0);
+        for k in 1..=3 {
+            let r = s.answer(id, id, at(0, 600 + k * 300), true).unwrap();
+            assert_eq!(r.streak, k as u8);
+            assert_eq!(r.advanced, k == 3);
+        }
+        assert_eq!(s.prog(id).class, 2);
+        assert_eq!(s.prog(id).due_day, at(4, 0).day());
+        // Hết ngày hôm đó không hỏi lại cụm này.
+        assert!(s.timeline(at(0, 3000), 200).iter().filter(|e| e.phrase.id == id).all(|e| e.kind != Kind::Ask));
+    }
+
+    #[test]
+    fn streak_restarts_the_next_day_without_losing_class() {
+        let mut s = fresh();
+        s.demo(at(0, 0));
+        let id = s.plan_for(at(0, 0).day()).old[0].clone();
+        s.answer(&id, &id, at(0, 0), false);
+        s.answer(&id, &id, at(0, 10), false);
+        assert_eq!(s.answer(&id, &id, at(1, 0), false).unwrap().streak, 1);
+        assert_eq!(s.prog(&id).class, 1);
+        assert!(s.is_due(&id, at(1, 0).day()));
+    }
+
+    #[test]
+    fn next_goes_to_another_question() {
+        let mut s = fresh();
+        s.quiz_mode = true;
+        s.demo(at(0, 0));
+        let c = at(0, 0);
+        for _ in 0..12 {
+            let e = s.current(c).unwrap();
+            s.answer(e.phrase.id, e.phrase.id, c, true);
+            assert_eq!(s.current(c).unwrap().kind, Kind::Result);
+            s.next(c);
+            let n = s.current(c).unwrap();
+            assert_ne!(n.phrase.id, e.phrase.id);
+            assert_eq!(n.kind, Kind::Ask);
+        }
+    }
+
+    #[test]
+    fn learning_three_steps_sets_the_first_milestone() {
+        let mut s = fresh();
+        let c = at(0, 0);
+        let id = s.new_ids(c.day())[0].clone();
+        learn(&mut s, &id, c);
+        assert_eq!(s.prog(&id).class, 1);
+        assert_eq!(s.log[&c.day()].passed, 1);
+        assert!(!s.is_due(&id, c.day() + 2));
+        assert!(s.is_due(&id, c.day() + 3));
+        assert!(s.new_ids(c.day()).contains(&id), "cụm vừa thuộc vẫn nằm trong ngày");
+    }
+
+    #[test]
+    fn practice_before_the_milestone_does_not_advance() {
+        let mut s = fresh();
+        let c = at(0, 0);
+        let id = s.new_ids(c.day())[0].clone();
+        learn(&mut s, &id, c);
+        for _ in 0..3 {
+            assert!(!s.answer(&id, &id, c, false).unwrap().advanced);
+        }
+        assert_eq!(s.prog(&id).class, 1);
+    }
+
+    #[test]
+    fn milestones_are_3_7_30_90_days() {
+        let mut s = fresh();
+        let c = at(0, 0);
+        let id = s.new_ids(c.day())[0].clone();
+        learn(&mut s, &id, c);
+        for (d, class) in [(3, 2), (7, 3), (30, 4), (90, 5)] {
+            assert!(!s.is_due(&id, at(d - 1, 0).day()));
+            for _ in 0..3 {
+                s.answer(&id, &id, at(d, 0), false);
+            }
+            assert_eq!(s.prog(&id).class, class);
+        }
+        assert!(!s.is_due(&id, at(500, 0).day()));
+    }
+
+    #[test]
+    fn options_contain_the_answer_once() {
+        let s = fresh();
+        for p in phrases::all() {
+            let (four, two) = s.options(p.id, 5);
+            assert_eq!(four.len(), 4);
+            assert_eq!(two.len(), 2);
+            assert_eq!(four.iter().filter(|o| o.id == p.id).count(), 1);
+            assert_eq!(two.iter().filter(|o| o.id == p.id).count(), 1);
+        }
+    }
+
+    #[test]
+    fn unfinished_phrase_comes_back_the_next_day() {
+        let mut s = fresh();
+        let id = s.new_ids(at(0, 0).day())[2].clone();
+        s.step(&id, 0, true, at(0, 0));
+        assert_eq!(s.new_ids(at(1, 0).day())[0], id);
+    }
+}

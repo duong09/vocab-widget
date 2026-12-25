@@ -1,5 +1,5 @@
-# Spike IDEA-002: mã đồ bỏ. XcodeGen đọc file này để sinh HelloWidget.xcodeproj trên máy build.
-name: HelloWidget
+# XcodeGen đọc file này để sinh VocabWidget.xcodeproj trên máy build.
+name: VocabWidget
 options:
   bundleIdPrefix: vn.vocabwidget
   deploymentTarget:
@@ -8,39 +8,56 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
-    MARKETING_VERSION: "0.1"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "0.2"
+    CURRENT_PROJECT_VERSION: "2"
+    SWIFT_OBJC_BRIDGING_HEADER: Shared/Bridge.h
+    # tools/build-core.sh đặt thư viện Rust ở đây, mỗi nền tảng một thư mục.
+    LIBRARY_SEARCH_PATHS: $(PROJECT_DIR)/build/core/$(PLATFORM_NAME)
+    OTHER_LDFLAGS: -lvocab_core
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
 targets:
-  HelloApp:
+  VocabApp:
     type: application
     platform: iOS
-    sources: [App]
+    sources: [App, Shared]
     info:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Từ vựng
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSMicrophoneUsageDescription: App nghe bạn đọc cụm từ để kiểm tra phát âm.
+        NSSpeechRecognitionUsageDescription: App so lời bạn đọc với cụm từ cần học.
+        CFBundleURLTypes:
+          - CFBundleURLName: vn.vocabwidget.card
+            CFBundleURLSchemes: [vocabwidget]
     settings:
       base:
+        # Giữ mã của bản thử cũ để bản này cài đè lên.
         PRODUCT_BUNDLE_IDENTIFIER: vn.vocabwidget.hello
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     dependencies:
-      - target: HelloWidgetExtension
-  HelloWidgetExtension:
+      - target: VocabWidgetExtension
+  VocabWidgetExtension:
     type: app-extension
     platform: iOS
-    sources: [Widget]
+    sources: [Widget, Shared]
     info:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: Từ vựng
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        # Bundle ID của widget phải bắt đầu bằng bundle ID của app.
+        # Mã của widget phải bắt đầu bằng mã của app.
         PRODUCT_BUNDLE_IDENTIFIER: vn.vocabwidget.hello.widget
 schemes:
-  HelloApp:
+  VocabApp:
     build:
       targets:
-        HelloApp: all
+        VocabApp: all

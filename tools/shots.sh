@@ -1,0 +1,35 @@
+#!/bin/bash
+# Chụp các màn hình trên máy giả lập để kiểm bằng mắt. Tham số: file .app và thư mục ảnh.
+set -euo pipefail
+APP=$1
+OUT=$2
+ID=vn.vocabwidget.hello
+mkdir -p "$OUT"
+UDID=$(xcrun simctl list devices available -j | node -e '
+  const d = JSON.parse(require("fs").readFileSync(0)).devices;
+  const all = Object.entries(d).filter(([k]) => k.includes("iOS")).sort().reverse().flatMap(([, v]) => v);
+  console.log((all.find((x) => /^iPhone \d+$/.test(x.name)) ?? all.find((x) => x.name.startsWith("iPhone"))).udid);')
+xcrun simctl boot "$UDID" || true
+xcrun simctl bootstatus "$UDID" -b
+xcrun simctl install "$UDID" "$APP"
+shot() { # tên ảnh, màn hình, chuẩn bị
+  xcrun simctl launch --terminate-running-process "$UDID" "$ID" -shot "$2" -prep "${3:-none}" >/dev/null
+  sleep "${WAIT:-3}"
+  xcrun simctl io "$UDID" screenshot "$OUT/$1.png" >/dev/null 2>&1
+}
+WAIT=8 shot 01-level level
+shot 02-topic topic
+shot 03-today-pick today profile
+shot 04-today today goal
+shot 05-card card
+shot 06-meaning meaning
+shot 07-speak speak
+shot 08-write write
+shot 09-result result
+shot 10-library library
+shot 11-widget-full widget demo,full
+shot 12-gallery-full gallery full
+shot 13-widget-quiz widget quiz
+shot 14-gallery-quiz gallery quiz
+shot 15-milestone milestone
+shot 16-settings settings

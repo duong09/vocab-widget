@@ -1,0 +1,120 @@
+import Foundation
+
+/// Thư mục mà app và widget cùng đọc được.
+enum SharedFolder {
+    /// `group` là nil khi máy không cho dùng App Groups: app và widget khi đó không thấy dữ liệu của nhau.
+    static let place: (url: URL, group: String?) = {
+        for id in candidates() {
+            if let url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: id) {
+                return (url, id)
+            }
+        }
+        let url = URL.applicationSupportDirectory
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return (url, nil)
+    }()
+
+    /// iloader gắn thêm mã tài khoản vào tên nhóm, nên phải tìm tên lúc chạy, không ghi cứng.
+    private static func candidates() -> [String] {
+        var bundle = Bundle.main.bundleURL
+        var id = Bundle.main.bundleIdentifier ?? ""
+        var profiles = [bundle.appending(path: "embedded.mobileprovision")]
+        if bundle.pathExtension == "appex" {
+            bundle = bundle.deletingLastPathComponent().deletingLastPathComponent()
+            profiles.append(bundle.appending(path: "embedded.mobileprovision"))
+            if id.hasSuffix(".widget") { id.removeLast(".widget".count) }
+        }
+        return profiles.flatMap { groups(in: $0) } + ["group.\(id)"]
+    }
+
+    private static func groups(in profile: URL) -> [String] {
+        guard let data = try? Data(contentsOf: profile),
+              let text = String(data: data, encoding: .isoLatin1),
+              let key = text.range(of: "com.apple.security.application-groups"),
+              let end = text.range(of: "</array>", range: key.upperBound..<text.endIndex)
+        else { return [] }
+        return text[key.upperBound..<end.lowerBound]
+            .components(separatedBy: "<string>").dropFirst()
+            .compactMap { $0.components(separatedBy: "</string>").first }
+    }
+}
+
+/// Gửi lệnh JSON cho lõi Rust và nhận kết quả.
+enum Core {
+    static func call<T: Decodable>(_ op: String, _ args: [String: Any] = [:]) -> T? {
+        var request = args
+        request["op"] = op
+        request["dir"] = SharedFolder.place.url.path(percentEncoded: false)
+        request["now"] = Int(Date().timeIntervalSince1970)
+        request["tz"] = TimeZone.current.secondsFromGMT()
+        guard let data = try? JSONSerialization.data(withJSONObject: request),
+              let text = String(data: data, encoding: .utf8),
+              let raw = vocab_call(text)
+        else { return nil }
+        defer { vocab_free(raw) }
+        return try? JSONDecoder().decode(T.self, from: Data(String(cString: raw).utf8))
+    }
+
+    static func run(_ op: String, _ args: [String: Any] = [:]) {
+        let _: Ignored? = call(op, args)
+    }
+
+    private struct Ignored: Decodable {}
+}
+
+struct Card: Decodable, Identifiable, Hashable {
+    let id, topic, kind, level, text, ipa, vi, en, example, exampleVi, sentence: String
+    let steps: [Bool]
+    let rank: Int
+    let waiting, due, passedToday: Bool
+    let daysLeft, streak: Int
+}
+
+struct Choice: Decodable, Identifiable, Hashable {
+    let id, text: String
+}
+
+struct Entry: Decodable {
+    let start: TimeInterval
+    let kind: String
+    let card: Card
+    let four, two: [Choice]
+    let correct, advanced, quizMode: Bool
+    let count, needed: Int
+
+    var asking: Bool { kind == "ask" }
+    var answered: Bool { kind == "result" }
+    var note: String { answered ? (correct ? "✓ \(count)/\(needed)" : "✕ \(count)/\(needed)") : "" }
+}
+
+struct Timetable: Decodable {
+    let entries: [Entry]
+    let quizMode, onboarded: Bool
+}
+
+struct Today: Decodable {
+    var onboarded = false
+    var level = "B1"
+    var topics: [String] = []
+    var quizMode = false
+    var goal = 10
+    var goalChosen = false
+    var done = 0
+    var new: [Card] = []
+    var due: [Card] = []
+    var waiting: [Card] = []
+    var classes: [Int] = []
+    var oldCount = 0
+}
+
+struct Answer: Decodable {
+    let correct, advanced: Bool
+    let count: Int
+}
+
+struct Question: Decodable {
+    let title, prompt: String
+    let options: [Choice]
+}
+
+let rankNames = ["Chưa học", "Mới thuộc", "Nhớ sau 3 ngày", "Nhớ sau 1 tuần", "Nhớ sau 1 tháng", "Nhớ sau 3 tháng"]

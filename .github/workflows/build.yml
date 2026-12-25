@@ -1,38 +1,72 @@
-# Spike IDEA-002: build IPA chưa ký trên máy Mac của GitHub. Không dùng secret nào.
+# Kiểm lõi Rust, build IPA chưa ký và chụp màn hình trên máy Mac của GitHub. Không dùng khóa riêng nào.
 name: build-ipa
 on:
   push:
+    branches-ignore: [ci-out]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
     steps:
       - uses: actions/checkout@v7
-      - name: Sinh project Xcode
+      - name: Kiểm bộ cụm từ và sinh IPA
         run: |
+          mkdir -p out
+          node tools/content.mjs check
+          npm install --no-save --no-package-lock --silent cmu-pronouncing-dictionary@3.0.0
+          node tools/content.mjs ipa out/ipa.txt
+          test -s core/data/ipa.txt || cp out/ipa.txt core/data/ipa.txt
+          diff core/data/ipa.txt out/ipa.txt
+      - name: Kiểm lõi Rust
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          cargo test --manifest-path core/Cargo.toml 2>&1 | tee out/test.log
+          cp core/Cargo.lock out/
+      - name: Build lõi Rust và sinh project Xcode
+        run: |
+          bash tools/build-core.sh 2>&1 | tee out/core.log
           command -v xcodegen || brew install xcodegen
           xcodegen generate
-      - name: Build không ký
+      - name: Build bản iPhone, không ký
         run: |
-          xcodebuild build \
-            -project HelloWidget.xcodeproj \
-            -scheme HelloApp \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
+          xcodebuild build -quiet -project VocabWidget.xcodeproj -scheme VocabApp -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO 2>&1 | tee out/device.log
       - name: Kiểm có widget rồi đóng gói IPA
         run: |
-          APP=build/Build/Products/Release-iphoneos/HelloApp.app
-          test -d "$APP/PlugIns/HelloWidgetExtension.appex"
+          APP=build/xcode/Build/Products/Release-iphoneos/VocabApp.app
+          test -f "$APP/PlugIns/VocabWidgetExtension.appex/VocabWidgetExtension"
           mkdir Payload
           cp -R "$APP" Payload/
-          zip -qry HelloWidget.ipa Payload
-      - uses: actions/upload-artifact@v7
-        with:
-          name: HelloWidget-ipa
-          path: HelloWidget.ipa
-          if-no-files-found: error
+          zip -qry TuVung.ipa Payload
+          ls -l TuVung.ipa | tee out/ipa-size.log
+      - name: Build bản giả lập và chụp màn hình
+        run: |
+          xcodebuild build -quiet -project VocabWidget.xcodeproj -scheme VocabApp -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO 2>&1 | tee out/sim.log
+          bash tools/shots.sh build/xcode/Build/Products/Debug-iphonesimulator/VocabApp.app out/shots 2>&1 | tee out/shots.log
+      - name: Đăng IPA để tải thẳng
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=ban-thu-${{ github.run_number }}
+          gh release create "$TAG" TuVung.ipa --prerelease --target "$GITHUB_SHA" \
+            --title "Bản thử ${{ github.run_number }}" --notes "IPA chưa ký, cài bằng iloader."
+          echo "$TAG" > out/tag.txt
+      - name: Lưu nhật ký và ảnh vào nhánh ci-out
+        if: always()
+        run: |
+          mkdir -p out
+          echo "${{ job.status }} $GITHUB_SHA" > out/status.txt
+          cd out
+          git init -q -b ci-out
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Kết quả build $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ci-out

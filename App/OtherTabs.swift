@@ -1,0 +1,286 @@
+import SwiftUI
+
+struct LibraryView: View {
+    @EnvironmentObject private var model: Model
+    @State private var cards: [Card] = []
+    @State private var search = ""
+    @State private var rank = -1
+
+    private var shown: [Card] {
+        cards.filter { c in
+            (rank < 0 || c.rank == rank)
+                && (search.isEmpty || c.text.localizedCaseInsensitiveContains(search) || c.vi.localizedCaseInsensitiveContains(search))
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 8) {
+                            ForEach(-1..<6, id: \.self) { r in
+                                Button { rank = r } label: { Chip(text: r < 0 ? "Tất cả" : rankNames[r], on: rank == r) }.buttonStyle(.plain)
+                            }
+                        }
+                    }
+                    .scrollIndicators(.hidden)
+                    if shown.isEmpty {
+                        Text("Chưa có cụm nào ở mục này.").foregroundStyle(Color.mist).padding(.vertical, 30).frame(maxWidth: .infinity)
+                    } else {
+                        LazyVStack(spacing: 0) {
+                            ForEach(shown) { c in
+                                NavigationLink(value: c) { CardRow(card: c) }.buttonStyle(.plain)
+                                if c.id != shown.last?.id { Divider().overlay(Color(hex: 0x23416A)) }
+                            }
+                        }
+                        .panel()
+                    }
+                }
+                .padding(20)
+            }
+            .foregroundStyle(Color.cream)
+            .night()
+            .navigationTitle("Kho cụm từ")
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .searchable(text: $search, prompt: "Tìm cụm hoặc nghĩa")
+            .navigationDestination(for: Card.self) { CardView(card: $0) }
+        }
+        .onAppear { cards = model.library() }
+        .onReceive(model.$today) { _ in cards = model.library() }
+    }
+}
+
+/// Đổi chế độ, xem trước và bấm thử widget ngay trong app.
+struct WidgetTab: View {
+    @EnvironmentObject private var model: Model
+    @State private var entry: Entry?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("Widget").font(.title(34)).foregroundStyle(.white)
+                VStack(alignment: .leading, spacing: 10) {
+                    mode("Hiện đủ", "Luôn hiện cụm, nghĩa, định nghĩa và ví dụ.", false)
+                    mode("Kiểm tra trước", "Hỏi trước cụm đã thuộc, chọn xong mới hiện đủ. Đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
+                }
+                if let entry {
+                    label("Màn hình chính, cỡ lớn")
+                    LargeCard(entry: entry)
+                        .padding(18)
+                        .frame(maxWidth: 338).frame(height: 354)
+                        .background { NightSky() }
+                        .clipShape(.rect(cornerRadius: 24))
+                        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.gold, lineWidth: 1.5))
+                        .frame(maxWidth: .infinity)
+                    label("Màn hình khóa")
+                    HStack(spacing: 14) {
+                        LockCard(entry: entry).frame(width: 160, height: 72)
+                        RoundSwitch(quiz: model.today.quizMode).frame(width: 72, height: 72)
+                    }
+                    .foregroundStyle(.white)
+                    .padding(18).frame(maxWidth: .infinity)
+                    .background(Color(hex: 0x0A1830), in: .rect(cornerRadius: 24))
+                    Text("Bấm được ngay ở đây để thử. Bấm ở đây tính như bấm trên widget thật.")
+                        .font(.system(size: 14)).foregroundStyle(Color.mist)
+                }
+                steps("Thêm vào Màn hình khóa", [
+                    "Nhấn giữ Màn hình khóa, chọn Tùy chỉnh, rồi chọn Màn hình khóa.",
+                    "Chạm vào ô widget dưới đồng hồ, tìm Từ vựng.",
+                    "Thêm widget chữ nhật. Muốn có công tắc thì thêm cả widget tròn.",
+                    "Khi máy đang khóa, nút chỉ chạy sau khi mở khóa bằng Face ID hoặc mật mã.",
+                ])
+                steps("Thêm vào Màn hình chính", [
+                    "Nhấn giữ chỗ trống trên Màn hình chính, chạm Sửa, rồi Thêm tiện ích.",
+                    "Tìm Từ vựng, chọn cỡ lớn rồi chạm Thêm tiện ích.",
+                ])
+            }
+            .padding(20)
+        }
+        .foregroundStyle(Color.cream)
+        .night()
+        .onAppear(perform: load)
+        .onReceive(model.$today) { _ in load() }
+    }
+
+    private func load() {
+        let t: Timetable? = Core.call("timeline", ["count": 1])
+        entry = t?.entries.first
+    }
+
+    private func label(_ s: String) -> some View {
+        Text(s).font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
+    }
+
+    private func mode(_ name: String, _ text: String, _ quiz: Bool) -> some View {
+        let on = model.today.quizMode == quiz
+        return Button { model.change("mode", ["quiz": quiz]) } label: {
+            HStack(spacing: 14) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(name).font(.system(size: 17, weight: .bold))
+                    Text(text).font(.system(size: 14)).foregroundStyle(Color.mist).multilineTextAlignment(.leading)
+                }
+                Spacer()
+                Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 22)).foregroundStyle(on ? Color.gold : .mist)
+            }
+            .padding(16)
+            .background(Color.panel, in: .rect(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.gold : .line, lineWidth: 1.5))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    private func steps(_ name: String, _ list: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(name).font(.system(size: 17, weight: .bold))
+            ForEach(Array(list.enumerated()), id: \.0) { i, s in
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text("\(i + 1)").font(.system(size: 15, weight: .bold)).foregroundStyle(Color.gold)
+                    Text(s).font(.system(size: 15))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(18).panel()
+    }
+}
+
+struct SettingsView: View {
+    @EnvironmentObject private var model: Model
+    @State private var profile = false
+    @State private var key = ""
+    @State private var hasKey = Gemini.key != nil
+    @State private var confirmReset = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Học") {
+                    Button("Đổi trình độ và chủ đề") { profile = true }
+                    LabeledContent("Trình độ", value: model.today.level)
+                    LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
+                }
+                Section {
+                    if hasKey {
+                        LabeledContent("Khóa Gemini", value: "Đã lưu trong máy")
+                        Button("Xóa khóa", role: .destructive) { save("") }
+                    } else {
+                        SecureField("Dán khóa Gemini", text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
+                        Button("Lưu khóa") { save(key.trimmingCharacters(in: .whitespacesAndNewlines)) }.disabled(key.isEmpty)
+                        Link("Lấy khóa miễn phí ở Google AI Studio", destination: URL(string: "https://aistudio.google.com/apikey")!)
+                    }
+                } header: {
+                    Text("Chấm câu tự viết")
+                } footer: {
+                    Text("Google được dùng câu bạn gửi ở gói miễn phí để cải thiện sản phẩm, và có thể có người đọc. Đừng ghi tên thật của con hay thông tin riêng.")
+                }
+                Section {
+                    LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
+                    if let g = SharedFolder.place.group { Text(g).font(.footnote).foregroundStyle(.secondary) }
+                } header: {
+                    Text("Kiểm tra máy")
+                } footer: {
+                    Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
+                }
+                Section {
+                    Button("Coi 10 cụm là đã thuộc và đến hạn hôm nay") { model.change("demo") }
+                    Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
+                } header: {
+                    Text("Công cụ thử")
+                } footer: {
+                    Text("Nút đầu giúp bạn thử trắc nghiệm trên widget ngay, không phải đợi 3 ngày.")
+                }
+                Section("Nguồn") {
+                    Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Cụm từ, nghĩa và ví dụ là bản nháp do AI soạn, chưa có chuyên gia kiểm.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .night()
+            .navigationTitle("Cài đặt")
+            .toolbarBackground(.hidden, for: .navigationBar)
+        }
+        .sheet(isPresented: $profile) { Onboarding() }
+        .confirmationDialog("Xóa hết tiến độ học? Không khôi phục được.", isPresented: $confirmReset, titleVisibility: .visible) {
+            Button("Xóa hết", role: .destructive) { model.change("reset") }
+        }
+    }
+
+    private func save(_ value: String) {
+        Keychain.write(value)
+        key = ""
+        hasKey = Gemini.key != nil
+    }
+}
+
+#if DEBUG
+/// Mở thẳng một màn hình để máy build chụp ảnh kiểm tra.
+enum Shots {
+    static var name: String? {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-shot"), i + 1 < a.count else { return nil }
+        return a[i + 1]
+    }
+
+    @MainActor @ViewBuilder
+    static func view(_ name: String, model: Model) -> some View {
+        switch name {
+        case "level": Onboarding()
+        case "topic": Onboarding(page: 1)
+        case "today": Tabs()
+        case "library": Tabs(tab: 1)
+        case "widget": Tabs(tab: 2)
+        case "settings": Tabs(tab: 3)
+        case "card": if let c = model.today.new.first { LessonView(card: c) }
+        case "meaning": if let c = model.today.new.first { LessonView(card: c, stage: .meaning) }
+        case "speak": if let c = model.today.new.first { LessonView(card: c, stage: .speak) }
+        case "write": if let c = model.today.new.first { LessonView(card: c, stage: .write) }
+        case "result": if let c = model.today.new.first { LessonView(card: c, stage: .result) }
+        case "milestone": if let c = model.today.due.first { MilestoneView(card: c) }
+        case "gallery": WidgetGallery()
+        default: Tabs()
+        }
+    }
+
+    /// Chuẩn bị dữ liệu mẫu trước khi chụp.
+    static func prepare() {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-prep"), i + 1 < a.count else { return }
+        let steps = a[i + 1]
+        for s in steps.split(separator: ",") {
+            switch s {
+            case "profile": Core.run("profile", ["level": "B1", "topics": (vstepTopics + kidTopics).map(\.id)])
+            case "goal": Core.run("goal", ["n": 5])
+            case "demo": Core.run("demo")
+            case "quiz": Core.run("mode", ["quiz": true])
+            case "full": Core.run("mode", ["quiz": false])
+            default: break
+            }
+        }
+    }
+}
+
+/// Mọi trạng thái của hai widget, đúng kích thước thật.
+struct WidgetGallery: View {
+    private var all: [Entry] {
+        let t: Timetable? = Core.call("timeline", ["count": 24])
+        return t?.entries ?? []
+    }
+
+    var body: some View {
+        let e = all
+        VStack(spacing: 10) {
+            if let first = e.first {
+                LargeCard(entry: first).padding(16).frame(width: 338, height: 354).background { NightSky() }.clipShape(.rect(cornerRadius: 24))
+            }
+            LazyVGrid(columns: [GridItem(.fixed(172)), GridItem(.fixed(172))], spacing: 8) {
+                ForEach(Array(e.prefix(10).enumerated()), id: \.0) { _, x in
+                    LockCard(entry: x).frame(width: 160, height: 72).foregroundStyle(.white).background(Color.black)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(hex: 0x24364F))
+    }
+}
+#endif

@@ -1,0 +1,8 @@
+target/
+build/
+*.xcodeproj/
+*.ipa
+App/Info.plist
+Widget/Info.plist
+node_modules/
+.DS_Store
