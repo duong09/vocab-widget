@@ -69,7 +69,7 @@ struct TodayView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, minHeight: 232, alignment: .leading)
-        .background { NightSky().clipShape(.rect(cornerRadius: 32)) }
+        .background { NightSky(stars: 0.5).clipShape(.rect(cornerRadius: 32)) }
         .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color(hex: 0x3A5E94), lineWidth: 1.5))
     }
 

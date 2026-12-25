@@ -46,18 +46,21 @@ struct Hills: Shape {
 
 /// Nền trời đêm có sao và đồi.
 struct NightSky: View {
+    /// Widget nhiều chữ nên để sao mờ hơn.
+    var stars = 1.0
+
     var body: some View {
         ZStack {
             LinearGradient(
                 colors: [Color(hex: 0x06101C), .night, Color(hex: 0x12305A)], startPoint: .top, endPoint: .bottom)
             Canvas { ctx, size in
-                for i in 0..<46 {
+                for i in 1..<46 {
                     let x = CGFloat((i * 137) % 389) / 389 * size.width
                     let y = CGFloat((i * 211) % 401) / 401 * size.height * 0.62
                     let d: CGFloat = i % 7 == 0 ? 2.4 : 1.4
                     ctx.fill(
                         Path(ellipseIn: CGRect(x: x, y: y, width: d, height: d)),
-                        with: .color(.white.opacity(i % 3 == 0 ? 0.6 : 0.3)))
+                        with: .color(.white.opacity((i % 3 == 0 ? 0.6 : 0.3) * stars)))
                 }
             }
             Hills(height: 110, shift: 0.6).fill(Color(hex: 0x17375F).opacity(0.8))

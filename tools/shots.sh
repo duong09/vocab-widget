@@ -30,6 +30,8 @@ shot 10-library library
 shot 11-widget-full widget demo,full
 shot 12-gallery-full gallery full
 shot 13-widget-quiz widget quiz
-shot 14-gallery-quiz gallery quiz
+shot 14-gallery-ask gallery quiz,next
+shot 14b-gallery-right gallery right
+shot 14c-gallery-wrong gallery next,wrong
 shot 15-milestone milestone
 shot 16-settings settings

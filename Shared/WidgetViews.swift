@@ -34,7 +34,7 @@ struct LargeCard: View {
                     .toggleStyle(PillToggleStyle())
             }
             Text(card.text)
-                .font(.title(30)).lineLimit(1).minimumScaleFactor(0.6)
+                .font(.title(34)).lineLimit(1).minimumScaleFactor(0.6)
                 .foregroundStyle(.white).padding(.top, 6)
             if entry.asking { answers } else { details }
         }
@@ -59,11 +59,11 @@ struct LargeCard: View {
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(card.ipa).font(.system(size: 15)).foregroundStyle(Color.mist).lineLimit(1).minimumScaleFactor(0.7)
-            Text(card.vi).font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold).padding(.top, 4)
+            Text(card.ipa).font(.system(size: 17)).foregroundStyle(Color.mist).lineLimit(1).minimumScaleFactor(0.7)
+            Text(card.vi).font(.system(size: 22, weight: .semibold)).foregroundStyle(Color.gold).padding(.top, 4)
             Text(card.en).padding(.top, 10)
             Text(highlighted(card, color: .gold)).padding(.top, 8)
-            Text(card.exampleVi).font(.system(size: 14)).foregroundStyle(Color.mist).padding(.top, 2)
+            Text(card.exampleVi).font(.system(size: 15)).foregroundStyle(Color.mist).padding(.top, 2)
             Spacer(minLength: 6)
             if entry.answered {
                 Button(intent: NextIntent()) {
@@ -75,7 +75,7 @@ struct LargeCard: View {
                 .buttonStyle(.plain)
             }
         }
-        .font(.system(size: 16)).foregroundStyle(.white)
+        .font(.system(size: 17)).foregroundStyle(.white)
         .minimumScaleFactor(0.85)
     }
 }

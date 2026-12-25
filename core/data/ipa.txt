@@ -1,0 +1,150 @@
+v01|/mit ə ˈdɛdlaɪn/
+v02|/pʊt ɔf/
+v03|/meɪk ə dɪˈsɪʒən/
+v04|/teɪk pɑrt ɪn/
+v05|/ˈkæri aʊt/
+v06|/reɪz əˈwɛrnəs/
+v07|/hæv ən ˈɪmpækt ɑn/
+v08|/sɑlv ə ˈprɑbləm/
+v09|/lʊk ˈfɔrwɚd tu/
+v10|/ɡɪv ʌp/
+v11|/prəˈtɛkt ðə ɪnˈvaɪrənmənt/
+v12|/pleɪ ə roʊl ɪn/
+v13|/ɡeɪn ɪkˈspɪriəns/
+v14|/kʌm ʌp wɪð/
+v15|/ritʃ ən əˈɡrimənt/
+v16|/seɪv taɪm/
+v17|/faɪnd aʊt/
+v18|/du riˈsɝtʃ/
+v19|/teɪk ədˈvæntɪdʒ ʌv/
+v20|/dil wɪð/
+v21|/kip ɪn tʌtʃ/
+v22|/meɪk ˈprɑɡrɛs/
+v23|/tɝn daʊn/
+v24|/əˈtʃiv ə ɡoʊl/
+v25|/peɪ əˈtɛnʃən tu/
+v26|/sɛt ʌp/
+v27|/kɑz ˈdæmədʒ tu/
+v28|/lid ə ˈhɛlθi laɪf/
+v29|/kʌt daʊn ɑn/
+v30|/teɪk riˌspɑnsəˈbɪləti fɔr/
+v31|/spɛnd taɪm wɪð/
+v32|/ɡɛt əˈlɔŋ wɪð/
+v33|/reɪz ˈmʌni fɔr/
+v34|/feɪs ə ˈtʃæləndʒ/
+v35|/brɪŋ ʌp/
+v36|/teɪk ə breɪk/
+v37|/mit ðə nidz ʌv/
+v38|/teɪk kɛr ʌv/
+v39|/ɑn ðə ˈʌðɚ hænd/
+v40|/hæv ˈæksɛs tu/
+v41|/drɔ ə kənˈkluʒən/
+v42|/rʌn aʊt ʌv/
+v43|/meɪk frɛndz wɪð/
+v44|/ɪkˈsprɛs ən əˈpɪnjən/
+v45|/pɔɪnt aʊt/
+v46|/rɪˈdus pəˈluʃən/
+v47|/əˈtɛnd ə klæs/
+v48|/ɪn ðə lɔŋ rʌn/
+v49|/prəˈvaɪd səˈpɔrt fɔr/
+v50|/ɡɛt rɪd ʌv/
+v51|/straɪk ə ˈbæləns/
+v52|/poʊz ə θrɛt tu/
+v53|/kip ʌp wɪð/
+v54|/teɪk ˈɪntu əˈkaʊnt/
+v55|/əˈplaɪ fɚ ə dʒɑb/
+v56|/ə pis əv keɪk/
+v57|/ˈbrɔdən jɚ hɚˈaɪzənz/
+v58|/lʊk ˈæftɚ/
+v59|/ɝn ə ˈlɪvɪŋ/
+v60|/brɪdʒ ðə ɡæp/
+v61|/rɪˈzʌlt ɪn/
+v62|/juz ˈpʌblɪk ˈtrænspɔrt/
+v63|/pʊt ˈprɛʃɚ ɑn/
+v64|/breɪk daʊn/
+v65|/əˈdæpt tə tʃeɪndʒ/
+v66|/wʌns ɪn ə waɪl/
+v67|/lɝn ə ˈlɛsən frʌm/
+v68|/teɪk ˈoʊvɚ/
+v69|/ɛnˈhæns ðə ˈkwɑləti ʌv/
+v70|/æsk fɚ ədˈvaɪs/
+v71|/saɪn ʌp fɔr/
+v72|/ʃɛd laɪt ɑn/
+v73|/ˈʌndɚ ðə ˈwɛðɚ/
+v74|/bi əˈwɛr ʌv/
+v75|/meɪk ə ˌkɑntrəˈbjuʃən tu/
+d01|/pʊt jɚ ʃuz ɑn/
+d02|/brʌʃ jɚ tiθ/
+d03|/wɑʃ jɚ hændz/
+d04|/weɪk ʌp/
+d05|/ˈhɝi ʌp/
+d06|/ɡɛt drɛst/
+d07|/zɪp ʌp jɚ ˈdʒækət/
+d08|/ˈfɪnɪʃ jɚ mɪlk/
+d09|/pæk jɚ skul bæɡ/
+d10|/koʊm jɚ hɛr/
+d11|/haʊ wɑz jɚ deɪ/
+d12|/ɑr ju ˈhʌŋɡri/
+d13|/du ju nid ðə ˈbæθrum/
+d14|/pʊt əˈweɪ/
+d15|/lɛts sɛt ðə ˈteɪbəl/
+p01|/teɪk tɝnz/
+p02|/ɪts jɚ tɝn/
+p03|/lɛts pleɪ ˌaʊtˈsaɪd/
+p04|/wʌt du ju wɑnt tə pleɪ/
+p05|/ʃɛr jɚ tɔɪz/
+p06|/tɝn ðə peɪdʒ/
+p07|/wʌt ˈhæpənz nɛkst/
+p08|/lɛts priˈtɛnd/
+p09|/rid mi ə ˈstɔri/
+p10|/haɪd ənd sik/
+p11|/kæn ju faɪnd ðə kæt/
+p12|/klin ʌp jɚ tɔɪz/
+p13|/saʊnd ɪt aʊt/
+p14|/bɪld ə ˈtaʊɚ/
+p15|/wʌn mɔr taɪm/
+r01|/ɡʊd dʒɑb/
+r02|/aɪm praʊd əv ju/
+r03|/kip ˈtraɪɪŋ/
+r04|/ju kæn du ɪt/
+r05|/ðæt wɑz ˈvɛri kaɪnd/
+r06|/doʊnt ɡɪv ʌp/
+r07|/θæŋk ju fɚ ˈhɛlpɪŋ/
+r08|/ɡɪv mi ə hʌɡ/
+r09|/ɪts oʊˈkeɪ tə meɪk mɪˈsteɪks/
+r10|/ju wɝkt soʊ hɑrd/
+r11|/wʌt ə ɡreɪt aɪˈdiə/
+r12|/jʊr ˈɡɛtɪŋ ˈbɛtɚ/
+r13|/tʃɪr ʌp/
+r14|/haɪ faɪv/
+r15|/aɪ lʌv ˈspɛndɪŋ taɪm wɪð ju/
+g01|/bi ˈkɛrfəl/
+g02|/kɑm daʊn/
+g03|/hoʊld maɪ hænd/
+g04|/juz jɚ ˈɪnsaɪd vɔɪs/
+g05|/faɪv mɔr ˈmɪnəts/
+g06|/seɪ ˈsɑri/
+g07|/weɪt fɚ jɚ tɝn/
+g08|/ðæts nɑt seɪf/
+g09|/ˈlɪsən tə mi/
+g10|/tɝn ɔf ðə ˌtiˈvi/
+g11|/wi doʊnt hɪt/
+g12|/lʊk boʊθ weɪz/
+g13|/steɪ kloʊs tə mi/
+g14|/ɪts nɑt ə tɔɪ/
+g15|/tɛl ðə truθ/
+b01|/taɪm fɚ bɛd/
+b02|/swit drimz/
+b03|/tʌk ju ɪn/
+b04|/pʊt ɑn jɚ pəˈdʒɑməz/
+b05|/kloʊz jɚ aɪz/
+b06|/tɝn ɔf ðə laɪt/
+b07|/slip taɪt/
+b08|/wʌn læst ˈstɔri/
+b09|/teɪk ə bæθ/
+b10|/laɪ daʊn/
+b11|/aɪm raɪt hir/
+b12|/ɑr ju ˈslipi/
+b13|/dɪd ju hæv ə bæd drim/
+b14|/ɡoʊ bæk tə slip/
+b15|/ɡʊd naɪt kɪs/

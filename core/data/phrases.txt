@@ -5,13 +5,13 @@ v02|vstep|p|B1|put off|trì hoãn|to delay something to a later time|We put off 
 v03|vstep|c|B1|make a decision|ra quyết định|to choose what to do|We need to make a decision today.|Hôm nay chúng ta cần ra quyết định.
 v04|vstep|c|B1|take part in|tham gia|to join an activity|Many students take part in the contest.|Nhiều sinh viên tham gia cuộc thi.
 v05|vstep|p|B1|carry out|tiến hành|to do a task or a plan|They carried out a survey last month.|Họ đã tiến hành một khảo sát tháng trước.
-v06|vstep|c|B1|raise awareness|nâng cao nhận thức|to help people know about an issue|The campaign raises awareness of recycling.|Chiến dịch nâng cao nhận thức về tái chế.
+v06|vstep|c|B1|raise awareness|nâng cao nhận thức|to help people know of an issue|The campaign raises awareness of recycling.|Chiến dịch nâng cao nhận thức về tái chế.
 v07|vstep|c|B2|have an impact on|ảnh hưởng đến|to change or affect something|Stress can have an impact on your sleep.|Căng thẳng có thể ảnh hưởng đến giấc ngủ.
-v08|vstep|c|B1|solve a problem|giải quyết vấn đề|to find an answer to a difficulty|Talking helped us solve the problem.|Nói chuyện giúp chúng tôi giải quyết vấn đề.
+v08|vstep|c|B1|solve a problem|giải quyết vấn đề|to find an answer to something|Talking helped us solve the problem.|Nói chuyện giúp chúng tôi giải quyết vấn đề.
 v09|vstep|p|B1|look forward to|mong chờ|to feel happy about a future event|I look forward to hearing from you.|Tôi mong nhận được hồi âm của bạn.
 v10|vstep|p|B1|give up|từ bỏ|to stop trying or doing something|He gave up smoking last year.|Anh ấy bỏ thuốc lá năm ngoái.
 v11|vstep|c|B1|protect the environment|bảo vệ môi trường|to keep nature safe from harm|We must protect the environment.|Chúng ta phải bảo vệ môi trường.
-v12|vstep|c|B2|play a role in|đóng vai trò trong|to be a part of how something happens|Parents play a role in a child's success.|Cha mẹ có vai trò trong thành công của trẻ.
+v12|vstep|c|B2|play a role in|đóng vai trò trong|to be part of making it happen|Parents play a role in a child's success.|Cha mẹ có vai trò trong thành công của trẻ.
 v13|vstep|c|B1|gain experience|có kinh nghiệm|to learn by doing something|Students gain experience by working.|Sinh viên tích lũy kinh nghiệm khi đi làm.
 v14|vstep|p|B2|come up with|nghĩ ra|to think of an idea or a plan|She came up with a great idea.|Cô ấy nghĩ ra một ý tưởng hay.
 v15|vstep|c|B2|reach an agreement|đạt thỏa thuận|to decide something together|Both sides reached an agreement.|Hai bên đã đạt được thỏa thuận.
@@ -27,20 +27,20 @@ v24|vstep|c|B2|achieve a goal|đạt mục tiêu|to succeed in what you planned|
 v25|vstep|c|B1|pay attention to|chú ý đến|to watch or listen carefully|Pay attention to the road signs.|Hãy chú ý đến biển báo giao thông.
 v26|vstep|p|B1|set up|thành lập|to start a business or a group|They set up a small company in 2020.|Họ thành lập một công ty nhỏ năm 2020.
 v27|vstep|c|B2|cause damage to|gây hại cho|to harm something|The storm caused damage to many houses.|Cơn bão gây hại cho nhiều ngôi nhà.
-v28|vstep|c|B1|lead a healthy life|sống lành mạnh|to live in a way that is good for you|Exercise helps us lead a healthy life.|Tập thể dục giúp ta sống lành mạnh.
+v28|vstep|c|B1|lead a healthy life|sống lành mạnh|to live in a way good for you|Exercise helps us lead a healthy life.|Tập thể dục giúp ta sống lành mạnh.
 v29|vstep|p|B2|cut down on|giảm bớt|to use or do less of something|I am trying to cut down on sugar.|Tôi đang cố giảm bớt đường.
-v30|vstep|c|B2|take responsibility for|chịu trách nhiệm|to accept that a thing is your job|You should take responsibility for your work.|Bạn nên chịu trách nhiệm về việc của mình.
+v30|vstep|c|B2|take responsibility for|chịu trách nhiệm|to accept that it is your job|You should take responsibility for your work.|Bạn nên chịu trách nhiệm về việc của mình.
 v31|vstep|c|B1|spend time with|dành thời gian cho|to be together with someone|I spend time with my family on Sundays.|Tôi dành thời gian cho gia đình vào Chủ nhật.
 v32|vstep|p|B1|get along with|hòa hợp với|to have a good relationship|I get along with my coworkers.|Tôi hòa hợp với đồng nghiệp.
 v33|vstep|c|B2|raise money for|gây quỹ cho|to collect money for a purpose|We raised money for a local school.|Chúng tôi gây quỹ cho một trường ở địa phương.
-v34|vstep|c|B2|face a challenge|đối mặt thử thách|to have to deal with a hard thing|Small shops face a big challenge.|Các cửa hàng nhỏ đối mặt thử thách lớn.
+v34|vstep|c|B2|face a challenge|đối mặt thử thách|to have to do something hard|Small shops face a big challenge.|Các cửa hàng nhỏ đối mặt thử thách lớn.
 v35|vstep|p|B2|bring up|nuôi dạy|to care for a child until adulthood|She was brought up by her aunt.|Cô ấy được dì nuôi dạy.
 v36|vstep|c|B1|take a break|nghỉ giải lao|to stop working for a short time|Let's take a break for ten minutes.|Hãy nghỉ giải lao mười phút.
 v37|vstep|c|B2|meet the needs of|đáp ứng nhu cầu|to give people what they need|The course meets the needs of adults.|Khóa học đáp ứng nhu cầu của người lớn.
 v38|vstep|p|B1|take care of|chăm sóc|to look after someone or something|He takes care of his grandmother.|Anh ấy chăm sóc bà của mình.
 v39|vstep|i|B2|on the other hand|mặt khác|used to give an opposite idea|On the other hand, trains are cheaper.|Mặt khác, tàu hỏa rẻ hơn.
-v40|vstep|c|B2|have access to|được tiếp cận|to be able to use or reach something|Everyone should have access to clean water.|Mọi người nên được tiếp cận nước sạch.
-v41|vstep|c|B2|draw a conclusion|rút ra kết luận|to decide after looking at facts|It is too early to draw a conclusion.|Còn quá sớm để rút ra kết luận.
+v40|vstep|c|B2|have access to|được tiếp cận|to be able to use or reach|Everyone should have access to clean water.|Mọi người nên được tiếp cận nước sạch.
+v41|vstep|c|B2|draw a conclusion|rút ra kết luận|to decide from the facts|It is too early to draw a conclusion.|Còn quá sớm để rút ra kết luận.
 v42|vstep|p|B2|run out of|dùng hết|to have no more of something|We ran out of milk this morning.|Sáng nay chúng tôi hết sữa.
 v43|vstep|c|B1|make friends with|kết bạn với|to start a friendship|She made friends with her neighbors.|Cô ấy kết bạn với hàng xóm.
 v44|vstep|c|B2|express an opinion|bày tỏ ý kiến|to say what you think|Everyone can express an opinion here.|Ở đây ai cũng có thể bày tỏ ý kiến.
@@ -50,10 +50,10 @@ v47|vstep|c|B1|attend a class|tham dự lớp học|to go to a lesson|I attend a
 v48|vstep|i|B2|in the long run|về lâu dài|after a long period of time|It will save money in the long run.|Về lâu dài nó sẽ tiết kiệm tiền.
 v49|vstep|c|B2|provide support for|hỗ trợ cho|to give help to someone|The city provides support for new parents.|Thành phố hỗ trợ cho người mới làm cha mẹ.
 v50|vstep|p|B1|get rid of|loại bỏ|to throw away or remove something|I got rid of my old clothes.|Tôi đã bỏ quần áo cũ.
-v51|vstep|c|B2|strike a balance|giữ cân bằng|to give two things fair attention|It is hard to strike a balance.|Thật khó để giữ cân bằng.
+v51|vstep|c|B2|strike a balance|giữ cân bằng|to give both things attention|It is hard to strike a balance.|Thật khó để giữ cân bằng.
 v52|vstep|c|C1|pose a threat to|đe dọa đến|to be a danger to something|Plastic poses a threat to sea life.|Nhựa đe dọa đến sinh vật biển.
 v53|vstep|p|B2|keep up with|theo kịp|to go as fast as someone or something|I can't keep up with the news.|Tôi không theo kịp tin tức.
-v54|vstep|c|B2|take into account|cân nhắc đến|to think about a fact when deciding|We must take into account the cost.|Chúng ta phải cân nhắc đến chi phí.
+v54|vstep|c|B2|take into account|cân nhắc đến|to think about it when deciding|We must take into account the cost.|Chúng ta phải cân nhắc đến chi phí.
 v55|vstep|c|B1|apply for a job|xin việc|to ask for work in a formal way|She applied for a job at a bank.|Cô ấy xin việc ở một ngân hàng.
 v56|vstep|i|B2|a piece of cake|dễ như ăn bánh|something very easy to do|The test was a piece of cake.|Bài kiểm tra dễ như ăn bánh.
 v57|vstep|c|B2|broaden your horizons|mở mang hiểu biết|to learn and see new things|Travel can broaden your horizons.|Du lịch có thể mở mang hiểu biết.
@@ -75,35 +75,35 @@ v72|vstep|c|C1|shed light on|làm sáng tỏ|to help explain something|The study
 v73|vstep|i|B2|under the weather|không khỏe|a little sick|I feel under the weather today.|Hôm nay tôi thấy không khỏe.
 v74|vstep|c|B2|be aware of|nhận thức được|to know that something exists|Drivers should be aware of cyclists.|Tài xế nên để ý người đi xe đạp.
 v75|vstep|c|B2|make a contribution to|đóng góp cho|to help something succeed|She made a contribution to the project.|Cô ấy đã đóng góp cho dự án.
-d01|kid_daily|s|A2|put your shoes on|mang giày vào|to dress your feet before going out|Put your shoes on, please.|Con mang giày vào nhé.
+d01|kid_daily|s|A2|put your shoes on|mang giày vào|to cover your feet to go out|Put your shoes on, please.|Con mang giày vào nhé.
 d02|kid_daily|s|A2|brush your teeth|đánh răng|to clean your teeth with a brush|Brush your teeth before bed.|Con đánh răng trước khi ngủ nhé.
 d03|kid_daily|s|A2|wash your hands|rửa tay|to clean your hands with water|Wash your hands before you eat.|Con rửa tay trước khi ăn nhé.
 d04|kid_daily|p|A2|wake up|thức dậy|to stop sleeping|Wake up, sweetie. It's seven.|Dậy đi con yêu. Bảy giờ rồi.
 d05|kid_daily|p|A2|hurry up|nhanh lên|to move or act faster|Hurry up, the bus is coming.|Nhanh lên con, xe buýt đang tới.
 d06|kid_daily|s|A2|get dressed|mặc quần áo|to put your clothes on|Get dressed, then have breakfast.|Con mặc quần áo rồi ăn sáng nhé.
-d07|kid_daily|s|A2|zip up your jacket|kéo khóa áo khoác|to close your jacket with the zipper|Zip up your jacket. It's cold.|Con kéo khóa áo vào. Trời lạnh đấy.
+d07|kid_daily|s|A2|zip up your jacket|kéo khóa áo khoác|to close your jacket|Zip up your jacket. It's cold.|Con kéo khóa áo vào. Trời lạnh đấy.
 d08|kid_daily|s|A2|finish your milk|uống hết sữa|to drink all of your milk|Finish your milk before we go.|Con uống hết sữa rồi mình đi.
-d09|kid_daily|s|B1|pack your school bag|soạn cặp|to put school things in your bag|Did you pack your school bag?|Con soạn cặp chưa?
+d09|kid_daily|s|B1|pack your school bag|soạn cặp|to put school things in a bag|Did you pack your school bag?|Con soạn cặp chưa?
 d10|kid_daily|s|A2|comb your hair|chải tóc|to make your hair neat|Let me help you comb your hair.|Để ba mẹ giúp con chải tóc.
 d11|kid_daily|s|B1|how was your day|hôm nay thế nào|a question about someone's day|How was your day at school?|Hôm nay ở trường thế nào con?
 d12|kid_daily|s|A2|are you hungry|con đói chưa|a question before giving food|Are you hungry? Dinner is ready.|Con đói chưa? Có cơm tối rồi.
-d13|kid_daily|s|B1|do you need the bathroom|cần đi vệ sinh không|a question before a trip or class|Do you need the bathroom first?|Con cần đi vệ sinh trước không?
+d13|kid_daily|s|B1|do you need the bathroom|cần đi vệ sinh không|a question before a trip|Do you need the bathroom first?|Con cần đi vệ sinh trước không?
 d14|kid_daily|p|A2|put away|cất đi|to put a thing back in its place|Please put away your clothes.|Con cất quần áo đi nhé.
-d15|kid_daily|s|B1|let's set the table|dọn bàn ăn nào|a call to get the table ready to eat|Let's set the table for dinner.|Mình dọn bàn ăn tối nào.
+d15|kid_daily|s|B1|let's set the table|dọn bàn ăn nào|a call to get the table ready|Let's set the table for dinner.|Mình dọn bàn ăn tối nào.
 p01|kid_play|p|A2|take turns|chơi lần lượt|to do something one after another|Take turns on the slide, okay?|Các con chơi cầu trượt lần lượt nhé.
 p02|kid_play|s|A2|it's your turn|đến lượt con|now you can play or act|It's your turn to roll the dice.|Đến lượt con tung xúc xắc.
 p03|kid_play|s|A2|let's play outside|ra ngoài chơi nào|a call to go out and have fun|It's sunny. Let's play outside.|Trời nắng rồi. Ra ngoài chơi nào.
-p04|kid_play|s|B1|what do you want to play|con muốn chơi gì|a question to let a child pick a game|What do you want to play today?|Hôm nay con muốn chơi gì?
+p04|kid_play|s|B1|what do you want to play|con muốn chơi gì|a question to choose a game|What do you want to play today?|Hôm nay con muốn chơi gì?
 p05|kid_play|s|A2|share your toys|chia sẻ đồ chơi|to let others use your toys|Share your toys with your sister.|Con chia đồ chơi với em nhé.
 p06|kid_play|s|A2|turn the page|lật trang|to go to the next page|Can you turn the page for me?|Con lật trang giúp nhé?
-p07|kid_play|s|B1|what happens next|rồi sao nữa|a question about the rest of a story|What happens next in the story?|Chuyện gì xảy ra tiếp theo trong truyện?
-p08|kid_play|s|B1|let's pretend|mình giả vờ nhé|a call to play an imagining game|Let's pretend we are pirates.|Mình giả vờ làm cướp biển nhé.
+p07|kid_play|s|B1|what happens next|rồi sao nữa|a question about a story|What happens next in the story?|Chuyện gì xảy ra tiếp theo trong truyện?
+p08|kid_play|s|B1|let's pretend|mình giả vờ nhé|a call to imagine together|Let's pretend we are pirates.|Mình giả vờ làm cướp biển nhé.
 p09|kid_play|s|A2|read me a story|đọc truyện cho con|to ask someone to read aloud|Can you read me a story, please?|Đọc truyện cho con nhé?
 p10|kid_play|s|A2|hide and seek|trốn tìm|a game of hiding and finding|Let's play hide and seek.|Mình chơi trốn tìm nhé.
-p11|kid_play|s|B1|can you find the cat|con tìm mèo xem|a question while looking at a picture|Can you find the cat on this page?|Con tìm con mèo ở trang này xem?
+p11|kid_play|s|B1|can you find the cat|con tìm mèo xem|a question about a picture|Can you find the cat on this page?|Con tìm con mèo ở trang này xem?
 p12|kid_play|p|B1|clean up your toys|dọn đồ chơi|to put toys back after playing|Time to clean up your toys.|Đến giờ dọn đồ chơi rồi.
 p13|kid_play|p|B1|sound it out|đánh vần đi con|to read a word letter by letter|Try to sound it out slowly.|Con thử đánh vần chậm thôi.
-p14|kid_play|s|B1|build a tower|xây một cái tháp|to put blocks on top of each other|Let's build a tower with blocks.|Mình xây tháp bằng khối gỗ nhé.
+p14|kid_play|s|B1|build a tower|xây một cái tháp|to stack blocks up high|Let's build a tower with blocks.|Mình xây tháp bằng khối gỗ nhé.
 p15|kid_play|s|B1|one more time|một lần nữa|again, for the last time|Okay, one more time, then we stop.|Được, một lần nữa rồi mình dừng.
 r01|kid_praise|s|A2|good job|làm tốt lắm|words to praise good work|Good job! You did it yourself.|Làm tốt lắm! Con tự làm được rồi.
 r02|kid_praise|s|A2|I'm proud of you|tự hào về con|words to show you are pleased|I'm proud of you for trying.|Ba mẹ tự hào vì con đã cố gắng.
@@ -116,7 +116,7 @@ r08|kid_praise|s|A2|give me a hug|ôm một cái nào|to ask someone to hold you
 r09|kid_praise|s|B1|it's okay to make mistakes|sai cũng không sao|words to comfort after an error|It's okay to make mistakes.|Con làm sai cũng không sao.
 r10|kid_praise|s|B1|you worked so hard|con chăm chỉ quá|words to praise effort|You worked so hard on this.|Con làm cái này chăm chỉ quá.
 r11|kid_praise|s|A2|what a great idea|ý hay quá|words to praise a thought|What a great idea! Let's try it.|Ý hay quá! Mình thử nhé.
-r12|kid_praise|s|B1|you're getting better|con tiến bộ rồi|words to say someone is improving|You're getting better every day.|Con tiến bộ mỗi ngày.
+r12|kid_praise|s|B1|you're getting better|con tiến bộ rồi|words for someone improving|You're getting better every day.|Con tiến bộ mỗi ngày.
 r13|kid_praise|p|B1|cheer up|vui lên nào|to stop feeling sad|Cheer up! We can play tomorrow.|Vui lên nào! Mai mình chơi tiếp.
 r14|kid_praise|s|A2|high five|đập tay nào|a hand slap to celebrate|You won! High five!|Con thắng rồi! Đập tay nào!
 r15|kid_praise|s|B1|I love spending time with you|thích ở bên con|words to show love|I love spending time with you.|Ba mẹ rất thích ở bên con.
@@ -131,7 +131,7 @@ g08|kid_rules|s|B1|that's not safe|như thế nguy hiểm|a warning to stop an a
 g09|kid_rules|s|A2|listen to me|nghe này con|to pay attention to my words|Stop and listen to me, please.|Dừng lại và nghe này con.
 g10|kid_rules|p|B1|turn off the TV|tắt ti vi|to stop the television|Turn off the TV, please.|Con tắt ti vi đi nhé.
 g11|kid_rules|s|B1|we don't hit|không được đánh|a rule against hurting others|We don't hit. We use words.|Không được đánh. Mình dùng lời nói.
-g12|kid_rules|s|B1|look both ways|nhìn hai bên đường|to check left and right for cars|Look both ways before you cross.|Con nhìn hai bên trước khi qua đường.
+g12|kid_rules|s|B1|look both ways|nhìn hai bên đường|to check both sides for cars|Look both ways before you cross.|Con nhìn hai bên trước khi qua đường.
 g13|kid_rules|s|B1|stay close to me|đi sát bên nhé|to not walk far away|It's crowded, so stay close to me.|Đông lắm, con đi sát bên nhé.
 g14|kid_rules|s|B1|it's not a toy|không phải đồ chơi|a warning about a real object|Put it back. It's not a toy.|Để lại đi con. Đó không phải đồ chơi.
 g15|kid_rules|s|B1|tell the truth|nói thật|to say what really happened|Always tell the truth, okay?|Luôn nói thật con nhé?
@@ -147,6 +147,6 @@ b09|kid_bed|s|A2|take a bath|đi tắm|to wash your body in a tub|Take a bath be
 b10|kid_bed|p|B1|lie down|nằm xuống|to put your body flat to rest|Lie down and get comfortable.|Con nằm xuống cho thoải mái nhé.
 b11|kid_bed|s|B1|I'm right here|ở ngay đây với con|words to make a child feel safe|Don't worry, I'm right here.|Đừng lo, ba mẹ ở ngay đây.
 b12|kid_bed|s|B1|are you sleepy|con buồn ngủ chưa|a question about being tired|You're quiet. Are you sleepy?|Con im thế. Buồn ngủ chưa?
-b13|kid_bed|s|B1|did you have a bad dream|con gặp ác mộng à|a question after a child wakes up|Did you have a bad dream?|Con gặp ác mộng à?
+b13|kid_bed|s|B1|did you have a bad dream|con gặp ác mộng à|a question after a bad night|Did you have a bad dream?|Con gặp ác mộng à?
 b14|kid_bed|p|B1|go back to sleep|ngủ tiếp đi con|to sleep again after waking|It's early. Go back to sleep.|Còn sớm. Con ngủ tiếp đi.
 b15|kid_bed|s|A2|good night kiss|hôn chúc ngủ ngon|a kiss before sleeping|Here is your good night kiss.|Hôn chúc con ngủ ngon này.

@@ -69,7 +69,7 @@ struct WidgetTab: View {
                     LargeCard(entry: entry)
                         .padding(18)
                         .frame(maxWidth: 338).frame(height: 354)
-                        .background { NightSky() }
+                        .background { NightSky(stars: 0.35) }
                         .clipShape(.rect(cornerRadius: 24))
                         .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.gold, lineWidth: 1.5))
                         .frame(maxWidth: .infinity)
@@ -155,47 +155,51 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Học") {
-                    Button("Đổi trình độ và chủ đề") { profile = true }
-                    LabeledContent("Trình độ", value: model.today.level)
-                    LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
-                }
-                Section {
-                    if hasKey {
-                        LabeledContent("Khóa Gemini", value: "Đã lưu trong máy")
-                        Button("Xóa khóa", role: .destructive) { save("") }
-                    } else {
-                        SecureField("Dán khóa Gemini", text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
-                        Button("Lưu khóa") { save(key.trimmingCharacters(in: .whitespacesAndNewlines)) }.disabled(key.isEmpty)
-                        Link("Lấy khóa miễn phí ở Google AI Studio", destination: URL(string: "https://aistudio.google.com/apikey")!)
+                Group {
+                    Section("Học") {
+                        Button("Đổi trình độ và chủ đề") { profile = true }
+                        LabeledContent("Trình độ", value: model.today.level)
+                        LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
                     }
-                } header: {
-                    Text("Chấm câu tự viết")
-                } footer: {
-                    Text("Google được dùng câu bạn gửi ở gói miễn phí để cải thiện sản phẩm, và có thể có người đọc. Đừng ghi tên thật của con hay thông tin riêng.")
+                    Section {
+                        if hasKey {
+                            LabeledContent("Khóa Gemini", value: "Đã lưu trong máy")
+                            Button("Xóa khóa", role: .destructive) { save("") }
+                        } else {
+                            SecureField("Dán khóa Gemini", text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
+                            Button("Lưu khóa") { save(key.trimmingCharacters(in: .whitespacesAndNewlines)) }.disabled(key.isEmpty)
+                            Link("Lấy khóa miễn phí ở Google AI Studio", destination: URL(string: "https://aistudio.google.com/apikey")!)
+                        }
+                    } header: {
+                        Text("Chấm câu tự viết")
+                    } footer: {
+                        Text("Google được dùng câu bạn gửi ở gói miễn phí để cải thiện sản phẩm, và có thể có người đọc. Đừng ghi tên thật của con hay thông tin riêng.")
+                    }
+                    Section {
+                        LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
+                        if let g = SharedFolder.place.group { Text(g).font(.footnote).foregroundStyle(.secondary) }
+                    } header: {
+                        Text("Kiểm tra máy")
+                    } footer: {
+                        Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
+                    }
+                    Section {
+                        Button("Coi 10 cụm là đã thuộc và đến hạn hôm nay") { model.change("demo") }
+                        Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
+                    } header: {
+                        Text("Công cụ thử")
+                    } footer: {
+                        Text("Nút đầu giúp bạn thử trắc nghiệm trên widget ngay, không phải đợi 3 ngày.")
+                    }
+                    Section("Nguồn") {
+                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Cụm từ, nghĩa và ví dụ là bản nháp do AI soạn, chưa có chuyên gia kiểm.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
-                Section {
-                    LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
-                    if let g = SharedFolder.place.group { Text(g).font(.footnote).foregroundStyle(.secondary) }
-                } header: {
-                    Text("Kiểm tra máy")
-                } footer: {
-                    Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
-                }
-                Section {
-                    Button("Coi 10 cụm là đã thuộc và đến hạn hôm nay") { model.change("demo") }
-                    Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
-                } header: {
-                    Text("Công cụ thử")
-                } footer: {
-                    Text("Nút đầu giúp bạn thử trắc nghiệm trên widget ngay, không phải đợi 3 ngày.")
-                }
-                Section("Nguồn") {
-                    Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Cụm từ, nghĩa và ví dụ là bản nháp do AI soạn, chưa có chuyên gia kiểm.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
+                .listRowBackground(Color.panel)
             }
             .scrollContentBackground(.hidden)
+            .environment(\.defaultMinListRowHeight, 48)
             .night()
             .navigationTitle("Cài đặt")
             .toolbarBackground(.hidden, for: .navigationBar)
@@ -254,6 +258,12 @@ enum Shots {
             case "demo": Core.run("demo")
             case "quiz": Core.run("mode", ["quiz": true])
             case "full": Core.run("mode", ["quiz": false])
+            case "next": Core.run("next")
+            case "right", "wrong":
+                let t: Timetable? = Core.call("timeline", ["count": 1])
+                if let c = t?.entries.first?.card.id {
+                    Core.run("answer", ["id": c, "choice": s == "right" ? c : "", "widget": true])
+                }
             default: break
             }
         }
@@ -271,7 +281,7 @@ struct WidgetGallery: View {
         let e = all
         VStack(spacing: 10) {
             if let first = e.first {
-                LargeCard(entry: first).padding(16).frame(width: 338, height: 354).background { NightSky() }.clipShape(.rect(cornerRadius: 24))
+                LargeCard(entry: first).padding(16).frame(width: 338, height: 354).background { NightSky(stars: 0.35) }.clipShape(.rect(cornerRadius: 24))
             }
             LazyVGrid(columns: [GridItem(.fixed(172)), GridItem(.fixed(172))], spacing: 8) {
                 ForEach(Array(e.prefix(10).enumerated()), id: \.0) { _, x in

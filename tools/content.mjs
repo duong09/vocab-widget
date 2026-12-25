@@ -44,6 +44,15 @@ const CONS = {
 };
 // Từ chức năng đọc nhẹ trong cụm.
 const WEAK = { a: 'ə', an: 'ən', the: 'ðə', of: 'əv', to: 'tə', and: 'ənd', for: 'fɚ', your: 'jɚ', from: 'frəm' };
+// Từ điển lấy cách đọc đầu tiên, không biết từ loại. Các từ dưới đây phải đọc theo nghĩa trong cụm.
+const BY_PHRASE = {
+  'v28:lead': 'lid', 'v62:use': 'juz', 'g04:use': 'juz', 'p09:read': 'rid', 'b05:close': 'kloʊz',
+  'v07:impact': 'ˈɪmpækt', 'v62:transport': 'ˈtrænspɔrt', 'g04:inside': 'ˈɪnsaɪd',
+};
+const FIXED = {
+  tv: 'ˌtiˈvi', advantage: 'ədˈvæntɪdʒ', advice: 'ədˈvaɪs', outside: 'ˌaʊtˈsaɪd', bathroom: 'ˈbæθrum',
+  reduce: 'rɪˈdus', progress: 'ˈprɑɡrɛs', access: 'ˈæksɛs', deadline: 'ˈdɛdlaɪn', okay: 'oʊˈkeɪ',
+};
 const ONSETS = new Set(
   ('P R|P L|B R|B L|T R|D R|K R|K L|K W|G R|G L|F R|F L|TH R|SH R|S P|S T|S K|S M|S N|S W|S L|T W|S P R|S T R|S K R|S P L|S K W|P Y|B Y|K Y|M Y|F Y|HH Y|V Y')
     .split('|'),
@@ -86,8 +95,9 @@ async function ipa(out) {
   const lines = rows.map(([id, , , , phrase]) => {
     const words = phrase.toLowerCase().split(/\s+/);
     const parts = words.map((w, i) => {
+      const known = BY_PHRASE[`${id}:${w}`] ?? FIXED[w];
+      if (known) return known;
       if (WEAK[w] && words.length > 1 && !(i === words.length - 1 && w !== 'the')) return WEAK[w];
-      if (w === 'tv') return 'ˌtiˈvi';
       const p = dictionary[w];
       if (!p) {
         missing.push(`${id}:${w}`);

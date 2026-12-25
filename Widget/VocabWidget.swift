@@ -48,7 +48,7 @@ struct VocabWidgetView: View {
         }
         .widgetURL(moment.entry.flatMap { URL(string: "vocabwidget://card/\($0.card.id)") })
         .containerBackground(for: .widget) {
-            if family == .accessoryRectangular { Color.clear } else { NightSky() }
+            if family == .accessoryRectangular { Color.clear } else { NightSky(stars: 0.35) }
         }
     }
 }
