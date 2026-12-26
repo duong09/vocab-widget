@@ -36,7 +36,7 @@ shot 13-widget-quiz widget quiz
 shot 14-gallery-ask gallery quiz,next
 shot 14b-gallery-right gallery right
 shot 14c-gallery-wrong gallery next,wrong
-for id in i099 i121 i082 i015 h001 i066; do shot "40-fit-$id" "fit-$id"; done
+for id in i099 i098 i049 t091 i019 h001; do shot "40-fit-$id" "fit-$id"; done
 for id in i082 i121 i015; do
   shot "41-card-$id" "card-$id"
   shot "42-scored-$id" "scored-$id"
