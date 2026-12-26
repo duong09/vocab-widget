@@ -2,6 +2,7 @@
 //! Trạng thái nằm trong `state.json` ở thư mục chung, có khóa file để app và widget không ghi đè nhau.
 
 pub mod engine;
+pub mod gop;
 pub mod letters;
 pub mod phrases;
 pub mod pron;

@@ -2,7 +2,7 @@
 name: build-ipa
 on:
   push:
-    branches-ignore: [ci-out]
+    branches-ignore: [ci-out, ci-eval, danh-gia]
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,0 +1,47 @@
+# Đo độ chính xác chấm phát âm trên bản ghi thật. Chỉ chạy trên nhánh danh-gia.
+name: danh-gia
+on:
+  push:
+    branches: [danh-gia]
+permissions:
+  contents: write
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v5
+        with:
+          path: data
+          key: speechocean762-model-1
+      - name: Tải dữ liệu và model
+        run: |
+          mkdir -p data out
+          cd data
+          test -d speechocean762 || curl -fsSL https://www.openslr.org/resources/101/speechocean762.tar.gz | tar xz
+          H=https://huggingface.co/OpenPronounce/wav2vec2-base-phones-en/resolve/main
+          test -f model.onnx || curl -fsSL -o model.onnx $H/onnx/model_int8.onnx
+          test -f vocab.json || curl -fsSL -o vocab.json $H/vocab.json
+          ls -la . speechocean762
+          sha256sum model.onnx vocab.json | tee ../out/sha.txt
+      - name: Đo
+        run: |
+          rustup update stable --no-self-update
+          cargo test --manifest-path core/Cargo.toml gop 2>&1 | tee out/test.log
+          cargo build --release --manifest-path core/Cargo.toml --bin gop_features
+          pip install -q numpy scipy scikit-learn onnxruntime
+          python eval/eval.py data/speechocean762 data/model.onnx data/vocab.json core/target/release/gop_features out 2>&1 | tee out/run.log
+      - name: Lưu kết quả vào nhánh ci-eval
+        if: always()
+        run: |
+          mkdir -p out
+          echo "${{ job.status }} $GITHUB_SHA" > out/status.txt
+          cd out
+          git init -q -b ci-eval
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Kết quả đo $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ci-eval
