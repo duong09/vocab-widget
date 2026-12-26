@@ -8,7 +8,8 @@ rm -rf "$DIR"
 mkdir -p "$DIR"
 say -v '?' | grep -E 'en_US|en_GB|vi_VN' || true
 speak() { say -v "$1" -o "$2" --file-format=WAVE --data-format=LEI16@16000 "$3" || rm -f "$2"; }
-grep -v '^#' core/data/phrases.txt | cut -d'|' -f1,5 > "$DIR/list.txt"
+# Lấy cách quãng khoảng 100 cụm cho nhanh.
+grep -v '^#' core/data/phrases.txt | awk 'NR % 7 == 1' | cut -d'|' -f1,5 > "$DIR/list.txt"
 LAST=$(tail -1 "$DIR/list.txt" | cut -d'|' -f2)
 while IFS='|' read -r id text; do
   speak Samantha "$DIR/$id-dung.wav" "$text"

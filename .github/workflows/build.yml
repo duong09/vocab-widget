@@ -60,6 +60,10 @@ jobs:
           bash tools/shots.sh build/xcode/Build/Products/Debug-iphonesimulator/VocabApp.app out/shots 2>&1 | tee out/shots.log
       - name: Chấm thử giọng đọc của máy
         run: bash tools/voices.sh out 2>&1 | tee out/voices.log
+      - name: Chụp khung to trên Màn hình khóa
+        continue-on-error: true
+        timeout-minutes: 5
+        run: bash tools/lock.sh out/shots 2>&1 | tee out/lock.log
       - name: Đăng IPA để tải thẳng
         if: startsWith(github.ref_name, 'app-thu')
         env:

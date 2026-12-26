@@ -1,3 +1,4 @@
+import ActivityKit
 import SwiftUI
 import WidgetKit
 
@@ -75,10 +76,50 @@ struct ModeWidget: Widget {
     }
 }
 
+/// Khung to ở Màn hình khóa, cùng nội dung với widget cỡ vừa. iOS cắt phần cao hơn 160 điểm.
+struct LockBoard: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: BoardAttributes.self) { context in
+            let entry = shown(context)
+            HomeCard(entry: entry, compact: true, always: true)
+                .padding(12).frame(height: 160)
+                .background { NightSky(stars: 0.35) }
+                .activityBackgroundTint(Color(hex: 0x0A1830))
+                .widgetURL(link(entry))
+        } dynamicIsland: { context in
+            let entry = shown(context)
+            return DynamicIsland {
+                DynamicIslandExpandedRegion(.bottom) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(entry.card.text).font(.title(24)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
+                        Text(entry.asking ? "Nghĩa là gì?" : entry.card.vi)
+                            .font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.gold).lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            } compactLeading: {
+                Image(systemName: "moon.stars.fill").foregroundStyle(Color.gold)
+            } compactTrailing: {
+                EmptyView()
+            } minimal: {
+                Image(systemName: "moon.stars.fill").foregroundStyle(Color.gold)
+            }
+            .widgetURL(link(entry))
+        }
+    }
+
+    private func shown(_ c: ActivityViewContext<BoardAttributes>) -> Entry {
+        c.isStale ? c.state.later ?? c.state.now : c.state.now
+    }
+
+    private func link(_ e: Entry) -> URL? { URL(string: "vocabwidget://card/\(e.card.id)") }
+}
+
 @main
 struct VocabWidgets: WidgetBundle {
     var body: some Widget {
         VocabWidget()
         ModeWidget()
+        LockBoard()
     }
 }

@@ -18,7 +18,7 @@ pub struct Phrase {
 }
 
 impl Phrase {
-    /// "vstep" hoặc "kid": dùng để chia đều cụm mới giữa hai mục đích.
+    /// "vstep", "ielts", "toeic", "hard" hoặc "kid": dùng để chia đều cụm mới giữa các mục đích.
     pub fn group(&self) -> &'static str {
         self.topic.split('_').next().unwrap_or(self.topic)
     }
@@ -28,6 +28,10 @@ impl Phrase {
             "p" => "phrasal verb",
             "i" => "idiom",
             "s" => "mẫu câu",
+            "n" => "noun",
+            "v" => "verb",
+            "a" => "adjective",
+            "d" => "adverb",
             _ => "collocation",
         }
     }
@@ -66,7 +70,8 @@ pub fn level_rank(level: &str) -> i32 {
         "A2" => 1,
         "B1" => 2,
         "B2" => 3,
-        _ => 4,
+        "C1" => 4,
+        _ => 5,
     }
 }
 
@@ -76,7 +81,9 @@ mod tests {
 
     #[test]
     fn data_is_complete() {
-        assert_eq!(all().len(), 150);
+        assert!(all().len() >= 150);
+        let ids: std::collections::HashSet<&str> = all().iter().map(|p| p.id).collect();
+        assert_eq!(ids.len(), all().len());
         for p in all() {
             assert!(get(p.id).is_some());
             assert!(crate::text::find_phrase(p.example, p.text).is_some(), "ví dụ của {} không chứa cụm", p.id);

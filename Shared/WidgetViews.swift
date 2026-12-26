@@ -27,6 +27,8 @@ struct Fitted<Content: View>: View {
 struct HomeCard: View {
     let entry: Entry
     var compact = false
+    /// Khung ở Màn hình khóa không tự đổi đều được, nên luôn có nút Tiếp.
+    var always = false
 
     private var card: Card { entry.card }
     private var look: Look { entry.home }
@@ -49,7 +51,7 @@ struct HomeCard: View {
                     Text(note.0).font(.system(size: 14, weight: .semibold)).foregroundStyle(note.1).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 Spacer(minLength: 0)
-                if entry.answered && compact { next(height: 32).frame(width: 64) }
+                if compact && (entry.answered || (always && !entry.asking)) { next(height: 32).frame(width: 64) }
                 Toggle(isOn: entry.quizMode, intent: ModeIntent(quiz: !entry.quizMode)) { Text("Kiểm tra trước") }
                     .toggleStyle(PillToggleStyle())
             }

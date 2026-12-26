@@ -34,6 +34,9 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSMicrophoneUsageDescription: App nghe bạn đọc cụm từ để kiểm tra phát âm.
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [vn.vocabwidget.board]
         CFBundleURLTypes:
           - CFBundleURLName: vn.vocabwidget.card
             CFBundleURLSchemes: [vocabwidget]

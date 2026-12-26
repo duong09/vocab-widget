@@ -1,5 +1,5 @@
 # id|topic|kind|level|phrase|vi|en|ex|ex_vi
-# kind: c = cụm hay đi cùng nhau, p = phrasal verb, i = idiom, s = mẫu câu
+# kind: c = cụm hay đi cùng nhau, p = phrasal verb, i = idiom, s = mẫu câu, n v a d = từ đơn khó
 v01|vstep|c|B1|meet a deadline|làm kịp hạn|to finish something on time|She worked late to meet the deadline.|Cô ấy làm muộn để kịp hạn.
 v02|vstep|p|B1|put off|trì hoãn|to delay something to a later time|We put off the meeting until Friday.|Chúng tôi hoãn cuộc họp đến thứ Sáu.
 v03|vstep|c|B1|make a decision|ra quyết định|to choose what to do|We need to make a decision today.|Hôm nay chúng ta cần ra quyết định.
@@ -150,3 +150,550 @@ b12|kid_bed|s|B1|are you sleepy|con buồn ngủ chưa|a question about being ti
 b13|kid_bed|s|B1|did you have a bad dream|con gặp ác mộng à|a question after a bad night|Did you have a bad dream?|Con gặp ác mộng à?
 b14|kid_bed|p|B1|go back to sleep|ngủ tiếp đi con|to sleep again after waking|It's early. Go back to sleep.|Còn sớm. Con ngủ tiếp đi.
 b15|kid_bed|s|A2|good night kiss|hôn chúc ngủ ngon|a kiss before sleeping|Here is your good night kiss.|Hôn chúc con ngủ ngon này.
+x001|vstep|c|B1|do a part-time job|làm thêm|to work only some hours each week|Many students do a part-time job.|Nhiều sinh viên đi làm thêm.
+x002|vstep|c|B1|have a good command of|thông thạo|to know and use something well|You need to have a good command of English.|Bạn cần thông thạo tiếng Anh.
+x003|vstep|c|B1|get a promotion|được thăng chức|to be given a better job at work|She hopes to get a promotion this year.|Cô ấy mong được thăng chức năm nay.
+x004|vstep|c|B1|stay in shape|giữ dáng|to keep your body fit and healthy|He swims every day to stay in shape.|Anh ấy bơi mỗi ngày để giữ dáng.
+x005|vstep|c|B1|have a balanced diet|ăn uống cân bằng|to eat the right mix of food|Children need to have a balanced diet.|Trẻ em cần ăn uống cân bằng.
+x006|vstep|c|B1|go on a trip|đi du lịch|to travel somewhere for a short time|We go on a trip every summer.|Chúng tôi đi du lịch mỗi mùa hè.
+x007|vstep|c|B1|take a photo|chụp ảnh|to make a picture with a camera|Can you take a photo of us?|Bạn chụp ảnh giúp chúng tôi nhé?
+x008|vstep|c|B1|make a living from|sống bằng nghề|to get the money you need by doing it|They make a living from fishing.|Họ sống bằng nghề đánh cá.
+x009|vstep|c|B1|miss an opportunity|bỏ lỡ cơ hội|to not use a chance you had|Don't miss an opportunity like this.|Đừng bỏ lỡ cơ hội như thế này.
+x010|vstep|c|B1|break a habit|bỏ thói quen|to stop doing something you often do|It is hard to break a habit.|Bỏ một thói quen thật khó.
+x011|vstep|c|B1|do volunteer work|làm tình nguyện|to help others without being paid|They do volunteer work on Sundays.|Họ làm tình nguyện vào Chủ nhật.
+x012|vstep|c|B1|have a sense of humor|có khiếu hài hước|to be able to laugh and be funny|I like people who have a sense of humor.|Tôi thích người có khiếu hài hước.
+x013|vstep|c|B1|get good grades|đạt điểm cao|to do well in tests at school|She studies hard to get good grades.|Cô ấy học chăm để đạt điểm cao.
+x014|vstep|c|B1|take notes|ghi chép|to write down the main points|Please take notes during the lecture.|Hãy ghi chép trong giờ giảng.
+x015|vstep|c|B1|get stuck in traffic|bị kẹt xe|to be unable to move on a busy road|I often get stuck in traffic at 5 p.m.|Tôi hay bị kẹt xe lúc 5 giờ chiều.
+x016|vstep|c|B1|throw away rubbish|vứt rác|to put things you do not want in a bin|Do not throw away rubbish here.|Đừng vứt rác ở đây.
+x017|vstep|c|B1|plant trees|trồng cây|to put young trees in the ground|The students plant trees every spring.|Học sinh trồng cây mỗi mùa xuân.
+x018|vstep|c|B1|make an effort|nỗ lực|to try hard to do something|You should make an effort to be on time.|Bạn nên nỗ lực để đến đúng giờ.
+x019|vstep|p|B1|drop out of|bỏ học giữa chừng|to leave school before you finish|He dropped out of college last year.|Anh ấy bỏ học đại học năm ngoái.
+x020|vstep|p|B1|hand in|nộp bài|to give your work to a teacher|Please hand in your essay on Monday.|Hãy nộp bài luận vào thứ Hai.
+x021|vstep|p|B1|look up|tra cứu|to find a fact in a book or online|You can look up the word online.|Bạn có thể tra từ đó trên mạng.
+x022|vstep|p|B1|fill in|điền vào|to write the missing facts on a form|Please fill in this form first.|Hãy điền vào mẫu này trước.
+x023|vstep|p|B1|show up|xuất hiện|to arrive where people expect you|He didn't show up at the party.|Anh ấy không xuất hiện ở bữa tiệc.
+x024|vstep|p|B1|get over|vượt qua|to feel well again after a bad time|It took weeks to get over the flu.|Mất nhiều tuần để khỏi bệnh cúm.
+x025|vstep|p|B1|run into|tình cờ gặp|to meet someone by chance|I sometimes run into her at the market.|Đôi khi tôi tình cờ gặp cô ấy ở chợ.
+x026|vstep|p|B1|move out|dọn ra ở riêng|to leave the home where you live|She wants to move out next month.|Cô ấy muốn dọn ra riêng tháng sau.
+x027|vstep|p|B1|save up|để dành tiền|to keep money for a later use|I need to save up for a new laptop.|Tôi cần để dành tiền mua máy tính mới.
+x028|vstep|p|B2|catch up on|làm bù|to do what you did not have time for|I need to catch up on my homework.|Tôi cần làm bù bài tập về nhà.
+x029|vstep|p|B2|live up to|xứng với mong đợi|to be as good as people hoped|The film didn't live up to the reviews.|Bộ phim không hay như lời khen.
+x030|vstep|p|B2|do away with|xóa bỏ|to stop having or using something|The school will do away with uniforms.|Trường sẽ bỏ đồng phục.
+x031|vstep|p|B2|cut off|cắt đứt|to stop the supply or link|The storm may cut off the power.|Cơn bão có thể làm mất điện.
+x032|vstep|p|B2|rely on|dựa vào|to need or trust someone or something|Many families rely on farming.|Nhiều gia đình sống dựa vào nghề nông.
+x033|vstep|p|B2|stand for|là viết tắt của|to be a short form of some words|What does WHO stand for?|WHO là viết tắt của gì?
+x034|vstep|p|B2|bring about|gây ra, mang lại|to make something happen|Technology can bring about big changes.|Công nghệ có thể mang lại thay đổi lớn.
+x035|vstep|p|B2|account for|chiếm tỉ lệ|to be a certain part of the total|Cars account for half of the pollution.|Ô tô chiếm một nửa lượng ô nhiễm.
+x036|vstep|p|B2|get across|truyền đạt được|to make people understand an idea|She knows how to get across her ideas.|Cô ấy biết cách truyền đạt ý tưởng.
+x037|vstep|p|B2|wear out|làm mòn, làm mệt|to use until it is weak or tired|Long meetings wear out everyone.|Họp lâu làm ai cũng mệt.
+x038|vstep|p|B2|settle down|ổn định cuộc sống|to start living a quiet, steady life|They want to settle down in Da Lat.|Họ muốn ổn định cuộc sống ở Đà Lạt.
+x039|vstep|c|B2|meet new people|gặp gỡ người mới|to start to know people|Clubs are a great way to meet new people.|Câu lạc bộ giúp bạn gặp người mới.
+x040|vstep|c|B2|develop a skill|rèn một kỹ năng|to get better at doing something|Reading helps you develop a skill.|Đọc sách giúp bạn rèn một kỹ năng.
+x041|vstep|c|B2|have a tendency to|có xu hướng|to be likely to do something|Teens have a tendency to sleep late.|Thanh thiếu niên có xu hướng ngủ muộn.
+x042|vstep|c|B2|take for granted|coi là đương nhiên|to not see how lucky you are|We often take our health for granted.|Ta thường coi sức khỏe là đương nhiên.
+x043|vstep|c|B2|suffer from stress|bị căng thẳng|to have too much worry or pressure|Office workers often suffer from stress.|Dân văn phòng thường bị căng thẳng.
+x044|vstep|c|B2|boost the economy|thúc đẩy kinh tế|to help trade and jobs to grow|Tourism can boost the economy.|Du lịch có thể thúc đẩy kinh tế.
+x045|vstep|c|B2|create jobs|tạo việc làm|to make new work for people|The new factory will create jobs.|Nhà máy mới sẽ tạo việc làm.
+x046|vstep|c|B2|tackle a problem|xử lý một vấn đề|to try hard to fix something bad|The city must tackle a problem with noise.|Thành phố phải xử lý vấn đề tiếng ồn.
+x047|vstep|c|B2|generation gap|khoảng cách thế hệ|the difference between young and old|The generation gap causes many arguments.|Khoảng cách thế hệ gây nhiều tranh cãi.
+x048|vstep|c|B2|rush hour|giờ cao điểm|the time when roads are most busy|Avoid driving during rush hour.|Tránh lái xe vào giờ cao điểm.
+x049|vstep|c|B2|public facilities|công trình công cộng|places or services for everyone|The town needs better public facilities.|Thị trấn cần công trình công cộng tốt hơn.
+x050|vstep|c|B2|cost of living|chi phí sinh hoạt|the money you need for daily life|The cost of living is high in big cities.|Chi phí sinh hoạt ở thành phố lớn rất cao.
+x051|vstep|c|B2|natural resources|tài nguyên tự nhiên|useful things that come from nature|We should save our natural resources.|Ta nên tiết kiệm tài nguyên tự nhiên.
+x052|vstep|c|B2|renewable energy|năng lượng tái tạo|power from the sun, wind or water|Renewable energy is getting cheaper.|Năng lượng tái tạo đang rẻ dần.
+x053|vstep|c|B2|distance learning|học từ xa|studying at home, often online|Distance learning suits busy people.|Học từ xa hợp với người bận rộn.
+x054|vstep|c|B2|peer pressure|áp lực từ bạn bè|the feeling you must act like friends|Peer pressure can lead teens to smoke.|Áp lực bạn bè có thể khiến trẻ hút thuốc.
+x055|vstep|c|B2|job satisfaction|hài lòng với việc|the good feeling your work gives you|Job satisfaction matters more than money.|Hài lòng với việc quan trọng hơn tiền.
+x056|vstep|c|B2|work under pressure|làm việc dưới áp lực|to do your job in a hard situation|Nurses often work under pressure.|Y tá thường làm việc dưới áp lực.
+x057|vstep|c|B2|in terms of|xét về mặt|used to say which part you mean|The house is great in terms of space.|Ngôi nhà rất tốt xét về không gian.
+x058|vstep|c|B2|as a result|kết quả là|because of what was just said|He was late. As a result, he lost his seat.|Anh ấy đến muộn, kết quả là mất chỗ.
+x059|vstep|c|B2|in addition to|ngoài ra còn|as well as something else|In addition to English, she speaks French.|Ngoài tiếng Anh, cô ấy còn nói tiếng Pháp.
+x060|vstep|c|B2|to some extent|ở mức độ nào đó|partly but not completely|I agree with you to some extent.|Tôi đồng ý với bạn ở mức độ nào đó.
+x061|vstep|c|C1|in the wake of|sau sự việc|after an event and because of it|Laws changed in the wake of the fire.|Luật đã thay đổi sau vụ cháy.
+x062|vstep|c|C1|a wide range of|đa dạng các loại|many different kinds|The library has a wide range of books.|Thư viện có nhiều loại sách.
+x063|vstep|c|C1|put forward a proposal|đưa ra đề xuất|to offer a plan for others to discuss|They put forward a proposal for a new park.|Họ đưa ra đề xuất xây công viên mới.
+x064|vstep|c|C1|take precautions|phòng ngừa|to act early to stop danger|Travelers should take precautions.|Khách du lịch nên phòng ngừa.
+x065|vstep|c|C1|have a profound effect on|tác động sâu sắc|to change something very much|War can have a profound effect on children.|Chiến tranh tác động sâu sắc tới trẻ em.
+x066|vstep|c|C1|be at odds with|mâu thuẫn với|to disagree or not match|His words may be at odds with the facts.|Lời anh ấy có thể mâu thuẫn với sự thật.
+x067|vstep|i|B2|the last straw|giọt nước tràn ly|the final bad thing you can accept|The noise was the last straw for us.|Tiếng ồn là giọt nước tràn ly.
+x068|vstep|i|B2|on cloud nine|vui như lên mây|very happy|She was on cloud nine after the exam.|Cô ấy vui như lên mây sau kỳ thi.
+x069|vstep|i|B2|hit the books|học hành chăm chỉ|to study hard|I must hit the books this weekend.|Cuối tuần này tôi phải học chăm.
+x070|vstep|i|B2|cost an arm and a leg|đắt cắt cổ|to be very expensive|Flights can cost an arm and a leg.|Vé máy bay có thể đắt cắt cổ.
+x071|vstep|i|B2|once in a blue moon|hiếm khi|almost never|We eat out once in a blue moon.|Chúng tôi hiếm khi ăn ngoài.
+x072|vstep|i|B2|see eye to eye|cùng quan điểm|to agree with each other|My dad and I don't see eye to eye.|Bố và tôi không cùng quan điểm.
+x073|vstep|i|C1|burn the midnight oil|thức khuya làm việc|to work or study late at night|He had to burn the midnight oil before the test.|Anh ấy phải thức khuya trước bài thi.
+x074|vstep|i|C1|a blessing in disguise|trong rủi có may|a bad thing that turns out good|Losing that job was a blessing in disguise.|Mất việc đó là trong rủi có may.
+i001|ielts|c|B2|carbon footprint|dấu chân carbon|the harm to the climate you cause|Cycling cuts your carbon footprint.|Đi xe đạp giảm dấu chân carbon.
+i002|ielts|c|B2|fossil fuels|nhiên liệu hóa thạch|coal, oil and gas|We still depend on fossil fuels.|Ta vẫn phụ thuộc nhiên liệu hóa thạch.
+i003|ielts|c|B2|endangered species|loài có nguy cơ mất|animals or plants that may die out|The tiger is one of the endangered species.|Hổ là một trong các loài nguy cấp.
+i004|ielts|c|B2|global warming|sự nóng lên toàn cầu|the rise in the heat of the earth|Global warming melts the polar ice.|Trái đất nóng lên làm tan băng ở cực.
+i005|ielts|c|B2|waste disposal|xử lý rác thải|the way we get rid of rubbish|Waste disposal is a problem in big cities.|Xử lý rác là vấn đề ở thành phố lớn.
+i006|ielts|c|C1|mitigate the effects of|giảm nhẹ tác động|to make something bad less harmful|Trees mitigate the effects of heat.|Cây xanh giảm nhẹ tác động của nóng bức.
+i007|ielts|v|C1|deplete|làm cạn kiệt|to use up most of something|Overfishing will deplete the oceans.|Đánh bắt quá mức sẽ làm biển cạn kiệt.
+i008|ielts|c|B2|traffic congestion|ùn tắc giao thông|too many cars on the road|Traffic congestion wastes hours every day.|Ùn tắc giao thông phí nhiều giờ mỗi ngày.
+i009|ielts|c|C1|urban sprawl|đô thị lan rộng|the spread of a city into the country|Urban sprawl eats up farmland.|Đô thị lan rộng lấn đất nông nghiệp.
+i010|ielts|c|B2|affordable housing|nhà ở giá phải chăng|homes that most people can pay for|Young couples need affordable housing.|Vợ chồng trẻ cần nhà ở giá phải chăng.
+i011|ielts|c|B2|tuition fees|học phí|money you pay to be taught|Tuition fees go up every year.|Học phí tăng mỗi năm.
+i012|ielts|c|B2|academic performance|kết quả học tập|how well a student does in school|Sleep improves academic performance.|Ngủ đủ cải thiện kết quả học tập.
+i013|ielts|c|C1|rote learning|học vẹt|learning by repeating, not thinking|Rote learning is not enough for this exam.|Học vẹt là không đủ cho kỳ thi này.
+i014|ielts|c|B2|critical thinking|tư duy phản biện|judging ideas with care and reason|Debates build critical thinking.|Tranh luận rèn tư duy phản biện.
+i015|ielts|c|C1|extracurricular activities|hoạt động ngoại khóa|things students do outside class|She enjoys extracurricular activities.|Cô ấy thích hoạt động ngoại khóa.
+i016|ielts|c|B2|artificial intelligence|trí tuệ nhân tạo|computers that can think and learn|Artificial intelligence helps doctors.|Trí tuệ nhân tạo giúp ích cho bác sĩ.
+i017|ielts|c|C1|cutting-edge technology|công nghệ mới nhất|the newest and best machines|The lab uses cutting-edge technology.|Phòng thí nghiệm dùng công nghệ mới nhất.
+i018|ielts|c|C1|digital divide|khoảng cách số|the gap in access to computers|Free wifi can narrow the digital divide.|Wifi miễn phí thu hẹp khoảng cách số.
+i019|ielts|c|B2|sedentary lifestyle|lối sống ít vận động|a life with too much sitting|A sedentary lifestyle harms your heart.|Lối sống ít vận động hại tim.
+i020|ielts|c|B2|life expectancy|tuổi thọ trung bình|how long people usually live|Life expectancy is higher in Japan.|Tuổi thọ trung bình ở Nhật cao hơn.
+i021|ielts|c|B2|mental health|sức khỏe tinh thần|how well your mind feels|Exercise is good for mental health.|Tập thể dục tốt cho sức khỏe tinh thần.
+i022|ielts|a|C1|detrimental|có hại|causing harm or damage|Smoking is detrimental to your health.|Hút thuốc có hại cho sức khỏe.
+i023|ielts|v|C1|alleviate|làm dịu bớt|to make pain or a problem less bad|This cream can alleviate the pain.|Loại kem này có thể làm dịu cơn đau.
+i024|ielts|c|C1|cultural identity|bản sắc văn hóa|the feeling of being part of a culture|Language is part of cultural identity.|Ngôn ngữ là một phần bản sắc văn hóa.
+i025|ielts|v|C1|assimilate|hòa nhập|to become part of a new group|It takes time to assimilate.|Cần thời gian để hòa nhập.
+i026|ielts|n|C1|stereotype|định kiến rập khuôn|a fixed idea about a group of people|The film avoids every stereotype.|Bộ phim tránh mọi định kiến rập khuôn.
+i027|ielts|c|B2|aging population|dân số già hóa|a country with more and more old people|Japan has an aging population.|Nhật Bản có dân số già hóa.
+i028|ielts|c|B2|crime rate|tỉ lệ tội phạm|how much crime there is in a place|The crime rate is falling.|Tỉ lệ tội phạm đang giảm.
+i029|ielts|v|C1|rehabilitate|cải tạo, phục hồi|to help someone live normally again|Prisons should rehabilitate people.|Nhà tù nên cải tạo con người.
+i030|ielts|c|B2|law enforcement|thực thi pháp luật|making people obey the law|He works in law enforcement.|Anh ấy làm trong ngành thực thi pháp luật.
+i031|ielts|c|B2|gender equality|bình đẳng giới|the same rights for men and women|Schools should teach gender equality.|Trường học nên dạy bình đẳng giới.
+i032|ielts|n|C1|bureaucracy|bộ máy quan liêu|slow official rules and offices|Bureaucracy delays new projects.|Bộ máy quan liêu làm chậm dự án mới.
+i033|ielts|c|C1|exert influence on|gây tác động lên|to have power to change something|Ads exert influence on young people.|Quảng cáo gây tác động lên người trẻ.
+i034|ielts|n|C1|consumerism|chủ nghĩa tiêu dùng|the love of buying more and more|Consumerism creates a lot of waste.|Chủ nghĩa tiêu dùng tạo nhiều rác.
+i035|ielts|c|B2|disposable income|thu nhập khả dụng|money left after tax and bills|Young people have less disposable income.|Người trẻ có ít thu nhập khả dụng hơn.
+i036|ielts|v|C1|plummet|lao dốc|to fall very fast|Sales often plummet in winter.|Doanh số thường lao dốc vào mùa đông.
+i037|ielts|v|C1|soar|tăng vọt|to go up very fast|House prices soar near the sea.|Giá nhà tăng vọt ở gần biển.
+i038|ielts|c|B2|reach a peak|đạt đỉnh|to get to the highest point|Sales usually reach a peak in December.|Doanh số thường đạt đỉnh vào tháng 12.
+i039|ielts|c|B2|in comparison with|so với|when you look at two things together|It is cheap in comparison with London.|Nơi này rẻ so với London.
+i040|ielts|c|C1|a compelling argument|lập luận thuyết phục|a strong reason people believe|She made a compelling argument.|Cô ấy đưa ra lập luận thuyết phục.
+i041|ielts|c|B2|there is no doubt that|chắc chắn rằng|used to say something is sure|There is no doubt that sport is good for us.|Chắc chắn rằng thể thao tốt cho ta.
+i042|ielts|v|C1|exacerbate|làm trầm trọng thêm|to make a bad thing worse|Stress can exacerbate the illness.|Căng thẳng có thể làm bệnh nặng thêm.
+i043|ielts|v|C1|undermine|làm suy yếu|to slowly make something weaker|Lies undermine trust.|Lời nói dối làm suy yếu lòng tin.
+i044|ielts|a|C1|controversial|gây tranh cãi|that people disagree about strongly|The new law is controversial.|Luật mới gây tranh cãi.
+i045|ielts|a|C1|indispensable|không thể thiếu|too useful to be without|The internet is indispensable today.|Ngày nay internet là không thể thiếu.
+i046|ielts|v|C1|advocate|ủng hộ công khai|to say in public that you support it|Many doctors advocate daily exercise.|Nhiều bác sĩ ủng hộ tập luyện hằng ngày.
+i047|ielts|v|C1|hinder|cản trở|to make it hard to do something|Bad weather may hinder the work.|Thời tiết xấu có thể cản trở công việc.
+i048|ielts|c|C1|a double-edged sword|con dao hai lưỡi|a thing with good and bad sides|Fame is a double-edged sword.|Danh tiếng là con dao hai lưỡi.
+i049|ielts|c|C1|a vicious circle|vòng luẩn quẩn|one problem that leads to another|Debt can become a vicious circle.|Nợ nần có thể thành vòng luẩn quẩn.
+i050|ielts|c|C1|take a toll on|gây tổn hại dần|to have a bad effect over time|Night work can take a toll on your health.|Làm đêm có thể gây hại dần cho sức khỏe.
+i051|ielts|c|C1|a pressing issue|vấn đề cấp bách|a problem you must fix soon|Clean water is a pressing issue.|Nước sạch là vấn đề cấp bách.
+i052|ielts|c|B2|tourist attraction|điểm thu hút khách|a place many visitors go to see|The bridge is a big tourist attraction.|Cây cầu là điểm thu hút khách lớn.
+i053|ielts|c|C1|off the beaten track|nơi ít người biết|far from where most people go|I like places off the beaten track.|Tôi thích những nơi ít người biết.
+i054|ielts|c|B2|nuclear family|gia đình hạt nhân|parents and their children only|The nuclear family is common in cities.|Gia đình hạt nhân phổ biến ở thành phố.
+i055|ielts|c|B2|extended family|đại gia đình|parents, children and other relatives|I grew up in an extended family.|Tôi lớn lên trong một đại gia đình.
+i056|ielts|c|C1|censorship laws|luật kiểm duyệt|rules on what can be said or shown|Censorship laws limit the press.|Luật kiểm duyệt giới hạn báo chí.
+i057|ielts|c|B2|mass media|báo đài đại chúng|TV, news and other big channels|The mass media shape our opinions.|Truyền thông đại chúng định hình ý kiến.
+i058|ielts|a|C1|biased|thiên vị|unfairly liking one side|The news report was biased.|Bản tin đó thiên vị.
+i059|ielts|n|C1|misconception|quan niệm sai lầm|a wrong idea many people have|It is a common misconception.|Đó là một quan niệm sai lầm phổ biến.
+i060|ielts|c|B2|cut down trees|chặt cây|to make trees fall to use the wood|Farmers cut down trees to plant corn.|Nông dân chặt cây để trồng ngô.
+i061|ielts|c|B2|loss of biodiversity|mất đa dạng sinh học|when many kinds of life die out|Farming leads to a loss of biodiversity.|Nông nghiệp làm mất đa dạng sinh học.
+i062|ielts|c|B2|a severe drought|đợt hạn hán nặng|a long, bad time with no rain|A severe drought hit the region.|Một đợt hạn hán nặng xảy ra ở vùng này.
+i063|ielts|c|B2|natural habitat|nơi sống tự nhiên|the wild home of a plant or animal|Zoos can't replace a natural habitat.|Sở thú không thể thay nơi sống tự nhiên.
+i064|ielts|c|B2|environmentally friendly|không hại môi trường|not harmful to nature|Paper bags are environmentally friendly.|Túi giấy thân thiện với môi trường.
+i065|ielts|c|B2|greenhouse gas emissions|khí thải nhà kính|gases in the air that heat the earth|We must cut greenhouse gas emissions.|Ta phải cắt giảm khí thải nhà kính.
+i066|ielts|c|B2|sustainable development|phát triển bền vững|growth that does not harm the future|The plan supports sustainable development.|Kế hoạch ủng hộ phát triển bền vững.
+i067|ielts|c|B2|extreme weather|thời tiết cực đoan|very bad storms, heat or cold|Extreme weather is more common now.|Thời tiết cực đoan giờ phổ biến hơn.
+i068|ielts|c|B2|rapid urbanization|đô thị hóa nhanh|the fast growth of cities|Rapid urbanization puts stress on roads.|Đô thị hóa nhanh gây áp lực lên đường sá.
+i069|ielts|c|B2|invest in infrastructure|đầu tư hạ tầng|to pay for roads, power and so on|Governments should invest in infrastructure.|Chính phủ nên đầu tư hạ tầng.
+i070|ielts|c|B2|local residents|người dân địa phương|the people who live in the area|Local residents complain about the noise.|Người dân địa phương phàn nàn về tiếng ồn.
+i071|ielts|c|B2|commute to work|đi làm hằng ngày|to travel from home to your job|I commute to work by train.|Tôi đi làm bằng tàu hằng ngày.
+i072|ielts|c|B2|densely populated|đông dân cư|with many people living close together|Tokyo is a densely populated city.|Tokyo là thành phố đông dân cư.
+i073|ielts|c|B2|green spaces|không gian xanh|parks and places with grass and trees|Every city needs green spaces.|Thành phố nào cũng cần không gian xanh.
+i074|ielts|c|B2|the school curriculum|chương trình dạy học|all the subjects taught at a school|Art is part of the school curriculum.|Mỹ thuật là một phần chương trình ở trường.
+i075|ielts|c|B2|win a scholarship|giành học bổng|to get money to pay for your studies|She hopes to win a scholarship.|Cô ấy mong giành được học bổng.
+i076|ielts|c|B2|literacy rate|tỉ lệ biết chữ|how many people can read and write|The literacy rate is over 95 percent.|Tỉ lệ biết chữ là hơn 95 phần trăm.
+i077|ielts|c|B2|higher education|giáo dục đại học|study at a college or university|Higher education is not free here.|Giáo dục đại học ở đây không miễn phí.
+i078|ielts|c|B2|pursue a career in|theo nghề|to follow a kind of work for years|He wants to pursue a career in law.|Anh ấy muốn theo nghề luật.
+i079|ielts|c|B2|acquire knowledge|tiếp thu kiến thức|to learn new facts and ideas|We acquire knowledge by reading.|Ta tiếp thu kiến thức nhờ đọc sách.
+i080|ielts|c|B2|compulsory education|giáo dục bắt buộc|the years you must go to school|Compulsory education lasts nine years.|Giáo dục bắt buộc kéo dài chín năm.
+i081|ielts|c|B2|hands-on experience|trải nghiệm thực tế|skill you get by doing the thing|The course gives you hands-on experience.|Khóa học cho bạn kinh nghiệm thực hành.
+i082|ielts|c|B2|come up with innovative ideas|có ý tưởng đột phá|to think of new and clever plans|Teams come up with innovative ideas.|Các nhóm nghĩ ra ý tưởng đột phá.
+i083|ielts|c|B2|technological advances|tiến bộ công nghệ|new and better machines and tools|Technological advances save lives.|Tiến bộ công nghệ cứu nhiều mạng người.
+i084|ielts|c|B2|a major breakthrough|đột phá lớn|a very important new discovery|The vaccine was a major breakthrough.|Vắc-xin đó là một đột phá lớn.
+i085|ielts|c|B2|invasion of privacy|xâm phạm đời tư|when someone looks into your secrets|Reading my emails is an invasion of privacy.|Đọc email của tôi là xâm phạm đời tư.
+i086|ielts|c|B2|be addicted to|nghiện|to be unable to stop doing something|Many teens may be addicted to games.|Nhiều thiếu niên có thể nghiện game.
+i087|ielts|c|B2|face-to-face communication|giao tiếp trực tiếp|talking to someone in person|Face-to-face communication builds trust.|Giao tiếp trực tiếp tạo dựng lòng tin.
+i088|ielts|c|B2|childhood obesity|béo phì ở trẻ em|when children are much too fat|Fast food causes childhood obesity.|Đồ ăn nhanh gây béo phì ở trẻ em.
+i089|ielts|c|B2|prevent disease|ngăn ngừa bệnh tật|to stop people from getting sick|Clean water helps prevent disease.|Nước sạch giúp ngăn ngừa bệnh tật.
+i090|ielts|c|B2|physical well-being|sức khỏe thể chất|how healthy your body is|Sport improves our physical well-being.|Thể thao cải thiện sức khỏe thể chất.
+i091|ielts|c|B2|be susceptible to|dễ mắc, dễ bị|easily hurt or changed by something|Babies can be susceptible to colds.|Em bé có thể dễ bị cảm lạnh.
+i092|ielts|c|B2|health care system|hệ thống y tế|hospitals and doctors in a country|The health care system needs more nurses.|Hệ thống y tế cần thêm y tá.
+i093|ielts|c|B2|cultural heritage|di sản văn hóa|old art and customs of a people|We should protect our cultural heritage.|Ta nên bảo vệ di sản văn hóa.
+i094|ielts|c|B2|cultural diversity|đa dạng văn hóa|many different cultures together|London is known for its cultural diversity.|London nổi tiếng về đa dạng văn hóa.
+i095|ielts|c|B2|preserve traditions|gìn giữ truyền thống|to keep old customs alive|Festivals help preserve traditions.|Lễ hội giúp gìn giữ truyền thống.
+i096|ielts|c|B2|language barrier|rào cản ngôn ngữ|trouble when you don't share words|The language barrier made it hard to work.|Rào cản ngôn ngữ làm công việc khó khăn.
+i097|ielts|c|B2|culture shock|sốc văn hóa|feeling lost in a new country|I had culture shock in my first month.|Tôi bị sốc văn hóa trong tháng đầu.
+i098|ielts|c|B2|social inequality|bất bình đẳng xã hội|unfair gaps between groups of people|Low pay increases social inequality.|Lương thấp làm tăng bất bình đẳng xã hội.
+i099|ielts|c|B2|live below the poverty line|sống dưới mức nghèo|to not have enough money for basics|Many families live below the poverty line.|Nhiều gia đình sống dưới mức nghèo.
+i100|ielts|c|B2|unemployment rate|tỉ lệ thất nghiệp|how many people have no job|The unemployment rate is falling.|Tỉ lệ thất nghiệp đang giảm.
+i101|ielts|c|B2|social welfare|phúc lợi xã hội|help from the state for people in need|The country spends more on social welfare.|Đất nước chi nhiều hơn cho phúc lợi xã hội.
+i102|ielts|c|B2|commit a crime|phạm tội|to do something against the law|Few people commit a crime twice.|Ít người phạm tội hai lần.
+i103|ielts|c|B2|act as a deterrent|có tác dụng răn đe|to stop people from acting badly|Cameras act as a deterrent to thieves.|Camera có tác dụng răn đe kẻ trộm.
+i104|ielts|c|B2|strict laws|luật nghiêm|rules with hard punishments|Singapore has strict laws on littering.|Singapore có luật nghiêm về xả rác.
+i105|ielts|c|B2|local authorities|chính quyền sở tại|the people who run a town or area|Local authorities closed the beach.|Chính quyền sở tại đã đóng bãi biển.
+i106|ielts|c|B2|allocate funds to|cấp kinh phí cho|to give money for a purpose|The city will allocate funds to parks.|Thành phố sẽ cấp kinh phí cho công viên.
+i107|ielts|c|B2|implement a policy|thực thi chính sách|to put an official plan into action|It is hard to implement a policy like this.|Thực thi chính sách như vậy rất khó.
+i108|ielts|c|B2|energy consumption|mức tiêu thụ điện|how much power is used|LED lights reduce energy consumption.|Đèn LED giảm mức tiêu thụ điện.
+i109|ielts|c|B2|economic growth|tăng trưởng kinh tế|when a country makes more money|Trade drives economic growth.|Thương mại thúc đẩy tăng trưởng kinh tế.
+i110|ielts|c|B2|a steady increase|mức tăng đều|a slow rise that does not stop|The graph shows a steady increase.|Biểu đồ cho thấy mức tăng đều.
+i111|ielts|c|B2|a sharp decline|sụt giảm mạnh|a sudden, large fall|There was a sharp decline in sales.|Doanh số sụt giảm mạnh.
+i112|ielts|c|B2|rise dramatically|tăng chóng mặt|to go up a lot in a short time|Rents rise dramatically every summer.|Giá thuê tăng chóng mặt mỗi mùa hè.
+i113|ielts|c|B2|level off|chững lại|to stop going up or down|Prices began to level off in May.|Giá bắt đầu chững lại vào tháng Năm.
+i114|ielts|c|B2|stay stable|đứng yên, ổn định|to not go up or down|The number should stay stable this year.|Con số này sẽ ổn định trong năm nay.
+i115|ielts|c|B2|the vast majority of|đại đa số|almost all of a group|The vast majority of users are young.|Đại đa số người dùng là người trẻ.
+i116|ielts|c|B2|a small proportion of|một phần nhỏ|a little part of the whole|Only a small proportion of waste is reused.|Chỉ một phần nhỏ rác được tái sử dụng.
+i117|ielts|c|B2|a significant difference|khác biệt đáng kể|a gap large enough to matter|There is a significant difference in price.|Có khác biệt đáng kể về giá.
+i118|ielts|c|B2|in contrast to|trái ngược với|used to show how two things differ|In contrast to her sister, Mai is quiet.|Trái ngược với chị mình, Mai ít nói.
+i119|ielts|c|B2|outweigh the risks|lợi nhiều hơn hại|to be more important than the dangers|I believe the benefits outweigh the risks.|Tôi tin rằng lợi nhiều hơn hại.
+i120|ielts|c|B2|from my perspective|theo tôi thấy|used to give your own opinion|From my perspective, the plan is fair.|Theo góc nhìn của tôi, kế hoạch công bằng.
+i121|ielts|c|B2|it is widely believed that|nhiều người tin rằng|used for what most people think|It is widely believed that fish is healthy.|Nhiều người tin rằng cá tốt cho sức khỏe.
+i122|ielts|c|B2|a contributing factor|yếu tố góp phần|one of the reasons for something|Stress is a contributing factor.|Căng thẳng là một yếu tố góp phần.
+i123|ielts|c|C1|an inevitable consequence|hệ quả tất yếu|a result that is sure to come|Traffic is an inevitable consequence of growth.|Kẹt xe là hệ quả tất yếu của tăng trưởng.
+i124|ielts|c|C1|play a pivotal role in|đóng vai then chốt|to be very important in something|Teachers play a pivotal role in society.|Giáo viên giữ vai trò then chốt trong xã hội.
+i125|ielts|c|C1|a heated debate|tranh luận nảy lửa|a talk where people get angry|The plan led to a heated debate.|Kế hoạch dẫn đến tranh luận nảy lửa.
+i126|ielts|c|C1|address an issue|giải quyết một việc|to begin to deal with a problem|We must address an issue like this early.|Ta phải giải quyết việc như vậy từ sớm.
+i127|ielts|c|C1|raise the bar|nâng tiêu chuẩn|to set a higher standard|This phone will raise the bar for others.|Điện thoại này sẽ nâng tiêu chuẩn chung.
+i128|ielts|c|C1|a stark contrast|tương phản rõ rệt|a very clear difference|There is a stark contrast between them.|Giữa họ có sự tương phản rõ rệt.
+i129|ielts|c|C1|spark a debate|châm ngòi tranh luận|to make people start to argue|The photo may spark a debate online.|Bức ảnh có thể châm ngòi tranh luận.
+i130|ielts|c|C1|lay the foundation for|đặt nền móng cho|to build the base for later success|Good habits lay the foundation for health.|Thói quen tốt đặt nền móng cho sức khỏe.
+i131|ielts|c|C1|at an alarming rate|với tốc độ báo động|so fast that people worry|Ice is melting at an alarming rate.|Băng đang tan với tốc độ báo động.
+i132|ielts|c|B2|foster creativity|nuôi dưỡng sáng tạo|to help new ideas to grow|Play can foster creativity in children.|Vui chơi có thể nuôi dưỡng sự sáng tạo.
+i133|ielts|c|B2|eco-friendly tourism|du lịch xanh|travel that does not harm nature|The island promotes eco-friendly tourism.|Hòn đảo quảng bá du lịch xanh.
+i134|ielts|c|B2|a remote area|vùng sâu vùng xa|a place far from towns|The doctor works in a remote area.|Bác sĩ làm việc ở vùng sâu vùng xa.
+i135|ielts|c|B2|breathtaking scenery|phong cảnh ngoạn mục|very beautiful views of nature|Ha Giang has breathtaking scenery.|Hà Giang có phong cảnh ngoạn mục.
+i136|ielts|c|B2|childhood memories|ký ức tuổi thơ|things you remember from when young|This song brings back childhood memories.|Bài hát này gợi lại ký ức tuổi thơ.
+i137|ielts|c|B2|a strict upbringing|sự nuôi dạy nghiêm|being raised with many rules|My father had a strict upbringing.|Bố tôi được nuôi dạy nghiêm khắc.
+i138|ielts|c|B2|work-life balance|cân bằng cuộc sống|enough time for both job and home|She left to find a better work-life balance.|Cô ấy nghỉ để tìm sự cân bằng cuộc sống.
+i139|ielts|c|B2|fake news|tin giả|false stories shared as true|Fake news spreads fast online.|Tin giả lan nhanh trên mạng.
+t001|toeic|c|B1|job opening|vị trí đang tuyển|a job that a company wants to fill|There is a job opening in marketing.|Có một vị trí đang tuyển ở phòng tiếp thị.
+t002|toeic|c|B1|job interview|buổi phỏng vấn|a meeting to see if you fit a job|I have a job interview tomorrow.|Ngày mai tôi có buổi phỏng vấn.
+t003|toeic|c|B2|human resources|phòng nhân sự|the team that hires and helps staff|Contact human resources about your leave.|Liên hệ phòng nhân sự về ngày nghỉ.
+t004|toeic|c|B2|fringe benefits|phúc lợi thêm|extra things you get with your pay|Fringe benefits include a company car.|Phúc lợi thêm gồm xe của công ty.
+t005|toeic|c|B2|annual leave|nghỉ phép năm|paid holiday you get each year|I have twelve days of annual leave.|Tôi có mười hai ngày nghỉ phép năm.
+t006|toeic|c|B2|probation period|thời gian thử việc|the first months to test a new worker|The probation period is two months.|Thời gian thử việc là hai tháng.
+t007|toeic|p|B2|lay off|cho thôi việc|to end jobs because there is no work|The factory may lay off 50 workers.|Nhà máy có thể cho 50 người thôi việc.
+t008|toeic|c|B1|attend a meeting|dự họp|to go to a planned talk at work|I have to attend a meeting at nine.|Tôi phải dự họp lúc chín giờ.
+t009|toeic|c|B2|call off a meeting|hủy cuộc họp|to decide it will not happen|We had to call off a meeting today.|Hôm nay chúng tôi phải hủy cuộc họp.
+t010|toeic|c|B2|conference call|họp qua điện thoại|a phone talk with several people|The conference call starts at two.|Cuộc họp qua điện thoại bắt đầu lúc hai giờ.
+t011|toeic|c|B1|business trip|chuyến công tác|travel that you do for work|He is on a business trip in Hanoi.|Anh ấy đang đi công tác ở Hà Nội.
+t012|toeic|c|B1|boarding pass|thẻ lên máy bay|the card you need to get on a plane|Please show your boarding pass.|Vui lòng xuất trình thẻ lên máy bay.
+t013|toeic|c|B2|carry-on luggage|hành lý xách tay|bags you take with you on the plane|Put the laptop in your carry-on luggage.|Để máy tính trong hành lý xách tay.
+t014|toeic|c|B2|connecting flight|chuyến bay nối|the second plane on one trip|We missed our connecting flight.|Chúng tôi lỡ chuyến bay nối.
+t015|toeic|c|B1|make a reservation|đặt chỗ trước|to ask a place to keep a seat for you|I want to make a reservation for two.|Tôi muốn đặt chỗ trước cho hai người.
+t016|toeic|p|B1|check in|làm thủ tục vào|to say you have arrived at a hotel|You can check in after 2 p.m.|Bạn có thể nhận phòng sau 2 giờ chiều.
+t017|toeic|p|B1|check out|trả phòng|to pay and leave a hotel|Guests must check out before noon.|Khách phải trả phòng trước buổi trưa.
+t018|toeic|c|B1|customer service|chăm sóc khách hàng|help for people who buy from you|Please call customer service.|Vui lòng gọi chăm sóc khách hàng.
+t019|toeic|c|B2|out of stock|hết hàng|not in the shop at this time|This size is out of stock.|Cỡ này đang hết hàng.
+t020|toeic|c|B2|place an order|đặt hàng|to ask a shop to send you something|You can place an order online.|Bạn có thể đặt hàng trực tuyến.
+t021|toeic|c|B2|assembly line|dây chuyền lắp ráp|a row of workers building a product|Robots work on the assembly line.|Robot làm việc ở dây chuyền lắp ráp.
+t022|toeic|c|B2|quality control|kiểm soát chất lượng|checking that products are good|He works in quality control.|Anh ấy làm ở bộ phận kiểm soát chất lượng.
+t023|toeic|c|B2|safety regulations|quy định an toàn|rules that keep people from harm|Follow the safety regulations.|Hãy tuân theo quy định an toàn.
+t024|toeic|c|B2|terms and conditions|điều khoản sử dụng|the rules of an agreement|Read the terms and conditions first.|Hãy đọc điều khoản và điều kiện trước.
+t025|toeic|c|B2|quarterly report|báo cáo quý|a paper written every three months|The quarterly report is ready.|Báo cáo quý đã sẵn sàng.
+t026|toeic|c|B2|annual meeting|cuộc họp thường niên|a big meeting held once a year|The annual meeting is in March.|Cuộc họp thường niên vào tháng Ba.
+t027|toeic|c|B1|bank account|tài khoản ngân hàng|where a bank keeps your money|I opened a bank account today.|Hôm nay tôi đã mở tài khoản ngân hàng.
+t028|toeic|c|B2|interest rate|lãi suất|the cost of borrowing money|The interest rate went up again.|Lãi suất lại tăng.
+t029|toeic|c|B2|travel expenses|chi phí đi lại|money you spend on a work trip|Send me your travel expenses.|Hãy gửi tôi chi phí đi lại của bạn.
+t030|toeic|c|B1|due date|ngày đến hạn|the last day to pay or finish|The due date is May 5.|Ngày đến hạn là 5 tháng 5.
+t031|toeic|c|B2|marketing campaign|chiến dịch tiếp thị|a plan to sell a product|The marketing campaign was a success.|Chiến dịch tiếp thị đã thành công.
+t032|toeic|c|B2|target market|thị trường mục tiêu|the people you want to sell to|Our target market is young parents.|Thị trường mục tiêu là cha mẹ trẻ.
+t033|toeic|c|B1|office supplies|văn phòng phẩm|paper, pens and things for work|We need to order office supplies.|Chúng ta cần đặt văn phòng phẩm.
+t034|toeic|c|B2|ahead of schedule|sớm hơn kế hoạch|earlier than planned|The work was done ahead of schedule.|Công việc xong sớm hơn kế hoạch.
+t035|toeic|c|B2|behind schedule|chậm tiến độ|later than planned|The project is two weeks behind schedule.|Dự án chậm tiến độ hai tuần.
+t036|toeic|c|B2|in charge of|phụ trách|having control of something|Lan is in charge of the front desk.|Lan phụ trách quầy lễ tân.
+t037|toeic|c|B2|be eligible for|đủ điều kiện nhận|to have the right to get something|You may be eligible for a bonus.|Bạn có thể đủ điều kiện nhận thưởng.
+t038|toeic|c|B2|on behalf of|thay mặt cho|for another person or group|I am writing on behalf of my boss.|Tôi viết thư thay mặt sếp.
+t039|toeic|c|B2|be responsible for|chịu phần việc|to have the job of doing something|You will be responsible for sales.|Bạn sẽ chịu phần việc bán hàng.
+t040|toeic|c|B1|make an appointment|đặt lịch hẹn|to set a time to see someone|I want to make an appointment for Monday.|Tôi muốn đặt lịch hẹn vào thứ Hai.
+t041|toeic|c|B2|award ceremony|lễ trao giải|an event where prizes are given|The award ceremony was on TV.|Lễ trao giải được chiếu trên ti vi.
+t042|toeic|c|B1|send an invoice|gửi hóa đơn|to send a list of what must be paid|We will send an invoice next week.|Chúng tôi sẽ gửi hóa đơn tuần sau.
+t043|toeic|c|B1|keep the receipt|giữ biên lai|to save the paper that shows you paid|Please keep the receipt for the taxi.|Vui lòng giữ biên lai taxi.
+t044|toeic|c|B1|get a full refund|được hoàn đủ tiền|to get all your money back|You can get a full refund within 30 days.|Bạn được hoàn đủ tiền trong 30 ngày.
+t045|toeic|c|B1|under warranty|còn bảo hành|still fixed for free by the maker|The printer is still under warranty.|Máy in vẫn còn bảo hành.
+t046|toeic|c|B1|offer a discount|giảm giá cho khách|to let people pay less|Many shops offer a discount in May.|Nhiều cửa hàng giảm giá vào tháng Năm.
+t047|toeic|c|B2|over budget|vượt ngân sách|costing more than planned|The new office went over budget.|Văn phòng mới đã vượt ngân sách.
+t048|toeic|c|B2|on the agenda|có trong lịch họp|on the list of things to talk about|What is next on the agenda?|Mục tiếp theo trong lịch họp là gì?
+t049|toeic|c|B1|full-time employee|nhân viên chính thức|a person who works all week|She is now a full-time employee.|Giờ cô ấy là nhân viên chính thức.
+t050|toeic|c|B1|monthly salary|lương tháng|the money you get each month|What is the monthly salary?|Lương tháng là bao nhiêu?
+t051|toeic|c|B1|submit a resume|nộp sơ yếu lý lịch|to send a page about your work life|You can submit a resume online.|Bạn có thể nộp sơ yếu lý lịch trực tuyến.
+t052|toeic|c|B2|a qualified candidate|ứng viên đạt yêu cầu|a person with the right skills|We need a qualified candidate by June.|Chúng tôi cần ứng viên đạt yêu cầu trước tháng 6.
+t053|toeic|c|B2|recruit new staff|tuyển nhân viên mới|to find and hire people|The hotel plans to recruit new staff.|Khách sạn định tuyển nhân viên mới.
+t054|toeic|c|B2|authorized personnel only|chỉ dành cho nội bộ|only certain workers may go in|The sign says authorized personnel only.|Biển ghi không phận sự cấm vào.
+t055|toeic|c|B2|meet the requirements|đáp ứng yêu cầu|to have all that is needed|Only two people meet the requirements.|Chỉ hai người đáp ứng yêu cầu.
+t056|toeic|c|B2|hand in your resignation|nộp đơn nghỉ việc|to say in writing you will leave|You must hand in your resignation early.|Bạn phải nộp đơn nghỉ việc sớm.
+t057|toeic|c|B2|early retirement|nghỉ hưu sớm|to stop work before the usual age|My uncle took early retirement.|Chú tôi nghỉ hưu sớm.
+t058|toeic|c|B2|work overtime|làm thêm giờ|to work more hours than usual|We work overtime in December.|Chúng tôi làm thêm giờ vào tháng 12.
+t059|toeic|c|B2|on-the-job training|đào tạo tại chỗ|learning while you do the work|New staff get on-the-job training.|Nhân viên mới được đào tạo tại chỗ.
+t060|toeic|c|B2|performance review|đánh giá công việc|a talk about how well you work|My performance review is on Tuesday.|Buổi đánh giá công việc của tôi vào thứ Ba.
+t061|toeic|c|B2|delegate tasks to|giao việc cho|to give some of your work to others|Learn to delegate tasks to your team.|Hãy học cách giao việc cho nhóm.
+t062|toeic|c|B2|travel itinerary|lịch trình đi lại|a plan of a trip with times|Here is your travel itinerary.|Đây là lịch trình đi lại của bạn.
+t063|toeic|c|B1|departure time|giờ đi|when a plane or train leaves|The departure time has changed.|Giờ đi đã thay đổi.
+t064|toeic|c|B1|a round-trip ticket|vé khứ hồi|a ticket to go and come back|I bought a round-trip ticket to Hue.|Tôi mua vé khứ hồi đi Huế.
+t065|toeic|c|B1|fasten your seat belt|thắt dây an toàn|to close the belt in a car or plane|Please fasten your seat belt.|Vui lòng thắt dây an toàn.
+t066|toeic|c|B2|baggage claim|nơi nhận hành lý|where you get bags after a flight|Meet me at the baggage claim.|Gặp tôi ở nơi nhận hành lý.
+t067|toeic|c|B2|free of charge|không mất phí|costing nothing|Parking is free of charge for guests.|Đỗ xe không mất phí cho khách.
+t068|toeic|c|B2|hold a banquet|mở tiệc lớn|to have a large formal meal|They will hold a banquet for the staff.|Họ sẽ mở tiệc lớn cho nhân viên.
+t069|toeic|c|B2|catering service|dịch vụ nấu tiệc|a firm that brings food to events|We used a catering service for the party.|Chúng tôi dùng dịch vụ nấu tiệc cho bữa tiệc.
+t070|toeic|c|B1|a regular customer|khách quen|a person who often buys from you|He is a regular customer at our cafe.|Anh ấy là khách quen của quán.
+t071|toeic|c|B1|file a complaint|gửi khiếu nại|to say officially you are not happy|You can file a complaint by email.|Bạn có thể gửi khiếu nại qua email.
+t072|toeic|c|B1|give feedback on|góp ý về|to say what you think of some work|Please give feedback on the new menu.|Vui lòng góp ý về thực đơn mới.
+t073|toeic|c|B1|free delivery|giao hàng miễn phí|bringing goods to you at no cost|We offer free delivery in the city.|Chúng tôi giao hàng miễn phí trong thành phố.
+t074|toeic|c|B2|track a shipment|theo dõi đơn hàng|to see where your goods are|You can track a shipment on our site.|Bạn có thể theo dõi đơn hàng trên trang web.
+t075|toeic|c|B2|take inventory|kiểm kê hàng|to count all the goods you have|We take inventory every June.|Chúng tôi kiểm kê hàng mỗi tháng Sáu.
+t076|toeic|c|B2|a reliable supplier|nhà cung cấp uy tín|a seller you can trust|It is hard to find a reliable supplier.|Khó tìm được nhà cung cấp uy tín.
+t077|toeic|c|B2|at a wholesale price|với giá sỉ|at a low price for large amounts|We buy rice at a wholesale price.|Chúng tôi mua gạo với giá sỉ.
+t078|toeic|c|B2|a defective product|sản phẩm lỗi|a thing that does not work well|Return a defective product within a week.|Hãy trả sản phẩm lỗi trong một tuần.
+t079|toeic|c|B2|office equipment|thiết bị văn phòng|machines used at work|The room is full of office equipment.|Căn phòng đầy thiết bị văn phòng.
+t080|toeic|c|B2|routine maintenance|bảo trì định kỳ|regular work to keep things working|The site is down for routine maintenance.|Trang web ngừng để bảo trì định kỳ.
+t081|toeic|c|B2|safety inspection|kiểm tra an toàn|a check to find any danger|Our factory passed the safety inspection.|Nhà máy chúng tôi đạt kiểm tra an toàn.
+t082|toeic|c|B2|sign a contract|ký hợp đồng|to put your name on an agreement|Read it well before you sign a contract.|Đọc kỹ trước khi ký hợp đồng.
+t083|toeic|c|B2|negotiate a deal|thương lượng|to talk until both sides agree|She flew to Seoul to negotiate a deal.|Cô ấy bay tới Seoul để thương lượng.
+t084|toeic|c|B2|comply with|làm đúng theo|to do what a rule says|Drivers must comply with the law.|Tài xế phải làm đúng theo luật.
+t085|toeic|c|B2|valid until|có hiệu lực đến|that you can use up to a date|The coupon is valid until Sunday.|Phiếu giảm giá có hiệu lực đến Chủ nhật.
+t086|toeic|c|B2|expiration date|ngày hết hạn|the last day you can use a thing|Check the expiration date on the milk.|Hãy xem ngày hết hạn của sữa.
+t087|toeic|c|B2|renew a subscription|gia hạn gói đăng ký|to pay to keep getting a service|Click here to renew a subscription.|Bấm vào đây để gia hạn gói đăng ký.
+t088|toeic|c|B2|annual revenue|doanh thu hằng năm|the money a firm takes in per year|Annual revenue rose to two million.|Doanh thu hằng năm tăng lên hai triệu.
+t089|toeic|c|B2|make a profit|có lãi|to earn more than you spend|The cafe began to make a profit.|Quán cà phê bắt đầu có lãi.
+t090|toeic|c|B2|cut costs|cắt giảm chi phí|to spend less money|The company wants to cut costs.|Công ty muốn cắt giảm chi phí.
+t091|toeic|c|B2|return on investment|lợi nhuận đầu tư|the money you make from money spent|We expect a good return on investment.|Chúng tôi mong có lợi nhuận đầu tư tốt.
+t092|toeic|c|C1|merge with|sáp nhập với|to join and become one company|Our bank will merge with a bigger one.|Ngân hàng của chúng tôi sẽ sáp nhập với ngân hàng lớn hơn.
+t093|toeic|c|B2|expand into new markets|mở rộng thị trường|to start selling in new places|They hope to expand into new markets.|Họ mong mở rộng thị trường.
+t094|toeic|c|B2|company headquarters|trụ sở công ty|the main office of a business|The tour starts at company headquarters.|Chuyến tham quan bắt đầu ở trụ sở công ty.
+t095|toeic|c|B2|take out a loan|vay tiền ngân hàng|to borrow money from a bank|They had to take out a loan for the car.|Họ phải vay tiền ngân hàng để mua xe.
+t096|toeic|c|B2|pay a deposit|trả tiền cọc|to pay a part first to keep a thing|Guests pay a deposit to book a room.|Khách trả tiền cọc để đặt phòng.
+t097|toeic|c|B2|process a transaction|xử lý giao dịch|to complete a payment|It takes a day to process a transaction.|Mất một ngày để xử lý giao dịch.
+t098|toeic|c|B2|be reimbursed for|được hoàn chi phí|to get back money you spent|You will be reimbursed for the hotel.|Bạn sẽ được hoàn chi phí khách sạn.
+t099|toeic|c|B2|conduct an audit|tiến hành kiểm toán|to check money records officially|They conduct an audit every year.|Họ tiến hành kiểm toán mỗi năm.
+t100|toeic|c|B2|an overdue payment|khoản trả trễ hạn|money not paid by the right day|There is a fee for an overdue payment.|Có phí cho khoản trả trễ hạn.
+t101|toeic|c|B2|place an advertisement|đăng quảng cáo|to pay to show a notice|We want to place an advertisement online.|Chúng tôi muốn đăng quảng cáo trên mạng.
+t102|toeic|c|B2|launch a new product|ra mắt sản phẩm mới|to start selling something new|They will launch a new product in fall.|Họ sẽ ra mắt sản phẩm mới vào mùa thu.
+t103|toeic|c|B2|fill out a questionnaire|trả lời bảng hỏi|to answer a list of questions|Guests fill out a questionnaire.|Khách trả lời một bảng hỏi.
+t104|toeic|c|B2|in high demand|được săn đón|wanted by many people|Skilled nurses are in high demand.|Y tá giỏi đang được săn đón.
+t105|toeic|c|B2|gain a competitive edge|giành lợi thế|to become better than other firms|Good service helps us gain a competitive edge.|Dịch vụ tốt giúp có lợi thế cạnh tranh.
+t106|toeic|c|B2|improve efficiency|nâng cao hiệu suất|to do more with less time or money|The new software will improve efficiency.|Phần mềm mới sẽ nâng cao hiệu suất.
+t107|toeic|c|B1|attach a file|đính kèm tệp|to add a document to an email|I forgot to attach a file to the email.|Tôi quên đính kèm tệp vào email.
+t108|toeic|c|B1|confirm a booking|xác nhận đặt chỗ|to say that your place is certain|I am calling to confirm a booking.|Tôi gọi để xác nhận đặt chỗ.
+t109|toeic|c|B2|until further notice|đến khi có báo mới|until people tell you it has changed|The pool is closed until further notice.|Hồ bơi đóng cửa đến khi có báo mới.
+t110|toeic|c|B2|at your earliest convenience|sớm nhất có thể|as soon as you can, in letters|Please reply at your earliest convenience.|Vui lòng trả lời sớm nhất có thể.
+t111|toeic|c|B2|as of|kể từ ngày|starting from a date|The new price is valid as of June 1.|Giá mới áp dụng kể từ ngày 1 tháng 6.
+t112|toeic|c|B2|prior to|trước khi, trước lúc|before|Please arrive an hour prior to the flight.|Vui lòng đến trước chuyến bay một giờ.
+t113|toeic|c|B2|in accordance with|theo đúng quy định|in the way a rule says|Act in accordance with company policy.|Hãy làm theo đúng quy định công ty.
+t114|toeic|c|B2|closed for renovation|đóng cửa để tu sửa|shut while work is being done|The museum is closed for renovation.|Bảo tàng đóng cửa để tu sửa.
+t115|toeic|c|B2|sign a lease|ký hợp đồng thuê nhà|to agree in writing to rent a place|We sign a lease for the flat today.|Hôm nay chúng tôi ký hợp đồng thuê căn hộ.
+t116|toeic|c|B2|fill a prescription|mua thuốc theo toa|to get the medicine a doctor wrote|I need to fill a prescription.|Tôi cần mua thuốc theo toa.
+t117|toeic|c|B2|at short notice|gấp, báo sát giờ|with little time to get ready|Thank you for coming at short notice.|Cảm ơn bạn đã đến dù được báo gấp.
+t118|toeic|c|B2|put in a request|gửi yêu cầu|to ask for something officially|You must put in a request for leave.|Bạn phải gửi yêu cầu xin nghỉ.
+t119|toeic|p|B2|follow up on|theo sát tiếp|to check on something later|I will follow up on your order.|Tôi sẽ theo sát đơn hàng của bạn.
+t120|toeic|p|B2|draw up|soạn thảo|to write a plan or agreement|The lawyer will draw up a contract.|Luật sư sẽ soạn thảo hợp đồng.
+t121|toeic|p|B2|go over|xem lại|to look at something carefully|Let's go over the numbers again.|Hãy xem lại các con số.
+t122|toeic|p|B2|fill in for|làm thay ai đó|to do another person's job for a time|Can you fill in for me on Friday?|Bạn làm thay tôi hôm thứ Sáu được không?
+t123|toeic|p|B2|phase out|loại bỏ dần|to stop using something slowly|They will phase out the old system.|Họ sẽ loại bỏ dần hệ thống cũ.
+h001|hard|a|C1|ubiquitous|có mặt khắp nơi|seeming to be everywhere|Phones are ubiquitous these days.|Ngày nay điện thoại có mặt khắp nơi.
+h002|hard|a|C2|ephemeral|phù du, chóng tàn|lasting for a very short time|Fame can be ephemeral.|Danh tiếng có thể chóng tàn.
+h003|hard|a|C1|meticulous|tỉ mỉ|very careful about small things|She is meticulous in her work.|Cô ấy tỉ mỉ trong công việc.
+h004|hard|a|C1|resilient|kiên cường|able to get well after bad times|Children are often very resilient.|Trẻ em thường rất kiên cường.
+h005|hard|a|C1|ambiguous|mơ hồ, hai nghĩa|having more than one meaning|His answer was ambiguous.|Câu trả lời của anh ấy mơ hồ.
+h006|hard|a|C2|obsequious|khúm núm|too eager to please someone|The obsequious waiter kept bowing.|Người phục vụ khúm núm cứ cúi chào.
+h007|hard|a|C1|pragmatic|thực tế|caring about what really works|We need a pragmatic plan.|Ta cần một kế hoạch thực tế.
+h008|hard|a|C2|gregarious|thích giao du|liking to be with other people|He is a gregarious man.|Anh ấy là người thích giao du.
+h009|hard|a|C1|eloquent|ăn nói lưu loát|speaking in a clear, strong way|She gave an eloquent speech.|Cô ấy có bài phát biểu lưu loát.
+h010|hard|a|C2|taciturn|ít nói|not saying very much|My uncle is a taciturn man.|Chú tôi là người ít nói.
+h011|hard|a|C1|frugal|tằn tiện|careful not to waste money|They live a frugal life.|Họ sống tằn tiện.
+h012|hard|a|C1|candid|thẳng thắn|honest and open|Thank you for your candid answer.|Cảm ơn câu trả lời thẳng thắn của bạn.
+h013|hard|a|C2|fastidious|cầu kỳ, khó tính|hard to please about details|He is fastidious about his clothes.|Anh ấy cầu kỳ về quần áo.
+h014|hard|a|C1|arduous|gian nan|very hard and tiring|It was an arduous climb.|Đó là chuyến leo núi gian nan.
+h015|hard|a|C1|tedious|tẻ nhạt|long, slow and boring|Filling in forms is tedious.|Điền biểu mẫu thật tẻ nhạt.
+h016|hard|a|C1|lucrative|sinh lời cao|making a lot of money|Coffee is a lucrative business.|Cà phê là ngành sinh lời cao.
+h017|hard|a|C1|plausible|nghe hợp lý|that seems likely to be true|His story sounds plausible.|Câu chuyện của anh ấy nghe hợp lý.
+h018|hard|a|C1|feasible|khả thi|possible to do|Is the plan feasible?|Kế hoạch đó có khả thi không?
+h019|hard|a|C1|redundant|dư thừa|not needed any more|Delete the redundant words.|Hãy xóa những từ dư thừa.
+h020|hard|a|C1|tangible|hữu hình, cụ thể|real and able to be seen or felt|We want tangible results.|Chúng tôi muốn kết quả cụ thể.
+h021|hard|a|C1|scarce|khan hiếm|not enough of it|Water is scarce in the desert.|Nước khan hiếm ở sa mạc.
+h022|hard|a|C1|volatile|dễ biến động|likely to change suddenly|The market is volatile.|Thị trường dễ biến động.
+h023|hard|a|C2|pernicious|độc hại ngầm|causing harm slowly, unseen|Lies have a pernicious effect.|Lời nói dối có tác hại ngầm.
+h024|hard|a|C2|innocuous|vô hại|not harmful or not rude|It was an innocuous question.|Đó là một câu hỏi vô hại.
+h025|hard|a|C2|insidious|âm thầm gây hại|dangerous in a slow, hidden way|It is an insidious disease.|Đó là căn bệnh âm thầm gây hại.
+h026|hard|a|C1|prolific|sáng tác nhiều|making a lot of work|She is a prolific writer.|Cô ấy là nhà văn sáng tác nhiều.
+h027|hard|a|C1|profound|sâu xa|very deep or strong|The book had a profound message.|Cuốn sách có thông điệp sâu xa.
+h028|hard|a|C1|trivial|vặt vãnh|small and not important|Don't argue over trivial things.|Đừng cãi nhau vì chuyện vặt vãnh.
+h029|hard|a|C1|vivid|sống động|clear and full of life|I had a vivid dream last night.|Đêm qua tôi có giấc mơ sống động.
+h030|hard|a|C2|esoteric|bí hiểm, ít ai hiểu|known by only a few people|He studies esoteric subjects.|Anh ấy nghiên cứu những đề tài ít ai hiểu.
+h031|hard|a|C1|coherent|mạch lạc|clear, with parts that fit well|Write a coherent essay.|Hãy viết một bài luận mạch lạc.
+h032|hard|a|C1|concise|ngắn gọn súc tích|short and clear|Keep your emails concise.|Hãy viết email ngắn gọn.
+h033|hard|a|C2|verbose|dài dòng|using too many words|The report is too verbose.|Bản báo cáo quá dài dòng.
+h034|hard|a|C1|arbitrary|tùy tiện|based on chance, not on reason|The rule seems arbitrary.|Quy định đó có vẻ tùy tiện.
+h035|hard|a|C1|adamant|khăng khăng|not willing to change your mind|She was adamant about the date.|Cô ấy khăng khăng về ngày đó.
+h036|hard|a|C2|obstinate|ngoan cố|refusing to change your mind|The obstinate child would not eat.|Đứa trẻ ngoan cố không chịu ăn.
+h037|hard|a|C1|naive|ngây thơ|trusting too easily|I was young and naive.|Khi đó tôi còn trẻ và ngây thơ.
+h038|hard|a|C1|skeptical|hoài nghi|not sure that something is true|I am skeptical about his plan.|Tôi hoài nghi về kế hoạch của anh ấy.
+h039|hard|a|C1|zealous|hăng hái, sốt sắng|full of strong energy for a cause|He is a zealous supporter.|Anh ấy là người ủng hộ sốt sắng.
+h040|hard|a|C1|apathetic|thờ ơ|not caring at all|Voters seem apathetic this year.|Năm nay cử tri có vẻ thờ ơ.
+h041|hard|a|C2|magnanimous|cao thượng|kind to people who lost or hurt you|She was magnanimous in victory.|Cô ấy cao thượng khi chiến thắng.
+h042|hard|a|C1|benevolent|nhân từ|kind and wanting to help|He was a benevolent king.|Ông là một vị vua nhân từ.
+h043|hard|a|C1|ruthless|tàn nhẫn|having no pity|The film is about a ruthless killer.|Phim nói về một kẻ giết người tàn nhẫn.
+h044|hard|a|C2|parsimonious|keo kiệt|not willing to spend money|My parsimonious boss hates parties.|Ông sếp keo kiệt của tôi ghét tiệc tùng.
+h045|hard|a|C1|affluent|giàu có|having a lot of money|They live in an affluent area.|Họ sống ở khu giàu có.
+h046|hard|a|C2|destitute|cơ cực|having no money or home|The war left them destitute.|Chiến tranh khiến họ cơ cực.
+h047|hard|a|C1|lethargic|uể oải|having no energy|The heat makes me lethargic.|Cái nóng làm tôi uể oải.
+h048|hard|a|C1|exuberant|tràn đầy sức sống|very happy and full of energy|The exuberant crowd sang all night.|Đám đông cuồng nhiệt hát suốt đêm.
+h049|hard|a|C2|melancholy|u sầu|sad in a quiet way|It is a melancholy song.|Đó là một bài hát u sầu.
+h050|hard|a|C1|nostalgic|hoài niệm|happy and sad about the past|Old songs make me nostalgic.|Những bài hát cũ làm tôi hoài niệm.
+h051|hard|a|C1|ominous|báo điềm xấu|making you feel bad things will come|There were ominous dark clouds.|Có những đám mây đen báo điềm xấu.
+h052|hard|a|C1|imminent|sắp xảy ra|going to happen very soon|A storm is imminent.|Một cơn bão sắp ập tới.
+h053|hard|a|C2|inadvertent|vô ý|not done on purpose|It was an inadvertent mistake.|Đó là lỗi vô ý.
+h054|hard|a|C1|spontaneous|tự phát|done without a plan|We made a spontaneous trip to Hue.|Chúng tôi đi Huế một cách tự phát.
+h055|hard|a|C1|rigorous|nghiêm ngặt|very careful and strict|The car went through rigorous tests.|Chiếc xe qua các bài kiểm tra nghiêm ngặt.
+h056|hard|a|C1|stringent|khắt khe|very strict, about rules|The airport has stringent rules.|Sân bay có quy định khắt khe.
+h057|hard|a|C1|lenient|khoan dung|not strict when punishing|The teacher was lenient with us.|Thầy giáo khoan dung với chúng tôi.
+h058|hard|a|C1|superficial|hời hợt|only on the surface, not deep|He has a superficial knowledge of art.|Anh ấy hiểu biết hời hợt về nghệ thuật.
+h059|hard|a|C1|intricate|phức tạp, tinh xảo|having many small parts|The box has an intricate design.|Chiếc hộp có hoa văn tinh xảo.
+h060|hard|a|C2|convoluted|rối rắm|too hard to follow|The plot is convoluted.|Cốt truyện rối rắm.
+h061|hard|a|C1|conspicuous|dễ thấy, nổi bật|very easy to notice|The red sign is conspicuous.|Tấm biển đỏ rất dễ thấy.
+h062|hard|a|C2|surreptitious|lén lút|done quickly in secret|He took a surreptitious look at her.|Anh ấy lén nhìn cô ấy.
+h063|hard|a|C1|authentic|đích thực|real, not a copy|This place serves authentic Thai food.|Quán này bán món Thái đích thực.
+h064|hard|a|C1|hypothetical|giả định|imagined, not real|Let me ask a hypothetical question.|Để tôi hỏi một câu giả định.
+h065|hard|a|C1|unprecedented|chưa từng có|never seen before|We face an unprecedented crisis.|Ta đối mặt cuộc khủng hoảng chưa từng có.
+h066|hard|a|C2|anachronistic|lạc thời đại|from the wrong time in history|The law seems anachronistic now.|Luật đó giờ có vẻ lạc thời đại.
+h067|hard|a|C1|versatile|đa năng|able to do many things|Eggs are a versatile food.|Trứng là món đa năng.
+h068|hard|a|C2|indefatigable|không biết mệt|never getting tired|She is an indefatigable worker.|Cô ấy là người làm việc không biết mệt.
+h069|hard|a|C2|quixotic|viển vông|hopeful but not practical|It was a quixotic plan.|Đó là một kế hoạch viển vông.
+h070|hard|a|C2|laconic|kiệm lời|using very few words|His reply was laconic.|Câu trả lời của anh ấy kiệm lời.
+h071|hard|v|C1|procrastinate|chần chừ|to put off work you should do|I procrastinate when I am tired.|Tôi hay chần chừ khi mệt.
+h072|hard|v|C1|scrutinize|xem xét kỹ|to look at something very carefully|They scrutinize every page.|Họ xem xét kỹ từng trang.
+h073|hard|v|C1|embark on|bắt tay vào|to start something new and big|She will embark on a new career.|Cô ấy sẽ bắt đầu sự nghiệp mới.
+h074|hard|v|C1|elicit|khơi gợi|to get a reply or feeling from people|The joke did not elicit a smile.|Câu đùa không khơi được nụ cười.
+h075|hard|v|C1|fabricate|bịa đặt|to make up a false story|He tried to fabricate an excuse.|Anh ấy cố bịa đặt một lý do.
+h076|hard|v|C1|condone|dung túng|to accept bad behavior|We do not condone violence.|Chúng tôi không dung túng bạo lực.
+h077|hard|v|C1|deter|ngăn cản, làm nản|to make someone not want to do it|High prices deter buyers.|Giá cao làm người mua nản lòng.
+h078|hard|v|C1|diminish|suy giảm|to get smaller or weaker|The pain will diminish soon.|Cơn đau sẽ sớm suy giảm.
+h079|hard|v|C1|amplify|khuếch đại|to make louder or stronger|Microphones amplify your voice.|Micrô khuếch đại giọng của bạn.
+h080|hard|v|C1|fathom|hiểu thấu|to understand a strange thing|I cannot fathom why he left.|Tôi không hiểu thấu vì sao anh ấy bỏ đi.
+h081|hard|v|C1|reconcile|hòa giải|to become friends again|They hope to reconcile one day.|Họ mong một ngày sẽ hòa giải.
+h082|hard|v|C1|relinquish|từ bỏ quyền|to give up power or a right|He will not relinquish control.|Ông ấy sẽ không từ bỏ quyền kiểm soát.
+h083|hard|v|C2|abscond|bỏ trốn|to leave secretly with something|He tried to abscond with the money.|Anh ta định bỏ trốn cùng số tiền.
+h084|hard|v|C1|coerce|cưỡng ép|to make someone act by force|You cannot coerce people to vote.|Bạn không thể cưỡng ép người ta bầu cử.
+h085|hard|v|C2|placate|xoa dịu|to make an angry person calm|He tried to placate the customer.|Anh ấy cố xoa dịu khách hàng.
+h086|hard|v|C1|corroborate|chứng thực|to show that a story is true|Two people corroborate his story.|Hai người chứng thực câu chuyện của anh ấy.
+h087|hard|v|C1|refute|bác bỏ|to prove that something is wrong|She has facts to refute the claim.|Cô ấy có dữ kiện để bác bỏ điều đó.
+h088|hard|v|C1|denounce|lên án|to say in public that it is wrong|Leaders denounce the attack.|Các lãnh đạo lên án vụ tấn công.
+h089|hard|v|C2|extol|ca ngợi|to praise very much|Doctors extol the value of sleep.|Bác sĩ ca ngợi giá trị của giấc ngủ.
+h090|hard|v|C1|flourish|phát triển rực rỡ|to grow well and be strong|Plants flourish in this soil.|Cây phát triển rực rỡ ở loại đất này.
+h091|hard|v|C1|dwindle|teo tóp dần|to slowly become less|Our savings dwindle every month.|Tiền dành dụm teo tóp dần mỗi tháng.
+h092|hard|v|C1|linger|nán lại|to stay longer than needed|The smell of coffee will linger.|Mùi cà phê sẽ còn vương lại.
+h093|hard|v|C1|squander|phung phí|to waste money or time|Don't squander your talent.|Đừng phung phí tài năng của bạn.
+h094|hard|v|C1|thrive|phát triển mạnh|to do very well|Some people thrive under pressure.|Có người phát triển mạnh dưới áp lực.
+h095|hard|v|C2|vacillate|lưỡng lự|to keep changing your mind|I vacillate between the two jobs.|Tôi lưỡng lự giữa hai công việc.
+h096|hard|v|C1|instigate|xúi giục|to make something start|He did not instigate the fight.|Anh ấy không xúi giục vụ đánh nhau.
+h097|hard|v|C1|envisage|hình dung ra|to imagine something in the future|I can't envisage life without music.|Tôi không hình dung ra đời thiếu âm nhạc.
+h098|hard|v|C1|infer|suy ra|to work out from facts you have|What can you infer from the text?|Bạn suy ra được gì từ đoạn văn?
+h099|hard|v|C1|evoke|gợi lên|to bring a feeling to mind|Old photos evoke memories.|Ảnh cũ gợi lên kỷ niệm.
+h100|hard|v|C1|perpetuate|làm kéo dài mãi|to make a bad thing continue|Jokes can perpetuate false ideas.|Câu đùa có thể kéo dài ý nghĩ sai.
+h101|hard|v|C2|ameliorate|cải thiện|to make a bad thing better|The law will ameliorate conditions.|Luật này sẽ cải thiện điều kiện.
+h102|hard|v|C2|obfuscate|làm cho khó hiểu|to make unclear on purpose|Long words obfuscate the truth.|Từ ngữ dài dòng làm sự thật khó hiểu.
+h103|hard|v|C1|adhere to|tuân theo|to do what a rule or plan says|You must adhere to the plan.|Bạn phải tuân theo kế hoạch.
+h104|hard|v|C1|supersede|thay cho cái cũ|to take the place of an old thing|This version will supersede the old one.|Phiên bản này sẽ thay bản cũ.
+h105|hard|n|C1|dilemma|thế khó xử|a hard choice between two things|I am in a dilemma about the job.|Tôi ở thế khó xử về công việc.
+h106|hard|n|C1|paradox|nghịch lý|a true thing that seems impossible|It is a paradox that less can be more.|Ít mà lại nhiều là một nghịch lý.
+h107|hard|n|C1|empathy|sự đồng cảm|feeling what another person feels|Nurses need a lot of empathy.|Y tá cần nhiều sự đồng cảm.
+h108|hard|n|C1|integrity|tính chính trực|being honest and good|He is a man of integrity.|Ông ấy là người chính trực.
+h109|hard|n|C1|perseverance|lòng kiên trì|going on when things are hard|Perseverance is the key to success.|Lòng kiên trì là chìa khóa thành công.
+h110|hard|n|C1|autonomy|quyền tự chủ|the right to decide for yourself|Teachers want more autonomy.|Giáo viên muốn có thêm quyền tự chủ.
+h111|hard|n|C1|hierarchy|hệ thống cấp bậc|a system with levels of power|There is a strict hierarchy at work.|Ở chỗ làm có hệ thống cấp bậc chặt chẽ.
+h112|hard|n|C1|discrepancy|sự sai lệch|a difference that should not exist|There is a discrepancy in the bill.|Có sự sai lệch trong hóa đơn.
+h113|hard|n|C1|anomaly|điều bất thường|something not normal|The test found an anomaly.|Bài kiểm tra phát hiện điều bất thường.
+h114|hard|n|C1|catalyst|chất xúc tác|a thing that makes change happen|The speech was a catalyst for change.|Bài nói là chất xúc tác cho thay đổi.
+h115|hard|n|C1|connotation|hàm ý|an extra feeling a word carries|The word has a bad connotation.|Từ đó có hàm ý xấu.
+h116|hard|n|C1|resentment|sự oán giận|anger about unfair treatment|He felt resentment toward his boss.|Anh ấy oán giận sếp mình.
+h117|hard|n|C1|complacency|sự tự mãn|being too pleased to try harder|Complacency can lead to failure.|Tự mãn có thể dẫn tới thất bại.
+h118|hard|n|C2|hubris|sự ngạo mạn|too much pride|His hubris led to his fall.|Sự ngạo mạn khiến ông ấy sụp đổ.
+h119|hard|n|C1|euphoria|niềm vui tột độ|a very strong happy feeling|The win brought a wave of euphoria.|Chiến thắng đem lại niềm vui tột độ.
+h120|hard|n|C2|serendipity|may mắn tình cờ|finding good things by chance|We met by pure serendipity.|Chúng tôi gặp nhau do may mắn tình cờ.
+h121|hard|n|C1|ambivalence|cảm xúc lẫn lộn|having two opposite feelings|I feel some ambivalence about moving.|Tôi có cảm xúc lẫn lộn về việc chuyển đi.
+h122|hard|n|C2|epiphany|khoảnh khắc ngộ ra|a sudden moment of understanding|I had an epiphany in the shower.|Tôi chợt ngộ ra khi đang tắm.
+h123|hard|n|C1|nuance|sắc thái tinh tế|a very small difference in meaning|A good translator hears every nuance.|Dịch giả giỏi nghe được mọi sắc thái.
+h124|hard|n|C2|idiosyncrasy|nét khác người|a strange habit of one person|Singing at lunch is his idiosyncrasy.|Hát lúc ăn trưa là nét riêng của anh ấy.
+h125|hard|n|C1|prejudice|thành kiến|an unfair opinion before you know|We must fight prejudice.|Ta phải chống lại thành kiến.
+h126|hard|n|C1|solitude|sự cô tịch|being alone, often in a nice way|She enjoys the solitude of the hills.|Cô ấy thích sự cô tịch của núi đồi.
+h127|hard|n|C1|turmoil|sự hỗn loạn|a state of great confusion|The country is in turmoil.|Đất nước đang hỗn loạn.
+h128|hard|n|C1|threshold|ngưỡng|the level where something starts|She has a high pain threshold.|Cô ấy có ngưỡng chịu đau cao.
+h129|hard|n|C1|scrutiny|sự soi xét kỹ|very careful looking at something|His work is under scrutiny.|Công việc của anh ấy đang bị soi xét.
+h130|hard|n|C2|panacea|thuốc chữa bách bệnh|one answer to every problem|Money is not a panacea.|Tiền không phải thuốc chữa bách bệnh.
+h131|hard|n|C2|juxtaposition|sự đặt cạnh nhau|putting two different things together|I like the juxtaposition of old and new.|Tôi thích sự đặt cạnh nhau của cũ và mới.
+h132|hard|n|C2|dichotomy|sự chia hai cực|a split into two opposite parts|There is a dichotomy between rich and poor.|Có sự chia hai cực giữa giàu và nghèo.
+h133|hard|n|C1|proponent|người tán thành|a person who supports an idea|He is a proponent of solar power.|Ông ấy là người tán thành điện mặt trời.
+h134|hard|n|C1|adversary|đối phương|a person you fight against|She beat her old adversary.|Cô ấy đã thắng đối phương cũ.
+h135|hard|n|C1|rhetoric|lời lẽ hoa mỹ|strong words with little truth|I am tired of political rhetoric.|Tôi mệt với lời lẽ hoa mỹ về chính trị.
+h136|hard|n|C1|propensity|thiên hướng|the way you naturally tend to act|He has a propensity to worry.|Anh ấy có thiên hướng hay lo.
+h137|hard|n|C1|remorse|sự hối hận|a strong feeling of being sorry|He showed no remorse.|Anh ta không tỏ ra hối hận.
+h138|hard|n|C1|audacity|sự cả gan|being brave or rude enough to do it|He had the audacity to ask for more.|Anh ta cả gan đòi thêm.
+h139|hard|n|C2|conundrum|câu đố hóc búa|a very hard question|How to pay for it is a conundrum.|Trả tiền thế nào là câu đố hóc búa.
+h140|hard|i|C1|the tip of the iceberg|phần nổi tảng băng|a small part of a big problem|This case is just the tip of the iceberg.|Vụ này chỉ là phần nổi của tảng băng.
+h141|hard|i|C1|bite the bullet|cắn răng chịu|to do a hard thing you put off|I will bite the bullet and call him.|Tôi sẽ cắn răng gọi cho anh ấy.
+h142|hard|i|C1|get out of hand|vượt tầm kiểm soát|to become hard to control|The party began to get out of hand.|Bữa tiệc bắt đầu vượt tầm kiểm soát.
+h143|hard|i|C1|go the extra mile|làm hơn mong đợi|to do more than you have to|Good teachers go the extra mile.|Giáo viên giỏi luôn làm hơn mong đợi.
+h144|hard|i|C1|sit on the fence|đứng trung lập|to not choose a side|You can't sit on the fence forever.|Bạn không thể đứng trung lập mãi.
+h145|hard|i|C1|play devil's advocate|giả vờ phản biện|to argue the other side for fun|Let me play devil's advocate here.|Để tôi giả vờ phản biện nhé.
+h146|hard|i|C2|a Pyrrhic victory|thắng mà như thua|a win that costs too much|It was a Pyrrhic victory for them.|Đó là chiến thắng mà như thua của họ.
+h147|hard|c|C1|a foregone conclusion|kết cục đã rõ|a result everyone knows before|The result was a foregone conclusion.|Kết quả là điều đã rõ từ trước.
+h148|hard|c|C1|a moot point|điều còn bàn cãi|a question with no clear answer|Whether it helps is a moot point.|Nó có ích hay không vẫn còn bàn cãi.
+h149|hard|c|C1|cast doubt on|gây nghi ngờ về|to make something seem less sure|New facts cast doubt on his story.|Dữ kiện mới gây nghi ngờ về lời anh ấy.
+h150|hard|c|C1|come to terms with|chấp nhận sự thật|to accept something sad|He must come to terms with the loss.|Anh ấy phải chấp nhận sự mất mát.
+h151|hard|c|C1|bear the brunt of|hứng chịu nặng nhất|to get the worst part of something|Farmers bear the brunt of the drought.|Nông dân hứng chịu hạn hán nặng nhất.
+h152|hard|c|C1|stem from|bắt nguồn từ|to be caused by something|Many problems stem from poor sleep.|Nhiều vấn đề bắt nguồn từ thiếu ngủ.
+h153|hard|c|C1|err on the side of caution|thà cẩn thận còn hơn|to choose the safer way|Let's err on the side of caution.|Thà cẩn thận còn hơn.
+h154|hard|c|C1|a scathing review|lời phê bình gay gắt|a very bad opinion in print|The film got a scathing review.|Bộ phim bị phê bình gay gắt.
+h155|hard|c|C1|beg the question|khiến người ta hỏi|to make people want to ask more|High prices beg the question of why.|Giá cao khiến người ta hỏi vì sao.
+h156|hard|n|C2|epistrophe|phép lặp cuối câu|repeating words at the end of lines|The poet uses epistrophe for effect.|Nhà thơ dùng phép lặp cuối câu để nhấn mạnh.
+h157|hard|i|C1|throw in the towel|chịu thua|to give up because you can't win|He refused to throw in the towel.|Anh ấy không chịu thua.
+h158|hard|i|C1|cut corners|làm ăn cẩu thả|to do a job badly to save money|Never cut corners on safety.|Đừng bao giờ làm cẩu thả về an toàn.
+h159|hard|i|C1|jump on the bandwagon|chạy theo phong trào|to do it because others do|Many brands jump on the bandwagon.|Nhiều thương hiệu chạy theo phong trào.
+h160|hard|i|C1|barking up the wrong tree|tìm nhầm chỗ|having the wrong idea about a cause|The police are barking up the wrong tree.|Cảnh sát đang tìm nhầm chỗ.
+h161|hard|i|C1|add insult to injury|xát muối vết thương|to make a bad thing even worse|To add insult to injury, it began to rain.|Đã khổ còn thêm khổ, trời bắt đầu mưa.
+h162|hard|i|C1|the elephant in the room|chuyện ai cũng né|a problem no one wants to talk about|Money is the elephant in the room.|Tiền bạc là chuyện ai cũng né.
+h163|hard|i|C1|let the cat out of the bag|lỡ lộ bí mật|to tell a secret by mistake|Don't let the cat out of the bag.|Đừng lỡ làm lộ bí mật.
+h164|hard|i|C1|a drop in the ocean|muối bỏ biển|a very small part of what is needed|Our gift is just a drop in the ocean.|Món quà của chúng tôi chỉ như muối bỏ biển.
+h165|hard|i|C1|keep at arm's length|giữ khoảng cách|to not become too friendly with someone|She kept him at arm's length.|Cô ấy giữ khoảng cách với anh ấy.
+h166|hard|i|C1|turn a blind eye to|nhắm mắt làm ngơ|to act like you don't see it|We can't turn a blind eye to bullying.|Ta không thể làm ngơ trước nạn bắt nạt.
+h167|hard|i|C1|be on the same page|cùng hiểu như nhau|to agree on what is going on|We need to be on the same page.|Chúng ta cần hiểu như nhau.
+h168|hard|i|C1|pull strings|dùng quan hệ|to use people you know to get help|He had to pull strings to get the job.|Anh ấy phải dùng quan hệ để có việc.
+h169|hard|i|C1|against all odds|bất chấp khó khăn|when it seemed impossible|They won the match against all odds.|Họ thắng trận bất chấp khó khăn.
+h170|hard|i|C1|a far cry from|khác xa so với|very different from something|This is a far cry from my old school.|Nơi này khác xa trường cũ của tôi.
+h171|hard|i|C1|in the nick of time|vừa kịp lúc|just before it was too late|The doctor came in the nick of time.|Bác sĩ đến vừa kịp lúc.
+h172|hard|i|C1|read between the lines|hiểu ẩn ý|to see a meaning that is not said|You have to read between the lines.|Bạn phải hiểu ẩn ý.
+h173|hard|i|C1|by the skin of your teeth|suýt nữa thì hỏng|only just, almost not|You passed by the skin of your teeth.|Bạn đậu trong gang tấc.
+h174|hard|i|C1|leave no stone unturned|tìm mọi cách|to try every possible way|The police will leave no stone unturned.|Cảnh sát sẽ tìm mọi cách.
+h175|hard|i|C2|a wolf in sheep's clothing|sói đội lốt cừu|a bad person who seems kind|That man is a wolf in sheep's clothing.|Gã đó là sói đội lốt cừu.
+h176|hard|i|C2|rest on your laurels|ngủ quên chiến thắng|to stop trying after a success|You can't rest on your laurels now.|Giờ bạn không thể ngủ quên trên chiến thắng.
+h177|hard|i|C2|a storm in a teacup|chuyện bé xé ra to|a lot of worry about a small thing|Their fight was a storm in a teacup.|Vụ cãi nhau của họ là chuyện bé xé ra to.
+h178|hard|i|C2|open a can of worms|chuốc lấy rắc rối|to start something with many problems|That question may open a can of worms.|Câu hỏi đó có thể chuốc lấy rắc rối.
+h179|hard|i|C2|the crux of the matter|mấu chốt vấn đề|the most important part of a problem|Trust is the crux of the matter.|Lòng tin là mấu chốt của vấn đề.
+h180|hard|c|C1|pay lip service to|chỉ nói suông|to say you agree but do nothing|Firms often pay lip service to equality.|Các công ty thường chỉ nói suông về bình đẳng.
+h181|hard|c|C1|be at a loss for words|không nói nên lời|to not know what to say|I may be at a loss for words tonight.|Tối nay có thể tôi không nói nên lời.
+h182|hard|c|C1|a steep learning curve|giai đoạn khó học|when you must learn a lot fast|The new job has a steep learning curve.|Việc mới đòi hỏi học rất nhiều lúc đầu.
+h183|hard|c|C1|jump to conclusions|kết luận vội vàng|to decide before you know the facts|Don't jump to conclusions about her.|Đừng kết luận vội vàng về cô ấy.
+h184|hard|c|C1|a vested interest in|có lợi ích riêng|a personal reason to want something|He has a vested interest in the sale.|Ông ấy có lợi ích riêng trong vụ bán này.
+h185|hard|c|C1|a daunting task|việc gây nản lòng|a job that seems too hard|Moving house is a daunting task.|Chuyển nhà là việc gây nản lòng.
+h186|hard|c|C1|deeply ingrained|ăn sâu bám rễ|so old and strong it is hard to change|The habit is deeply ingrained in him.|Thói quen đã ăn sâu trong anh ấy.
+h187|hard|c|C1|a glaring mistake|lỗi sờ sờ|an error that is very easy to see|There is a glaring mistake on page one.|Có một lỗi sờ sờ ở trang một.
+h188|hard|c|C1|a tentative agreement|thỏa thuận tạm thời|a deal that is not final yet|They have a tentative agreement.|Họ có một thỏa thuận tạm thời.
+h189|hard|c|C1|wreak havoc on|tàn phá|to cause great damage|Storms wreak havoc on the coast.|Bão tàn phá vùng ven biển.
+h190|hard|c|C1|reap the benefits of|gặt hái thành quả|to get good things from your work|You will reap the benefits of hard work.|Bạn sẽ gặt hái thành quả của sự chăm chỉ.
+h191|hard|c|C1|harbor a grudge|ôm hận|to stay angry for a long time|She doesn't harbor a grudge against him.|Cô ấy không ôm hận anh ấy.
+h192|hard|c|C1|a blatant lie|nói dối trắng trợn|something false that is easy to see|That is a blatant lie.|Đó là lời nói dối trắng trợn.
+h193|hard|c|C1|an unwavering commitment|cam kết sắt đá|a promise that never gets weaker|She has an unwavering commitment to art.|Cô ấy cam kết sắt đá với nghệ thuật.
+h194|hard|c|C1|a scant regard for|coi nhẹ|very little care for something|He has a scant regard for the rules.|Anh ấy coi nhẹ quy định.
+h195|hard|c|C1|insatiable curiosity|tò mò vô độ|a wish to know that never ends|Children have insatiable curiosity.|Trẻ em có sự tò mò vô độ.
+h196|hard|c|C1|with a grain of salt|nửa tin nửa ngờ|not fully believing what you hear|Take what he says with a grain of salt.|Nghe lời anh ấy thì nên nửa tin nửa ngờ.
+h197|hard|c|C1|set a precedent|tạo tiền lệ|to be an example for later cases|This case will set a precedent.|Vụ này sẽ tạo tiền lệ.
+h198|hard|c|C1|exercise restraint|biết kiềm chế|to stop yourself from acting badly|Both sides must exercise restraint.|Hai bên phải biết kiềm chế.
+h199|hard|c|C1|a tacit understanding|hiểu ngầm|an agreement no one says aloud|There was a tacit understanding between us.|Giữa chúng tôi có sự hiểu ngầm.
+h200|hard|c|C1|be fraught with danger|đầy rẫy nguy hiểm|to be full of bad risks|The trip may be fraught with danger.|Chuyến đi có thể đầy rẫy nguy hiểm.
+h201|hard|c|C2|a sine qua non of|điều kiện tiên quyết|a thing you cannot do without|Trust is a sine qua non of friendship.|Lòng tin là điều kiện tiên quyết của tình bạn.
+h202|hard|c|C2|a scintilla of evidence|một mảy bằng chứng|a very tiny bit of proof|There is not a scintilla of evidence.|Không có lấy một mảy bằng chứng.
+h203|hard|p|C1|iron out|gỡ nốt vướng mắc|to fix small problems|We need to iron out a few details.|Chúng ta cần gỡ nốt vài chi tiết.
+h204|hard|p|C1|gloss over|nói lướt cho qua|to not say much about a problem|The report tries to gloss over the losses.|Báo cáo cố nói lướt qua các khoản lỗ.
+h205|hard|p|C1|boil down to|chung quy là do|to be mainly about one thing|Most fights boil down to money.|Phần lớn vụ cãi nhau chung quy là do tiền.
+h206|hard|p|C1|fend off|chống đỡ|to push away an attack or question|He had to fend off angry questions.|Anh ấy phải chống đỡ các câu hỏi giận dữ.
+h207|hard|p|C1|ward off|xua đuổi, ngăn bệnh|to keep something bad away|Garlic is said to ward off colds.|Người ta nói tỏi giúp ngăn cảm lạnh.
+h208|hard|p|C1|brush up on|ôn lại|to practice a skill you have lost|I need to brush up on my French.|Tôi cần ôn lại tiếng Pháp.
+h209|hard|p|C1|mull over|nghiền ngẫm|to think about it for a long time|Give me a day to mull over the offer.|Cho tôi một ngày để nghiền ngẫm lời mời.
+h210|hard|p|C1|single out|chọn riêng ra|to choose one from a group|Please don't single out one student.|Xin đừng chọn riêng một học sinh nào.
+h211|hard|p|C1|take to task|quở trách|to tell someone they did wrong|The boss took him to task for being late.|Sếp quở trách anh ấy vì đến muộn.

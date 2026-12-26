@@ -55,6 +55,7 @@ struct LibraryView: View {
 struct WidgetTab: View {
     @EnvironmentObject private var model: Model
     @State private var entry: Entry?
+    @State private var board = Board.on
 
     var body: some View {
         NavigationStack {
@@ -80,10 +81,29 @@ struct WidgetTab: View {
                         .padding(16).panel().contentShape(.rect)
                     }
                     .buttonStyle(.plain)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Toggle(isOn: $board) { Text("Khung to ở Màn hình khóa").font(.system(size: 17, weight: .bold)) }
+                        Text("Giống widget cỡ vừa ở Màn hình chính. Bấm Tiếp để đổi cụm. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
+                            .font(.system(size: 14)).foregroundStyle(Color.mist)
+                        if board, !Board.allowed {
+                            Text("Hãy bật Hoạt động trực tiếp cho app Từ vựng trong Cài đặt của iPhone.")
+                                .font(.system(size: 14)).foregroundStyle(Color.bad)
+                        }
+                    }
+                    .padding(16).panel()
+                    .onChange(of: board) { _, now in
+                        Board.on = now
+                        Task { await Board.refresh(start: true) }
+                    }
                     if let entry {
+                        label("Màn hình khóa, khung to")
+                        HomeCard(entry: entry, compact: true, always: true)
+                            .padding(12).frame(height: 160)
+                            .background { NightSky(stars: 0.35) }
+                            .clipShape(.rect(cornerRadius: 24)).padding(.horizontal, -12)
                         label("Màn hình chính, cỡ lớn")
                         HomeFrame(entry: entry).padding(.horizontal, -12)
-                        label("Màn hình khóa")
+                        label("Màn hình khóa, ô nhỏ dưới đồng hồ")
                         HStack(spacing: 14) {
                             LockCard(entry: entry).frame(width: 172, height: 76)
                             RoundSwitch(quiz: model.today.quizMode).frame(width: 72, height: 72)
@@ -94,7 +114,12 @@ struct WidgetTab: View {
                         Text("Bấm được ngay ở đây để thử. Bấm ở đây tính như bấm trên widget thật.")
                             .font(.system(size: 14)).foregroundStyle(Color.mist)
                     }
-                    steps("Thêm vào Màn hình khóa", [
+                    steps("Tự hiện khung to mỗi sáng", [
+                        "Mở app Phím tắt, chọn Tự động hóa, chạm dấu cộng.",
+                        "Chọn Thời gian trong ngày, đặt giờ, lặp hằng ngày, chọn Chạy ngay lập tức.",
+                        "Tìm Từ vựng, chọn Hiện khung từ vựng ở Màn hình khóa.",
+                    ])
+                    steps("Thêm ô nhỏ vào Màn hình khóa", [
                         "Nhấn giữ Màn hình khóa, chọn Tùy chỉnh, rồi chọn Màn hình khóa.",
                         "Chạm vào ô widget dưới đồng hồ, tìm Từ vựng.",
                         "Thêm widget chữ nhật. Muốn có công tắc thì thêm cả widget tròn.",
@@ -274,7 +299,7 @@ enum Shots {
         let steps = a[i + 1]
         for s in steps.split(separator: ",") {
             switch s {
-            case "profile": Core.run("profile", ["level": "B1", "topics": (vstepTopics + kidTopics).map(\.id)])
+            case "profile": Core.run("profile", ["level": "B1", "topics": (examTopics + kidTopics).map(\.id)])
             case "goal": Core.run("goal", ["n": 5])
             case "levels": for n in 1...3 { Core.run("level_end", ["n": n, "right": 10, "total": 10]) }
             case "demo": Core.run("demo")

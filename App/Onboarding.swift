@@ -5,14 +5,17 @@ struct Topic: Identifiable {
 }
 
 /// Chủ đề có nội dung trong bản này.
-let vstepTopics = [Topic(id: "vstep", name: "VSTEP")]
+let examTopics = [
+    Topic(id: "vstep", name: "VSTEP"), Topic(id: "ielts", name: "IELTS"), Topic(id: "toeic", name: "TOEIC"),
+    Topic(id: "hard", name: "Từ và cụm khó"),
+]
 let kidTopics = [
     Topic(id: "kid_daily", name: "Sinh hoạt cùng con"), Topic(id: "kid_play", name: "Chơi, đọc sách"),
     Topic(id: "kid_praise", name: "Khen, động viên"), Topic(id: "kid_rules", name: "Dặn dò, giới hạn"),
     Topic(id: "kid_bed", name: "Giờ đi ngủ"),
 ]
 private let soon: [(String, [String])] = [
-    ("Luyện thi", ["IELTS", "TOEIC", "TOEFL"]),
+    ("Luyện thi", ["TOEFL"]),
     ("Giao tiếp", ["Hằng ngày", "Công sở", "Công nghệ", "Du lịch"]),
     ("Khác", ["Nuôi dạy trẻ", "Phỏng vấn, CV", "Email", "Viết luận"]),
 ]
@@ -27,7 +30,7 @@ struct Onboarding: View {
     @Environment(\.dismiss) private var dismiss
     @State var page = 0
     @State private var level = "B1"
-    @State private var topics: Set<String> = Set((vstepTopics + kidTopics).map(\.id))
+    @State private var topics: Set<String> = Set((examTopics + kidTopics).map(\.id))
 
     var body: some View {
         VStack(spacing: 20) {
@@ -91,7 +94,7 @@ struct Onboarding: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 heading("Bạn học để làm gì?").frame(maxWidth: .infinity)
-                group("Luyện thi", vstepTopics)
+                group("Luyện thi", examTopics)
                 group("Nói chuyện với con", kidTopics)
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Sắp có").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.mist)

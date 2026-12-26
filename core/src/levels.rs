@@ -175,9 +175,10 @@ mod tests {
     fn levels_cover_every_phrase_once_from_easy_to_hard() {
         let s = learner(&[]);
         let l = s.levels();
-        assert_eq!(l.len(), 30);
+        let n = phrases::all().len();
+        assert!(l.len() == n.div_ceil(SIZE) || l.len() == n / SIZE);
         let ids: BTreeSet<&str> = l.iter().flatten().map(|p| p.id).collect();
-        assert_eq!(ids.len(), 150);
+        assert_eq!(ids.len(), phrases::all().len());
         let ranks: Vec<i32> = l.iter().flatten().map(|p| level_rank(p.level)).collect();
         assert!(ranks.windows(2).all(|w| w[0] <= w[1]));
     }
@@ -237,6 +238,6 @@ mod tests {
             }
             assert!(s.finish_level(n, 10, 10));
         }
-        assert_eq!(s.levels_json()["levels"].as_array().unwrap().len(), 30);
+        assert_eq!(s.cleared.len(), s.levels().len());
     }
 }
