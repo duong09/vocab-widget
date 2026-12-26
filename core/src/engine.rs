@@ -137,10 +137,12 @@ pub struct State {
     pub pin: Option<Pin>,
     pub progress: BTreeMap<String, Progress>,
     pub log: BTreeMap<i64, DayLog>,
+    /// Cụm của từng cấp đã qua ở phần Luyện tập, để đổi chủ đề thì cấp cũ không đổi.
+    pub cleared: Vec<Vec<String>>,
 }
 
 /// Băm FNV-1a rồi trộn, cho kết quả giống nhau ở app và widget.
-fn hash(seed: u64, s: &str) -> u64 {
+pub(crate) fn hash(seed: u64, s: &str) -> u64 {
     let mut h = 0xcbf2_9ce4_8422_2325u64 ^ seed;
     for b in s.bytes() {
         h = (h ^ b as u64).wrapping_mul(0x0100_0000_01b3);
@@ -211,7 +213,7 @@ impl State {
         self.progress.entry(id.to_string()).or_default()
     }
 
-    fn in_topics(&self, p: &Phrase) -> bool {
+    pub(crate) fn in_topics(&self, p: &Phrase) -> bool {
         self.topics.is_empty() || self.topics.iter().any(|t| t == p.topic)
     }
 
