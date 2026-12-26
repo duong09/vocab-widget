@@ -15,26 +15,38 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache@v5
+        id: cache
         with:
-          path: data
-          key: speechocean762-model-1
-      - name: Tải dữ liệu và model
+          path: feats
+          key: feats-${{ hashFiles('eval/eval.py', 'core/src/gop.rs') }}
+      - name: Tải dữ liệu, model và tính đặc trưng
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          mkdir -p data out
+          mkdir -p data out feats
           cd data
-          test -d speechocean762 || curl -fsSL https://www.openslr.org/resources/101/speechocean762.tar.gz | tar xz
+          curl -fsSL https://www.openslr.org/resources/101/speechocean762.tar.gz | tar xz
           H=https://huggingface.co/OpenPronounce/wav2vec2-base-phones-en/resolve/main
-          test -f model.onnx || curl -fsSL -o model.onnx $H/onnx/model_int8.onnx
-          test -f vocab.json || curl -fsSL -o vocab.json $H/vocab.json
-          ls -la . speechocean762
-          sha256sum model.onnx vocab.json | tee ../out/sha.txt
-      - name: Đo
-        run: |
+          curl -fsSL -o model.onnx $H/onnx/model_int8.onnx
+          curl -fsSL -o vocab.json $H/vocab.json
+          sha256sum model.onnx vocab.json | tee ../feats/sha.txt
+          cd ..
           rustup update stable --no-self-update
           cargo test --manifest-path core/Cargo.toml gop 2>&1 | tee out/test.log
           cargo build --release --manifest-path core/Cargo.toml --bin gop_features
-          pip install -q numpy scipy scikit-learn onnxruntime
-          python eval/eval.py data/speechocean762 data/model.onnx data/vocab.json core/target/release/gop_features out 2>&1 | tee out/run.log
+          pip install -q numpy onnxruntime
+          python eval/eval.py data/speechocean762 data/model.onnx data/vocab.json core/target/release/gop_features feats 2>&1 | tee out/run.log
+      - name: Lưu đặc trưng
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: feats
+          key: feats-${{ hashFiles('eval/eval.py', 'core/src/gop.rs') }}
+      - name: Học thang điểm và đo
+        run: |
+          mkdir -p out
+          pip install -q numpy scipy scikit-learn
+          python eval/fit.py feats out 2>&1 | tee out/fit.log
+          cp feats/classes.json feats/sha.txt out/
       - name: Lưu kết quả vào nhánh ci-eval
         if: always()
         run: |
