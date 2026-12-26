@@ -73,7 +73,7 @@ v72|/ʃɛd laɪt ɑn/
 v73|/ˈʌndɚ ðə ˈwɛðɚ/
 v74|/bi əˈwɛr ʌv/
 v75|/meɪk ə ˌkɑntrəˈbjuʃən tu/
-d01|/pʊt jɚ ʃuz ɑn/
+d01|/pʊt ɑn jɚ ʃuz/
 d02|/brʌʃ jɚ tiθ/
 d03|/wɑʃ jɚ hændz/
 d04|/weɪk ʌp/
@@ -83,41 +83,41 @@ d07|/zɪp ʌp jɚ ˈdʒækət/
 d08|/ˈfɪnɪʃ jɚ mɪlk/
 d09|/pæk jɚ skul bæɡ/
 d10|/koʊm jɚ hɛr/
-d11|/haʊ wɑz jɚ deɪ/
-d12|/ɑr ju ˈhʌŋɡri/
-d13|/du ju nid ðə ˈbæθrum/
+d11|/hæv ə ɡʊd deɪ/
+d12|/fil ˈhʌŋɡri/
+d13|/ɡoʊ tə ðə ˈbæθrum/
 d14|/pʊt əˈweɪ/
-d15|/lɛts sɛt ðə ˈteɪbəl/
+d15|/sɛt ðə ˈteɪbəl/
 p01|/teɪk tɝnz/
-p02|/ɪts jɚ tɝn/
-p03|/lɛts pleɪ ˌaʊtˈsaɪd/
-p04|/wʌt du ju wɑnt tə pleɪ/
+p02|/roʊl ðə daɪs/
+p03|/pleɪ ˌaʊtˈsaɪd/
+p04|/meɪk ʌp ə ˈstɔri/
 p05|/ʃɛr jɚ tɔɪz/
 p06|/tɝn ðə peɪdʒ/
-p07|/wʌt ˈhæpənz nɛkst/
-p08|/lɛts priˈtɛnd/
-p09|/rid mi ə ˈstɔri/
+p07|/ɡɛs wʌt ˈhæpənz/
+p08|/priˈtɛnd tə bi/
+p09|/rid ə ˈstɔri/
 p10|/haɪd ənd sik/
-p11|/kæn ju faɪnd ðə kæt/
+p11|/lʊk fɔr/
 p12|/klin ʌp jɚ tɔɪz/
-p13|/saʊnd ɪt aʊt/
+p13|/saʊnd aʊt ə wɝd/
 p14|/bɪld ə ˈtaʊɚ/
 p15|/wʌn mɔr taɪm/
 r01|/ɡʊd dʒɑb/
-r02|/aɪm praʊd əv ju/
+r02|/bi praʊd ʌv/
 r03|/kip ˈtraɪɪŋ/
-r04|/ju kæn du ɪt/
-r05|/ðæt wɑz ˈvɛri kaɪnd/
-r06|/doʊnt ɡɪv ʌp/
-r07|/θæŋk ju fɚ ˈhɛlpɪŋ/
+r04|/du ɪt baɪ jɚˈsɛlf/
+r05|/bi kaɪnd tu/
+r06|/traɪ əˈɡɛn/
+r07|/seɪ θæŋk ju/
 r08|/ɡɪv mi ə hʌɡ/
-r09|/ɪts oʊˈkeɪ tə meɪk mɪˈsteɪks/
-r10|/ju wɝkt soʊ hɑrd/
-r11|/wʌt ə ɡreɪt aɪˈdiə/
-r12|/jʊr ˈɡɛtɪŋ ˈbɛtɚ/
+r09|/meɪk ə mɪˈsteɪk/
+r10|/wɝk hɑrd ɑn/
+r11|/hæv ə ɡreɪt aɪˈdiə/
+r12|/ɡɛt ˈbɛtɚ æt/
 r13|/tʃɪr ʌp/
 r14|/haɪ faɪv/
-r15|/aɪ lʌv ˈspɛndɪŋ taɪm wɪð ju/
+r15|/spɛnd taɪm təˈɡɛðɚ/
 g01|/bi ˈkɛrfəl/
 g02|/kɑm daʊn/
 g03|/hoʊld maɪ hænd/
@@ -125,13 +125,13 @@ g04|/juz jɚ ˈɪnsaɪd vɔɪs/
 g05|/faɪv mɔr ˈmɪnəts/
 g06|/seɪ ˈsɑri/
 g07|/weɪt fɚ jɚ tɝn/
-g08|/ðæts nɑt seɪf/
-g09|/ˈlɪsən tə mi/
+g08|/steɪ seɪf/
+g09|/ˈlɪsən tu/
 g10|/tɝn ɔf ðə ˌtiˈvi/
-g11|/wi doʊnt hɪt/
+g11|/jus jɚ wɝdz/
 g12|/lʊk boʊθ weɪz/
-g13|/steɪ kloʊs tə mi/
-g14|/ɪts nɑt ə tɔɪ/
+g13|/steɪ kloʊs tu/
+g14|/pʊt ɪt bæk/
 g15|/tɛl ðə truθ/
 b01|/taɪm fɚ bɛd/
 b02|/swit drimz/
@@ -143,9 +143,9 @@ b07|/slip taɪt/
 b08|/wʌn læst ˈstɔri/
 b09|/teɪk ə bæθ/
 b10|/laɪ daʊn/
-b11|/aɪm raɪt hir/
-b12|/ɑr ju ˈslipi/
-b13|/dɪd ju hæv ə bæd drim/
+b11|/steɪ wɪð mi/
+b12|/fɔl əˈslip/
+b13|/hæv ə bæd drim/
 b14|/ɡoʊ bæk tə slip/
 b15|/ɡʊd naɪt kɪs/
 x001|/du ə ˈpɑrtˈtaɪm dʒɑb/
@@ -265,7 +265,7 @@ i040|/ə kəmˈpɛlɪŋ ˈɑrɡjəmənt/
 i041|/ðɛr ɪz noʊ daʊt ðæt/
 i042|/ɪɡˈzæsɚˌbeɪt/
 i043|/ˈʌndɚˌmaɪn/
-i044|/ˌkɑntrəˈvɝʃəl/
+i044|/ə ˌkɑntrəˈvɝʃəl dɪˈsɪʒən/
 i045|/ˌɪndɪˈspɛnsəbəl/
 i046|/ˈædvəˌkeɪt/
 i047|/ˈhɪndɚ/
@@ -303,7 +303,7 @@ i078|/pɚˈsu ə kɚˈɪr ɪn/
 i079|/əˈkwaɪɚ ˈnɑlədʒ/
 i080|/kəmˈpʌlsɚi ˌɛdʒəˈkeɪʃən/
 i081|/ˌhænˈzɔn ɪkˈspɪriəns/
-i082|/kʌm ʌp wɪð ˈɪnəˌveɪtɪv aɪˈdiəz/
+i082|/ˈɪnəˌveɪtɪv aɪˈdiəz/
 i083|/ˌtɛknəˈlɑdʒɪkəl ədˈvænsəz/
 i084|/ə ˈmeɪdʒɚ ˈbreɪkˌθru/
 i085|/ˌɪnˈveɪʒən əv ˈpraɪvəsi/
@@ -335,14 +335,14 @@ i110|/ə ˈstɛdi ˈɪnˌkris/
 i111|/ə ʃɑrp dɪˈklaɪn/
 i112|/raɪz drəˈmætɪkli/
 i113|/ˈlɛvəl ɔf/
-i114|/steɪ ˈsteɪbəl/
+i114|/rɪˈmeɪn ˈsteɪbəl/
 i115|/ðə væst məˈdʒɔrəti ʌv/
 i116|/ə smɔl prəˈpɔrʃən ʌv/
 i117|/ə səɡˈnɪfɪkənt ˈdɪfɚəns/
 i118|/ɪn ˈkɑntræst tu/
 i119|/ˌaʊtˈweɪ ðə rɪsks/
 i120|/frəm maɪ pɚˈspɛktɪv/
-i121|/ɪt ɪz ˈwaɪdli bɪˈlivd ðæt/
+i121|/bi ˈwaɪdli bɪˈlivd/
 i122|/ə kənˈtrɪbjutɪŋ ˈfæktɚ/
 i123|/ən ˌɪˈnɛvətəbəl ˈkɑnsəkwəns/
 i124|/pleɪ ə ˈpɪvətəl roʊl ɪn/
@@ -512,7 +512,7 @@ h025|/ˌɪnˈsɪˌdiəs/
 h026|/proʊˈlɪfɪk/
 h027|/proʊˈfaʊnd/
 h028|/ˈtrɪviəl/
-h029|/ˈvɪvəd/
+h029|/ˈvɪvəd ˈmɛmɚiz/
 h030|/ˌɛsəˈtɛrɪk/
 h031|/koʊˈhɪrənt/
 h032|/kənˈsaɪs/
@@ -608,7 +608,7 @@ h121|/æmˈbɪvələns/
 h122|/ɪˈpɪfəni/
 h123|/ˈnuɑns/
 h124|/ˌɪdioʊˈsɪnkrəˌsi/
-h125|/ˈprɛdʒədɪs/
+h125|/feɪs ˈprɛdʒədɪs/
 h126|/ˈsɑləˌtud/
 h127|/ˈtɝˌmɔɪl/
 h128|/ˈθrɛˌʃoʊld/
@@ -643,7 +643,7 @@ h156|/ɪˈpɪstrəfi/
 h157|/θroʊ ɪn ðə ˈtaʊəl/
 h158|/kʌt ˈkɔrnɚz/
 h159|/dʒʌmp ɑn ðə ˈbændˌwæɡən/
-h160|/ˈbɑrkɪŋ ʌp ðə rɔŋ tri/
+h160|/bɑrk ʌp ðə rɔŋ tri/
 h161|/æd ˈɪnˌsʌlt tə ˈɪndʒɚi/
 h162|/ðə ˈɛləfənt ɪn ðə rum/
 h163|/lɛt ðə kæt aʊt əv ðə bæɡ/
@@ -677,7 +677,7 @@ h190|/rip ðə ˈbɛnəfɪts ʌv/
 h191|/ˈhɑrbɚ ə ɡrʌdʒ/
 h192|/ə ˈbleɪtənt laɪ/
 h193|/ən ənˈweɪvɚɪŋ kəˈmɪtmənt/
-h194|/ə skænt rɪˈɡɑrd fɔr/
+h194|/skænt rɪˈɡɑrd fɔr/
 h195|/ˌɪnˈseɪʃəbəl ˌkjʊriˈɑsəti/
 h196|/wɪð ə ɡreɪn əv sɔlt/
 h197|/sɛt ə ˈprɛsɪdənt/

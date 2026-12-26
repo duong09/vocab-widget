@@ -221,7 +221,7 @@ struct SettingsView: View {
                         Text("Nút đầu giúp bạn thử trắc nghiệm trên widget ngay, không phải đợi 3 ngày.")
                     }
                     Section("Nguồn") {
-                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Cụm từ, nghĩa và ví dụ là bản nháp do AI soạn, chưa có chuyên gia kiểm.")
+                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC và từ học thuật đối chiếu với TOEIC Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Định nghĩa và câu ví dụ do AI viết, chưa có chuyên gia kiểm.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
