@@ -274,7 +274,7 @@ enum Azure {
         }
         switch (response as? HTTPURLResponse)?.statusCode ?? 0 {
         case 200:
-            let p: Pronunciation? = Core.call("pron", ["reply": String(decoding: data, as: UTF8.self)])
+            let p: Pronunciation? = Core.call("pron", ["reply": String(decoding: data, as: UTF8.self), "text": text])
             return p.map { .success($0) } ?? .failure(Trouble(text: "Kết quả chấm không đọc được. Bạn thử lại nhé."))
         case 401, 403: return .failure(Trouble(text: "Azure không nhận khóa này. Hãy kiểm tra khóa và vùng trong Cài đặt."))
         case 429: return .failure(Trouble(text: "Azure đang bận hoặc đã hết lượt miễn phí tháng này. Bạn thử lại sau."))

@@ -2,6 +2,7 @@
 //! Trạng thái nằm trong `state.json` ở thư mục chung, có khóa file để app và widget không ghi đè nhau.
 
 pub mod engine;
+pub mod letters;
 pub mod phrases;
 pub mod pron;
 pub mod text;
@@ -170,7 +171,7 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                     json!({"cards": list})
                 }
                 "question" => question(s, id, str_of("form"), clock),
-                "pron" => pron::read(str_of("reply")),
+                "pron" => pron::read(str_of("reply"), str_of("text")),
                 "speech" => {
                     let (ok, missing) =
                         text::speech(str_of("expected"), str_of("heard"), req["sentence"] == true);

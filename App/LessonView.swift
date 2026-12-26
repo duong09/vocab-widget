@@ -152,32 +152,34 @@ struct SpeakView: View {
     private var passed: Bool { score?.ok ?? heardRight ?? false }
     private var listening: Bool { ear.listening || tape.recording }
 
+    private var scored: Pronunciation? { score.flatMap { $0.problem.isEmpty ? $0 : nil } }
+    private var trouble: String? { [problem, score?.problem ?? "", ear.problem ?? "", tape.problem ?? ""].first { !$0.isEmpty } }
+
     var body: some View {
-        VStack(spacing: 14) {
-            Text(card.text).font(.title(36)).foregroundStyle(.white).multilineTextAlignment(.center)
-            Text(card.ipa).font(.system(size: 17)).foregroundStyle(Color(hex: 0xE0B568))
-            HStack(spacing: 12) {
-                Button("Nghe mẫu") { Voice.say(card.text) }
-                Button("Nghe chậm") { Voice.say(card.text, slow: true) }
-            }
-            .buttonStyle(QuietButton()).disabled(listening || grading)
+        VStack(spacing: 0) {
             ScrollView {
-                VStack(spacing: 16) { outcome }.frame(maxWidth: .infinity).padding(.top, 10)
+                VStack(spacing: 24) {
+                    if let scored {
+                        ScoreRing(score: scored.score, passed: scored.ok)
+                    } else {
+                        status.frame(minHeight: 120)
+                    }
+                    VStack(spacing: 8) {
+                        PhraseMarks(text: card.text, words: scored?.words ?? [])
+                        Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist)
+                        Text(card.vi).font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
+                    }
+                    HStack(spacing: 12) {
+                        Button { Voice.say(card.text) } label: { Label("Nghe mẫu", systemImage: "speaker.wave.2.fill") }
+                        Button { Voice.say(card.text, slow: true) } label: { Label("Nghe chậm", systemImage: "tortoise.fill") }
+                    }
+                    .buttonStyle(QuietButton()).disabled(listening || grading)
+                    if let scored { Fixes(words: scored.words) }
+                }
+                .frame(maxWidth: .infinity).padding(.vertical, 12)
             }
             .scrollIndicators(.hidden)
-            if passed {
-                Button("Tiếp tục", action: onContinue).buttonStyle(GoldButton())
-                Button("Đọc lại") { listen() }.font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.gold).frame(minHeight: 44)
-            } else {
-                Button { listening ? stop() : listen() } label: {
-                    Image(systemName: listening ? "stop.fill" : "mic.fill").font(.system(size: 30, weight: .semibold))
-                        .foregroundStyle(Color.ink).frame(width: 84, height: 84).background(Color.gold, in: .circle)
-                }
-                .disabled(grading)
-                .accessibilityLabel(listening ? "Dừng" : "Bấm để đọc")
-                Text(Azure.ready || sample ? "Cần từ 80 điểm để qua" : "Chưa chấm điểm. Thêm khóa Azure trong Cài đặt để chấm từng âm.")
-                    .font(.system(size: 14)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
-            }
+            controls
         }
         .onAppear { if sample { score = Self.example } }
         .onDisappear {
@@ -186,24 +188,48 @@ struct SpeakView: View {
         }
     }
 
-    @ViewBuilder private var outcome: some View {
-        if listening {
-            Text(ear.heard.isEmpty ? "Đang nghe…" : ear.heard).font(.system(size: 17)).foregroundStyle(Color.mist)
-        } else if grading {
-            ProgressView("Đang chấm…")
-        } else if let score, score.problem.isEmpty {
-            ScoreView(score: score)
-        } else if let heardRight {
-            Text(heardRight ? "iPhone nghe đúng rồi" : "iPhone chưa nghe ra đúng")
-                .font(.system(size: 18, weight: .bold)).foregroundStyle(heardRight ? Color.good : .bad)
-            if !heardRight {
-                Text(ear.heard.isEmpty ? "iPhone không nghe thấy gì." : "iPhone nghe thành: “\(ear.heard)”").foregroundStyle(Color.mist)
+    /// Phần trên khi chưa có điểm. Không có bộ chấm thì không hiện điểm hay màu.
+    @ViewBuilder private var status: some View {
+        VStack(spacing: 8) {
+            if listening {
+                Text("Đang nghe…").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
+                if !ear.heard.isEmpty { Text(ear.heard).font(.system(size: 16)).foregroundStyle(Color.mist) }
+            } else if grading {
+                ProgressView("Đang chấm…").controlSize(.large)
+            } else if let trouble {
+                Text(trouble).font(.system(size: 16)).foregroundStyle(Color.bad)
+            } else if let heardRight {
+                Text(heardRight ? "iPhone nghe đúng rồi" : "iPhone chưa nghe ra đúng")
+                    .font(.system(size: 20, weight: .bold)).foregroundStyle(heardRight ? Color.good : .bad)
+                Text(heardRight ? "Chưa có điểm phát âm." : ear.heard.isEmpty ? "iPhone không nghe thấy gì." : "iPhone nghe thành: “\(ear.heard)”")
+                    .font(.system(size: 16)).foregroundStyle(Color.mist)
+            } else {
+                Text("Hãy đọc cụm này").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.cream)
+                Text(Azure.ready ? "Cần từ 80 điểm để qua" : "Chưa chấm điểm. Thêm khóa Azure trong Cài đặt để xem chỗ đọc sai.")
+                    .font(.system(size: 14)).foregroundStyle(Color.mist)
             }
         }
-        let trouble = [problem, score?.problem ?? "", ear.problem ?? "", tape.problem ?? ""].first { !$0.isEmpty }
-        if let trouble, !listening, !grading {
-            Text(trouble).font(.system(size: 16)).foregroundStyle(Color.bad).multilineTextAlignment(.center)
+        .multilineTextAlignment(.center)
+    }
+
+    private var controls: some View {
+        ZStack {
+            Button { listening ? stop() : listen() } label: {
+                Image(systemName: listening ? "stop.fill" : "mic.fill").font(.system(size: 30, weight: .semibold))
+                    .foregroundStyle(Color.ink).frame(width: 84, height: 84).background(Color.gold, in: .circle)
+                    .shadow(color: .gold.opacity(listening ? 0.8 : 0.3), radius: listening ? 28 : 12)
+            }
+            .disabled(grading)
+            .accessibilityLabel(listening ? "Dừng" : passed ? "Đọc lại" : "Bấm để đọc")
+            if passed, !listening {
+                HStack {
+                    Spacer()
+                    Button(action: onContinue) { Label("Tiếp", systemImage: "arrow.right").labelStyle(.titleAndIcon) }
+                        .buttonStyle(QuietButton())
+                }
+            }
         }
+        .padding(.top, 12)
     }
 
     private func stop() {
@@ -242,58 +268,114 @@ struct SpeakView: View {
     private static let example = Pronunciation(
         ok: false, score: 72,
         words: [
-            .init(text: "draw", score: 91, missed: false, sounds: [.init(ipa: "d", score: 95), .init(ipa: "r", score: 88), .init(ipa: "ɔ", score: 90)]),
-            .init(text: "a", score: 96, missed: false, sounds: [.init(ipa: "ə", score: 96)]),
-            .init(text: "conclusion", score: 58, missed: false, sounds: [
-                .init(ipa: "k", score: 90), .init(ipa: "ə", score: 84), .init(ipa: "n", score: 81), .init(ipa: "k", score: 66), .init(ipa: "l", score: 41),
-                .init(ipa: "u", score: 70), .init(ipa: "ʒ", score: 22), .init(ipa: "ə", score: 80), .init(ipa: "n", score: 35),
-            ]),
+            .init(text: "draw", score: 91, missed: false, parts: [.init(text: "d", score: 95), .init(text: "r", score: 72), .init(text: "aw", score: 90)],
+                  sounds: [.init(ipa: "d", score: 95), .init(ipa: "r", score: 72), .init(ipa: "ɔ", score: 90)]),
+            .init(text: "a", score: 96, missed: false, parts: [.init(text: "a", score: 96)], sounds: [.init(ipa: "ə", score: 96)]),
+            .init(text: "conclusion", score: 58, missed: false,
+                  parts: [.init(text: "con", score: 84), .init(text: "c", score: 88), .init(text: "l", score: 64), .init(text: "u", score: 85), .init(text: "si", score: 22), .init(text: "on", score: 86)],
+                  sounds: [.init(ipa: "k", score: 90), .init(ipa: "l", score: 64), .init(ipa: "ʒ", score: 22)]),
         ],
         problem: "")
 }
 
-/// Điểm chung, rồi điểm từng từ và từng âm. Xanh là đạt, vàng là gần đạt, đỏ là sai.
-struct ScoreView: View {
-    let score: Pronunciation
+/// Xanh là đạt, vàng là gần đạt, đỏ là sai.
+private func shade(_ score: Int) -> Color { score >= 80 ? .good : score >= 60 ? .gold : .bad }
 
-    private func color(_ s: Int) -> Color { s >= 80 ? .good : s >= 60 ? .gold : .bad }
+/// Vòng điểm sáng dần như trăng lên trên nền trời đêm.
+struct ScoreRing: View {
+    let score: Int
+    let passed: Bool
+    @State private var shown = 0.0
 
-    private var worst: (String, Pronunciation.Sound)? {
-        score.words.flatMap { w in w.sounds.map { (w.text, $0) } }.filter { $0.1.score < 80 }.min { $0.1.score < $1.1.score }
+    var body: some View {
+        VStack(spacing: 4) {
+            ZStack {
+                arc(1).stroke(Color.chip, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                arc(shown).stroke(shade(score), style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                    .shadow(color: shade(score).opacity(0.6), radius: 12)
+                Text("\(score)").font(.system(size: 64, design: .serif)).foregroundStyle(shade(score))
+            }
+            .frame(width: 168, height: 168)
+            Text(passed ? "Phát âm đạt" : "Chưa đạt, cần từ 80").font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.cream)
+                .padding(.top, -20)
+        }
+        .onAppear { withAnimation(.easeOut(duration: 0.7)) { shown = Double(score) / 100 } }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(score) trên 100 điểm. \(passed ? "Đạt" : "Chưa đạt")")
+    }
+
+    /// Cung 270 độ, hở ở phía dưới.
+    private func arc(_ part: Double) -> some Shape {
+        Circle().trim(from: 0, to: 0.75 * max(part, 0.001)).rotation(.degrees(135))
+    }
+}
+
+/// Cụm từ tô màu từng chữ theo điểm của âm. Chữ sai còn được gạch chân để không chỉ dựa vào màu.
+struct PhraseMarks: View {
+    let text: String
+    let words: [Pronunciation.Word]
+
+    var body: some View {
+        Text(marked).font(.title(38)).multilineTextAlignment(.center).minimumScaleFactor(0.7)
+            .accessibilityLabel(spoken)
+    }
+
+    private var marked: AttributedString {
+        guard !words.isEmpty else {
+            var plain = AttributedString(text)
+            plain.foregroundColor = .white
+            return plain
+        }
+        var out = AttributedString()
+        for (i, w) in words.enumerated() {
+            if i > 0 { out += AttributedString(" ") }
+            for p in w.parts {
+                var s = AttributedString(p.text)
+                s.foregroundColor = shade(p.score)
+                if p.score < 60 { s.underlineStyle = .single }
+                out += s
+            }
+        }
+        return out
+    }
+
+    private var spoken: String {
+        let bad = words.filter { w in w.missed || w.parts.contains { $0.score < 80 } }.map(\.text)
+        return bad.isEmpty ? text : "\(text). Cần sửa: \(bad.joined(separator: ", "))"
+    }
+}
+
+/// Những âm cần sửa, nặng nhất trước.
+struct Fixes: View {
+    let words: [Pronunciation.Word]
+
+    private struct Fix: Identifiable {
+        let id: Int
+        let word, sound: String
+        let score: Int
+    }
+
+    private var fixes: [Fix] {
+        let missed = words.filter(\.missed).map { ($0.text, "Không nghe thấy", 0) }
+        let sounds = words.filter { !$0.missed }.flatMap { w in w.sounds.filter { $0.score < 80 }.map { (w.text, "/\($0.ipa)/", $0.score) } }
+        return (missed + sounds).sorted { $0.2 < $1.2 }.prefix(4).enumerated().map { Fix(id: $0, word: $1.0, sound: $1.1, score: $1.2) }
     }
 
     var body: some View {
-        VStack(spacing: 14) {
-            Text("\(score.score)").font(.system(size: 60, weight: .bold)).foregroundStyle(color(score.score))
-                .accessibilityLabel("\(score.score) trên 100 điểm")
-            Text(score.ok ? "Phát âm đạt" : "Chưa đạt, cần từ 80").font(.system(size: 17, weight: .bold)).foregroundStyle(score.ok ? Color.good : .bad)
-            VStack(alignment: .leading, spacing: 12) {
-                ForEach(Array(score.words.enumerated()), id: \.0) { _, w in
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(w.text).font(.system(size: 18, weight: .bold))
-                            Spacer()
-                            Text(w.missed ? "Không nghe thấy" : "\(w.score)").font(.system(size: 16, weight: .bold))
-                        }
-                        .foregroundStyle(color(w.score))
-                        Flow(gap: 6) {
-                            ForEach(Array(w.sounds.enumerated()), id: \.0) { _, s in
-                                VStack(spacing: 0) {
-                                    Text(s.ipa).font(.system(size: 18, weight: .semibold))
-                                    Text("\(s.score)").font(.system(size: 11, weight: .medium))
-                                }
-                                .foregroundStyle(color(s.score))
-                                .frame(minWidth: 34).padding(.vertical, 4)
-                                .background(Color.chip, in: .rect(cornerRadius: 10))
-                            }
-                        }
+        if !fixes.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Âm cần luyện lại").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist).padding(.bottom, 8)
+                ForEach(fixes) { f in
+                    HStack(spacing: 12) {
+                        Text(f.sound).font(.system(size: 18, weight: .semibold)).foregroundStyle(shade(f.score))
+                        Text(f.word).font(.system(size: 16)).foregroundStyle(Color.cream)
+                        Spacer()
+                        Text("\(f.score)").font(.system(size: 16, weight: .bold)).foregroundStyle(shade(f.score))
                     }
+                    .frame(minHeight: 40)
                 }
             }
             .padding(16).panel()
-            if let (word, sound) = worst {
-                Text("Luyện lại âm /\(sound.ipa)/ trong từ “\(word)”.").font(.system(size: 16)).foregroundStyle(Color.cream).multilineTextAlignment(.center)
-            }
         }
     }
 }

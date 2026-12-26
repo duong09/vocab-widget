@@ -113,7 +113,9 @@ struct Answer: Decodable {
 /// Kết quả chấm phát âm.
 struct Pronunciation: Decodable {
     struct Sound: Decodable { let ipa: String; let score: Int }
-    struct Word: Decodable { let text: String; let score: Int; let missed: Bool; let sounds: [Sound] }
+    /// Một đoạn chữ cùng điểm trong từ.
+    struct Part: Decodable { let text: String; let score: Int }
+    struct Word: Decodable { let text: String; let score: Int; let missed: Bool; let parts: [Part]; let sounds: [Sound] }
     let ok: Bool
     let score: Int
     let words: [Word]
