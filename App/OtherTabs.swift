@@ -160,9 +160,6 @@ struct WidgetTab: View {
 struct SettingsView: View {
     @EnvironmentObject private var model: Model
     @State private var profile = false
-    @State private var key = ""
-    @State private var place = ""
-    @State private var hasKey = Azure.ready
     @State private var confirmReset = false
 
     var body: some View {
@@ -175,19 +172,11 @@ struct SettingsView: View {
                         LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
                     }
                     Section {
-                        if hasKey {
-                            LabeledContent("Azure", value: "Đã lưu trong máy")
-                            Button("Xóa khóa", role: .destructive) { save("", "") }
-                        } else {
-                            SecureField("Khóa (KEY 1)", text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
-                            TextField("Vùng, ví dụ southeastasia", text: $place).textInputAutocapitalization(.never).autocorrectionDisabled()
-                            Button("Lưu") { save(key, place) }.disabled(key.isEmpty || place.isEmpty)
-                            Link("Mở trang tạo tài nguyên Speech", destination: URL(string: "https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices")!)
-                        }
+                        LabeledContent("Cách chấm", value: "Ngay trên iPhone")
                     } header: {
                         Text("Chấm phát âm")
                     } footer: {
-                        Text("Chọn gói Free F0 khi tạo. Có khóa thì app chấm từng âm và đạt từ 80 điểm mới qua. Chưa có khóa thì iPhone chỉ kiểm có nghe ra đúng cụm không. Bản ghi được gửi tới Microsoft để chấm, Microsoft không lưu lại.")
+                        Text("Không cần mạng, tài khoản hay khóa. Bản ghi không rời iPhone và bị xóa sau khi chấm.")
                     }
                     Section {
                         LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
@@ -206,7 +195,7 @@ struct SettingsView: View {
                         Text("Nút đầu giúp bạn thử trắc nghiệm trên widget ngay, không phải đợi 3 ngày.")
                     }
                     Section("Nguồn") {
-                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Cụm từ, nghĩa và ví dụ là bản nháp do AI soạn, chưa có chuyên gia kiểm.")
+                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Cụm từ, nghĩa và ví dụ là bản nháp do AI soạn, chưa có chuyên gia kiểm.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
@@ -222,13 +211,6 @@ struct SettingsView: View {
         .confirmationDialog("Xóa hết tiến độ học? Không khôi phục được.", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Xóa hết", role: .destructive) { model.change("reset") }
         }
-    }
-
-    private func save(_ key: String, _ place: String) {
-        Azure.save(key: key, place: place)
-        self.key = ""
-        self.place = ""
-        hasKey = Azure.ready
     }
 }
 
@@ -266,8 +248,27 @@ enum Shots {
         }
     }
 
+    /// Chấm mọi file `<mã cụm>-<tên>.wav` trong một thư mục của máy build, ghi kết quả ra `cham.txt`.
+    static func gradeAll(_ folder: String) async {
+        let dir = URL(filePath: folder)
+        let files = ((try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []).filter { $0.pathExtension == "wav" }
+        var out = ""
+        let clock = ContinuousClock()
+        for f in files.sorted(by: { $0.path < $1.path }) {
+            let name = f.deletingPathExtension().lastPathComponent
+            guard let audio = Tape.samples(f) else { continue }
+            let start = clock.now
+            let p = await Grader.shared.grade(audio, id: String(name.prefix { $0 != "-" }))
+            let marks = p?.words.flatMap { $0.sounds.map { "\($0.ipa):\($0.score)" } }.joined(separator: " ") ?? ""
+            out += "\(name)|\(p?.score ?? -1)|\(p?.raw ?? 0)|\(start.duration(to: clock.now))|\(marks)|\(p?.problem ?? "lỗi")\n"
+        }
+        try? (out + "xong\n").write(to: dir.appending(path: "cham.txt"), atomically: true, encoding: .utf8)
+    }
+
     /// Chuẩn bị dữ liệu mẫu trước khi chụp.
     static func prepare() {
+        let args = ProcessInfo.processInfo.arguments
+        if let g = args.firstIndex(of: "-grade"), g + 1 < args.count { Task.detached { await gradeAll(args[g + 1]) } }
         let a = ProcessInfo.processInfo.arguments
         guard let i = a.firstIndex(of: "-prep"), i + 1 < a.count else { return }
         let steps = a[i + 1]

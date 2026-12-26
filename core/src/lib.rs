@@ -3,10 +3,10 @@
 
 pub mod engine;
 pub mod gop;
+pub mod grade;
 pub mod letters;
 pub mod levels;
 pub mod phrases;
-pub mod pron;
 pub mod text;
 
 use engine::{Clock, Entry, Kind, Look, State, LAST_CLASS, NEEDED};
@@ -188,12 +188,6 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 "levels" => s.levels_json(),
                 "quiz" => s.quiz_json(req["n"].as_u64().unwrap_or(1) as usize, req["salt"].as_u64().unwrap_or(0)),
                 "question" => question(s, id, str_of("form"), clock),
-                "pron" => pron::read(str_of("reply"), str_of("text")),
-                "speech" => {
-                    let (ok, missing) =
-                        text::speech(str_of("expected"), str_of("heard"), req["sentence"] == true);
-                    json!({"ok": ok, "missing": missing})
-                }
                 _ => json!({"error": format!("không có lệnh {other}")}),
             }
         }
@@ -232,6 +226,27 @@ pub fn call(input: &str) -> Value {
 pub unsafe extern "C" fn vocab_call(input: *const c_char) -> *mut c_char {
     let text = if input.is_null() { "".into() } else { unsafe { CStr::from_ptr(input) }.to_string_lossy() };
     let out = std::panic::catch_unwind(|| call(&text)).unwrap_or_else(|_| json!({"error": "lõi gặp lỗi"}));
+    CString::new(out.to_string()).unwrap_or_default().into_raw()
+}
+
+/// # Safety
+/// `id` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
+#[no_mangle]
+pub unsafe extern "C" fn vocab_grade(
+    id: *const c_char,
+    logits: *const f32,
+    frames: isize,
+    vocab: isize,
+    hidden: *const f32,
+    dim: isize,
+) -> *mut c_char {
+    let fail = || json!({"ok": false, "score": 0, "words": [], "problem": "Không chấm được bản ghi này. Bạn thử lại nhé."});
+    let id = unsafe { CStr::from_ptr(id) }.to_string_lossy();
+    let (frames, vocab, dim) = (frames.max(0) as usize, vocab.max(0) as usize, dim.max(0) as usize);
+    let logits = unsafe { std::slice::from_raw_parts(logits, frames * vocab) };
+    let hidden = unsafe { std::slice::from_raw_parts(hidden, frames * dim) };
+    let out = std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, logits, vocab, hidden, dim)));
+    let out = out.ok().flatten().unwrap_or_else(fail);
     CString::new(out.to_string()).unwrap_or_default().into_raw()
 }
 

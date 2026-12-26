@@ -1,6 +1,8 @@
 //! Ghép chữ cái với âm, để tô màu đúng chỗ đọc sai trong cụm từ.
 //! Chỉ cần danh sách âm kèm điểm, nên dùng được với bất kỳ bộ chấm nào.
 
+use serde_json::{json, Value};
+
 /// Các cách viết thường gặp của một âm.
 fn spellings(ipa: &str) -> &'static [&'static str] {
     match ipa {
@@ -109,6 +111,18 @@ pub fn scores(word: &str, sounds: &[(String, i64)]) -> Vec<i64> {
             last
         })
         .collect()
+}
+
+/// Gộp các chữ liền nhau cùng điểm thành từng đoạn để tô màu.
+pub fn parts(word: &str, sounds: &[(String, i64)]) -> Vec<Value> {
+    let mut out: Vec<(String, i64)> = Vec::new();
+    for (c, s) in word.chars().zip(scores(word, sounds)) {
+        match out.last_mut() {
+            Some(last) if last.1 == s => last.0.push(c),
+            _ => out.push((c.to_string(), s)),
+        }
+    }
+    out.into_iter().map(|(text, score)| json!({"text": text, "score": score})).collect()
 }
 
 #[cfg(test)]

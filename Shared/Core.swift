@@ -140,6 +140,8 @@ struct Pronunciation: Decodable {
     let score: Int
     let words: [Word]
     let problem: String
+    /// Điểm trước khi đổi sang thang 100, chỉ để kiểm tra.
+    var raw: Double?
 }
 
 struct Question: Decodable {

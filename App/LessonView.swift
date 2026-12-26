@@ -134,26 +134,22 @@ struct QuestionView: View {
     }
 }
 
-/// Đọc cụm từ. Có khóa Azure thì chấm từng âm và cần 80 điểm, chưa có thì iPhone kiểm có nghe ra đúng cụm.
+/// Đọc cụm từ. iPhone tự chấm từng âm, cần từ 80 điểm.
 struct SpeakView: View {
     let card: Card
     var sample = false
     let onPass: () -> Void
     let onContinue: () -> Void
-    @StateObject private var ear = Ear()
     @StateObject private var tape = Tape()
     @State private var grading = false
     @State private var score: Pronunciation?
-    @State private var heardRight: Bool?
     @State private var problem = ""
 
-    private struct Match: Decodable { let ok: Bool }
-
-    private var passed: Bool { score?.ok ?? heardRight ?? false }
-    private var listening: Bool { ear.listening || tape.recording }
+    private var passed: Bool { score?.ok ?? false }
+    private var listening: Bool { tape.recording }
 
     private var scored: Pronunciation? { score.flatMap { $0.problem.isEmpty ? $0 : nil } }
-    private var trouble: String? { [problem, score?.problem ?? "", ear.problem ?? "", tape.problem ?? ""].first { !$0.isEmpty } }
+    private var trouble: String? { [problem, score?.problem ?? "", tape.problem ?? ""].first { !$0.isEmpty } }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -181,9 +177,11 @@ struct SpeakView: View {
             .scrollIndicators(.hidden)
             controls
         }
-        .onAppear { if sample { score = Self.example } }
+        .onAppear {
+            if sample { score = Self.example }
+            Task { await Grader.shared.warm() }
+        }
         .onDisappear {
-            ear.cancel()
             tape.cancel()
         }
     }
@@ -193,19 +191,13 @@ struct SpeakView: View {
         VStack(spacing: 8) {
             if listening {
                 Text("Đang nghe…").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
-                if !ear.heard.isEmpty { Text(ear.heard).font(.system(size: 16)).foregroundStyle(Color.mist) }
             } else if grading {
                 ProgressView("Đang chấm…").controlSize(.large)
             } else if let trouble {
                 Text(trouble).font(.system(size: 16)).foregroundStyle(Color.bad)
-            } else if let heardRight {
-                Text(heardRight ? "iPhone nghe đúng rồi" : "iPhone chưa nghe ra đúng")
-                    .font(.system(size: 20, weight: .bold)).foregroundStyle(heardRight ? Color.good : .bad)
-                Text(heardRight ? "Chưa có điểm phát âm." : ear.heard.isEmpty ? "iPhone không nghe thấy gì." : "iPhone nghe thành: “\(ear.heard)”")
-                    .font(.system(size: 16)).foregroundStyle(Color.mist)
             } else {
                 Text("Hãy đọc cụm này").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.cream)
-                Text(Azure.ready ? "Cần từ 80 điểm để qua" : "Chưa chấm điểm. Thêm khóa Azure trong Cài đặt để xem chỗ đọc sai.")
+                Text("Cần từ 80 điểm để qua")
                     .font(.system(size: 14)).foregroundStyle(Color.mist)
             }
         }
@@ -233,32 +225,21 @@ struct SpeakView: View {
     }
 
     private func stop() {
-        ear.finish()
         tape.finish()
     }
 
     private func listen() {
         Voice.stop()
         score = nil
-        heardRight = nil
         problem = ""
-        guard Azure.ready else {
-            ear.start { heard in
-                let m: Match? = Core.call("speech", ["expected": card.text, "heard": heard, "sentence": false])
-                heardRight = m?.ok ?? false
-                if heardRight == true { onPass() }
-            }
-            return
-        }
-        tape.start { wav in
+        tape.start { audio in
             grading = true
             Task {
-                switch await Azure.grade(wav, text: card.text) {
-                case .success(let p):
+                if let p = await Grader.shared.grade(audio, id: card.id) {
                     score = p
                     if p.ok { onPass() }
-                case .failure(let e):
-                    problem = e.text
+                } else {
+                    problem = "Không chấm được bản ghi này. Bạn thử lại nhé."
                 }
                 grading = false
             }

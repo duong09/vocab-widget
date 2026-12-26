@@ -1,0 +1,245 @@
+//! Chấm phát âm ngay trên máy: từ xác suất của model âm ra điểm từng âm, từng từ và cả cụm.
+//! Thang điểm học từ speechocean762, nơi năm chuyên gia chấm từng âm. Xem `eval/`.
+
+use crate::gop::{Frames, FEATURES, PHONES};
+use crate::{letters, phrases::Phrase};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::sync::OnceLock;
+
+/// Điểm tối thiểu để đạt.
+pub const PASS_SCORE: i64 = 80;
+
+/// Âm trong phiên âm của app, theo thứ tự tìm: ký hiệu hai chữ đứng trước.
+const IPA: [(&str, &str); 41] = [
+    ("tʃ", "CH"), ("dʒ", "JH"), ("eɪ", "EY"), ("aɪ", "AY"), ("aʊ", "AW"), ("ɔɪ", "OY"), ("oʊ", "OW"),
+    ("ɑ", "AA"), ("æ", "AE"), ("ʌ", "AH"), ("ə", "AH"), ("ɔ", "AO"), ("ɛ", "EH"), ("ɝ", "ER"), ("ɚ", "ER"),
+    ("ɪ", "IH"), ("i", "IY"), ("ʊ", "UH"), ("u", "UW"), ("b", "B"), ("d", "D"), ("ð", "DH"), ("f", "F"),
+    ("ɡ", "G"), ("h", "HH"), ("k", "K"), ("l", "L"), ("m", "M"), ("n", "N"), ("ŋ", "NG"), ("p", "P"),
+    ("r", "R"), ("s", "S"), ("ʃ", "SH"), ("t", "T"), ("θ", "TH"), ("v", "V"), ("w", "W"), ("j", "Y"),
+    ("z", "Z"), ("ʒ", "ZH"),
+];
+
+/// Từ chức năng có vài cách đọc đều đúng, đọc nhẹ hay đọc rõ.
+fn variants(word: &str) -> &'static [&'static str] {
+    match word {
+        "a" => &["ə", "eɪ"],
+        "an" => &["ən", "æn"],
+        "the" => &["ðə", "ði"],
+        "of" => &["əv", "ʌv", "ɑv"],
+        "to" => &["tə", "tu", "tɪ"],
+        "and" => &["ənd", "ænd", "ən"],
+        "for" => &["fɚ", "fɔr"],
+        "your" => &["jɚ", "jɔr", "jʊr"],
+        "from" => &["frəm", "frʌm"],
+        _ => &[],
+    }
+}
+
+/// Tách phiên âm của một từ thành các âm: ký hiệu để hiện và số thứ tự trong `PHONES`.
+fn sounds(ipa: &str) -> Vec<(&'static str, usize)> {
+    let mut rest = ipa;
+    let mut out = Vec::new();
+    while !rest.is_empty() {
+        if let Some((s, name)) = IPA.iter().find(|(s, _)| rest.starts_with(s)) {
+            out.push((*s, PHONES.iter().position(|p| p == name).unwrap_or(0)));
+            rest = &rest[s.len()..];
+        } else {
+            let mut c = rest.chars();
+            c.next();
+            rest = c.as_str();
+        }
+    }
+    out
+}
+
+#[derive(Deserialize)]
+struct Scale {
+    /// Ký hiệu của model ứng với từng âm.
+    classes: Vec<Vec<usize>>,
+    mean: Vec<f32>,
+    std: Vec<f32>,
+    emean: Vec<f32>,
+    basis: Vec<Vec<f32>>,
+    scale: Vec<f32>,
+    w: Vec<Vec<Vec<f32>>>,
+    b: Vec<Vec<f32>>,
+    phrase: Vec<f32>,
+    /// Các mốc đổi điểm của mạng sang thang 100.
+    phone_points: Vec<[f32; 2]>,
+    phrase_points: Vec<[f32; 2]>,
+}
+
+fn scale() -> &'static Scale {
+    static S: OnceLock<Scale> = OnceLock::new();
+    S.get_or_init(|| serde_json::from_str(include_str!("../data/scale.json")).expect("scale.json"))
+}
+
+fn points(p: &[[f32; 2]], x: f32) -> i64 {
+    let Some(k) = p.iter().position(|q| x < q[0]) else { return p.last().map_or(0.0, |q| q[1]).round() as i64 };
+    if k == 0 {
+        return p[0][1].round() as i64;
+    }
+    let (a, b) = (p[k - 1], p[k]);
+    (a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])).floor() as i64
+}
+
+/// Điểm 0 tới 2 của một âm, như chuyên gia chấm.
+fn mark(s: &Scale, x: &[f32; FEATURES], phone: usize, hidden: &[f32]) -> f32 {
+    let mut v: Vec<f32> = x.iter().zip(s.mean.iter().zip(&s.std)).map(|(x, (m, d))| (x - m) / d).collect();
+    v.extend((0..39).map(|i| if i == phone { 1.0 } else { 0.0 }));
+    for (row, d) in s.basis.iter().zip(&s.scale) {
+        v.push(row.iter().zip(hidden.iter().zip(&s.emean)).map(|(r, (h, m))| r * (h - m)).sum::<f32>() / d);
+    }
+    let last = s.w.len() - 1;
+    for (k, (w, b)) in s.w.iter().zip(&s.b).enumerate() {
+        let mut next = b.clone();
+        for (x, row) in v.iter().zip(w) {
+            for (n, r) in next.iter_mut().zip(row) {
+                *n += x * r;
+            }
+        }
+        if k < last {
+            next.iter_mut().for_each(|n| *n = n.max(0.0));
+        }
+        v = next;
+    }
+    v[0]
+}
+
+/// Chọn cách đọc khớp nhất cho các từ chức năng.
+fn reading(f: &Frames, p: &Phrase) -> Vec<Vec<(&'static str, usize)>> {
+    let mut words: Vec<Vec<(&'static str, usize)>> = p.ipa.trim_matches('/').split(' ').map(sounds).collect();
+    let flat = |w: &[Vec<(&'static str, usize)>]| w.iter().flatten().map(|s| s.1).collect::<Vec<_>>();
+    for (i, word) in p.text.to_lowercase().split(' ').enumerate() {
+        let mut best = f.likelihood(&flat(&words), 0, f.len());
+        for v in variants(word) {
+            let mut other = words.clone();
+            other[i] = sounds(v);
+            let l = f.likelihood(&flat(&other), 0, f.len());
+            if l > best {
+                best = l;
+                words = other;
+            }
+        }
+    }
+    words
+}
+
+/// `logits` và `hidden` là hai đầu ra của model, mỗi khung một hàng.
+pub fn grade(p: &Phrase, logits: &[f32], vocab: usize, hidden: &[f32], dim: usize) -> Value {
+    let unclear = json!({"ok": false, "score": 0, "words": [], "problem": "Không nghe rõ tiếng bạn. Hãy đọc to hơn, gần micrô hơn."});
+    let s = scale();
+    let f = Frames::new(logits, vocab, &s.classes, 0);
+    if f.is_empty() || f.voiced() < 3 {
+        return unclear;
+    }
+    let words = reading(&f, p);
+    let phones: Vec<usize> = words.iter().flatten().map(|x| x.1).collect();
+    let Some(found) = f.features(&phones) else { return unclear };
+    let marks: Vec<f32> = found
+        .iter()
+        .zip(&phones)
+        .map(|((x, (a, b)), phone)| {
+            let (from, to) = (a.saturating_sub(1), (b + 1).min(f.len()));
+            let mut mean = vec![0.0f32; dim];
+            for row in hidden[from * dim..to * dim].chunks_exact(dim) {
+                mean.iter_mut().zip(row).for_each(|(m, h)| *m += h / (to - from) as f32);
+            }
+            mark(s, x, *phone, &mean)
+        })
+        .collect();
+    let mean = |m: &[f32]| m.iter().sum::<f32>() / m.len().max(1) as f32;
+    let mut at = 0;
+    let mut lowest = f32::MAX;
+    let shown: Vec<Value> = p
+        .text
+        .split(' ')
+        .zip(&words)
+        .map(|(text, sounds)| {
+            let m = &marks[at..at + sounds.len()];
+            at += sounds.len();
+            lowest = lowest.min(mean(m));
+            let list: Vec<(String, i64)> =
+                sounds.iter().zip(m).map(|(sound, m)| (sound.0.to_string(), points(&s.phone_points, *m))).collect();
+            json!({
+                "text": text, "missed": false, "score": points(&s.phone_points, mean(m)),
+                "parts": letters::parts(text, &list),
+                "sounds": list.iter().map(|(s, n)| json!({"ipa": s, "score": n})).collect::<Vec<_>>(),
+            })
+        })
+        .collect();
+    let mut sorted = marks.clone();
+    sorted.sort_by(f32::total_cmp);
+    let low = mean(&sorted[..(sorted.len() / 4).max(1)]);
+    let raw = s.phrase[0] * mean(&marks) + s.phrase[1] * low + s.phrase[2] * lowest + s.phrase[3];
+    let total = points(&s.phrase_points, raw);
+    json!({"ok": total >= PASS_SCORE, "score": total, "raw": raw, "words": shown, "problem": ""})
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::phrases;
+
+    #[test]
+    fn every_word_has_sounds_that_can_be_scored() {
+        for p in phrases::all() {
+            let words: Vec<_> = p.ipa.trim_matches('/').split(' ').map(sounds).collect();
+            assert_eq!(words.len(), p.text.split(' ').count(), "{}", p.text);
+            for (w, ipa) in words.iter().zip(p.ipa.trim_matches('/').split(' ')) {
+                let back: String = w.iter().map(|s| s.0).collect();
+                assert_eq!(back, ipa.replace(['ˈ', 'ˌ'], ""), "{}", p.text);
+            }
+        }
+    }
+
+    #[test]
+    fn scale_fits_the_network() {
+        let s = scale();
+        assert_eq!((s.classes.len(), s.mean.len(), s.std.len()), (39, FEATURES, FEATURES));
+        assert_eq!(s.w[0].len(), FEATURES + 39 + s.basis.len());
+        assert_eq!(s.phrase.len(), 4);
+        for p in [&s.phone_points, &s.phrase_points] {
+            assert!(p.windows(2).all(|w| w[0][0] < w[1][0] && w[0][1] <= w[1][1]));
+        }
+    }
+
+    /// Bản ghi giả: mỗi âm giữ ba khung.
+    fn fake(p: &Phrase) -> (Vec<f32>, Vec<f32>) {
+        let mut logits = Vec::new();
+        let mut row = |token: usize| {
+            for _ in 0..3 {
+                let mut r = vec![0.0f32; 392];
+                r[token] = 14.0;
+                logits.extend(r);
+            }
+        };
+        row(0);
+        for word in p.ipa.trim_matches('/').split(' ') {
+            for s in sounds(word) {
+                row(scale().classes[s.1][0]);
+                row(0);
+            }
+        }
+        let hidden = vec![0.0; logits.len() / 392 * 1024];
+        (logits, hidden)
+    }
+
+    #[test]
+    fn right_phrase_beats_another_phrase() {
+        let (a, b) = (phrases::get("v01").unwrap(), phrases::get("v02").unwrap());
+        let (l, h) = fake(a);
+        let raw = |p| grade(p, &l, 392, &h, 1024)["raw"].as_f64().unwrap();
+        assert!(raw(a) > raw(b) + 0.3, "{} {}", raw(a), raw(b));
+    }
+
+    #[test]
+    fn silence_is_reported() {
+        let mut l = vec![0.0f32; 392 * 40];
+        l.iter_mut().step_by(392).for_each(|x| *x = 12.0);
+        let r = grade(phrases::get("v01").unwrap(), &l, 392, &vec![0.0; 1024 * 40], 1024);
+        assert_ne!(r["problem"], "");
+        assert_eq!(r["ok"], false);
+    }
+}

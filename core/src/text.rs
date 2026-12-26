@@ -1,4 +1,4 @@
-//! So khớp chữ: tìm cụm trong câu (kể cả khi chia thì) và so lời nói.
+//! So khớp chữ: tìm cụm trong câu (kể cả khi chia thì) và tạo chỗ trống.
 
 pub fn tokens(s: &str) -> Vec<String> {
     s.replace(['’', '‘'], "'")
@@ -127,78 +127,6 @@ pub fn blank(sentence: &str, phrase: &str) -> String {
     out.join(" ")
 }
 
-/// Đánh dấu những từ của `a` xuất hiện đúng thứ tự trong `b`.
-fn common(a: &[String], b: &[String]) -> Vec<bool> {
-    let (n, m) = (a.len(), b.len());
-    let mut t = vec![vec![0usize; m + 1]; n + 1];
-    for i in (0..n).rev() {
-        for j in (0..m).rev() {
-            t[i][j] = if a[i] == b[j] { t[i + 1][j + 1] + 1 } else { t[i + 1][j].max(t[i][j + 1]) };
-        }
-    }
-    let mut hit = vec![false; n];
-    let (mut i, mut j) = (0, 0);
-    while i < n && j < m {
-        if a[i] == b[j] {
-            hit[i] = true;
-            i += 1;
-            j += 1;
-        } else if t[i + 1][j] >= t[i][j + 1] {
-            i += 1;
-        } else {
-            j += 1;
-        }
-    }
-    hit
-}
-
-fn spoken(s: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    for w in tokens(s) {
-        let expanded: &[&str] = match w.as_str() {
-            "it's" => &["it", "is"],
-            "i'm" => &["i", "am"],
-            "i'll" => &["i", "will"],
-            "let's" | "lets" => &["let", "us"],
-            "don't" => &["do", "not"],
-            "can't" | "cannot" => &["can", "not"],
-            "you're" => &["you", "are"],
-            "we're" => &["we", "are"],
-            "that's" => &["that", "is"],
-            "what's" => &["what", "is"],
-            "okay" => &["ok"],
-            "television" => &["tv"],
-            "1" => &["one"],
-            "5" => &["five"],
-            "7" => &["seven"],
-            "9" => &["nine"],
-            "10" => &["ten"],
-            _ => {
-                out.push(w);
-                continue;
-            }
-        };
-        out.extend(expanded.iter().map(|x| x.to_string()));
-    }
-    out
-}
-
-/// So lời iPhone nghe được với câu cần đọc. Cụm phải đủ mọi từ, câu dài cho phép hụt một ít.
-pub fn speech(expected: &str, heard: &str, whole_sentence: bool) -> (bool, Vec<String>) {
-    let e = spoken(expected);
-    let hit = common(&e, &spoken(heard));
-    let missing: Vec<String> = e.iter().zip(&hit).filter(|(_, h)| !**h).map(|(w, _)| w.clone()).collect();
-    let ok = if e.is_empty() || missing.len() == e.len() {
-        false
-    } else if whole_sentence {
-        missing.len() * 5 <= e.len()
-    } else {
-        // Mạo từ đọc rất nhẹ nên iPhone hay nghe lẫn a / the.
-        missing.iter().all(|w| matches!(w.as_str(), "a" | "an" | "the"))
-    };
-    (ok, missing)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -220,16 +148,5 @@ mod tests {
         assert_eq!(blank("They carried out a survey.", "carry out"), "They ____ a survey.");
         assert_eq!(blank("You won! High five!", "high five"), "You won! ____!");
         assert_eq!(blank("Get rid of it.", "get rid of"), "____ it.");
-    }
-
-    #[test]
-    fn compares_speech() {
-        assert!(speech("meet a deadline", "Meet the deadline", false).0);
-        let (ok, missing) = speech("meet the deadline", "meet the headline", false);
-        assert!(!ok);
-        assert_eq!(missing, vec!["deadline"]);
-        assert!(speech("It's nine. Time for bed.", "it is 9 time for bed", true).0);
-        assert!(!speech("She worked late to meet the deadline.", "she walked", true).0);
-        assert!(!speech("put off", "", false).0);
     }
 }

@@ -30,6 +30,12 @@ jobs:
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim
           cargo test --manifest-path core/Cargo.toml 2>&1 | tee out/test.log
           cp core/Cargo.lock out/
+      - uses: actions/cache@v5
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('tools/fetch.sh') }}
+      - name: Tải model âm và ONNX Runtime
+        run: bash tools/fetch.sh
       - name: Build lõi Rust và sinh project Xcode
         run: |
           bash tools/build-core.sh 2>&1 | tee out/core.log
@@ -46,13 +52,16 @@ jobs:
           mkdir Payload
           cp -R "$APP" Payload/
           zip -qry TuVung.ipa Payload
-          ls -l TuVung.ipa | tee out/ipa-size.log
+          (ls -l TuVung.ipa; du -sh Payload) | tee out/ipa-size.log
       - name: Build bản giả lập và chụp màn hình
         run: |
           xcodebuild build -quiet -project VocabWidget.xcodeproj -scheme VocabApp -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO 2>&1 | tee out/sim.log
           bash tools/shots.sh build/xcode/Build/Products/Debug-iphonesimulator/VocabApp.app out/shots 2>&1 | tee out/shots.log
+      - name: Chấm thử giọng đọc của máy
+        run: bash tools/voices.sh out 2>&1 | tee out/voices.log
       - name: Đăng IPA để tải thẳng
+        if: startsWith(github.ref_name, 'app-thu')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

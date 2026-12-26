@@ -50,6 +50,11 @@ impl Frames {
         self.rows.len()
     }
 
+    /// Số khung nghe ra âm, để biết có tiếng nói hay không.
+    pub fn voiced(&self) -> usize {
+        self.rows.iter().filter(|r| r[BLANK] < -0.7).count()
+    }
+
     pub fn is_empty(&self) -> bool {
         self.rows.is_empty()
     }
@@ -101,7 +106,7 @@ impl Frames {
     }
 
     /// Log xác suất để các khung `from..to` phát ra đúng chuỗi âm.
-    fn likelihood(&self, phones: &[usize], from: usize, to: usize) -> f32 {
+    pub(crate) fn likelihood(&self, phones: &[usize], from: usize, to: usize) -> f32 {
         let states = 2 * phones.len() + 1;
         let label = |s: usize| if s % 2 == 0 { BLANK } else { phones[s / 2] };
         let mut score = vec![LOW; states];
