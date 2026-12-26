@@ -38,3 +38,12 @@ shot 14b-gallery-right gallery right
 shot 14c-gallery-wrong gallery next,wrong
 shot 15-milestone milestone
 shot 16-settings settings
+shot 20-practice practice profile
+shot 21-practice-later practice levels
+shot 22-quiz-definition quiz-0-wrong
+shot 23-quiz-meaning quiz-1-right
+shot 24-quiz-fill quiz-2-wrong
+shot 25-quiz-listen quiz-3
+shot 26-quiz-match quiz-4
+shot 27-quiz-pass quiz-pass
+shot 28-quiz-fail quiz-fail

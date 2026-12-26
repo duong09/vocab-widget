@@ -86,6 +86,7 @@ struct Tabs: View {
             TodayView().tabItem { Label("Hôm nay", systemImage: "sun.horizon.fill") }.tag(0)
             LibraryView().tabItem { Label("Kho cụm từ", systemImage: "books.vertical.fill") }.tag(1)
             WidgetTab().tabItem { Label("Widget", systemImage: "square.grid.2x2.fill") }.tag(2)
+            PracticeView().tabItem { Label("Luyện tập", systemImage: "moon.stars.fill") }.tag(4)
             SettingsView().tabItem { Label("Cài đặt", systemImage: "gearshape.fill") }.tag(3)
         }
         .sheet(item: $model.opened) { CardSheet(card: $0) }

@@ -258,6 +258,10 @@ enum Shots {
         case "result": if let c = model.today.new.first { LessonView(card: c, stage: .result) }
         case "milestone": if let c = model.today.due.first { MilestoneView(card: c) }
         case "gallery": WidgetGallery()
+        case "practice": Tabs(tab: 4)
+        case "quiz-pass": QuizView(level: 1, results: Array(repeating: true, count: 9) + [false])
+        case "quiz-fail": QuizView(level: 1, results: [true, false, true, false, false, true, true, true, false, true])
+        case let q where q.hasPrefix("quiz-"): QuizShot(name: q)
         default: Tabs()
         }
     }
@@ -271,6 +275,7 @@ enum Shots {
             switch s {
             case "profile": Core.run("profile", ["level": "B1", "topics": (vstepTopics + kidTopics).map(\.id)])
             case "goal": Core.run("goal", ["n": 5])
+            case "levels": for n in 1...3 { Core.run("level_end", ["n": n, "right": 10, "total": 10]) }
             case "demo": Core.run("demo")
             case "quiz": Core.run("mode", ["quiz": true])
             case "full": Core.run("mode", ["quiz": false])
@@ -296,6 +301,16 @@ enum Shots {
             default: break
             }
         }
+    }
+}
+
+/// `quiz-<câu>-<chọn>`: mở bài kiểm tra ở một câu, `right` hoặc `wrong` là đã bấm Kiểm tra.
+private struct QuizShot: View {
+    let name: String
+
+    var body: some View {
+        let p = name.split(separator: "-").map(String.init)
+        QuizView(level: 1, at: Int(p[1]) ?? 0, shown: p.count > 2 ? p[2] == "right" : nil)
     }
 }
 

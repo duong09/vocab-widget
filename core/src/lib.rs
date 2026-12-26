@@ -4,6 +4,7 @@
 pub mod engine;
 pub mod gop;
 pub mod letters;
+pub mod levels;
 pub mod phrases;
 pub mod pron;
 pub mod text;
@@ -33,7 +34,7 @@ fn save(dir: &Path, state: &State) -> std::io::Result<()> {
 }
 
 /// Viết hoa chữ đầu của phần giải thích.
-fn cap(s: &str) -> String {
+pub(crate) fn cap(s: &str) -> String {
     let mut c = s.chars();
     c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
 }
@@ -160,6 +161,10 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 None => json!({"error": "không có cụm này"}),
             }
         }
+        "level_end" => {
+            let n = |k: &str| req[k].as_u64().unwrap_or(0) as usize;
+            json!({"passed": s.finish_level(n("n"), n("right"), n("total")), "need": levels::need(n("total"))})
+        }
         "next" => {
             s.next(clock);
             json!({"ok": true})
@@ -180,6 +185,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                     let list: Value = phrases::all().iter().map(|p| card(p, s, day)).collect();
                     json!({"cards": list})
                 }
+                "levels" => s.levels_json(),
+                "quiz" => s.quiz_json(req["n"].as_u64().unwrap_or(1) as usize, req["salt"].as_u64().unwrap_or(0)),
                 "question" => question(s, id, str_of("form"), clock),
                 "pron" => pron::read(str_of("reply"), str_of("text")),
                 "speech" => {
