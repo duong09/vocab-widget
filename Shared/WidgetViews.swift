@@ -65,7 +65,7 @@ struct HomeCard: View {
     /// Không vừa thì trả về nil, cụm xuống dưới và dùng hết chiều ngang.
     private func titleSize(_ width: CGFloat) -> CGFloat? {
         guard look.phrase, !entry.asking, note.0.isEmpty else { return nil }
-        let room = width - 112 - 8 - (showsNext ? 72 : 0) - 4
+        let room = width - SwitchStyle.width - 8 - (showsNext ? 72 : 0) - 4
         let text = look.cased(card.text)
         func wide(_ s: String, _ size: CGFloat) -> CGFloat {
             let base = UIFont.systemFont(ofSize: size)
@@ -89,7 +89,7 @@ struct HomeCard: View {
                 Spacer(minLength: 0)
                 if showsNext { next(height: 32).frame(width: 64) }
                 Toggle(isOn: entry.quizMode, intent: ModeIntent(quiz: !entry.quizMode)) { Text("Kiểm tra trước") }
-                    .toggleStyle(PillToggleStyle())
+                    .toggleStyle(SwitchStyle())
             }
             if entry.asking {
                 if !compact {
@@ -234,14 +234,13 @@ struct RoundSwitch: View {
 
 struct RoundToggleStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
-        VStack(spacing: 5) {
-            ZStack(alignment: configuration.isOn ? .trailing : .leading) {
-                Capsule().strokeBorder(lineWidth: 1.5)
-                Circle().frame(width: 12, height: 12).padding(4)
-            }
-            .frame(width: 36, height: 20)
-            Text(configuration.isOn ? "Hỏi" : "Đủ").font(.system(size: 13, weight: .semibold))
+        // Màn hình khóa chỉ có một màu, nên bật thì tô đặc, tắt thì chỉ có viền.
+        ZStack(alignment: configuration.isOn ? .trailing : .leading) {
+            if configuration.isOn { Capsule().opacity(0.45) }
+            Capsule().strokeBorder(lineWidth: 1.5)
+            Circle().frame(width: 18, height: 18).padding(4)
         }
+        .frame(width: 46, height: 26)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.white.opacity(0.16), in: .circle)
         .animation(.snappy, value: configuration.isOn)

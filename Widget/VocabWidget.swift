@@ -70,8 +70,8 @@ struct ModeWidget: Widget {
         StaticConfiguration(kind: "ModeWidget", provider: Provider()) { moment in
             RoundSwitch(quiz: moment.quizMode).containerBackground(.clear, for: .widget)
         }
-        .configurationDisplayName("Đủ / Hỏi")
-        .description("Công tắc đổi chế độ widget từ vựng.")
+        .configurationDisplayName("Công tắc hỏi")
+        .description("Bật thì widget hỏi nghĩa trước, tắt thì hiện đủ.")
         .supportedFamilies([.accessoryCircular])
     }
 }

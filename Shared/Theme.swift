@@ -70,18 +70,18 @@ struct NightSky: View {
 }
 
 /// Công tắc hai nấc, chạm thì nút trượt ngang.
-struct PillToggleStyle: ToggleStyle {
+struct SwitchStyle: ToggleStyle {
+    static let width: CGFloat = 54
+
+    /// Công tắc không chữ: xanh lá là đang hỏi, xám là hiện đủ. Vị trí nút tròn cũng cho biết trạng thái
+    /// khi Màn hình chính bị phủ một màu.
     func makeBody(configuration: Configuration) -> some View {
         ZStack(alignment: configuration.isOn ? .trailing : .leading) {
-            Capsule().fill(Color.chip)
-            Capsule().fill(Color.gold).frame(width: 54, height: 32).padding(2)
-            HStack(spacing: 0) {
-                Text("Đủ").foregroundStyle(configuration.isOn ? Color.mist : Color.ink).frame(maxWidth: .infinity)
-                Text("Hỏi").foregroundStyle(configuration.isOn ? Color.ink : Color.mist).frame(maxWidth: .infinity)
-            }
-            .font(.system(size: 14, weight: .semibold))
+            Capsule().fill(configuration.isOn ? Color(hex: 0x34C759) : Color(hex: 0x66728A))
+            Circle().fill(.white).padding(3).shadow(color: .black.opacity(0.25), radius: 2, y: 1)
         }
-        .frame(width: 112, height: 36)
+        .frame(width: Self.width, height: 32).frame(height: 36)
+        .contentShape(.rect)
         .animation(.snappy, value: configuration.isOn)
     }
 }

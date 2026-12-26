@@ -65,6 +65,7 @@ struct WidgetTab: View {
                     VStack(alignment: .leading, spacing: 10) {
                         mode("Hiện đủ", "Luôn hiện các thông tin bạn chọn ở phần tùy chỉnh.", false)
                         mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi nghĩa trước, chọn xong mới hiện đủ. Cụm đã thuộc đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
+                        Text("Công tắc trên widget: xanh lá là Kiểm tra trước, xám là Hiện đủ.").font(.system(size: 14)).foregroundStyle(Color.mist)
                     }
                     NavigationLink {
                         CustomizeView()
