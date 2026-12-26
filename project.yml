@@ -49,6 +49,8 @@ targets:
         embed: false
       - sdk: CoreML.framework
       - sdk: Accelerate.framework
+      - sdk: libsqlite3.tbd
+      - sdk: libz.tbd
       - target: VocabWidgetExtension
   VocabWidgetExtension:
     type: app-extension
