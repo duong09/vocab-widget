@@ -73,9 +73,26 @@ struct Choice: Decodable, Identifiable, Hashable {
     let id, text: String
 }
 
+/// Thông tin hiện trên widget và cách trình bày.
+struct Look: Codable, Equatable {
+    var phrase = true, meaning = true, definition = true, example = true, ipa = true, kind = false
+    var kind_at = "definition"
+    var upper = false
+
+    var dictionary: [String: Any] {
+        let d = try? JSONSerialization.jsonObject(with: JSONEncoder().encode(self))
+        return d as? [String: Any] ?? [:]
+    }
+
+    /// Loại cụm viết gọn, đặt trước dòng `place`.
+    func prefix(_ card: Card, at place: String) -> String { kind && kind_at == place ? "(\(card.kind)) " : "" }
+    func cased(_ s: String) -> String { upper ? s.uppercased() : s }
+}
+
 struct Entry: Decodable {
+    var home, lock: Look
     let start: TimeInterval
-    let kind: String
+    var kind: String
     let card: Card
     let four, two: [Choice]
     let correct, advanced, quizMode: Bool
@@ -92,6 +109,9 @@ struct Timetable: Decodable {
 }
 
 struct Today: Decodable {
+    var home = Look()
+    var lock = Look()
+    var minutes = 5
     var onboarded = false
     var level = "B1"
     var topics: [String] = []

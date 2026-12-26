@@ -5,7 +5,8 @@ use crate::phrases::{self, Phrase};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-pub const SLOT: i64 = 300;
+/// Các mức đổi cụm người học chọn được, tính bằng phút. 5 phút là mức nhỏ nhất Apple khuyên dùng.
+pub const PACES: [i64; 5] = [5, 10, 15, 30, 60];
 pub const DEFAULT_GOAL: usize = 10;
 pub const MAX_GOAL: usize = 15;
 const OLD_MIN: usize = 10;
@@ -26,9 +27,6 @@ pub struct Clock {
 impl Clock {
     pub fn day(&self) -> i64 {
         day_of(self.now, self.tz)
-    }
-    pub fn slot(&self) -> i64 {
-        self.now.div_euclid(SLOT)
     }
 }
 
@@ -77,9 +75,55 @@ pub struct DayLog {
     pub reviewed: u32,
 }
 
+/// Thông tin hiện trên widget và cách trình bày.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Look {
+    pub phrase: bool,
+    pub meaning: bool,
+    pub definition: bool,
+    pub example: bool,
+    pub ipa: bool,
+    pub kind: bool,
+    /// Loại cụm đứng ở đâu: "phrase", "meaning" hoặc "definition".
+    pub kind_at: String,
+    pub upper: bool,
+}
+
+impl Default for Look {
+    fn default() -> Self {
+        Look {
+            phrase: true,
+            meaning: true,
+            definition: true,
+            example: true,
+            ipa: true,
+            kind: false,
+            kind_at: "definition".into(),
+            upper: false,
+        }
+    }
+}
+
+impl Look {
+    /// Màn hình khóa ít chỗ nên lúc đầu không có phiên âm.
+    fn lock() -> Self {
+        Look { ipa: false, ..Default::default() }
+    }
+
+    /// Phải còn cụm hoặc nghĩa, nếu không widget không cho biết đang học gì.
+    fn fixed(mut self) -> Self {
+        self.phrase |= !self.meaning;
+        self
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct State {
+    pub home_look: Option<Look>,
+    pub lock_look: Option<Look>,
+    pub minutes: i64,
     pub seed: u64,
     pub onboarded: bool,
     pub level: String,
@@ -122,6 +166,43 @@ pub struct Entry {
 }
 
 impl State {
+    pub fn home(&self) -> Look {
+        self.home_look.clone().unwrap_or_default()
+    }
+
+    pub fn lock(&self) -> Look {
+        self.lock_look.clone().unwrap_or_else(Look::lock)
+    }
+
+    pub fn pace(&self) -> i64 {
+        if PACES.contains(&self.minutes) {
+            self.minutes
+        } else {
+            PACES[0]
+        }
+    }
+
+    /// Độ dài một lượt, tính bằng giây.
+    pub fn span(&self) -> i64 {
+        self.pace() * 60
+    }
+
+    fn slot(&self, clock: Clock) -> i64 {
+        clock.now.div_euclid(self.span())
+    }
+
+    pub fn set_look(&mut self, home: Option<Look>, lock: Option<Look>, minutes: Option<i64>) {
+        self.home_look = home.map(Look::fixed).or(self.home_look.take());
+        self.lock_look = lock.map(Look::fixed).or(self.lock_look.take());
+        let before = self.pace();
+        self.minutes = minutes.unwrap_or(self.minutes);
+        if self.pace() != before {
+            // Số thứ tự lượt đổi theo, nên bỏ kết quả đang ghim.
+            self.pin = None;
+            self.offset = 0;
+        }
+    }
+
     pub fn prog(&self, id: &str) -> Progress {
         self.progress.get(id).cloned().unwrap_or_default()
     }
@@ -276,8 +357,8 @@ impl State {
 
     /// Ngày của một lượt 5 phút, và số thứ tự lượt trong ngày đó.
     fn turn(&self, slot: i64, tz: i64) -> (i64, i64) {
-        let day = day_of(slot * SLOT, tz);
-        let first = (day * 86_400 - tz).div_euclid(SLOT);
+        let day = day_of(slot * self.span(), tz);
+        let first = (day * 86_400 - tz).div_euclid(self.span());
         let offset = if self.offset_day == day { self.offset } else { 0 };
         (day, slot - first + offset)
     }
@@ -285,7 +366,8 @@ impl State {
     pub fn timeline(&self, clock: Clock, count: i64) -> Vec<Entry> {
         let mut out = Vec::new();
         let mut cached: Option<(i64, Vec<String>, Vec<String>)> = None;
-        for slot in clock.slot()..clock.slot() + count {
+        let now = self.slot(clock);
+        for slot in now..now + count {
             let (day, turn) = self.turn(slot, clock.tz);
             if cached.as_ref().is_none_or(|c| c.0 != day) {
                 let (due, rest) = self.cycle(day);
@@ -335,7 +417,7 @@ impl State {
     /// Ghi một lần trả lời. `on_widget` ghim kết quả lên widget tới lần đổi cụm kế tiếp.
     pub fn answer(&mut self, id: &str, choice: &str, clock: Clock, on_widget: bool) -> Option<Pin> {
         let day = clock.day();
-        let slot = clock.slot();
+        let slot = self.slot(clock);
         if on_widget {
             // Chạm hai lần nhanh thì chỉ tính lần đầu.
             if let Some(p) = self.pin.as_ref().filter(|p| p.slot == slot && p.id == id) {
@@ -380,7 +462,7 @@ impl State {
         }
         self.pin = None;
         let (due, rest) = self.cycle(day);
-        let (_, turn) = self.turn(clock.slot(), clock.tz);
+        let (_, turn) = self.turn(self.slot(clock), clock.tz);
         let span = 2 * (due.len() + rest.len()).max(1) as i64;
         let step = (1..=span)
             .find(|k| {
@@ -525,6 +607,33 @@ mod tests {
         }
         let tomorrow = s.new_ids(at(1, 0).day());
         assert!(tomorrow.iter().any(|i| i == t[3].phrase.id));
+    }
+
+    #[test]
+    fn pace_can_be_changed() {
+        let mut s = fresh();
+        assert_eq!(s.pace(), 5);
+        for m in PACES {
+            s.set_look(None, None, Some(m));
+            let t = s.timeline(at(0, 0), 30);
+            assert_eq!(t.len(), 30);
+            assert_eq!(s.current(at(0, m * 60 - 1)).unwrap().phrase.id, t[0].phrase.id);
+            assert_eq!(s.current(at(0, m * 60)).unwrap().phrase.id, t[1].phrase.id);
+            assert_ne!(t[0].phrase.id, t[1].phrase.id);
+        }
+        s.set_look(None, None, Some(7));
+        assert_eq!(s.pace(), 5);
+    }
+
+    #[test]
+    fn look_always_keeps_the_phrase_or_its_meaning() {
+        let mut s = fresh();
+        assert!(!s.lock().ipa && s.home().ipa);
+        s.set_look(Some(Look { phrase: false, meaning: false, ..Look::default() }), None, None);
+        assert!(s.home().phrase);
+        s.set_look(None, Some(Look { phrase: false, ..Look::default() }), None);
+        assert!(!s.lock().phrase && s.lock().meaning);
+        assert!(s.home().phrase, "đổi màn hình khóa không đụng màn hình chính");
     }
 
     #[test]

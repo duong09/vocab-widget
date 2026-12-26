@@ -28,6 +28,10 @@ shot 09-result result pass
 shot 10-library library
 shot 11-widget-full widget demo,full
 shot 12-gallery-full gallery full
+shot 12b-gallery-all gallery all
+shot 12c-gallery-few gallery few
+shot 17-customize customize
+shot 18-customize-lock customize-lock
 shot 13-widget-quiz widget quiz
 shot 14-gallery-ask gallery quiz,next
 shot 14b-gallery-right gallery right

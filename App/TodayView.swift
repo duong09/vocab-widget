@@ -54,7 +54,7 @@ struct TodayView: View {
 
     private var footer: String {
         t.goalChosen
-            ? "Widget đang lặp \(t.goal) cụm hôm nay và \(t.oldCount) cụm đã thuộc, mỗi 5 phút một cụm."
+            ? "Widget đang lặp \(t.goal) cụm hôm nay và \(t.oldCount) cụm đã thuộc, mỗi \(t.minutes) phút một cụm."
             : "Nếu hôm nay bạn không chọn, widget vẫn tự lặp 10 cụm mới và \(t.oldCount) cụm đã thuộc."
     }
 

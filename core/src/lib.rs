@@ -7,7 +7,7 @@ pub mod phrases;
 pub mod pron;
 pub mod text;
 
-use engine::{Clock, Entry, Kind, State, LAST_CLASS, NEEDED, SLOT};
+use engine::{Clock, Entry, Kind, Look, State, LAST_CLASS, NEEDED};
 use phrases::Phrase;
 use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
@@ -57,7 +57,8 @@ fn choices(list: &[&'static Phrase]) -> Value {
 fn entry(e: &Entry, s: &State, day: i64) -> Value {
     let (four, two) = s.options(e.phrase.id, e.slot);
     json!({
-        "start": e.slot * SLOT,
+        "start": e.slot * s.span(),
+        "home": s.home(), "lock": s.lock(),
         "kind": match e.kind { Kind::Full => "full", Kind::Ask => "ask", Kind::Result => "result" },
         "card": card(e.phrase, s, day),
         "four": choices(&four), "two": choices(&two),
@@ -83,6 +84,7 @@ fn today(s: &State, clock: Clock) -> Value {
     let new = s.new_ids(day);
     let done = new.iter().filter(|id| s.prog(id).class > 0).count();
     json!({
+        "home": s.home(), "lock": s.lock(), "minutes": s.pace(),
         "onboarded": s.onboarded, "level": s.level, "topics": s.topics, "quizMode": s.quiz_mode,
         "goal": goal, "goalChosen": chosen, "done": done,
         "new": cards(new), "due": cards(due),
@@ -122,8 +124,10 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
         }
         "timeline" => {
             changed = fresh_plan;
+            // Đủ cho ít nhất 6 giờ, dù đổi nhanh hay chậm.
+            let most = (6 * 3600 / s.span()).max(24);
             let entries: Value = s
-                .timeline(clock, req["count"].as_i64().unwrap_or(1))
+                .timeline(clock, req["count"].as_i64().unwrap_or(1).min(most))
                 .iter()
                 .map(|e| entry(e, s, day))
                 .collect();
@@ -141,6 +145,11 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
         "mode" => {
             s.quiz_mode = req["quiz"].as_bool().unwrap_or(false);
             json!({"quizMode": s.quiz_mode})
+        }
+        "look" => {
+            let look = |k: &str| serde_json::from_value::<Look>(req[k].clone()).ok();
+            s.set_look(look("home"), look("lock"), req["minutes"].as_i64());
+            today(s, clock)
         }
         "answer" => {
             match s.answer(id, str_of("choice"), clock, req["widget"].as_bool().unwrap_or(false)) {

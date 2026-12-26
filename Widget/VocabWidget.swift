@@ -38,7 +38,7 @@ struct VocabWidgetView: View {
                 if family == .accessoryRectangular {
                     LockCard(entry: entry)
                 } else {
-                    LargeCard(entry: entry)
+                    HomeCard(entry: entry, compact: family == .systemMedium).padding(family == .systemMedium ? 12 : 16)
                 }
             } else {
                 Text("Mở app Từ vựng để chọn chủ đề.")
@@ -57,8 +57,10 @@ struct VocabWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "VocabWidget", provider: Provider()) { VocabWidgetView(moment: $0) }
             .configurationDisplayName("Từ vựng")
-            .description("Cụm từ hôm nay, đổi mỗi 5 phút.")
-            .supportedFamilies([.systemLarge, .accessoryRectangular])
+            .description("Cụm từ hôm nay, tự đổi trong ngày.")
+            .supportedFamilies([.systemLarge, .systemMedium, .accessoryRectangular])
+            // Bỏ lề mặc định để nội dung dùng hết khung.
+            .contentMarginsDisabled()
     }
 }
 

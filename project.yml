@@ -8,8 +8,8 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
-    MARKETING_VERSION: "0.3"
-    CURRENT_PROJECT_VERSION: "4"
+    MARKETING_VERSION: "0.4"
+    CURRENT_PROJECT_VERSION: "5"
     SWIFT_OBJC_BRIDGING_HEADER: Shared/Bridge.h
     # tools/build-core.sh đặt thư viện Rust ở đây, mỗi nền tảng một thư mục.
     LIBRARY_SEARCH_PATHS: $(PROJECT_DIR)/build/core/$(PLATFORM_NAME)

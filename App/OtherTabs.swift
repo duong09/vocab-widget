@@ -57,48 +57,60 @@ struct WidgetTab: View {
     @State private var entry: Entry?
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                Text("Widget").font(.title(34)).foregroundStyle(.white)
-                VStack(alignment: .leading, spacing: 10) {
-                    mode("Hiện đủ", "Luôn hiện cụm, nghĩa, định nghĩa và ví dụ.", false)
-                    mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi nghĩa trước, chọn xong mới hiện đủ. Cụm đã thuộc đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
-                }
-                if let entry {
-                    label("Màn hình chính, cỡ lớn")
-                    LargeCard(entry: entry)
-                        .padding(18)
-                        .frame(maxWidth: 338).frame(height: 354)
-                        .background { NightSky(stars: 0.35) }
-                        .clipShape(.rect(cornerRadius: 24))
-                        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.gold, lineWidth: 1.5))
-                        .frame(maxWidth: .infinity)
-                    label("Màn hình khóa")
-                    HStack(spacing: 14) {
-                        LockCard(entry: entry).frame(width: 160, height: 72)
-                        RoundSwitch(quiz: model.today.quizMode).frame(width: 72, height: 72)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("Widget").font(.title(34)).foregroundStyle(.white)
+                    VStack(alignment: .leading, spacing: 10) {
+                        mode("Hiện đủ", "Luôn hiện các thông tin bạn chọn ở phần tùy chỉnh.", false)
+                        mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi nghĩa trước, chọn xong mới hiện đủ. Cụm đã thuộc đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
                     }
-                    .foregroundStyle(.white)
-                    .padding(18).frame(maxWidth: .infinity)
-                    .background(Color(hex: 0x0A1830), in: .rect(cornerRadius: 24))
-                    Text("Bấm được ngay ở đây để thử. Bấm ở đây tính như bấm trên widget thật.")
-                        .font(.system(size: 14)).foregroundStyle(Color.mist)
+                    NavigationLink {
+                        CustomizeView()
+                    } label: {
+                        HStack(spacing: 14) {
+                            Image(systemName: "slider.horizontal.3").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Tùy chỉnh hiển thị").font(.system(size: 17, weight: .bold))
+                                Text("Chọn thông tin, thời gian đổi cụm, chữ in hoa.").font(.system(size: 14)).foregroundStyle(Color.mist)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
+                        }
+                        .padding(16).panel().contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    if let entry {
+                        label("Màn hình chính, cỡ lớn")
+                        HomeFrame(entry: entry).padding(.horizontal, -12)
+                        label("Màn hình khóa")
+                        HStack(spacing: 14) {
+                            LockCard(entry: entry).frame(width: 172, height: 76)
+                            RoundSwitch(quiz: model.today.quizMode).frame(width: 72, height: 72)
+                        }
+                        .foregroundStyle(.white)
+                        .padding(18).frame(maxWidth: .infinity)
+                        .background(Color(hex: 0x0A1830), in: .rect(cornerRadius: 24))
+                        Text("Bấm được ngay ở đây để thử. Bấm ở đây tính như bấm trên widget thật.")
+                            .font(.system(size: 14)).foregroundStyle(Color.mist)
+                    }
+                    steps("Thêm vào Màn hình khóa", [
+                        "Nhấn giữ Màn hình khóa, chọn Tùy chỉnh, rồi chọn Màn hình khóa.",
+                        "Chạm vào ô widget dưới đồng hồ, tìm Từ vựng.",
+                        "Thêm widget chữ nhật. Muốn có công tắc thì thêm cả widget tròn.",
+                        "Khi máy đang khóa, nút chỉ chạy sau khi mở khóa bằng Face ID hoặc mật mã.",
+                    ])
+                    steps("Thêm vào Màn hình chính", [
+                        "Nhấn giữ chỗ trống trên Màn hình chính, chạm Sửa, rồi Thêm tiện ích.",
+                        "Tìm Từ vựng, chọn cỡ vừa hoặc cỡ lớn rồi chạm Thêm tiện ích. Cả hai rộng hết hàng.",
+                    ])
                 }
-                steps("Thêm vào Màn hình khóa", [
-                    "Nhấn giữ Màn hình khóa, chọn Tùy chỉnh, rồi chọn Màn hình khóa.",
-                    "Chạm vào ô widget dưới đồng hồ, tìm Từ vựng.",
-                    "Thêm widget chữ nhật. Muốn có công tắc thì thêm cả widget tròn.",
-                    "Khi máy đang khóa, nút chỉ chạy sau khi mở khóa bằng Face ID hoặc mật mã.",
-                ])
-                steps("Thêm vào Màn hình chính", [
-                    "Nhấn giữ chỗ trống trên Màn hình chính, chạm Sửa, rồi Thêm tiện ích.",
-                    "Tìm Từ vựng, chọn cỡ lớn rồi chạm Thêm tiện ích.",
-                ])
+                .padding(20)
             }
-            .padding(20)
+            .foregroundStyle(Color.cream)
+            .night()
+            .toolbar(.hidden, for: .navigationBar)
         }
-        .foregroundStyle(Color.cream)
-        .night()
         .onAppear(perform: load)
         .onReceive(model.$today) { _ in load() }
     }
@@ -238,6 +250,8 @@ enum Shots {
         case "library": Tabs(tab: 1)
         case "widget": Tabs(tab: 2)
         case "settings": Tabs(tab: 3)
+        case "customize": NavigationStack { CustomizeView() }
+        case "customize-lock": NavigationStack { CustomizeView(onLock: true) }
         case "card": if let c = model.today.new.first { LessonView(card: c) }
         case "speak": if let c = model.today.new.first { LessonView(card: c, stage: .speak) }
         case "scored": if let c = model.card("v41") { LessonView(card: c, stage: .speak, sample: true) }
@@ -261,6 +275,16 @@ enum Shots {
             case "quiz": Core.run("mode", ["quiz": true])
             case "full": Core.run("mode", ["quiz": false])
             case "next": Core.run("next")
+            case "few":
+                var home = Look()
+                home.ipa = false
+                home.definition = false
+                home.upper = true
+                Core.run("look", ["home": home.dictionary, "lock": home.dictionary, "minutes": 30])
+            case "all":
+                var every = Look()
+                every.kind = true
+                Core.run("look", ["home": every.dictionary, "lock": every.dictionary, "minutes": 5])
             case "pass":
                 let t: Today? = Core.call("today")
                 if let c = t?.new.first { Core.run("pass", ["id": c.id]) }
@@ -286,10 +310,11 @@ struct WidgetGallery: View {
         let e = all
         VStack(spacing: 10) {
             if let first = e.first {
-                LargeCard(entry: first).padding(16).frame(width: 338, height: 354).background { NightSky(stars: 0.35) }.clipShape(.rect(cornerRadius: 24))
+                HomeFrame(entry: first).frame(width: 364, height: 300)
+                HomeFrame(entry: first, compact: true).frame(width: 364)
             }
             LazyVGrid(columns: [GridItem(.fixed(172)), GridItem(.fixed(172))], spacing: 8) {
-                ForEach(Array(e.prefix(10).enumerated()), id: \.0) { _, x in
+                ForEach(Array(e.prefix(6).enumerated()), id: \.0) { _, x in
                     LockCard(entry: x).frame(width: 160, height: 72).foregroundStyle(.white).background(Color.black)
                 }
             }

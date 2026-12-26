@@ -11,87 +11,120 @@ func highlighted(_ card: Card, color: Color) -> AttributedString {
     return s
 }
 
-/// Widget cỡ lớn ở Màn hình chính: toàn bộ thông tin trong một khung.
-struct LargeCard: View {
+/// Thử từng cỡ chữ từ lớn xuống nhỏ, lấy cỡ đầu tiên vừa khung.
+struct Fitted<Content: View>: View {
+    let scales: [CGFloat]
+    @ViewBuilder let content: (CGFloat) -> Content
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            ForEach(scales, id: \.self) { content($0) }
+        }
+    }
+}
+
+/// Widget ở Màn hình chính. `compact` là cỡ vừa, còn lại là cỡ lớn. Cả hai rộng hết cỡ iOS cho phép.
+struct HomeCard: View {
     let entry: Entry
+    var compact = false
 
     private var card: Card { entry.card }
+    private var look: Look { entry.home }
 
     private var note: (String, Color) {
         if entry.asking { return ("Câu hỏi", .mist) }
-        guard entry.answered else { return (card.kind, .mist) }
-        if entry.advanced { return ("✓ Đủ \(entry.needed) lần, lên mốc", .good) }
+        guard entry.answered else { return (look.kind && look.kind_at == "phrase" ? card.kind : "", .mist) }
+        if entry.advanced { return (compact ? "✓ Lên mốc" : "✓ Đủ \(entry.needed) lần, lên mốc", .good) }
         return entry.correct
             ? ("✓ Đúng, \(entry.count)/\(entry.needed)", .good) : ("✕ Chưa đúng, 0/\(entry.needed)", .bad)
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text(note.0).font(.system(size: 14, weight: .semibold)).foregroundStyle(note.1)
-                Spacer()
+        VStack(alignment: .leading, spacing: compact ? 4 : 8) {
+            HStack(spacing: 8) {
+                if entry.asking && compact {
+                    (Text(card.text).font(.title(20)).foregroundColor(.white) + Text("  nghĩa là gì?").font(.system(size: 14, weight: .semibold)).foregroundColor(.gold))
+                        .lineLimit(1).minimumScaleFactor(0.55)
+                } else {
+                    Text(note.0).font(.system(size: 14, weight: .semibold)).foregroundStyle(note.1).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                Spacer(minLength: 0)
+                if entry.answered && compact { next(height: 32).frame(width: 64) }
                 Toggle(isOn: entry.quizMode, intent: ModeIntent(quiz: !entry.quizMode)) { Text("Kiểm tra trước") }
                     .toggleStyle(PillToggleStyle())
             }
-            Text(card.text)
-                .font(.title(34)).lineLimit(1).minimumScaleFactor(0.6)
-                .foregroundStyle(.white).padding(.top, 6)
             if entry.asking {
-                Text("nghĩa là gì?").font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.gold)
+                if !compact {
+                    Text(card.text).font(.title(36)).lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(.white)
+                    Text("nghĩa là gì?").font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
+                }
                 answers
             } else {
-                details
+                Fitted(scales: compact ? [1.3, 1.15, 1, 0.9, 0.8, 0.72, 0.65, 0.58] : [1.6, 1.45, 1.3, 1.2, 1.1, 1, 0.9, 0.8]) { details($0) }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: compact ? .leading : .topLeading)
+                if entry.answered && !compact { next(height: 44) }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private var answers: some View {
-        VStack(spacing: 8) {
-            ForEach(entry.four) { c in
-                Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
-                    Text(c.text)
-                        .font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.cream)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                        .padding(.horizontal, 16)
-                        .background(Color.chip, in: .rect(cornerRadius: 16))
-                }
-                .buttonStyle(.plain)
-            }
+    private func next(height: CGFloat) -> some View {
+        Button(intent: NextIntent()) {
+            Text("Tiếp")
+                .font(.system(size: compact ? 14 : 16, weight: .bold)).foregroundStyle(Color.ink)
+                .frame(maxWidth: .infinity).frame(height: height)
+                .background(Color.gold, in: .capsule)
         }
-        .padding(.top, 8)
+        .buttonStyle(.plain)
     }
 
-    private var details: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(card.ipa).font(.system(size: 17)).foregroundStyle(Color.mist).lineLimit(1).minimumScaleFactor(0.7)
-            Text(card.vi).font(.system(size: 22, weight: .semibold)).foregroundStyle(Color.gold).padding(.top, 4)
-            Text(card.en).padding(.top, 10)
-            Text(highlighted(card, color: .gold)).padding(.top, 8)
-            Text(card.exampleVi).font(.system(size: 15)).foregroundStyle(Color.mist).padding(.top, 2)
-            Spacer(minLength: 6)
-            if entry.answered {
-                Button(intent: NextIntent()) {
-                    Text("Tiếp")
-                        .font(.system(size: 16, weight: .bold)).foregroundStyle(Color.ink)
-                        .frame(maxWidth: .infinity).frame(height: 44)
-                        .background(Color.gold, in: .capsule)
-                }
-                .buttonStyle(.plain)
+    private var answers: some View {
+        Grid(horizontalSpacing: 8, verticalSpacing: compact ? 6 : 8) {
+            if compact {
+                GridRow { ForEach(entry.four.prefix(2)) { answer($0) } }
+                GridRow { ForEach(entry.four.suffix(2)) { answer($0) } }
+            } else {
+                ForEach(entry.four) { c in GridRow { answer(c) } }
             }
         }
-        .font(.system(size: 17)).foregroundStyle(.white)
-        .minimumScaleFactor(0.85)
+    }
+
+    private func answer(_ c: Choice) -> some View {
+        Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
+            Text(c.text)
+                .font(.system(size: compact ? 15 : 17, weight: .semibold)).foregroundStyle(Color.cream)
+                .lineLimit(2).minimumScaleFactor(0.75).multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .padding(.horizontal, compact ? 12 : 16)
+                .background(Color.chip, in: .rect(cornerRadius: compact ? 13 : 16))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func details(_ k: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: (compact ? 2 : 6) * k) {
+            if look.phrase { Text(look.cased(card.text)).font(.title(32 * k)).foregroundStyle(.white) }
+            if look.ipa { Text(card.ipa).font(.system(size: 16 * k)).foregroundStyle(Color.mist) }
+            if look.meaning {
+                Text(look.prefix(card, at: "meaning") + look.cased(card.vi)).font(.system(size: 21 * k, weight: .semibold)).foregroundStyle(Color.gold)
+            }
+            if look.definition { Text(look.prefix(card, at: "definition") + card.en).font(.system(size: 16 * k)).foregroundStyle(.white) }
+            if look.example {
+                Text(highlighted(card, color: .gold)).font(.system(size: 16 * k)).foregroundStyle(.white)
+                if !compact { Text(card.exampleVi).font(.system(size: 14 * k)).foregroundStyle(Color.mist) }
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
-/// Widget chữ nhật ở Màn hình khóa: năm dòng chữ, hoặc cụm và hai nút.
+/// Widget chữ nhật ở Màn hình khóa. iOS cố định khung này, nên chữ tự lớn hết mức còn vừa.
 struct LockCard: View {
     let entry: Entry
 
     private var card: Card { entry.card }
-    /// Cụm và nghĩa không vừa một dòng thì tách làm hai, định nghĩa còn một dòng.
-    private var long: Bool { card.text.count + card.vi.count + entry.note.count > 25 }
+    private var look: Look { entry.lock }
 
     var body: some View {
         if entry.asking {
@@ -106,12 +139,12 @@ struct LockCard: View {
     private var question: some View {
         VStack(alignment: .leading, spacing: 4) {
             (Text(card.text).bold() + Text(" nghĩa là gì?"))
-                .font(.system(size: 13)).lineLimit(1).minimumScaleFactor(0.65)
+                .font(.system(size: 14)).lineLimit(1).minimumScaleFactor(0.55)
             HStack(spacing: 6) {
                 ForEach(entry.two) { c in
                     Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
                         Text(c.text)
-                            .font(.system(size: 13, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.75)
+                            .font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.7)
                             .multilineTextAlignment(.center).padding(.horizontal, 3)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .background(.white.opacity(0.2), in: .rect(cornerRadius: 12))
@@ -124,20 +157,27 @@ struct LockCard: View {
     }
 
     private var lines: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 4) {
-                Text(long ? card.text : "\(card.text) · \(card.vi)").lineLimit(1).minimumScaleFactor(0.8)
-                Spacer(minLength: 0)
-                Text(entry.note).layoutPriority(1)
+        Fitted(scales: [20, 18, 16, 15, 14, 13, 12, 11, 10, 9]) { size in
+            VStack(alignment: .leading, spacing: 0) {
+                Text(heading).fontWeight(.bold)
+                if look.ipa { Text(card.ipa) }
+                if look.definition { Text(look.prefix(card, at: "definition") + card.en) }
+                if look.example { Text(card.example).opacity(0.85) }
             }
-            .fontWeight(.bold)
-            if long { Text(card.vi).fontWeight(.semibold).lineLimit(1) }
-            Text(card.en).lineLimit(long ? 1 : 2).minimumScaleFactor(0.85)
-            Text(card.example).lineLimit(2).minimumScaleFactor(0.85).opacity(0.85)
+            .font(.system(size: size))
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .font(.system(size: 11))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .contentShape(.rect)
+    }
+
+    private var heading: String {
+        var parts: [String] = []
+        if entry.answered { parts.append(entry.note) }
+        if look.phrase { parts.append(look.prefix(card, at: "phrase") + look.cased(card.text)) }
+        if look.meaning { parts.append(look.prefix(card, at: "meaning") + look.cased(card.vi)) }
+        return parts.joined(separator: " · ")
     }
 }
 
