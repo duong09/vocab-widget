@@ -163,7 +163,8 @@ struct SpeakView: View {
                     VStack(spacing: 8) {
                         PhraseMarks(text: card.text, words: scored?.words ?? [])
                         Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist)
-                        Text(card.vi).font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
+                        Text(card.en).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
+                        Text(card.vi).font(.system(size: 15)).foregroundStyle(Color.mist)
                     }
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
                     ListenButtons(text: card.text).disabled(listening || grading)

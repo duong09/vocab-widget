@@ -134,9 +134,12 @@ struct CardRow: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.text).font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.cream)
-                Text(card.vi).font(.system(size: 14)).foregroundStyle(Color.mist)
+                // Nghĩa Anh là chính, nghĩa Việt nhỏ hơn ở dưới.
+                Text(card.en).font(.system(size: 15)).foregroundStyle(Color.gold)
+                Text(card.vi).font(.system(size: 13)).foregroundStyle(Color.mist)
             }
-            Spacer()
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
             if card.rank > 0 {
                 HStack(spacing: 4) {
                     ForEach(1..<5) { i in

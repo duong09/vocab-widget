@@ -82,13 +82,15 @@ struct CardBody: View {
             Text(card.kind).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.mist)
             Text(card.text).font(.title(38)).foregroundStyle(.white).multilineTextAlignment(.center)
                 .minimumScaleFactor(0.7)
-            Text(card.vi).font(.title(23)).foregroundStyle(Color.gold)
-                .multilineTextAlignment(.center)
+            VStack(spacing: 4) {
+                Text(card.en).font(.title(23)).foregroundStyle(Color.gold)
+                Text(card.vi).font(.system(size: 16)).foregroundStyle(Color.mist)
+            }
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
             ListenButtons(text: card.text)
             VStack(alignment: .leading, spacing: 16) {
-                section("NGHĨA TIẾNG ANH") { Text(card.en) }
                 section("VÍ DỤ") {
                     Text(highlighted(card, color: .gold))
                     Text(card.exampleVi).font(.system(size: 15)).foregroundStyle(Color.mist)
