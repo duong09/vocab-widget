@@ -1,0 +1,41 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded itoa v1.0.19
+  Downloaded zmij v1.0.23
+  Downloaded quote v1.0.47
+  Downloaded unicode-ident v1.0.27
+  Downloaded proc-macro2 v1.0.107
+  Downloaded serde_core v1.0.230
+  Downloaded serde_derive v1.0.230
+  Downloaded serde v1.0.230
+  Downloaded memchr v2.8.4
+  Downloaded serde_json v1.0.157
+  Downloaded syn v3.0.10
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+   Compiling vocab_core v0.1.0 (/home/runner/work/vocab-widget/vocab-widget/core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.77s
+     Running unittests src/lib.rs (core/target/debug/build/vocab_core/c80f378f0d926db4/out/vocab_core-c80f378f0d926db4)
+
+running 3 tests
+test gop::tests::aligns_in_order ... ok
+test gop::tests::missing_sound_is_noticed ... ok
+test gop::tests::wrong_sound_scores_lower_than_right_sound ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+
+     Running unittests src/bin/gop_features.rs (core/target/debug/build/vocab_core/dfae3ee3f2054759/out/gop_features-dfae3ee3f2054759)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

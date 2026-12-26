@@ -1,0 +1,13 @@
+[0;93m2026-12-26 07:55:03.262773903 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Ký hiệu không có trong model: {}
+Đầu ra: [('logits', ['Addlogits_dim_0', 'frames', 392]), ('hidden20', ['Addhidden20_dim_0', 'frames', 1024]), ('asr_logits', ['Addlogits_dim_0', 'frames', 32])]
+train 1000
+train 2000
+train 3000
+train 4000
+train 5000
+test 1000
+test 2000
+test 3000
+test 4000
+test 5000
