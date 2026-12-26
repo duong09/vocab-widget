@@ -53,7 +53,8 @@ fn card(p: &Phrase, s: &State, day: i64) -> Value {
 }
 
 fn choices(list: &[&'static Phrase]) -> Value {
-    list.iter().map(|p| json!({"id": p.id, "text": cap(p.vi)})).collect()
+    // Widget hỏi nghĩa bằng tiếng Anh. Trả lời xong thì thẻ đầy đủ mới hiện nghĩa Việt.
+    list.iter().map(|p| json!({"id": p.id, "text": cap(p.en)})).collect()
 }
 
 fn entry(e: &Entry, s: &State, day: i64) -> Value {

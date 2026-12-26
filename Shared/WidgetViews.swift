@@ -133,7 +133,7 @@ struct HomeCard: View {
         Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
             Text(c.text)
                 .font(.system(size: compact ? 15 : 17, weight: .semibold)).foregroundStyle(Color.cream)
-                .lineLimit(2).minimumScaleFactor(0.75).multilineTextAlignment(.leading)
+                .lineLimit(compact ? 3 : 2).minimumScaleFactor(0.7).multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 .padding(.horizontal, compact ? 12 : 16)
                 .background(Color.chip, in: .rect(cornerRadius: compact ? 13 : 16))
@@ -185,7 +185,7 @@ struct LockCard: View {
                 ForEach(entry.two) { c in
                     Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
                         Text(c.text)
-                            .font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.7)
+                            .font(.system(size: 13, weight: .semibold)).lineLimit(4).minimumScaleFactor(0.65)
                             .multilineTextAlignment(.center).padding(.horizontal, 3)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .background(.white.opacity(0.2), in: .rect(cornerRadius: 12))

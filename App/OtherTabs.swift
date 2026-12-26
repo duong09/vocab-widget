@@ -64,7 +64,7 @@ struct WidgetTab: View {
                     Text("Widget").font(.title(34)).foregroundStyle(.white)
                     VStack(alignment: .leading, spacing: 10) {
                         mode("Hiện đủ", "Luôn hiện các thông tin bạn chọn ở phần tùy chỉnh.", false)
-                        mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi nghĩa trước, chọn xong mới hiện đủ. Cụm đã thuộc đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
+                        mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi nghĩa trước bằng tiếng Anh, chọn xong mới hiện đủ. Cụm đã thuộc đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
                         Text("Công tắc trên widget: xanh lá là Kiểm tra trước, xám là Hiện đủ.").font(.system(size: 14)).foregroundStyle(Color.mist)
                     }
                     NavigationLink {
@@ -349,7 +349,7 @@ struct FitGallery: View {
     let card: Card
 
     private func entry(_ kind: String) -> Entry {
-        let c = Choice(id: card.id, text: card.vi)
+        let c = Choice(id: card.id, text: card.en)
         return Entry(home: Look(), lock: Look(), start: 0, kind: kind, card: card, four: [c, c, c, c], two: [c, c],
                      correct: true, advanced: false, quizMode: kind != "full", count: 1, needed: 3)
     }

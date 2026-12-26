@@ -404,8 +404,10 @@ impl State {
         };
         let seed = hash(self.seed ^ salt as u64, id);
         let mut wrong: Vec<&'static Phrase> =
-            phrases::all().iter().filter(|p| p.id != id && p.group() == right.group()).collect();
+            phrases::all().iter().filter(|p| p.en != right.en && p.vi != right.vi && p.group() == right.group()).collect();
         wrong.sort_by_key(|p| (p.kind != right.kind, hash(seed, p.id)));
+        let mut seen = std::collections::HashSet::new();
+        wrong.retain(|p| seen.insert(p.en));
         wrong.truncate(3);
         let mut two = vec![right];
         two.extend(wrong.first().copied());
@@ -770,6 +772,7 @@ mod tests {
             let (four, two) = s.options(p.id, 5);
             assert_eq!(four.len(), 4);
             assert_eq!(two.len(), 2);
+            assert_eq!(four.iter().map(|o| o.en).collect::<std::collections::HashSet<_>>().len(), 4);
             assert_eq!(four.iter().filter(|o| o.id == p.id).count(), 1);
             assert_eq!(two.iter().filter(|o| o.id == p.id).count(), 1);
         }
