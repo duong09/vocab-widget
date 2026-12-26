@@ -1,0 +1,164 @@
+In file included from /Users/runner/work/vocab-widget/vocab-widget/App/Phones.c:3:
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:37:10: warning: double-quoted include "onnxruntime_error_code.h" in framework header, expected angle-bracketed instead [-Wquoted-include-in-framework-header]
+   37 | #include "onnxruntime_error_code.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |          <onnxruntime/onnxruntime_error_code.h>
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:942:6: warning: duplicated command '\brief' [-Wdocumentation]
+  942 |  *  \brief This Struct is frozen since ORT 1.13.0. Its maintained part of Legacy API for compatibility.
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  943 |  *  \brief For latest OpenVINO Provider Options update to the ProviderOptions map.
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:941:6: note: previous command '\brief' here
+  941 | /** \brief OpenVINO Provider Options
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  942 |  *  \brief This Struct is frozen since ORT 1.13.0. Its maintained part of Legacy API for compatibility.
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:943:6: warning: duplicated command '\brief' [-Wdocumentation]
+  943 |  *  \brief For latest OpenVINO Provider Options update to the ProviderOptions map.
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  944 |  *  \brief Latest OpenVINO Provider Options are listed in the
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:941:6: note: previous command '\brief' here
+  941 | /** \brief OpenVINO Provider Options
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  942 |  *  \brief This Struct is frozen since ORT 1.13.0. Its maintained part of Legacy API for compatibility.
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:944:6: warning: duplicated command '\brief' [-Wdocumentation]
+  944 |  *  \brief Latest OpenVINO Provider Options are listed in the
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  945 |  *  \htmlonly
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:941:6: note: previous command '\brief' here
+  941 | /** \brief OpenVINO Provider Options
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  942 |  *  \brief This Struct is frozen since ORT 1.13.0. Its maintained part of Legacy API for compatibility.
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:942:6: warning: duplicated command '\brief' [-Wdocumentation]
+  942 |  *  \brief This Struct is frozen since ORT 1.13.0. Its maintained part of Legacy API for compatibility.
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  943 |  *  \brief For latest OpenVINO Provider Options update to the ProviderOptions map.
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:941:6: note: previous command '\brief' here
+  941 | /** \brief OpenVINO Provider Options
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  942 |  *  \brief This Struct is frozen since ORT 1.13.0. Its maintained part of Legacy API for compatibility.
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:943:6: warning: duplicated command '\brief' [-Wdocumentation]
+  943 |  *  \brief For latest OpenVINO Provider Options update to the ProviderOptions map.
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  944 |  *  \brief Latest OpenVINO Provider Options are listed in the
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:941:6: note: previous command '\brief' here
+  941 | /** \brief OpenVINO Provider Options
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  942 |  *  \brief This Struct is frozen since ORT 1.13.0. Its maintained part of Legacy API for compatibility.
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:944:6: warning: duplicated command '\brief' [-Wdocumentation]
+  944 |  *  \brief Latest OpenVINO Provider Options are listed in the
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  945 |  *  \htmlonly
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:941:6: note: previous command '\brief' here
+  941 | /** \brief OpenVINO Provider Options
+      |     ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  942 |  *  \brief This Struct is frozen since ORT 1.13.0. Its maintained part of Legacy API for compatibility.
+      |  ~
+/Users/runner/work/vocab-widget/vocab-widget/build/xcode/Build/Products/Release-iphoneos/onnxruntime.framework/Headers/onnxruntime_c_api.h:9381:10: warning: double-quoted include "onnxruntime_ep_c_api.h" in framework header, expected angle-bracketed instead [-Wquoted-include-in-framework-header]
+ 9381 | #include "onnxruntime_ep_c_api.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+      |          <onnxruntime/onnxruntime_ep_c_api.h>
+8 warnings generated.
+/Users/runner/work/vocab-widget/vocab-widget/VocabWidget.xcodeproj: VocabApp: ld: warning: Could not find or use auto-linked framework 'CoreAudioTypes': framework 'CoreAudioTypes' not found
+/Users/runner/work/vocab-widget/vocab-widget/VocabWidget.xcodeproj: VocabApp: ld: warning: Could not find or use auto-linked framework 'UIUtilities': framework 'UIUtilities' not found
+/Users/runner/work/vocab-widget/vocab-widget/VocabWidget.xcodeproj: VocabApp: ld: warning: Could not parse or use implicit file '/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/SwiftUICore.framework/SwiftUICore.tbd': cannot link directly with 'SwiftUICore' because product being built is not an allowed client of it
+Undefined symbols for architecture arm64:
+  "_deflate", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_deflateBound", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_deflateEnd", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_deflateInit2_", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_bind_blob", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_bind_int", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_bind_int64", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_bind_text", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_changes", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_clear_bindings", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_close", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_close_v2", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_column_blob", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_column_bytes", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_column_int", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_column_int64", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_column_text", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_create_function_v2", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_errmsg", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_exec", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_extended_result_codes", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_finalize", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_free", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_get_auxdata", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_initialize", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_mprintf", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_open_v2", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_prepare_v2", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_reset", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_result_null", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_result_text", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_set_auxdata", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_shutdown", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_soft_heap_limit64", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_step", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_temp_directory", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_value_blob", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_value_bytes", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_vfs_find", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+  "_sqlite3_wal_checkpoint_v2", referenced from:
+      CoreML::Specification::ArrayFeatureExtractor::ArrayFeatureExtractor(google::protobuf::Arena*) in onnxruntime[arm64][2](prelinked_objects.o)
+ld: symbol(s) not found for architecture arm64
+/Users/runner/work/vocab-widget/vocab-widget/VocabWidget.xcodeproj: VocabApp: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+** BUILD FAILED **
+
