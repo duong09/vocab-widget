@@ -62,7 +62,7 @@ struct WidgetTab: View {
                 Text("Widget").font(.title(34)).foregroundStyle(.white)
                 VStack(alignment: .leading, spacing: 10) {
                     mode("Hiện đủ", "Luôn hiện cụm, nghĩa, định nghĩa và ví dụ.", false)
-                    mode("Kiểm tra trước", "Hỏi trước cụm đã thuộc, chọn xong mới hiện đủ. Đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
+                    mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi nghĩa trước, chọn xong mới hiện đủ. Cụm đã thuộc đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
                 }
                 if let entry {
                     label("Màn hình chính, cỡ lớn")
@@ -149,7 +149,8 @@ struct SettingsView: View {
     @EnvironmentObject private var model: Model
     @State private var profile = false
     @State private var key = ""
-    @State private var hasKey = Gemini.key != nil
+    @State private var place = ""
+    @State private var hasKey = Azure.ready
     @State private var confirmReset = false
 
     var body: some View {
@@ -163,17 +164,18 @@ struct SettingsView: View {
                     }
                     Section {
                         if hasKey {
-                            LabeledContent("Khóa Gemini", value: "Đã lưu trong máy")
-                            Button("Xóa khóa", role: .destructive) { save("") }
+                            LabeledContent("Azure", value: "Đã lưu trong máy")
+                            Button("Xóa khóa", role: .destructive) { save("", "") }
                         } else {
-                            SecureField("Dán khóa Gemini", text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
-                            Button("Lưu khóa") { save(key.trimmingCharacters(in: .whitespacesAndNewlines)) }.disabled(key.isEmpty)
-                            Link("Lấy khóa miễn phí ở Google AI Studio", destination: URL(string: "https://aistudio.google.com/apikey")!)
+                            SecureField("Khóa (KEY 1)", text: $key).textInputAutocapitalization(.never).autocorrectionDisabled()
+                            TextField("Vùng, ví dụ southeastasia", text: $place).textInputAutocapitalization(.never).autocorrectionDisabled()
+                            Button("Lưu") { save(key, place) }.disabled(key.isEmpty || place.isEmpty)
+                            Link("Mở trang tạo tài nguyên Speech", destination: URL(string: "https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices")!)
                         }
                     } header: {
-                        Text("Chấm câu tự viết")
+                        Text("Chấm phát âm")
                     } footer: {
-                        Text("Google được dùng câu bạn gửi ở gói miễn phí để cải thiện sản phẩm, và có thể có người đọc. Đừng ghi tên thật của con hay thông tin riêng.")
+                        Text("Chọn gói Free F0 khi tạo. Có khóa thì app chấm từng âm và đạt từ 80 điểm mới qua. Chưa có khóa thì iPhone chỉ kiểm có nghe ra đúng cụm không. Bản ghi được gửi tới Microsoft để chấm, Microsoft không lưu lại.")
                     }
                     Section {
                         LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
@@ -210,10 +212,11 @@ struct SettingsView: View {
         }
     }
 
-    private func save(_ value: String) {
-        Keychain.write(value)
-        key = ""
-        hasKey = Gemini.key != nil
+    private func save(_ key: String, _ place: String) {
+        Azure.save(key: key, place: place)
+        self.key = ""
+        self.place = ""
+        hasKey = Azure.ready
     }
 }
 
@@ -236,9 +239,8 @@ enum Shots {
         case "widget": Tabs(tab: 2)
         case "settings": Tabs(tab: 3)
         case "card": if let c = model.today.new.first { LessonView(card: c) }
-        case "meaning": if let c = model.today.new.first { LessonView(card: c, stage: .meaning) }
         case "speak": if let c = model.today.new.first { LessonView(card: c, stage: .speak) }
-        case "write": if let c = model.today.new.first { LessonView(card: c, stage: .write) }
+        case "scored": if let c = model.card("v41") { LessonView(card: c, stage: .speak, sample: true) }
         case "result": if let c = model.today.new.first { LessonView(card: c, stage: .result) }
         case "milestone": if let c = model.today.due.first { MilestoneView(card: c) }
         case "gallery": WidgetGallery()
@@ -259,6 +261,9 @@ enum Shots {
             case "quiz": Core.run("mode", ["quiz": true])
             case "full": Core.run("mode", ["quiz": false])
             case "next": Core.run("next")
+            case "pass":
+                let t: Today? = Core.call("today")
+                if let c = t?.new.first { Core.run("pass", ["id": c.id]) }
             case "right", "wrong":
                 let t: Timetable? = Core.call("timeline", ["count": 1])
                 if let c = t?.entries.first?.card.id {

@@ -39,7 +39,7 @@ fn day_of(t: i64, tz: i64) -> i64 {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Progress {
-    /// Ba bài: nghĩa, phát âm, đặt câu.
+    /// Ba bài của bản thử cũ. Chỉ còn đọc để giữ tiến độ, xem `migrate`.
     pub steps: [bool; 3],
     /// 0 chưa thuộc, 1 mới thuộc, 2 nhớ 3 ngày, 3 một tuần, 4 một tháng, 5 ba tháng.
     pub class: u8,
@@ -50,9 +50,6 @@ pub struct Progress {
     /// Ngày đã đủ 3 lần đúng liên tiếp, hôm đó không hỏi nữa.
     pub done_day: i64,
     pub shown_day: i64,
-    pub sentence: String,
-    /// Câu đã viết, chờ chấm.
-    pub waiting: bool,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -157,8 +154,7 @@ impl State {
 
     /// Widget có được hỏi cụm này không.
     fn askable(&self, id: &str, day: i64) -> bool {
-        let p = self.prog(id);
-        p.class > 0 && p.done_day != day
+        self.prog(id).done_day != day
     }
 
     fn build_plan(&self, day: i64) -> Plan {
@@ -166,16 +162,10 @@ impl State {
         let rank = phrases::level_rank(&self.level);
         let mut order: Vec<String> = Vec::new();
 
-        // Cụm đã thuộc hôm nay và cụm đang học dở đi trước.
+        // Cụm đã thuộc hôm nay đi trước.
         for p in phrases::all() {
             let g = self.prog(p.id);
             if g.class > 0 && g.passed_day == day {
-                order.push(p.id.to_string());
-            }
-        }
-        for p in phrases::all() {
-            let g = self.prog(p.id);
-            if g.class == 0 && self.in_topics(p) && (g.waiting || g.steps.contains(&true)) {
                 order.push(p.id.to_string());
             }
         }
@@ -352,9 +342,7 @@ impl State {
                 return Some(p.clone());
             }
         }
-        if self.prog(id).class == 0 {
-            return None;
-        }
+        phrases::get(id)?;
         let due = self.still_due(id, day);
         let correct = choice == id;
         let g = self.prog_mut(id);
@@ -420,34 +408,29 @@ impl State {
         self.ensure_plan(clock.day());
     }
 
-    /// Kết quả một trong ba bài học. Đủ cả ba thì cụm thành "Mới thuộc".
-    pub fn step(&mut self, id: &str, step: usize, ok: bool, clock: Clock) -> bool {
+    /// Phát âm đạt thì cụm thành "Mới thuộc".
+    pub fn pass(&mut self, id: &str, clock: Clock) -> bool {
         let day = clock.day();
-        if phrases::get(id).is_none() || step > 2 {
+        if phrases::get(id).is_none() {
             return false;
         }
         let g = self.prog_mut(id);
-        if g.class > 0 {
-            return true;
+        if g.class == 0 {
+            g.class = 1;
+            g.passed_day = day;
+            g.due_day = day + GAPS[1];
+            self.log.entry(day).or_default().passed += 1;
         }
-        g.steps[step] = ok;
-        if step == 2 {
-            g.waiting = false;
-        }
-        if g.steps != [true; 3] {
-            return false;
-        }
-        g.class = 1;
-        g.passed_day = day;
-        g.due_day = day + GAPS[1];
-        self.log.entry(day).or_default().passed += 1;
         true
     }
 
-    pub fn wait_sentence(&mut self, id: &str, sentence: &str) {
-        let g = self.prog_mut(id);
-        g.sentence = sentence.to_string();
-        g.waiting = g.class == 0;
+    /// Bản cũ bắt làm đủ ba bài. Cụm đã đạt phát âm ở bản đó thì nay tính là thuộc.
+    pub fn migrate(&mut self, clock: Clock) {
+        let ids: Vec<String> =
+            self.progress.iter().filter(|(_, g)| g.class == 0 && g.steps[1]).map(|(id, _)| id.clone()).collect();
+        for id in ids {
+            self.pass(&id, clock);
+        }
     }
 
     /// Chỉ dùng cho bản thử: coi 10 cụm là đã thuộc và đến hạn hôm nay.
@@ -463,7 +446,6 @@ impl State {
         ids.sort_by_key(|id| hash(self.seed ^ 99, id));
         for id in ids.into_iter().take(10) {
             let g = self.prog_mut(id);
-            g.steps = [true; 3];
             g.class = 1;
             g.passed_day = day - 3;
             g.due_day = day;
@@ -494,9 +476,7 @@ mod tests {
     }
 
     fn learn(s: &mut State, id: &str, c: Clock) {
-        assert!(!s.step(id, 0, true, c));
-        assert!(!s.step(id, 1, true, c));
-        assert!(s.step(id, 2, true, c));
+        assert!(s.pass(id, c));
     }
 
     #[test]
@@ -559,14 +539,24 @@ mod tests {
     }
 
     #[test]
-    fn quiz_mode_asks_only_learned_phrases() {
+    fn quiz_mode_asks_every_phrase() {
         let mut s = fresh();
         s.quiz_mode = true;
-        assert!(s.timeline(at(0, 0), 50).iter().all(|e| e.kind == Kind::Full));
+        assert!(s.timeline(at(0, 0), 50).iter().all(|e| e.kind == Kind::Ask));
         s.demo(at(0, 0));
-        for e in s.timeline(at(0, 0), 50) {
-            assert_eq!(e.kind == Kind::Ask, s.prog(e.phrase.id).class > 0);
+        assert!(s.timeline(at(0, 0), 50).iter().all(|e| e.kind == Kind::Ask));
+    }
+
+    #[test]
+    fn three_right_answers_do_not_make_a_new_phrase_learned() {
+        let mut s = fresh();
+        s.quiz_mode = true;
+        let id = s.current(at(0, 0)).unwrap().phrase.id;
+        for k in 0..3 {
+            assert!(!s.answer(id, id, at(0, k * 300), true).unwrap().advanced);
         }
+        assert_eq!(s.prog(id).class, 0);
+        assert!(s.timeline(at(0, 1200), 60).iter().filter(|e| e.phrase.id == id).all(|e| e.kind == Kind::Full));
     }
 
     #[test]
@@ -622,7 +612,7 @@ mod tests {
     }
 
     #[test]
-    fn learning_three_steps_sets_the_first_milestone() {
+    fn passing_pronunciation_sets_the_first_milestone() {
         let mut s = fresh();
         let c = at(0, 0);
         let id = s.new_ids(c.day())[0].clone();
@@ -675,10 +665,13 @@ mod tests {
     }
 
     #[test]
-    fn unfinished_phrase_comes_back_the_next_day() {
+    fn old_progress_is_kept() {
         let mut s = fresh();
-        let id = s.new_ids(at(0, 0).day())[2].clone();
-        s.step(&id, 0, true, at(0, 0));
-        assert_eq!(s.new_ids(at(1, 0).day())[0], id);
+        let c = at(0, 0);
+        s.progress.entry("v01".into()).or_default().steps = [true, true, false];
+        s.progress.entry("v02".into()).or_default().steps = [true, false, true];
+        s.migrate(c);
+        assert_eq!(s.prog("v01").class, 1);
+        assert_eq!(s.prog("v02").class, 0);
     }
 }

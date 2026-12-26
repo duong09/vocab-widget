@@ -9,7 +9,7 @@ struct TodayView: View {
 
     private var t: Today { model.today }
     private var picking: Bool { !t.goalChosen || repick }
-    private var nextCard: Card? { t.new.first { $0.rank == 0 && !$0.waiting } }
+    private var nextCard: Card? { t.new.first { $0.rank == 0 } }
 
     var body: some View {
         NavigationStack {
@@ -37,7 +37,6 @@ struct TodayView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    if !t.waiting.isEmpty { row("Câu chờ chấm", "\(t.waiting.count)", Color(hex: 0x7FB0EE)).panel() }
                     if !picking { list }
                     Text(footer).font(.system(size: 14)).foregroundStyle(Color(hex: 0xB4C0D2))
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
@@ -145,8 +144,6 @@ struct CardRow: View {
                     }
                 }
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.gold)
-            } else if card.steps.contains(true) {
-                Text("Đang học").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(hex: 0x7FB0EE))
             }
         }
         .padding(.horizontal, 20).padding(.vertical, 12).contentShape(.rect)

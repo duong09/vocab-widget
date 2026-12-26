@@ -1,4 +1,4 @@
-//! So khớp chữ: tìm cụm trong câu (kể cả khi chia thì), kiểm câu tự viết, so lời nói.
+//! So khớp chữ: tìm cụm trong câu (kể cả khi chia thì) và so lời nói.
 
 pub fn tokens(s: &str) -> Vec<String> {
     s.replace(['’', '‘'], "'")
@@ -152,23 +152,6 @@ fn common(a: &[String], b: &[String]) -> Vec<bool> {
     hit
 }
 
-/// Kiểm câu tự viết ngay trên máy. `None` là đạt.
-pub fn sentence_problem(sentence: &str, phrase: &str, example: &str) -> Option<&'static str> {
-    let s = tokens(sentence);
-    if s.len() < 4 {
-        return Some("Câu còn ngắn. Hãy viết ít nhất 4 từ.");
-    }
-    if find_tokens(&s, &tokens(phrase)).is_none() {
-        return Some("Câu chưa dùng cụm này.");
-    }
-    let ex = tokens(example);
-    let same = common(&ex, &s).iter().filter(|x| **x).count();
-    if same * 10 >= ex.len().max(s.len()) * 9 {
-        return Some("Câu gần giống câu ví dụ. Hãy viết một câu của riêng bạn.");
-    }
-    None
-}
-
 fn spoken(s: &str) -> Vec<String> {
     let mut out = Vec::new();
     for w in tokens(s) {
@@ -237,15 +220,6 @@ mod tests {
         assert_eq!(blank("They carried out a survey.", "carry out"), "They ____ a survey.");
         assert_eq!(blank("You won! High five!", "high five"), "You won! ____!");
         assert_eq!(blank("Get rid of it.", "get rid of"), "____ it.");
-    }
-
-    #[test]
-    fn checks_own_sentence() {
-        let ex = "We put off the meeting until Friday.";
-        assert!(sentence_problem("I put off my homework again.", "put off", ex).is_none());
-        assert!(sentence_problem("Put off.", "put off", ex).is_some());
-        assert!(sentence_problem("I like to read books.", "put off", ex).is_some());
-        assert!(sentence_problem("We put off the meeting until Friday", "put off", ex).is_some());
     }
 
     #[test]

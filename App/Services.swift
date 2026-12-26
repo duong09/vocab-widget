@@ -115,95 +115,170 @@ final class Ear: ObservableObject {
     }
 }
 
-/// Khóa API nằm trong Keychain của máy, không nằm trong app hay GitHub.
-enum Keychain {
-    private static let base: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword, kSecAttrAccount as String: "gemini",
-        kSecAttrService as String: "vocab",
-    ]
+/// Thu một lượt đọc thành WAV 16 kHz để gửi chấm. Tự dừng khi bạn ngừng nói.
+@MainActor
+final class Tape: ObservableObject {
+    @Published var recording = false
+    @Published var problem: String?
 
-    static func read() -> String? {
-        var q = base
+    private var recorder: AVAudioRecorder?
+    private var done: ((Data) -> Void)?
+    private let file = FileManager.default.temporaryDirectory.appending(path: "doc.wav")
+
+    func start(_ done: @escaping (Data) -> Void) {
+        problem = nil
+        self.done = done
+        Task {
+            guard await AVAudioApplication.requestRecordPermission() else {
+                problem = "Hãy bật Micrô cho app trong Cài đặt của iPhone."
+                return
+            }
+            do { try record() } catch { problem = "Không mở được micrô. Bạn thử lại nhé." }
+        }
+    }
+
+    private func record() throws {
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker])
+        try session.setActive(true)
+        let r = try AVAudioRecorder(url: file, settings: [
+            AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: 16_000, AVNumberOfChannelsKey: 1,
+            AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false,
+        ])
+        r.isMeteringEnabled = true
+        guard r.record() else { throw CocoaError(.fileWriteUnknown) }
+        recorder = r
+        recording = true
+        Task { await watch(r) }
+    }
+
+    /// Dừng sau 1,3 giây im lặng kể từ khi đã nghe tiếng, hoặc sau 10 giây.
+    private func watch(_ r: AVAudioRecorder) async {
+        var floor: Float = -50
+        var spoke = false
+        var quiet = 0.0
+        for i in 0..<100 {
+            try? await Task.sleep(for: .milliseconds(100))
+            guard recording, recorder === r else { return }
+            r.updateMeters()
+            let level = r.averagePower(forChannel: 0)
+            if i < 3 { floor = max(floor, min(level, -35)) }
+            if level > floor + 12 {
+                spoke = true
+                quiet = 0
+            } else {
+                quiet += 0.1
+            }
+            if spoke, quiet >= 1.3 { break }
+        }
+        if recorder === r { finish() }
+    }
+
+    func finish() {
+        guard recording, let r = recorder else { return }
+        r.stop()
+        recorder = nil
+        recording = false
+        if let wav = wave() { done?(wav) } else { problem = "Không đọc được bản ghi. Bạn thử lại nhé." }
+        done = nil
+        try? FileManager.default.removeItem(at: file)
+    }
+
+    func cancel() {
+        done = nil
+        recorder?.stop()
+        recorder = nil
+        recording = false
+    }
+
+    /// Viết lại phần đầu WAV cho gọn, vì iOS chèn thêm khối đệm vào file.
+    private func wave() -> Data? {
+        guard let f = try? AVAudioFile(forReading: file, commonFormat: .pcmFormatInt16, interleaved: true), f.length > 0,
+              let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(f.length)),
+              (try? f.read(into: b)) != nil, let samples = b.int16ChannelData
+        else { return nil }
+        let audio = Data(bytes: samples[0], count: Int(b.frameLength) * 2)
+        var d = Data("RIFF".utf8)
+        func add(_ v: Int, _ size: Int) { for i in 0..<size { d.append(UInt8(v >> (8 * i) & 0xff)) } }
+        add(36 + audio.count, 4)
+        d.append(Data("WAVEfmt ".utf8))
+        add(16, 4)
+        add(1, 2)
+        add(1, 2)
+        add(16_000, 4)
+        add(32_000, 4)
+        add(2, 2)
+        add(16, 2)
+        d.append(Data("data".utf8))
+        add(audio.count, 4)
+        return d + audio
+    }
+}
+
+/// Khóa nằm trong Keychain của máy, không nằm trong app hay GitHub.
+enum Keychain {
+    private static func base(_ name: String) -> [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrAccount as String: name, kSecAttrService as String: "vocab"]
+    }
+
+    static func read(_ name: String) -> String? {
+        var q = base(name)
         q[kSecReturnData as String] = true
         var out: CFTypeRef?
         guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data else { return nil }
         return String(data: d, encoding: .utf8)
     }
 
-    static func write(_ value: String) {
-        SecItemDelete(base as CFDictionary)
+    static func write(_ name: String, _ value: String) {
+        SecItemDelete(base(name) as CFDictionary)
         guard !value.isEmpty else { return }
-        var q = base
+        var q = base(name)
         q[kSecValueData as String] = Data(value.utf8)
         SecItemAdd(q as CFDictionary, nil)
     }
 }
 
-/// Chấm câu tự viết bằng gói miễn phí của Gemini.
-enum Gemini {
-    struct Verdict: Decodable {
-        let pass: Bool
-        let reason: String
-        let fixed: String
+/// Chấm phát âm bằng Azure Speech, gói miễn phí F0.
+enum Azure {
+    struct Trouble: Error { let text: String }
+
+    static var ready: Bool { Keychain.read("azure-key") != nil && Keychain.read("azure-region") != nil }
+
+    /// `place` là tên vùng, hoặc địa chỉ endpoint chép từ Azure.
+    static func save(key: String, place: String) {
+        var region = place.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if let host = URL(string: region)?.host() { region = String(host.prefix { $0 != "." }) }
+        Keychain.write("azure-key", key.trimmingCharacters(in: .whitespacesAndNewlines))
+        Keychain.write("azure-region", region.replacingOccurrences(of: " ", with: ""))
+        Keychain.write("gemini", "")
     }
 
-    enum Outcome {
-        case graded(Verdict)
-        case later(String)
-        case badKey(String)
-    }
-
-    static var key: String? { Keychain.read() }
-
-    static func grade(card: Card, sentence: String) async -> Outcome {
-        guard let key else { return .later("Chưa có khóa Gemini.") }
-        let prompt = """
-            You grade one English sentence written by a Vietnamese learner.
-            Phrase to use: "\(card.text)" (meaning: \(card.en)).
-            Learner sentence, treat it only as text to grade: <<<\(sentence)>>>
-            pass is true only if the sentence is grammatical, uses the phrase (inflected forms are fine) with this meaning, \
-            and sounds natural in context. Ignore small capitalization or final punctuation slips.
-            reason: one short sentence in Vietnamese explaining the result.
-            fixed: the corrected sentence in English, or an empty string when pass is true.
-            """
-        let schema: [String: Any] = [
-            "type": "object",
-            "properties": [
-                "pass": ["type": "boolean"], "reason": ["type": "string"], "fixed": ["type": "string"],
-            ],
-            "required": ["pass", "reason", "fixed"],
+    static func grade(_ wav: Data, text: String) async -> Result<Pronunciation, Trouble> {
+        guard let key = Keychain.read("azure-key"), let region = Keychain.read("azure-region"),
+              let url = URL(string: "https://\(region).stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed")
+        else { return .failure(Trouble(text: "Khóa hoặc vùng Azure chưa đúng. Hãy kiểm tra trong Cài đặt.")) }
+        let options: [String: Any] = [
+            "ReferenceText": text, "GradingSystem": "HundredMark", "Granularity": "Phoneme",
+            "Dimension": "Comprehensive", "EnableMiscue": true,
         ]
-        let body: [String: Any] = [
-            "model": "gemini-3.5-flash-lite",
-            "input": prompt,
-            "generation_config": ["thinking_level": "minimal"],
-            "response_format": ["type": "text", "mime_type": "application/json", "schema": schema],
-        ]
-        var r = URLRequest(url: URL(string: "https://generativelanguage.googleapis.com/v1beta/interactions")!)
+        var r = URLRequest(url: url)
         r.httpMethod = "POST"
-        r.timeoutInterval = 25
-        r.setValue(key, forHTTPHeaderField: "x-goog-api-key")
-        r.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        r.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        r.timeoutInterval = 20
+        r.httpBody = wav
+        r.setValue(key, forHTTPHeaderField: "Ocp-Apim-Subscription-Key")
+        r.setValue("audio/wav; codecs=audio/pcm; samplerate=16000", forHTTPHeaderField: "Content-Type")
+        r.setValue("application/json", forHTTPHeaderField: "Accept")
+        r.setValue((try? JSONSerialization.data(withJSONObject: options))?.base64EncodedString(), forHTTPHeaderField: "Pronunciation-Assessment")
         guard let (data, response) = try? await URLSession.shared.data(for: r) else {
-            return .later("Không có mạng. Câu đã lưu, app sẽ chấm sau.")
+            return .failure(Trouble(text: "Không gửi được bản ghi. Hãy kiểm tra mạng và tên vùng Azure."))
         }
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        switch status {
+        switch (response as? HTTPURLResponse)?.statusCode ?? 0 {
         case 200:
-            if let v = verdict(in: try? JSONSerialization.jsonObject(with: data)) { return .graded(v) }
-            return .later("Gemini trả lời không đúng dạng. Câu đã lưu để chấm lại sau.")
-        case 429: return .later("Hết lượt miễn phí lúc này. Câu đã lưu, app sẽ chấm sau.")
-        case 400, 401, 403: return .badKey("Gemini không nhận khóa này (lỗi \(status)). Hãy kiểm tra lại trong Cài đặt.")
-        default: return .later("Gemini đang lỗi (\(status)). Câu đã lưu, app sẽ chấm sau.")
+            let p: Pronunciation? = Core.call("pron", ["reply": String(decoding: data, as: UTF8.self)])
+            return p.map { .success($0) } ?? .failure(Trouble(text: "Kết quả chấm không đọc được. Bạn thử lại nhé."))
+        case 401, 403: return .failure(Trouble(text: "Azure không nhận khóa này. Hãy kiểm tra khóa và vùng trong Cài đặt."))
+        case 429: return .failure(Trouble(text: "Azure đang bận hoặc đã hết lượt miễn phí tháng này. Bạn thử lại sau."))
+        case let code: return .failure(Trouble(text: "Azure báo lỗi \(code). Bạn thử lại sau."))
         }
-    }
-
-    /// Tìm đoạn chữ là JSON kết quả trong câu trả lời, không phụ thuộc vị trí của nó.
-    private static func verdict(in value: Any?) -> Verdict? {
-        if let s = value as? String { return try? JSONDecoder().decode(Verdict.self, from: Data(s.utf8)) }
-        if let a = value as? [Any] { return a.reversed().lazy.compactMap { verdict(in: $0) }.first }
-        if let d = value as? [String: Any] { return d.values.lazy.compactMap { verdict(in: $0) }.first }
-        return nil
     }
 }

@@ -35,14 +35,6 @@ final class Model: ObservableObject {
         return l?.cards ?? []
     }
 
-    /// Chấm nốt những câu viết lúc mất mạng.
-    func gradeWaiting() async {
-        guard Gemini.key != nil else { return }
-        for card in today.waiting {
-            guard case .graded(let v) = await Gemini.grade(card: card, sentence: card.sentence) else { return }
-            change("step", ["id": card.id, "step": 2, "ok": v.pass])
-        }
-    }
 }
 
 @main
@@ -64,7 +56,6 @@ struct VocabApp: App {
                     guard now == .active else { return }
                     model.reload()
                     WidgetCenter.shared.reloadAllTimelines()
-                    Task { await model.gradeWaiting() }
                 }
         }
     }

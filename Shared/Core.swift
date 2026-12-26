@@ -63,10 +63,9 @@ enum Core {
 }
 
 struct Card: Decodable, Identifiable, Hashable {
-    let id, topic, kind, level, text, ipa, vi, en, example, exampleVi, sentence: String
-    let steps: [Bool]
+    let id, topic, kind, level, text, ipa, vi, en, example, exampleVi: String
     let rank: Int
-    let waiting, due, passedToday: Bool
+    let due, passedToday: Bool
     let daysLeft, streak: Int
 }
 
@@ -102,7 +101,6 @@ struct Today: Decodable {
     var done = 0
     var new: [Card] = []
     var due: [Card] = []
-    var waiting: [Card] = []
     var classes: [Int] = []
     var oldCount = 0
 }
@@ -110,6 +108,16 @@ struct Today: Decodable {
 struct Answer: Decodable {
     let correct, advanced: Bool
     let count: Int
+}
+
+/// Kết quả chấm phát âm.
+struct Pronunciation: Decodable {
+    struct Sound: Decodable { let ipa: String; let score: Int }
+    struct Word: Decodable { let text: String; let score: Int; let missed: Bool; let sounds: [Sound] }
+    let ok: Bool
+    let score: Int
+    let words: [Word]
+    let problem: String
 }
 
 struct Question: Decodable {

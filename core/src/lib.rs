@@ -3,6 +3,7 @@
 
 pub mod engine;
 pub mod phrases;
+pub mod pron;
 pub mod text;
 
 use engine::{Clock, Entry, Kind, State, LAST_CLASS, NEEDED, SLOT};
@@ -29,13 +30,19 @@ fn save(dir: &Path, state: &State) -> std::io::Result<()> {
     fs::rename(tmp, dir.join("state.json"))
 }
 
+/// Viết hoa chữ đầu của phần giải thích.
+fn cap(s: &str) -> String {
+    let mut c = s.chars();
+    c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
+}
+
 fn card(p: &Phrase, s: &State, day: i64) -> Value {
     let g = s.prog(p.id);
     json!({
         "id": p.id, "topic": p.topic, "kind": p.kind_label(), "level": p.level,
-        "text": p.text, "ipa": p.ipa, "vi": p.vi, "en": p.en,
+        "text": p.text, "ipa": p.ipa, "vi": cap(p.vi), "en": cap(p.en),
         "example": p.example, "exampleVi": p.example_vi,
-        "steps": g.steps, "rank": g.class, "waiting": g.waiting, "sentence": g.sentence,
+        "rank": g.class,
         "due": s.still_due(p.id, day), "daysLeft": if g.class > 0 && g.class < LAST_CLASS { g.due_day - day } else { -1 },
         "streak": if g.streak_day == day { g.streak } else { 0 },
         "passedToday": g.class > 0 && g.passed_day == day,
@@ -43,7 +50,7 @@ fn card(p: &Phrase, s: &State, day: i64) -> Value {
 }
 
 fn choices(list: &[&'static Phrase]) -> Value {
-    list.iter().map(|p| json!({"id": p.id, "text": p.vi})).collect()
+    list.iter().map(|p| json!({"id": p.id, "text": cap(p.vi)})).collect()
 }
 
 fn entry(e: &Entry, s: &State, day: i64) -> Value {
@@ -68,7 +75,6 @@ fn today(s: &State, clock: Clock) -> Value {
         ids.iter().filter_map(|id| phrases::get(id)).map(|p| card(p, s, day)).collect()
     };
     let due: Vec<String> = s.progress.keys().filter(|id| s.still_due(id, day)).cloned().collect();
-    let waiting: Vec<String> = s.progress.iter().filter(|(_, g)| g.waiting).map(|(id, _)| id.clone()).collect();
     let mut classes = [0u32; 6];
     for g in s.progress.values() {
         classes[g.class.min(LAST_CLASS) as usize] += 1;
@@ -78,7 +84,7 @@ fn today(s: &State, clock: Clock) -> Value {
     json!({
         "onboarded": s.onboarded, "level": s.level, "topics": s.topics, "quizMode": s.quiz_mode,
         "goal": goal, "goalChosen": chosen, "done": done,
-        "new": cards(new), "due": cards(due), "waiting": cards(waiting),
+        "new": cards(new), "due": cards(due),
         "classes": classes, "oldCount": s.plan_for(day).old.len(),
     })
 }
@@ -87,12 +93,12 @@ fn question(s: &State, id: &str, form: &str, clock: Clock) -> Value {
     let Some(p) = phrases::get(id) else { return json!({"error": "không có cụm này"}) };
     let (four, _) = s.options(id, clock.now);
     let (title, prompt, by_phrase) = match form {
-        "phrase" => ("Cụm nào có nghĩa này?", p.vi.to_string(), true),
+        "phrase" => ("Cụm nào có nghĩa này?", cap(p.vi), true),
         "fill" => ("Điền cụm còn thiếu", text::blank(p.example, p.text), true),
         _ => ("Nghĩa là gì?", p.text.to_string(), false),
     };
     let options: Value =
-        four.iter().map(|o| json!({"id": o.id, "text": if by_phrase { o.text } else { o.vi }})).collect();
+        four.iter().map(|o| json!({"id": o.id, "text": if by_phrase { o.text.to_string() } else { cap(o.vi) }})).collect();
     json!({"title": title, "prompt": prompt, "options": options})
 }
 
@@ -103,6 +109,7 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
     let day = clock.day();
     let planned = s.plan.as_ref().is_some_and(|p| p.day == day);
     if s.onboarded {
+        s.migrate(clock);
         s.ensure_plan(day);
     }
     let fresh_plan = s.onboarded && !planned;
@@ -139,21 +146,14 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 Some(p) => json!({
                     "correct": p.correct, "count": p.streak, "advanced": p.advanced, "class": s.prog(id).class
                 }),
-                None => json!({"error": "cụm này chưa học"}),
+                None => json!({"error": "không có cụm này"}),
             }
         }
         "next" => {
             s.next(clock);
             json!({"ok": true})
         }
-        "step" => {
-            let passed = s.step(id, req["step"].as_u64().unwrap_or(9) as usize, req["ok"] == true, clock);
-            json!({"passed": passed})
-        }
-        "wait" => {
-            s.wait_sentence(id, str_of("text"));
-            json!({"ok": true})
-        }
+        "pass" => json!({"passed": s.pass(id, clock)}),
         "demo" => {
             s.demo(clock);
             today(s, clock)
@@ -170,13 +170,7 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                     json!({"cards": list})
                 }
                 "question" => question(s, id, str_of("form"), clock),
-                "check" => match phrases::get(id) {
-                    Some(p) => {
-                        let problem = text::sentence_problem(str_of("text"), p.text, p.example);
-                        json!({"ok": problem.is_none(), "reason": problem.unwrap_or("")})
-                    }
-                    None => json!({"error": "không có cụm này"}),
-                },
+                "pron" => pron::read(str_of("reply")),
                 "speech" => {
                     let (ok, missing) =
                         text::speech(str_of("expected"), str_of("heard"), req["sentence"] == true);

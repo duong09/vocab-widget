@@ -22,10 +22,9 @@ shot 02-topic topic
 shot 03-today-pick today profile
 shot 04-today today goal
 shot 05-card card
-shot 06-meaning meaning
 shot 07-speak speak
-shot 08-write write
-shot 09-result result
+shot 08-scored scored
+shot 09-result result pass
 shot 10-library library
 shot 11-widget-full widget demo,full
 shot 12-gallery-full gallery full

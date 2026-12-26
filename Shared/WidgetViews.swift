@@ -18,7 +18,7 @@ struct LargeCard: View {
     private var card: Card { entry.card }
 
     private var note: (String, Color) {
-        if entry.asking { return ("Nghĩa là gì?", .mist) }
+        if entry.asking { return ("Câu hỏi", .mist) }
         guard entry.answered else { return (card.kind, .mist) }
         if entry.advanced { return ("✓ Đủ \(entry.needed) lần, lên mốc", .good) }
         return entry.correct
@@ -36,7 +36,12 @@ struct LargeCard: View {
             Text(card.text)
                 .font(.title(34)).lineLimit(1).minimumScaleFactor(0.6)
                 .foregroundStyle(.white).padding(.top, 6)
-            if entry.asking { answers } else { details }
+            if entry.asking {
+                Text("nghĩa là gì?").font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.gold)
+                answers
+            } else {
+                details
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
@@ -54,7 +59,7 @@ struct LargeCard: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.top, 10)
+        .padding(.top, 8)
     }
 
     private var details: some View {
@@ -100,7 +105,8 @@ struct LockCard: View {
 
     private var question: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(card.text).font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            (Text(card.text).bold() + Text(" nghĩa là gì?"))
+                .font(.system(size: 13)).lineLimit(1).minimumScaleFactor(0.65)
             HStack(spacing: 6) {
                 ForEach(entry.two) { c in
                     Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
