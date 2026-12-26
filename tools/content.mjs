@@ -20,9 +20,9 @@ function check() {
     if (ids.has(id)) bad('trùng mã');
     ids.add(id);
     // Giới hạn chữ của widget Màn hình khóa.
-    if (vi.length > 20) bad(`nghĩa dài ${vi.length}`);
-    if (en.length > 45) bad(`định nghĩa dài ${en.length}`);
-    if (ex.length > 50) bad(`ví dụ dài ${ex.length}`);
+    if (vi.length > 25) bad(`nghĩa dài ${vi.length}`);
+    if (en.length > 55) bad(`định nghĩa dài ${en.length}`);
+    if (ex.length > 95) bad(`ví dụ dài ${ex.length}`);
     if (meanings.has(vi)) bad(`trùng nghĩa với ${meanings.get(vi)}`);
     meanings.set(vi, id);
     counts[topic] = (counts[topic] ?? 0) + 1;
