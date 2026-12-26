@@ -72,7 +72,7 @@ impl State {
     /// Ba cụm khác làm đáp án sai, cùng mục đích và ưu tiên cùng loại, không trùng nghĩa.
     fn wrong(&self, right: &'static Phrase, seed: u64) -> Vec<&'static Phrase> {
         let mut list: Vec<&'static Phrase> =
-            phrases::all().iter().filter(|p| p.group() == right.group() && p.vi != right.vi).collect();
+            phrases::all().iter().filter(|p| p.group() == right.group() && p.vi != right.vi && p.en != right.en).collect();
         list.sort_by_key(|p| (p.kind != right.kind, hash(seed, p.id)));
         let mut out: Vec<&'static Phrase> = Vec::new();
         for p in list {
@@ -175,9 +175,10 @@ mod tests {
     fn levels_cover_every_phrase_once_from_easy_to_hard() {
         let s = learner(&[]);
         let l = s.levels();
-        assert_eq!(l.len(), 30);
+        let n = phrases::all().len();
+        assert!(l.len() == n.div_ceil(SIZE) || l.len() == n / SIZE);
         let ids: BTreeSet<&str> = l.iter().flatten().map(|p| p.id).collect();
-        assert_eq!(ids.len(), 150);
+        assert_eq!(ids.len(), phrases::all().len());
         let ranks: Vec<i32> = l.iter().flatten().map(|p| level_rank(p.level)).collect();
         assert!(ranks.windows(2).all(|w| w[0] <= w[1]));
     }
@@ -237,6 +238,6 @@ mod tests {
             }
             assert!(s.finish_level(n, 10, 10));
         }
-        assert_eq!(s.levels_json()["levels"].as_array().unwrap().len(), 30);
+        assert_eq!(s.cleared.len(), s.levels().len());
     }
 }

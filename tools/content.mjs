@@ -48,10 +48,15 @@ const WEAK = { a: 'ə', an: 'ən', the: 'ðə', of: 'əv', to: 'tə', and: 'ənd
 const BY_PHRASE = {
   'v28:lead': 'lid', 'v62:use': 'juz', 'g04:use': 'juz', 'p09:read': 'rid', 'b05:close': 'kloʊz',
   'v07:impact': 'ˈɪmpækt', 'v62:transport': 'ˈtrænspɔrt', 'g04:inside': 'ˈɪnsaɪd',
+  'i046:advocate': 'ˈædvəˌkeɪt', 'i107:implement': 'ˈɪmpləˌmɛnt', 'i110:increase': 'ˈɪnˌkris', 'i126:address': 'əˈdrɛs',
+  't051:resume': 'ˈrɛzəˌmeɪ', 't099:conduct': 'kənˈdʌkt', 'h161:insult': 'ˈɪnˌsʌlt', 'h172:read': 'rid',
 };
 const FIXED = {
   tv: 'ˌtiˈvi', advantage: 'ədˈvæntɪdʒ', advice: 'ədˈvaɪs', outside: 'ˌaʊtˈsaɪd', bathroom: 'ˈbæθrum',
   reduce: 'rɪˈdus', progress: 'ˈprɑɡrɛs', access: 'ˈæksɛs', deadline: 'ˈdɛdlaɪn', okay: 'oʊˈkeɪ',
+  verbose: 'vɚˈboʊs', outweigh: 'ˌaʊtˈweɪ', inventory: 'ˈɪnvənˌtɔri', audacity: 'ɔˈdæsəti', laconic: 'ləˈkɑnɪk', advertisement: 'ˌædvɚˈtaɪzmənt',
+  'work-life': 'ˈwɝkˌlaɪf', 'round-trip': 'ˈraʊndˌtrɪp', 'on-the-job': 'ˌɑnðəˈdʒɑb', 'carry-on': 'ˈkæriˌɑn', 'double-edged': 'ˌdʌbəlˈɛdʒd',
+  epistrophe: 'ɪˈpɪstrəfi',
 };
 const ONSETS = new Set(
   ('P R|P L|B R|B L|T R|D R|K R|K L|K W|G R|G L|F R|F L|TH R|SH R|S P|S T|S K|S M|S N|S W|S L|T W|S P R|S T R|S K R|S P L|S K W|P Y|B Y|K Y|M Y|F Y|HH Y|V Y')
@@ -98,12 +103,17 @@ async function ipa(out) {
       const known = BY_PHRASE[`${id}:${w}`] ?? FIXED[w];
       if (known) return known;
       if (WEAK[w] && words.length > 1 && !(i === words.length - 1 && w !== 'the')) return WEAK[w];
-      const p = dictionary[w];
-      if (!p) {
-        missing.push(`${id}:${w}`);
-        return '?';
-      }
-      return wordIpa(p.split(' '));
+      // Từ ghép có gạch nối thì đọc liền từng phần.
+      const pieces = dictionary[w] ? [w] : w.split('-');
+      return pieces
+        .map((x) => {
+          const said = BY_PHRASE[`${id}:${x}`] ?? FIXED[x] ?? (pieces.length > 1 ? WEAK[x] : undefined);
+          if (said) return said;
+          if (dictionary[x]) return wordIpa(dictionary[x].split(' '));
+          missing.push(`${id}:${x}`);
+          return '?';
+        })
+        .join('');
     });
     return `${id}|/${parts.join(' ')}/`;
   });

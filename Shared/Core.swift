@@ -62,19 +62,19 @@ enum Core {
     private struct Ignored: Decodable {}
 }
 
-struct Card: Decodable, Identifiable, Hashable {
+struct Card: Codable, Identifiable, Hashable {
     let id, topic, kind, level, text, ipa, vi, en, example, exampleVi: String
     let rank: Int
     let due, passedToday: Bool
     let daysLeft, streak: Int
 }
 
-struct Choice: Decodable, Identifiable, Hashable {
+struct Choice: Codable, Identifiable, Hashable {
     let id, text: String
 }
 
 /// Thông tin hiện trên widget và cách trình bày.
-struct Look: Codable, Equatable {
+struct Look: Codable, Hashable {
     var phrase = true, meaning = true, definition = true, example = true, ipa = true, kind = false
     var kind_at = "definition"
     var upper = false
@@ -89,7 +89,7 @@ struct Look: Codable, Equatable {
     func cased(_ s: String) -> String { upper ? s.uppercased() : s }
 }
 
-struct Entry: Decodable {
+struct Entry: Codable, Hashable {
     var home, lock: Look
     let start: TimeInterval
     var kind: String

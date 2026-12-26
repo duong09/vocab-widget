@@ -23,6 +23,7 @@ final class Model: ObservableObject {
         Core.run(op, args)
         reload()
         WidgetCenter.shared.reloadAllTimelines()
+        Task { await Board.refresh(start: true) }
     }
 
     func card(_ id: String) -> Card? {
@@ -42,6 +43,10 @@ struct VocabApp: App {
     @StateObject private var model = Model()
     @Environment(\.scenePhase) private var phase
 
+    init() {
+        Board.changed = { await Board.refresh(start: true) }
+    }
+
     var body: some Scene {
         WindowGroup {
             root
@@ -56,8 +61,10 @@ struct VocabApp: App {
                     guard now == .active else { return }
                     model.reload()
                     WidgetCenter.shared.reloadAllTimelines()
+                    Task { await Board.refresh(start: true) }
                 }
         }
+        .backgroundTask(.appRefresh(Board.task)) { await Board.refresh(start: false) }
     }
 
     @ViewBuilder private var root: some View {

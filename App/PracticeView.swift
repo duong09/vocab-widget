@@ -30,12 +30,11 @@ struct PracticeView: View {
             .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8)
             ScrollViewReader { reader in
                 ScrollView {
-                    VStack(spacing: 0) {
+                    LazyVStack(spacing: 0) {
                         ForEach(levels.reversed()) { l in
-                            node(l).frame(maxWidth: .infinity).frame(height: step).id(l.n)
+                            node(l).frame(maxWidth: .infinity).frame(height: step).background { link(l) }.id(l.n)
                         }
                     }
-                    .background { lines }
                     .padding(.vertical, 12)
                 }
                 .scrollIndicators(.hidden)
@@ -91,21 +90,23 @@ struct PracticeView: View {
         }
     }
 
-    private var lines: some View {
-        Canvas { ctx, size in
-            // Tâm ngôi sao nằm cao hơn giữa hàng vì bên dưới có tên cấp.
-            func point(_ n: Int) -> CGPoint { CGPoint(x: size.width * side(n), y: size.height - (CGFloat(n) - 0.5) * step - 12) }
-            for l in levels.dropLast() {
-                let a = point(l.n), b = point(l.n + 1)
+    /// Nét nối từ một cấp lên cấp kế tiếp. Vẽ riêng từng nét để bản đồ dài bao nhiêu cũng được.
+    @ViewBuilder private func link(_ l: Level) -> some View {
+        if l.n < levels.count {
+            GeometryReader { g in
+                // Tâm ngôi sao nằm cao hơn giữa hàng vì bên dưới có tên cấp.
+                let a = CGPoint(x: g.size.width * side(l.n), y: step / 2 - 12)
+                let b = CGPoint(x: g.size.width * side(l.n + 1), y: -step / 2 - 12)
                 let d = hypot(b.x - a.x, b.y - a.y)
                 let u = CGPoint(x: (b.x - a.x) / d, y: (b.y - a.y) / d)
-                var p = Path()
-                p.move(to: CGPoint(x: a.x + u.x * 42, y: a.y + u.y * 42))
-                p.addLine(to: CGPoint(x: b.x - u.x * 56, y: b.y - u.y * 56))
-                ctx.stroke(p, with: .color(l.done ? .gold : Color(hex: 0x5A749C)), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: l.done ? [] : [3, 7]))
+                Path { p in
+                    p.move(to: CGPoint(x: a.x + u.x * 42, y: a.y + u.y * 42))
+                    p.addLine(to: CGPoint(x: b.x - u.x * 56, y: b.y - u.y * 56))
+                }
+                .stroke(l.done ? Color.gold : Color(hex: 0x5A749C), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: l.done ? [] : [3, 7]))
             }
+            .accessibilityHidden(true)
         }
-        .accessibilityHidden(true)
     }
 }
 
@@ -138,6 +139,42 @@ struct Moon: View {
             p.addQuadCurve(to: CGPoint(x: r.maxX, y: up ? r.minY : r.midY), control: CGPoint(x: r.midX, y: up ? r.maxY * 2 : r.minY - r.height * 0.4))
             return p
         }
+    }
+}
+
+/// Khung bao cụm được hỏi và các đáp án.
+private struct QuizFrame: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(.horizontal, 18).padding(.vertical, 20)
+            .background(Color(hex: 0x0B2542).opacity(0.62), in: .rect(cornerRadius: 30))
+            .overlay(RoundedRectangle(cornerRadius: 30).strokeBorder(.white.opacity(0.16), lineWidth: 1))
+    }
+}
+
+/// Bầu trời dày sao của bài kiểm tra, vẽ bằng số giả ngẫu nhiên nên lần nào cũng như nhau.
+struct StarField: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [Color(hex: 0x030814), Color(hex: 0x04122A), Color(hex: 0x071F40)], startPoint: .top, endPoint: .bottom)
+            RadialGradient(colors: [Color(hex: 0x123C70).opacity(0.55), .clear], center: UnitPoint(x: 0.25, y: 0.8), startRadius: 0, endRadius: 320)
+            RadialGradient(colors: [Color(hex: 0x2A2C6B).opacity(0.35), .clear], center: UnitPoint(x: 0.8, y: 0.25), startRadius: 0, endRadius: 260)
+            Canvas { ctx, size in
+                var seed: UInt64 = 20_261_226
+                func random() -> CGFloat {
+                    seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+                    return CGFloat(seed >> 40) / CGFloat(1 << 24)
+                }
+                for i in 0..<1100 {
+                    let x = random() * size.width, y = random() * size.height
+                    let bright = random()
+                    let d: CGFloat = bright > 0.985 ? 2.2 : bright > 0.9 ? 1.4 : 0.8
+                    let tint = i % 5 == 0 ? Color(hex: 0xAFC4FF) : i % 11 == 0 ? Color(hex: 0xFFE2BF) : .white
+                    ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: d, height: d)), with: .color(tint.opacity(0.15 + 0.65 * bright * bright)))
+                }
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -201,16 +238,19 @@ struct QuizView: View {
             if finished {
                 ending
             } else if let item {
-                HStack(spacing: 8) {
+                HStack(spacing: 12) {
                     Button { results.isEmpty ? dismiss() : (leaving = true) } label: {
-                        Image(systemName: "xmark").font(.system(size: 18, weight: .semibold)).frame(width: 44, height: 44)
+                        Image(systemName: "xmark").font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.mist)
+                            .frame(width: 44, height: 44).background(.white.opacity(0.1), in: .circle)
+                            .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 1))
                     }
+                    .buttonStyle(.plain)
                     .accessibilityLabel("Thoát")
-                    ProgressView(value: Double(at + (checked || matched.count == 4 ? 1 : 0)), total: Double(items.count)).tint(.gold)
+                    bar(Double(at + (checked || matched.count == 4 ? 1 : 0)) / Double(max(items.count, 1)))
                         .accessibilityLabel("Câu \(at + 1) trên \(items.count)")
-                    Text("\(at + 1)/\(items.count)").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist).frame(width: 44)
                 }
-                Text(item.title).font(.system(size: 20, weight: .bold)).foregroundStyle(Color.gold)
+                .padding(.horizontal, 8)
+                Text(item.title).font(.system(size: 21, weight: .bold)).foregroundStyle(Color.gold).multilineTextAlignment(.center).padding(.top, 8)
                 if item.form == "match" { matching(item) } else { single(item) }
             } else {
                 Spacer()
@@ -219,15 +259,24 @@ struct QuizView: View {
                 Spacer()
             }
         }
-        .padding(20)
+        .padding(.horizontal, 12).padding(.vertical, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .foregroundStyle(Color.cream)
-        .night()
+        .background { StarField().ignoresSafeArea() }
         .onAppear(perform: speak)
         .onDisappear { Voice.stop() }
         .confirmationDialog("Thoát bài kiểm tra? Kết quả bài này sẽ không được lưu.", isPresented: $leaving, titleVisibility: .visible) {
             Button("Thoát", role: .destructive) { dismiss() }
         }
+    }
+
+    private func bar(_ done: Double) -> some View {
+        Capsule().fill(.white.opacity(0.14)).frame(height: 8)
+            .overlay(alignment: .leading) {
+                GeometryReader { g in Capsule().fill(Color.gold).frame(width: g.size.width * done) }
+            }
+            .animation(.snappy, value: done)
+            .accessibilityElement()
     }
 
     // MARK: Câu bốn đáp án
@@ -236,10 +285,10 @@ struct QuizView: View {
         ScrollViewReader { reader in
             ScrollView {
                 VStack(spacing: 12) {
-                    prompt(item).frame(maxWidth: .infinity, minHeight: 96).padding(.bottom, 4)
+                    prompt(item).frame(maxWidth: .infinity, minHeight: 88).padding(.bottom, 4)
                     ForEach(Array(item.options.enumerated()), id: \.element.id) { i, o in option(i, o, item) }
                 }
-                .padding(.vertical, 4)
+                .modifier(QuizFrame())
             }
             .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
             .onChange(of: checked) { _, now in if now { withAnimation { reader.scrollTo(item.answer) } } }
@@ -272,7 +321,7 @@ struct QuizView: View {
             .accessibilityLabel("Nghe lại")
         } else {
             VStack(spacing: 8) {
-                Text(item.prompt).font(.title(item.form == "fill" ? 24 : 34)).foregroundStyle(.white)
+                Text(item.prompt).font(.system(size: item.form == "fill" ? 22 : 30, weight: .bold)).foregroundStyle(.white)
                 if !item.hint.isEmpty { Text(item.hint).font(.system(size: 15)).foregroundStyle(Color.mist) }
             }
             .multilineTextAlignment(.center)
@@ -283,19 +332,20 @@ struct QuizView: View {
         let good = checked && o.id == item.answer
         let bad = checked && o.id == picked && !good
         let on = !checked && o.id == picked
-        let edge: Color = good ? .good : bad ? .bad : on ? .gold : Color(hex: 0x46638D)
+        let mark: Color? = good ? .good : bad ? .bad : on ? .gold : nil
         return Button { if !checked { picked = o.id } } label: {
             HStack(spacing: 12) {
-                Text(["A", "B", "C", "D"][min(i, 3)]).font(.system(size: 15, weight: .bold)).foregroundStyle(edge == Color(hex: 0x46638D) ? Color.mist : edge)
-                    .frame(width: 32, height: 32).overlay(Circle().strokeBorder(edge, lineWidth: 1.5))
+                Text(["A", "B", "C", "D"][min(i, 3)]).font(.system(size: 15, weight: .bold)).foregroundStyle(mark == nil ? Color.cream : Color.ink)
+                    .frame(width: 34, height: 34).background(mark ?? Color(hex: 0x3B5270), in: .circle)
+                    .overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 1))
                 Text(o.text).font(.system(size: 17, weight: .semibold)).multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
                 if good { Image(systemName: "checkmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.good) }
                 if bad { Image(systemName: "xmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.bad) }
             }
-            .padding(.horizontal, 14).padding(.vertical, 8).frame(maxWidth: .infinity, minHeight: 60)
-            .background(good ? Color(hex: 0x1D3D30) : bad ? Color(hex: 0x47242B) : on ? Color(hex: 0x3A3428) : Color(hex: 0x17294A), in: .rect(cornerRadius: 20))
-            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(edge, lineWidth: 1.5))
+            .padding(.horizontal, 14).padding(.vertical, 14).frame(maxWidth: .infinity, minHeight: 64)
+            .background(good ? Color(hex: 0x1D3D30) : bad ? Color(hex: 0x47242B) : on ? Color(hex: 0x3A3428) : Color(hex: 0x112B4B), in: .rect(cornerRadius: 18))
+            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(mark ?? Color(hex: 0x2F4B70), lineWidth: mark == nil ? 1 : 1.5))
             .contentShape(.rect)
         }
         .buttonStyle(.plain).id(o.id)
@@ -317,6 +367,7 @@ struct QuizView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            .modifier(QuizFrame())
         }
         .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
         Button("Câu tiếp theo") { next(!missed) }.buttonStyle(GoldButton()).disabled(matched.count < item.pairs.count)
@@ -324,12 +375,12 @@ struct QuizView: View {
 
     private func tile(_ c: Choice, on: Bool, wrong: Bool, tap: @escaping () -> Void) -> some View {
         let done = matched.contains(c.id)
-        let edge: Color = wrong ? .bad : done ? .good : on ? .gold : Color(hex: 0x46638D)
+        let edge: Color = wrong ? .bad : done ? .good : on ? .gold : Color(hex: 0x2F4B70)
         return Button(action: tap) {
             Text(c.text).font(.system(size: 16, weight: .semibold)).multilineTextAlignment(.center)
                 .padding(10).frame(maxWidth: .infinity, minHeight: 72, maxHeight: .infinity)
-                .background(wrong ? Color(hex: 0x47242B) : done ? Color(hex: 0x1D3D30) : on ? Color(hex: 0x3A3428) : Color(hex: 0x17294A), in: .rect(cornerRadius: 20))
-                .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(edge, lineWidth: 1.5))
+                .background(wrong ? Color(hex: 0x47242B) : done ? Color(hex: 0x1D3D30) : on ? Color(hex: 0x3A3428) : Color(hex: 0x112B4B), in: .rect(cornerRadius: 18))
+                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(edge, lineWidth: wrong || done || on ? 1.5 : 1))
                 .contentShape(.rect)
         }
         .buttonStyle(.plain).disabled(done).opacity(done ? 0.6 : 1)
