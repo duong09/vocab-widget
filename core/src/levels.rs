@@ -72,7 +72,7 @@ impl State {
     /// Ba cụm khác làm đáp án sai, cùng mục đích và ưu tiên cùng loại, không trùng nghĩa.
     fn wrong(&self, right: &'static Phrase, seed: u64) -> Vec<&'static Phrase> {
         let mut list: Vec<&'static Phrase> =
-            phrases::all().iter().filter(|p| p.group() == right.group() && p.vi != right.vi).collect();
+            phrases::all().iter().filter(|p| p.group() == right.group() && p.vi != right.vi && p.en != right.en).collect();
         list.sort_by_key(|p| (p.kind != right.kind, hash(seed, p.id)));
         let mut out: Vec<&'static Phrase> = Vec::new();
         for p in list {
