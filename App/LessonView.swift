@@ -154,7 +154,7 @@ struct SpeakView: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(spacing: 16) {
                     if let scored {
                         ScoreRing(score: scored.score, passed: scored.ok)
                     } else {
@@ -165,20 +165,17 @@ struct SpeakView: View {
                         Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist)
                         Text(card.vi).font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
                     }
-                    HStack(spacing: 12) {
-                        Button { Voice.say(card.text) } label: { Label("Nghe mẫu", systemImage: "speaker.wave.2.fill") }
-                        Button { Voice.say(card.text, slow: true) } label: { Label("Nghe chậm", systemImage: "tortoise.fill") }
-                    }
-                    .buttonStyle(QuietButton()).disabled(listening || grading)
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
+                    ListenButtons(text: card.text).disabled(listening || grading)
                     if let scored { Fixes(words: scored.words) }
                 }
-                .frame(maxWidth: .infinity).padding(.vertical, 12)
+                .frame(maxWidth: .infinity).padding(.vertical, 8)
             }
             .scrollIndicators(.hidden)
             controls
         }
         .onAppear {
-            if sample { score = Self.example }
+            if sample { score = Self.example(card) }
             Task { await Grader.shared.warm() }
         }
         .onDisappear {
@@ -208,7 +205,7 @@ struct SpeakView: View {
         ZStack {
             Button { listening ? stop() : listen() } label: {
                 Image(systemName: listening ? "stop.fill" : "mic.fill").font(.system(size: 30, weight: .semibold))
-                    .foregroundStyle(Color.ink).frame(width: 84, height: 84).background(Color.gold, in: .circle)
+                    .foregroundStyle(Color.ink).frame(width: 76, height: 76).background(Color.gold, in: .circle)
                     .shadow(color: .gold.opacity(listening ? 0.8 : 0.3), radius: listening ? 28 : 12)
             }
             .disabled(grading)
@@ -246,6 +243,16 @@ struct SpeakView: View {
         }
     }
 
+    /// Điểm mẫu để chụp ảnh. Cụm khác thì mọi từ đều có âm sai, là trường hợp cần nhiều chỗ nhất.
+    private static func example(_ card: Card) -> Pronunciation {
+        guard card.id != "v41" else { return example }
+        let words = card.text.split(separator: " ").map { w in
+            Pronunciation.Word(text: String(w), score: 50, missed: false, parts: [.init(text: String(w), score: 50)],
+                               sounds: [.init(ipa: "ʒ", score: 22), .init(ipa: "eɪ", score: 64)])
+        }
+        return Pronunciation(ok: false, score: 41, words: words, problem: "")
+    }
+
     private static let example = Pronunciation(
         ok: false, score: 72,
         words: [
@@ -274,11 +281,11 @@ struct ScoreRing: View {
                 arc(1).stroke(Color.chip, style: StrokeStyle(lineWidth: 10, lineCap: .round))
                 arc(shown).stroke(shade(score), style: StrokeStyle(lineWidth: 10, lineCap: .round))
                     .shadow(color: shade(score).opacity(0.6), radius: 12)
-                Text("\(score)").font(.system(size: 64, design: .serif)).foregroundStyle(shade(score))
+                Text("\(score)").font(.system(size: 50, design: .serif)).foregroundStyle(shade(score))
             }
-            .frame(width: 168, height: 168)
+            .frame(width: 128, height: 128)
             Text(passed ? "Phát âm đạt" : "Chưa đạt, cần từ 80").font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.cream)
-                .padding(.top, -20)
+                .padding(.top, -14)
         }
         .onAppear { withAnimation(.easeOut(duration: 0.7)) { shown = Double(score) / 100 } }
         .accessibilityElement(children: .ignore)
@@ -297,7 +304,7 @@ struct PhraseMarks: View {
     let words: [Pronunciation.Word]
 
     var body: some View {
-        Text(marked).font(.title(38)).multilineTextAlignment(.center).minimumScaleFactor(0.7)
+        Text(marked).font(.title(text.count > 16 ? 30 : 38)).multilineTextAlignment(.center)
             .accessibilityLabel(spoken)
     }
 
@@ -339,24 +346,28 @@ struct Fixes: View {
     private var fixes: [Fix] {
         let missed = words.filter(\.missed).map { ($0.text, "Không nghe thấy", 0) }
         let sounds = words.filter { !$0.missed }.flatMap { w in w.sounds.filter { $0.score < 80 }.map { (w.text, "/\($0.ipa)/", $0.score) } }
-        return (missed + sounds).sorted { $0.2 < $1.2 }.prefix(4).enumerated().map { Fix(id: $0, word: $1.0, sound: $1.1, score: $1.2) }
+        return (missed + sounds).sorted { $0.2 < $1.2 }.prefix(6).enumerated().map { Fix(id: $0, word: $1.0, sound: $1.1, score: $1.2) }
     }
 
     var body: some View {
         if !fixes.isEmpty {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Âm cần luyện lại").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist).padding(.bottom, 8)
-                ForEach(fixes) { f in
-                    HStack(spacing: 12) {
-                        Text(f.sound).font(.system(size: 18, weight: .semibold)).foregroundStyle(shade(f.score))
-                        Text(f.word).font(.system(size: 16)).foregroundStyle(Color.cream)
-                        Spacer()
-                        Text("\(f.score)").font(.system(size: 16, weight: .bold)).foregroundStyle(shade(f.score))
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Âm cần luyện lại").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
+                // Xếp hết chiều ngang, không đủ chỗ thì xuống dòng.
+                Flow(gap: 8) {
+                    ForEach(fixes) { f in
+                        HStack(spacing: 8) {
+                            Text(f.sound).font(.system(size: 17, weight: .semibold)).foregroundStyle(shade(f.score))
+                            Text(f.word).font(.system(size: 15)).foregroundStyle(Color.cream)
+                            Text("\(f.score)").font(.system(size: 15, weight: .bold)).foregroundStyle(shade(f.score))
+                        }
+                        .padding(.horizontal, 12).frame(minHeight: 36)
+                        .background(Color.chip, in: .capsule)
+                        .accessibilityElement(children: .combine)
                     }
-                    .frame(minHeight: 40)
                 }
             }
-            .padding(16).panel()
+            .padding(14).frame(maxWidth: .infinity, alignment: .leading).panel()
         }
     }
 }

@@ -120,7 +120,7 @@ struct QuietButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.cream)
-            .padding(.horizontal, 20).frame(minHeight: 48)
+            .padding(.horizontal, 16).frame(minHeight: 48)
             .background(Color(hex: 0x14253F), in: .capsule)
             .overlay(Capsule().strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
             .opacity(configuration.isPressed ? 0.7 : 1)

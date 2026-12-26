@@ -61,6 +61,19 @@ struct CardSheet: View {
     }
 }
 
+/// Nghe mẫu và nghe chậm, chia đôi chiều ngang.
+struct ListenButtons: View {
+    let text: String
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Button { Voice.say(text) } label: { Label("Nghe mẫu", systemImage: "speaker.wave.2.fill").frame(maxWidth: .infinity) }
+            Button { Voice.say(text, slow: true) } label: { Label("Nghe chậm", systemImage: "tortoise.fill").frame(maxWidth: .infinity) }
+        }
+        .buttonStyle(QuietButton())
+    }
+}
+
 struct CardBody: View {
     let card: Card
 
@@ -70,14 +83,10 @@ struct CardBody: View {
             Text(card.text).font(.title(38)).foregroundStyle(.white).multilineTextAlignment(.center)
                 .minimumScaleFactor(0.7)
             Text(card.vi).font(.title(23)).foregroundStyle(Color.gold)
-            HStack(spacing: 10) {
-                Button { Voice.say(card.text) } label: {
-                    Label(card.ipa, systemImage: "speaker.wave.2.fill").lineLimit(1).minimumScaleFactor(0.6)
-                }
-                Button { Voice.say(card.text, slow: true) } label: { Image(systemName: "tortoise.fill") }
-                    .accessibilityLabel("Nghe chậm")
-            }
-            .buttonStyle(QuietButton())
+                .multilineTextAlignment(.center)
+            Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
+            ListenButtons(text: card.text)
             VStack(alignment: .leading, spacing: 16) {
                 section("NGHĨA TIẾNG ANH") { Text(card.en) }
                 section("VÍ DỤ") {

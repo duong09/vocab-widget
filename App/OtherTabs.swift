@@ -264,6 +264,9 @@ enum Shots {
         case "scored": if let c = model.card("v41") { LessonView(card: c, stage: .speak, sample: true) }
         case "result": if let c = model.today.new.first { LessonView(card: c, stage: .result) }
         case "milestone": if let c = model.today.due.first { MilestoneView(card: c) }
+        case let f where f.hasPrefix("fit-"): if let c = model.card(String(f.dropFirst(4))) { FitGallery(card: c) }
+        case let f where f.hasPrefix("card-"): if let c = model.card(String(f.dropFirst(5))) { LessonView(card: c) }
+        case let f where f.hasPrefix("scored-"): if let c = model.card(String(f.dropFirst(7))) { LessonView(card: c, stage: .speak, sample: true) }
         case "gallery": WidgetGallery()
         case "practice": Tabs(tab: 4)
         case "quiz-pass": QuizView(level: 1, results: Array(repeating: true, count: 9) + [false])
@@ -337,6 +340,45 @@ private struct QuizShot: View {
     var body: some View {
         let p = name.split(separator: "-").map(String.init)
         QuizView(level: 1, at: Int(p[1]) ?? 0, shown: p.count > 2 ? p[2] == "right" : nil)
+    }
+}
+
+/// Một cụm dài trên mọi khung, ở cỡ iPhone thường và cỡ iPhone nhỏ nhất, để kiểm chữ có bị cắt không.
+struct FitGallery: View {
+    let card: Card
+
+    private func entry(_ kind: String) -> Entry {
+        let c = Choice(id: card.id, text: card.vi)
+        return Entry(home: Look(), lock: Look(), start: 0, kind: kind, card: card, four: [c, c, c, c], two: [c, c],
+                     correct: true, advanced: false, quizMode: kind != "full", count: 1, needed: 3)
+    }
+
+    var body: some View {
+        VStack(spacing: 6) {
+            board("full", 370, 160, always: true)
+            board("result", 370, 160, always: true)
+            board("ask", 370, 160, always: true)
+            board("full", 321, 148, always: false)
+            HStack(spacing: 6) {
+                lock("full", 172, 76)
+                lock("full", 157, 72)
+            }
+            HStack(spacing: 6) {
+                lock("result", 172, 76)
+                lock("ask", 157, 72)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(hex: 0x24364F))
+    }
+
+    private func board(_ kind: String, _ w: CGFloat, _ h: CGFloat, always: Bool) -> some View {
+        HomeCard(entry: entry(kind), compact: true, always: always).padding(12).frame(width: w, height: h)
+            .background { NightSky(stars: 0.35) }.clipShape(.rect(cornerRadius: 24))
+    }
+
+    private func lock(_ kind: String, _ w: CGFloat, _ h: CGFloat) -> some View {
+        LockCard(entry: entry(kind)).frame(width: w, height: h).foregroundStyle(.white).background(Color.black)
     }
 }
 
