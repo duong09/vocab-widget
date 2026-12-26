@@ -59,12 +59,14 @@ struct HomeCard: View {
         }
     }
 
+    private var titleInBar: Bool { compact && look.phrase && !entry.asking }
+
     private var showsNext: Bool { compact && (entry.answered || (always && !entry.asking)) }
 
     /// Cỡ chữ để cụm nằm cạnh các nút ở hàng đầu, nhường chỗ bên dưới cho phiên âm và định nghĩa.
-    /// Không vừa thì trả về nil, cụm xuống dưới và dùng hết chiều ngang.
+    /// Không vừa một dòng thì trả về nil, cụm xuống hai dòng ngay ở hàng đầu.
     private func titleSize(_ width: CGFloat) -> CGFloat? {
-        guard look.phrase, !entry.asking, note.0.isEmpty else { return nil }
+        guard titleInBar else { return nil }
         let room = width - SwitchStyle.width - 8 - (showsNext ? 72 : 0) - 4
         let text = look.cased(card.text)
         func wide(_ s: String, _ size: CGFloat) -> CGFloat {
@@ -72,14 +74,21 @@ struct HomeCard: View {
             let font = base.fontDescriptor.withDesign(.serif).map { UIFont(descriptor: $0, size: size) } ?? base
             return (s as NSString).size(withAttributes: [.font: font]).width
         }
-        return [30, 28, 26, 24, 22, 20].first { wide(text, $0) <= room }
+        return (note.0.isEmpty ? [30, 28, 26, 24, 22, 20] : [22, 20, 18]).first { wide(text, $0) <= room }
     }
 
     private func board(titled: CGFloat?) -> some View {
         VStack(alignment: .leading, spacing: compact ? 4 : 8) {
             HStack(spacing: 8) {
-                if let titled {
-                    Text(look.cased(card.text)).font(.title(titled)).foregroundStyle(.white).fixedSize()
+                if titleInBar {
+                    VStack(alignment: .leading, spacing: 0) {
+                        if !note.0.isEmpty { Text(note.0).font(.system(size: 12, weight: .semibold)).foregroundStyle(note.1).lineLimit(1) }
+                        if let titled {
+                            Text(look.cased(card.text)).font(.title(titled)).foregroundStyle(.white).fixedSize()
+                        } else {
+                            Text(look.cased(card.text)).font(.title(18)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                        }
+                    }
                 } else if entry.asking && compact {
                     (Text(card.text).font(.title(20)).foregroundColor(.white) + Text("  nghĩa là gì?").font(.system(size: 14, weight: .semibold)).foregroundColor(.gold))
                         .lineLimit(2).minimumScaleFactor(0.6)
@@ -98,8 +107,8 @@ struct HomeCard: View {
                 }
                 answers
             } else {
-                Fitted(scales: compact ? [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7] : [1.6, 1.45, 1.3, 1.2, 1.1, 1, 0.9, 0.8, 0.72], drops: 2) {
-                    details($0, drop: $1, phrase: titled == nil)
+                Fitted(scales: compact ? [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65] : [1.6, 1.45, 1.3, 1.2, 1.1, 1, 0.9, 0.8, 0.72], drops: 2) {
+                    details($0, drop: $1, phrase: !titleInBar)
                 }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: compact ? .leading : .topLeading)
                 if entry.answered && !compact { next(height: 44) }
@@ -178,17 +187,21 @@ struct LockCard: View {
     }
 
     private var question: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            (Text(card.text).bold() + Text(" nghĩa là gì?"))
-                .font(.system(size: 14)).lineLimit(2).minimumScaleFactor(0.7)
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 2) {
+            // Cụm dài thì bỏ chữ "nghĩa là gì?" để dành chiều cao cho đáp án.
+            ViewThatFits(in: .horizontal) {
+                (Text(card.text).bold() + Text(" nghĩa là gì?")).font(.system(size: 14)).fixedSize()
+                Text(card.text).bold().font(.system(size: 14)).lineLimit(1).minimumScaleFactor(0.6)
+            }
+            // Xếp dọc, mỗi đáp án rộng hết khung, để định nghĩa dài nhất vẫn đủ chỗ trong hai dòng.
+            VStack(spacing: 3) {
                 ForEach(entry.two) { c in
                     Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
                         Text(c.text)
-                            .font(.system(size: 13, weight: .semibold)).lineLimit(4).minimumScaleFactor(0.65)
-                            .multilineTextAlignment(.center).padding(.horizontal, 3)
+                            .font(.system(size: 13, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.65)
+                            .multilineTextAlignment(.center).padding(.horizontal, 6)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(.white.opacity(0.2), in: .rect(cornerRadius: 12))
+                            .background(.white.opacity(0.2), in: .rect(cornerRadius: 9))
                     }
                     .buttonStyle(.plain)
                 }
