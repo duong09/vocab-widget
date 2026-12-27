@@ -1,0 +1,26 @@
+# Thử giọng đọc Kokoro (Apache-2.0) với phiên âm của app: đo tốc độ, độ rõ và ghi mẫu nghe.
+name: giong-doc
+on:
+  push:
+    branches: [giong-doc]
+permissions:
+  contents: write
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir -p out
+          pip install -q numpy onnxruntime soundfile faster-whisper "misaki[en]" 2>&1 | tail -3
+          python -m spacy download en_core_web_sm 2>&1 | tail -1 || true
+          python thu.py 2>&1 | tee out/log.txt
+      - if: always()
+        run: |
+          cd out
+          for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -b:a 96k "${f%.wav}.mp3"; rm "$f"; done || true
+          git init -q -b giong-out
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Kết quả $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" giong-out
