@@ -271,7 +271,7 @@ private struct WordSheet: View {
         .presentationBackground(Color.panel)
         .task { await look() }
         .modifier(AppleTranslation(text: tapped.word, shown: $translating))
-        .fullScreenCover(isPresented: $adding, onDismiss: { dismiss() }) { AddWord(text: meaning?.base ?? tapped.word) }
+        .fullScreenCover(isPresented: $adding, onDismiss: { dismiss() }) { AddWord(text: meaning?.base ?? tapped.word, auto: true) }
     }
 
     @ViewBuilder private func phrase(_ c: Card) -> some View {

@@ -204,6 +204,7 @@ struct SettingsView: View {
     @State private var confirmReset = false
     @State private var measuring = false
     @State private var hasKey = AI.ready
+    @State private var voice = Voice.name
 
     private var version: String {
         let i = Bundle.main.infoDictionary ?? [:]
@@ -244,6 +245,14 @@ struct SettingsView: View {
                         Text("Con số là ước lượng. Nên đo lại sau vài tháng để thấy tiến bộ.")
                     }
                     Section {
+                        LabeledContent("Giọng đang dùng", value: voice)
+                        Button("Nghe thử") { Voice.say("Good things take time, so keep going.") }
+                    } header: {
+                        Text("Giọng đọc mẫu")
+                    } footer: {
+                        Text("App tự chọn giọng Mỹ tự nhiên nhất đã có trong iPhone. Để có giọng giống người hơn, mở Cài đặt của iPhone, chọn Trợ năng, Nội dung được đọc (iOS mới ghi là Đọc và nói), Giọng nói, Tiếng Anh, rồi tải Ava hoặc Zoe bản Premium. Giọng miễn phí và đọc được khi không có mạng.")
+                    }
+                    Section {
                         LabeledContent("Cách chấm", value: "Ngay trên iPhone")
                     } header: {
                         Text("Chấm phát âm")
@@ -273,7 +282,10 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Color.panel)
             }
-            .onAppear { hasKey = AI.ready }
+            .onAppear {
+                hasKey = AI.ready
+                voice = Voice.name
+            }
             .scrollContentBackground(.hidden)
             .environment(\.defaultMinListRowHeight, 48)
             .night()
@@ -289,6 +301,35 @@ struct SettingsView: View {
 }
 
 #if DEBUG
+/// Google giả để thử cả đường đi: lần đầu từ chối khuôn dữ liệu, lần hai trả lời trong khung mã và có một câu ví dụ hỏng.
+final class FakeAI: URLProtocol {
+    private static var calls = 0
+
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host() == "generativelanguage.googleapis.com" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+
+    override func startLoading() {
+        Self.calls += 1
+        let refused = Shots.name == "add-refused"
+        let status = refused ? 403 : Self.calls == 1 ? 400 : 200
+        let entry = """
+        {"valid": true, "text": "go stargazing", "kind": "c", "vi": "đi ngắm sao", "en": "to go out at night to look at the stars",
+         "examples": [{"en": "We went stargazing on the beach last night.", "vi": "Tối qua chúng tôi đi ngắm sao trên bãi biển."},
+          {"en": "The sky is very dark tonight.", "vi": "Câu hỏng, không có cụm."},
+          {"en": "You need a dark, clear sky to go stargazing.", "vi": "Bạn cần bầu trời tối và quang để đi ngắm sao."}],
+         "sounds": [{"word": "stargazing", "phones": "S T AA1 R G EY2 Z IH0 NG"}]}
+        """
+        let body: [String: Any] = status == 200
+            ? ["candidates": [["content": ["parts": [["text": "```json\n\(entry)\n```"]]]]]]
+            : ["error": ["code": status, "status": refused ? "PERMISSION_DENIED" : "INVALID_ARGUMENT", "message": "thử"]]
+        guard let url = request.url, let r = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil) else { return }
+        client?.urlProtocol(self, didReceive: r, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: (try? JSONSerialization.data(withJSONObject: body)) ?? Data())
+        client?.urlProtocolDidFinishLoading(self)
+    }
+}
+
 /// Mở thẳng một màn hình để máy build chụp ảnh kiểm tra.
 enum Shots {
     static var name: String? {
@@ -329,6 +370,9 @@ enum Shots {
         case "add": AddWord(text: "go stargazing")
         case "add-nokey": AddWord(text: "go stargazing")
         case "add-draft": AddWord(draft: sampleDraft)
+        case "add-form": AddWord(draft: sampleDraft, form: true)
+        case "add-run": AddWord(text: "go stargazing", auto: true)
+        case "add-refused": AddWord(text: "put up", auto: true)
         case "library-own": NavigationStack { LibraryView(category: "own") }
         case "own": if let c = model.today.new.first(where: { $0.topic == "own" }) { NavigationStack { CardView(card: c) } }
         case "key": NavigationStack { KeyView() }
@@ -357,10 +401,12 @@ enum Shots {
     private static let good = Verdict(usesPhrase: true, grammar: true, context: true, corrected: "", comment: "Câu tự nhiên, bạn dùng đúng “put off” với một việc cụ thể.", suggestion: "She keeps putting off her visit to the dentist.")
     private static let bad = Verdict(usesPhrase: true, grammar: false, context: true, corrected: "Yesterday I put off calling my mother.", comment: "Sau “put off” bạn cần dùng động từ thêm -ing, nên “to call” phải đổi thành “calling”.", suggestion: "He put off the meeting until Friday.")
     static let sampleDraft = Draft(
-        text: "go stargazing", vi: "đi ngắm sao", en: "to go out at night to look at the stars", kind: "c",
+        text: "go stargazing", vi: "đi ngắm sao", en: "to go out at night to look at the stars",
+        hint: "Nói khi ra ngoài trời ban đêm chỉ để ngắm sao, thường đi cùng bạn bè hay người yêu.", kind: "c",
         samples: [Sample(en: "We went stargazing on the beach last night.", vi: "Tối qua chúng tôi đi ngắm sao trên bãi biển."),
                   Sample(en: "You need a dark, clear sky to go stargazing.", vi: "Bạn cần bầu trời tối và quang để đi ngắm sao.")],
-        note: "AI viết phần này nên có thể sai. Bạn đọc lại và sửa trước khi lưu nhé.")
+        sounds: [Sound(word: "stargazing", phones: "S T AA1 R G EY2 Z IH0 NG")], ipa: "/ɡoʊ ˈstɑrˌɡeɪzɪŋ/",
+        note: "AI viết phần này nên có thể sai. Bạn đọc qua rồi lưu nhé.")
 
     /// Chấm mọi file `<mã cụm>-<tên>.wav` trong một thư mục của máy build, ghi kết quả ra `cham.txt`.
     static func gradeAll(_ folder: String) async {
@@ -384,6 +430,7 @@ enum Shots {
 
     /// Chuẩn bị dữ liệu mẫu trước khi chụp.
     static func prepare() {
+        if name == "add-run" || name == "add-refused" { URLProtocol.registerClass(FakeAI.self) }
         let args = ProcessInfo.processInfo.arguments
         if let g = args.firstIndex(of: "-grade"), g + 1 < args.count { Task.detached { await gradeAll(args[g + 1]) } }
         let a = ProcessInfo.processInfo.arguments

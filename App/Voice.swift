@@ -49,16 +49,31 @@ enum Voice {
     }
 
     private static func file(_ text: String) async -> URL? {
-        if let url = ready[text], FileManager.default.fileExists(atPath: url.path) { return url }
+        // Mã giọng nằm trong khóa, nên vừa tải giọng mới thì câu cũ được đọc lại bằng giọng đó.
+        let key = "\(best?.identifier ?? "")|\(text)"
+        if let url = ready[key], FileManager.default.fileExists(atPath: url.path) { return url }
         let url = FileManager.default.temporaryDirectory.appending(path: "doc-\(UUID().uuidString).caf")
         guard await Rendering(url).run(utterance(text, slow: false)) else { return nil }
-        ready[text] = url
+        ready[key] = url
         return url
+    }
+
+    /// Giọng Mỹ tự nhiên nhất đã có trong máy: Premium, rồi Enhanced, rồi giọng sẵn có. iOS không cho app dùng giọng Siri.
+    static var best: AVSpeechSynthesisVoice? {
+        AVSpeechSynthesisVoice.speechVoices()
+            .filter { $0.language == "en-US" && $0.quality.rawValue > AVSpeechSynthesisVoiceQuality.default.rawValue }
+            .max { ($0.quality.rawValue, $1.name) < ($1.quality.rawValue, $0.name) }
+            ?? AVSpeechSynthesisVoice(language: "en-US")
+    }
+
+    static var name: String {
+        guard let v = best else { return "Không có" }
+        return v.quality == .premium ? "\(v.name), Premium" : v.quality == .enhanced ? "\(v.name), Enhanced" : "\(v.name), bản thường"
     }
 
     private static func utterance(_ text: String, slow: Bool) -> AVSpeechUtterance {
         let u = AVSpeechUtterance(string: text)
-        u.voice = AVSpeechSynthesisVoice(language: "en-US")
+        u.voice = best
         u.rate = AVSpeechUtteranceDefaultSpeechRate * (slow ? 0.5 : 0.9)
         return u
     }

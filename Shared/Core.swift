@@ -72,6 +72,8 @@ struct Card: Codable, Identifiable, Hashable {
     var exampleCount: Int?
     /// Không có phiên âm nên không chấm phát âm được.
     var mute: Bool?
+    /// Lời giải thích tiếng Việt của từ tự thêm.
+    var hint: String?
     var exampleMute: Bool?
 }
 

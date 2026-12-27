@@ -48,6 +48,10 @@ struct AddWord: View {
     @Environment(\.dismiss) private var dismiss
     @State var text = ""
     @State var draft: Draft?
+    /// Mở ra là viết luôn, dùng khi từ đã được chọn sẵn.
+    var auto = false
+    /// Đang mở các ô để sửa. Bình thường chỉ hiện thẻ đã viết xong.
+    @State var form = false
     @State private var known: Card?
     @State private var saved: Card?
     @State private var busy = false
@@ -61,11 +65,11 @@ struct AddWord: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                TopBar(title: draft == nil ? "Thêm từ muốn học" : draft?.id.isEmpty == false ? "Sửa từ của bạn" : "Xem lại rồi lưu") { dismiss() }
+                TopBar(title: draft == nil ? "Thêm từ muốn học" : draft?.id.isEmpty == false ? (form ? "Sửa từ của bạn" : "Xem bản viết lại") : form ? "Sửa nội dung" : "Xem rồi lưu") { dismiss() }
                 if let saved {
                     finished(saved)
-                } else if draft != nil {
-                    editor
+                } else if let draft {
+                    if form { editor } else { preview(draft) }
                 } else {
                     entry
                 }
@@ -77,6 +81,7 @@ struct AddWord: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .fullScreenCover(item: $lesson, onDismiss: { dismiss() }) { LessonView(card: $0) }
+        .onAppear { if auto && draft != nil { rewrite() } }
         .onDisappear { Voice.stop() }
     }
 
@@ -86,6 +91,9 @@ struct AddWord: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Bạn muốn học\ntừ hay cụm nào?").font(.title(32)).foregroundStyle(.white)
+                if AI.ready {
+                    Text("Bạn chỉ cần gõ từ. App tự viết nghĩa, phiên âm và câu ví dụ.").font(.system(size: 16)).foregroundStyle(Color.mist)
+                }
                 Field(name: "Từ hoặc cụm tiếng Anh", text: $text, hint: "ví dụ: go stargazing", lines: 1...2, english: true)
                     .focused($typing).submitLabel(.done)
                     .onChange(of: text) { _, now in
@@ -115,17 +123,34 @@ struct AddWord: View {
                     }
                 } else {
                     Button(action: create) {
-                        if busy { ProgressView().tint(Color.ink) } else { Text("Tạo nội dung học") }
+                        if busy {
+                            HStack(spacing: 10) {
+                                ProgressView().tint(Color.ink)
+                                Text("Đang viết nội dung")
+                            }
+                        } else {
+                            Text(problem.isEmpty ? "Tạo nội dung học" : "Thử lại")
+                        }
                     }
                     .buttonStyle(GoldButton())
                     .disabled(busy || text.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
-                if !problem.isEmpty { Text(problem).font(.system(size: 15)).foregroundStyle(Color.bad) }
+                if !problem.isEmpty {
+                    Text(problem).font(.system(size: 15)).foregroundStyle(Color.bad)
+                    Button("Tự điền từ này") {
+                        draft = Draft(text: text.trimmingCharacters(in: .whitespacesAndNewlines))
+                        problem = ""
+                        form = true
+                    }
+                    .buttonStyle(QuietButton())
+                }
                 if !AI.ready { KeyHint(text: "Có khóa AI miễn phí thì app tự viết nghĩa tiếng Việt và ba câu ví dụ. Chưa có thì app lấy từ từ điển mở, phần thiếu bạn tự điền.") }
             }
         }
         .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
-        .onAppear { if text.isEmpty { typing = true } }
+        .onAppear {
+            if text.isEmpty { typing = true } else if auto && AI.ready { create() }
+        }
     }
 
     private func create() {
@@ -141,9 +166,15 @@ struct AddWord: View {
         Task {
             defer { busy = false }
             do {
-                let d = try await Writer.draft(word)
+                var d = try await Writer.draft(word)
                 // AI có thể đưa về dạng gốc đã có sẵn trong kho.
-                if let c = find(d.text) { known = c } else { draft = d }
+                if let c = find(d.text) {
+                    known = c
+                } else {
+                    // Từ điển mở có khi thiếu nghĩa hoặc câu ví dụ, lúc đó mới phải mở các ô.
+                    form = Writer.check(&d) != nil
+                    draft = d
+                }
             } catch { problem = error.localizedDescription }
         }
     }
@@ -153,7 +184,70 @@ struct AddWord: View {
         return f?.card
     }
 
-    // MARK: Xem và sửa
+    // MARK: Xem thẻ đã viết xong
+
+    private func preview(_ d: Draft) -> some View {
+        VStack(spacing: 12) {
+            ScrollView {
+                VStack(spacing: 16) {
+                    VStack(spacing: 10) {
+                        Text(d.text).font(.title(36)).foregroundStyle(.white).minimumScaleFactor(0.7)
+                        if !d.ipa.isEmpty { Text(d.ipa).font(.system(size: 18)).foregroundStyle(Color.mist) }
+                        Text(d.en.prefix(1).uppercased() + d.en.dropFirst()).font(.title(22)).foregroundStyle(Color.gold)
+                        Text(d.vi.prefix(1).uppercased() + d.vi.dropFirst()).font(.system(size: 17)).foregroundStyle(Color.mist)
+                        Button { Voice.say(d.text) } label: { Label("Nghe từ này", systemImage: "speaker.wave.2.fill") }
+                            .buttonStyle(QuietButton()).padding(.top, 4)
+                    }
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    .padding(20).frame(maxWidth: .infinity).panel()
+                    if !d.hint.isEmpty { Hint(text: d.hint) }
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("Câu ví dụ").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
+                        ForEach(d.samples, id: \.self) { x in
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(x.en).font(.system(size: 17))
+                                if !x.vi.isEmpty { Text(x.vi).font(.system(size: 15)).foregroundStyle(Color.mist) }
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(20).frame(maxWidth: .infinity, alignment: .leading).panel()
+                    if !d.note.isEmpty { Text(d.note).font(.system(size: 14)).foregroundStyle(Color.mist) }
+                }
+            }
+            .scrollIndicators(.hidden)
+            if !problem.isEmpty { Text(problem).font(.system(size: 15)).foregroundStyle(Color.bad).frame(maxWidth: .infinity, alignment: .leading) }
+            Button(d.id.isEmpty ? "Lưu và học hôm nay" : "Lưu thay đổi", action: save).buttonStyle(GoldButton()).disabled(busy)
+            HStack(spacing: 10) {
+                if AI.ready {
+                    Button { rewrite() } label: {
+                        Group { if busy { ProgressView().tint(Color.cream) } else { Label("Viết lại", systemImage: "arrow.clockwise") } }.frame(maxWidth: .infinity)
+                    }
+                    .disabled(busy)
+                }
+                Button { problem = ""; form = true } label: { Label("Sửa", systemImage: "pencil").frame(maxWidth: .infinity) }.disabled(busy)
+            }
+            .buttonStyle(QuietButton())
+        }
+    }
+
+    /// AI viết lại cả thẻ từ chữ đang có, giữ nguyên mã nếu là từ đã lưu.
+    private func rewrite() {
+        guard !busy, let now = draft, !now.text.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        busy = true
+        problem = ""
+        Task {
+            defer { busy = false }
+            do {
+                var d = try await Writer.draft(now.text, old: now)
+                _ = Writer.check(&d)
+                d.id = now.id
+                draft = d
+            } catch { problem = error.localizedDescription }
+        }
+    }
+
+    // MARK: Sửa
 
     private var editing: Binding<Draft> { Binding { draft ?? Draft() } set: { draft = $0 } }
 
@@ -164,10 +258,17 @@ struct AddWord: View {
                     if let note = draft?.note, !note.isEmpty {
                         Text(note).font(.system(size: 14)).foregroundStyle(Color.mist)
                     }
+                    if AI.ready {
+                        Button { rewrite() } label: {
+                            if busy { ProgressView().tint(Color.cream) } else { Label("Để AI viết hết các ô", systemImage: "sparkles") }
+                        }
+                        .buttonStyle(QuietButton()).disabled(busy)
+                    }
                     VStack(alignment: .leading, spacing: 14) {
                         Field(name: "Từ hoặc cụm", text: editing.text, english: true)
                         Field(name: "Nghĩa tiếng Anh", text: editing.en, english: true)
                         Field(name: "Nghĩa tiếng Việt", text: editing.vi)
+                        Field(name: "Dùng khi nào", text: editing.hint, hint: "Có thể để trống", lines: 1...5)
                         Button { Voice.say(editing.wrappedValue.text) } label: { Label("Nghe từ này", systemImage: "speaker.wave.2.fill") }
                             .buttonStyle(QuietButton())
                     }
@@ -239,11 +340,25 @@ struct AddWord: View {
             Button("Thêm từ khác") {
                 text = ""
                 draft = nil
+                form = false
                 saved = nil
                 known = nil
             }
             .buttonStyle(QuietButton())
         }
+    }
+}
+
+/// Lời giải thích tiếng Việt: dùng khi nào, sắc thái ra sao.
+struct Hint: View {
+    let text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Dùng khi nào").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
+            Text(text).font(.system(size: 16)).foregroundStyle(Color.cream).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading).panel()
     }
 }
 

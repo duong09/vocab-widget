@@ -51,6 +51,7 @@ fn card(p: &Phrase, s: &State, day: i64) -> Value {
     json!({
         "id": p.id, "topic": p.topic, "kind": p.kind_label(), "level": p.level,
         "text": p.text, "ipa": p.ipa, "vi": cap(p.vi), "en": cap(p.en),
+        "hint": s.own.iter().find(|o| o.id == p.id).map_or("", |o| o.hint.as_str()),
         "example": example.en, "exampleVi": example.vi, "exampleNo": n + 1, "exampleCount": p.samples.len(),
         "mute": p.ipa.is_empty(), "exampleMute": example.ipa.is_empty(),
         "rank": g.class,
@@ -120,7 +121,9 @@ fn question(s: &State, id: &str, form: &str, clock: Clock) -> Value {
 }
 
 /// Lưu một từ tự thêm. Phiên âm lấy từ từ điển trong app, chữ nào không có thì dùng cách đọc gửi kèm trong `sounds`.
+/// `own_try` chỉ kiểm bản nháp AI viết: bỏ câu ví dụ hỏng, trả về phiên âm và các câu còn dùng được, không lưu gì.
 fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
+    let trying = req["op"] == "own_try";
     let field = |v: &Value, k: &str| v[k].as_str().unwrap_or("").split_whitespace().collect::<Vec<_>>().join(" ");
     let fail = |m: String| json!({"error": m});
     let (id, text, vi, en) = (field(req, "id"), field(req, "text"), field(req, "vi"), field(req, "en"));
@@ -130,6 +133,7 @@ fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
         .flatten()
         .map(|v| OwnSample { en: field(v, "en"), vi: field(v, "vi"), ipa: String::new() })
         .filter(|x| !x.en.is_empty())
+        .filter(|x| !trying || x.en.chars().count() <= 130 && x.vi.chars().count() <= 160 && text::find_phrase(&x.en, &text).is_some())
         .collect();
     for (name, value, most) in [("Từ hoặc cụm", &text, 40), ("Nghĩa tiếng Việt", &vi, 50), ("Nghĩa tiếng Anh", &en, 90)] {
         if value.is_empty() {
@@ -156,7 +160,7 @@ fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
         req["sounds"].as_array().into_iter().flatten().map(|v| (field(v, "word"), field(v, "phones"))).collect();
     let texts: Vec<&str> = samples.iter().map(|x| x.en.as_str()).chain([text.as_str()]).collect();
     let sounds = say::Sounds::new(&dict, &extra, &texts);
-    let samples = samples.iter().map(|x| OwnSample { ipa: sounds.ipa(&x.en), ..x.clone() }).collect();
+    let samples: Vec<OwnSample> = samples.iter().map(|x| OwnSample { ipa: sounds.ipa(&x.en), ..x.clone() }).collect();
     let ipa = Some(sounds.ipa(&text)).filter(|i| !i.is_empty()).map_or(String::new(), |i| format!("/{i}/"));
     // Sửa mà đổi chữ thì từ điển được tra lại, còn chữ lạ giữ cách đọc đã có.
     let old = s.own.iter().find(|o| o.id == id).cloned();
@@ -164,9 +168,15 @@ fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
         Some(o) if ipa.is_empty() && o.text == text => o.ipa.clone(),
         _ => ipa,
     };
+    // Lời giải thích không bắt buộc, dài quá thì bỏ chứ không chặn việc lưu.
+    let hint = Some(field(req, "hint")).filter(|h| h.chars().count() <= 220).unwrap_or_default();
+    if trying {
+        let kept: Value = samples.iter().map(|x: &OwnSample| json!({"en": x.en, "vi": x.vi})).collect();
+        return json!({"ipa": ipa, "samples": kept});
+    }
     let id = old.map_or_else(|| (0..).map(|n| format!("u{}-{n}", clock.now)).find(|i| phrases::get(i).is_none()).unwrap_or_default(), |o| o.id);
     let kind = Some(field(req, "kind")).filter(|k| ["p", "i", "s", "n", "v", "a", "d"].contains(&k.as_str())).unwrap_or("c".into());
-    s.save_own(Own { id: id.clone(), kind, level: s.level.clone(), text, vi, en, ipa, samples }, clock);
+    s.save_own(Own { id: id.clone(), kind, level: s.level.clone(), text, vi, en, ipa, hint, samples }, clock);
     json!({"id": id})
 }
 
@@ -248,6 +258,10 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
         }
         "pass" => json!({"passed": s.pass(id, clock)}),
         "own_save" => own_save(s, req, clock),
+        "own_try" => {
+            changed = fresh_plan;
+            own_save(s, req, clock)
+        }
         "own_remove" => json!({"ok": s.remove_own(id)}),
         "promote" => json!({"ok": s.promote(id, clock)}),
         "reading" => {
@@ -289,7 +303,7 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 }
                 "own_find" => json!({"card": own_find(s, str_of("text")).map(|p| card(p, s, day))}),
                 "own" => match s.own.iter().find(|o| o.id == id) {
-                    Some(o) => json!({"id": o.id, "text": o.text, "vi": o.vi, "en": o.en, "kind": o.kind, "samples": o.samples}),
+                    Some(o) => json!({"id": o.id, "text": o.text, "vi": o.vi, "en": o.en, "hint": o.hint, "kind": o.kind, "samples": o.samples}),
                     None => json!({"error": "không có từ này"}),
                 },
                 "layout" => reading_json(s, &req["paragraphs"], &req["ids"], day),
@@ -443,15 +457,22 @@ mod tests {
         let dict = Path::new(&d).join("dict.txt");
         fs::write(&dict, "go G OW1\nwe W IY1\nwent W EH1 N T\n").unwrap();
         let word = |en: &str| json!({
-            "op": "own_save", "text": "go stargazing", "vi": "đi ngắm sao", "en": "to go out and look at the stars", "kind": "c",
+            "op": "own_save", "text": "go stargazing", "vi": "đi ngắm sao", "en": "to go out and look at the stars", "kind": "c", "hint": "Nói khi ra ngoài ban đêm chỉ để ngắm sao.",
             "samples": [{"en": en, "vi": "Chúng tôi đi ngắm sao."}], "dict": dict.to_string_lossy(),
             "sounds": [{"word": "stargazing", "phones": "S T AA1 R G EY2 Z IH0 NG"}],
         });
         assert!(req(&d, now, word("We looked at the sky."))["error"].is_string());
+        let mut draft = word("We went stargazing.");
+        draft["op"] = json!("own_try");
+        draft["samples"].as_array_mut().unwrap().push(json!({"en": "We looked at the sky.", "vi": "x"}));
+        let r = req(&d, now, draft);
+        assert_eq!((r["samples"].as_array().unwrap().len(), &r["ipa"]), (1, &json!("/ɡoʊ ˈstɑrˌɡeɪzɪŋ/")));
+        assert!(req(&d, now, json!({"op": "own_find", "text": "go stargazing"}))["card"].is_null(), "chỉ kiểm thì không lưu");
         let id = req(&d, now, word("We went stargazing."))["id"].as_str().unwrap().to_string();
         assert!(req(&d, now, word("We went stargazing."))["error"].is_string(), "không thêm trùng");
         let t = req(&d, now, json!({"op": "today"}));
         assert_eq!(t["new"][0]["id"], id.as_str());
+        assert_eq!(t["new"][0]["hint"], "Nói khi ra ngoài ban đêm chỉ để ngắm sao.");
         assert_eq!(t["new"][0]["ipa"], "/ɡoʊ ˈstɑrˌɡeɪzɪŋ/");
         assert_eq!((&t["new"][0]["mute"], &t["new"][0]["exampleMute"], &t["new"][0]["topic"]), (&json!(false), &json!(false), &json!(phrases::OWN)));
         let mut v = word("We went stargazing together.");

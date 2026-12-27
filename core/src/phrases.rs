@@ -82,6 +82,8 @@ pub struct Own {
     pub vi: String,
     pub en: String,
     pub ipa: String,
+    /// Lời giải thích tiếng Việt: dùng khi nào, sắc thái ra sao.
+    pub hint: String,
     pub samples: Vec<OwnSample>,
 }
 

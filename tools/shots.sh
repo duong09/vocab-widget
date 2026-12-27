@@ -33,6 +33,9 @@ shot 53-reading-word reading-word-the
 shot 54-add add
 shot 54-add-nokey add-nokey
 shot 54-add-draft add-draft
+shot 54-add-form add-form
+shot 54-add-run add-run
+shot 54-add-refused add-refused
 shot 55-write-good write-good
 shot 55-write-bad write-bad
 shot 55-write-nokey write-nokey
