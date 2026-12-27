@@ -35,7 +35,10 @@ enum Voice {
     }
 
     /// Đọc sẵn ra file để bấm là nghe ngay.
-    static func prepare(_ text: String) async { _ = await file(text) }
+    static func prepare(_ text: String) async {
+        // Lần đọc đầu sau khi mở app có thể quá 4 giây, nên thử thêm một lần.
+        if await file(text) == nil { _ = await file(text) }
+    }
 
     private static func play(_ url: URL, slow: Bool) -> Bool {
         guard let p = try? AVAudioPlayer(contentsOf: url) else { return false }
@@ -64,6 +67,7 @@ enum Voice {
     /// Đo thời gian phát thật của hai nút, để máy build kiểm tốc độ khác nhau.
     static func measure(_ text: String) async -> String {
         var out = [text]
+        await prepare(text)
         for slow in [false, true] {
             guard let url = await file(text), play(url, slow: slow), let p = player else { return "\(text)|không phát được" }
             let start = ContinuousClock.now

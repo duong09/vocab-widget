@@ -393,8 +393,8 @@ struct ReverseGallery: View {
     let card: Card
 
     var body: some View {
-        let c = Choice(id: card.id, text: card.text)
-        let e = Entry(home: Look(), lock: Look(), start: 0, kind: "ask", card: card, four: [c, c, c, c], two: [c, c],
+        let c = (0..<4).map { Choice(id: "\($0)", text: card.text) }
+        let e = Entry(home: Look(), lock: Look(), start: 0, kind: "ask", card: card, four: c, two: Array(c.prefix(2)),
                       correct: true, advanced: false, quizMode: true, count: 1, needed: 3, ask: card.vi, tail: "tiếng Anh là gì?")
         VStack(spacing: 10) {
             HomeFrame(entry: e).frame(width: 364, height: 300)
