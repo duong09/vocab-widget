@@ -76,7 +76,7 @@ struct WidgetTab: View {
                     Text("Widget").font(.title(34)).foregroundStyle(.white)
                     VStack(alignment: .leading, spacing: 10) {
                         mode("Hiện đủ", "Luôn hiện các thông tin bạn chọn ở phần tùy chỉnh.", false)
-                        mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi trước: khi cho cụm để chọn nghĩa tiếng Anh, khi cho nghĩa tiếng Việt để chọn cụm tiếng Anh. Đúng 3 lần liên tiếp trong ngày thì cụm mới tính là đã thuộc, cụm đến hạn thì lên mốc.", true)
+                        mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi trước: khi cho cụm để chọn nghĩa tiếng Anh, khi cho nghĩa tiếng Việt để chọn cụm tiếng Anh. Cụm mới đúng tổng cộng 3 lần thì tính là đã học. Cụm đến hạn ôn cần đúng 3 lần liên tiếp trong ngày để lên mốc.", true)
                         Text("Công tắc trên widget: xanh lá là Kiểm tra trước, xám là Hiện đủ.").font(.system(size: 14)).foregroundStyle(Color.mist)
                     }
                     NavigationLink {
