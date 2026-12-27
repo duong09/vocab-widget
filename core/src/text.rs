@@ -127,6 +127,18 @@ pub fn find_phrase(sentence: &str, phrase: &str) -> Option<(usize, usize)> {
     find_tokens(&tokens(sentence), &tokens(phrase))
 }
 
+/// Người học gõ đúng cụm chưa. Không kể hoa thường, dấu câu, và a, an, the, to ở đầu.
+pub fn same_answer(typed: &str, phrase: &str) -> bool {
+    let plain = |s: &str| {
+        let mut t = tokens(s);
+        if t.len() > 1 && ["a", "an", "the", "to"].contains(&t[0].as_str()) {
+            t.remove(0);
+        }
+        t
+    };
+    !tokens(typed).is_empty() && plain(typed) == plain(phrase)
+}
+
 /// Thay cụm trong câu ví dụ bằng chỗ trống.
 pub fn blank(sentence: &str, phrase: &str) -> String {
     let Some((a, b)) = find_phrase(sentence, phrase) else {
@@ -168,6 +180,17 @@ mod tests {
         assert!(find_phrase("We solved the problem.", "solve a problem").is_some());
         assert!(find_phrase("I like cats and dogs.", "put off").is_none());
         assert!(find_phrase("The sun was off.", "put off").is_none());
+    }
+
+    #[test]
+    fn typed_answers_ignore_case_marks_and_leading_article() {
+        assert!(same_answer("  Vicious circle ", "a vicious circle"));
+        assert!(same_answer("to put away.", "put away"));
+        assert!(same_answer("Don’t give up", "don't give up"));
+        assert!(same_answer("round trip ticket", "a round-trip ticket"));
+        assert!(!same_answer("put a way", "put away"));
+        assert!(!same_answer("", "a"));
+        assert!(crate::phrases::all().iter().all(|p| same_answer(p.text, p.text)));
     }
 
     #[test]

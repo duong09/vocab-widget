@@ -15,6 +15,8 @@ pub struct Phrase {
     pub example: &'static str,
     pub example_vi: &'static str,
     pub ipa: &'static str,
+    /// Phiên âm của câu ví dụ, mỗi chữ trong câu một mục, cách nhau bằng khoảng trắng. Chỉ để chấm phát âm.
+    pub example_ipa: &'static str,
 }
 
 impl Phrase {
@@ -42,8 +44,9 @@ static INDEX: OnceLock<HashMap<&'static str, usize>> = OnceLock::new();
 
 pub fn all() -> &'static [Phrase] {
     PHRASES.get_or_init(|| {
-        let ipa: HashMap<&'static str, &'static str> =
-            include_str!("../data/ipa.txt").lines().filter_map(|l| l.split_once('|')).collect();
+        let read = |s: &'static str| -> HashMap<&'static str, &'static str> { s.lines().filter_map(|l| l.split_once('|')).collect() };
+        let ipa = read(include_str!("../data/ipa.txt"));
+        let sentences = read(include_str!("../data/ipa_cau.txt"));
         include_str!("../data/phrases.txt")
             .lines()
             .filter(|l| !l.is_empty() && !l.starts_with('#'))
@@ -53,7 +56,8 @@ pub fn all() -> &'static [Phrase] {
                     return None;
                 };
                 let ipa = ipa.get(id).copied().unwrap_or("");
-                Some(Phrase { id, topic, kind, level, text, vi, en, example, example_vi, ipa })
+                let example_ipa = sentences.get(id).copied().unwrap_or("");
+                Some(Phrase { id, topic, kind, level, text, vi, en, example, example_vi, ipa, example_ipa })
             })
             .collect()
     })

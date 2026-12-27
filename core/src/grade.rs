@@ -32,6 +32,22 @@ fn variants(word: &str) -> &'static [&'static str] {
         "for" => &["fɚ", "fɔr"],
         "your" => &["jɚ", "jɔr", "jʊr"],
         "from" => &["frəm", "frʌm"],
+        "can" => &["kæn", "kən"],
+        "have" => &["hæv", "həv"],
+        "has" => &["hæz", "həz"],
+        "had" => &["hæd", "həd"],
+        "do" => &["du", "də"],
+        "was" => &["wʌz", "wɑz"],
+        "are" => &["ɑr", "ɚ"],
+        "that" => &["ðæt", "ðət"],
+        "at" => &["æt", "ət"],
+        "as" => &["æz", "əz"],
+        "than" => &["ðæn", "ðən"],
+        "them" => &["ðɛm", "ðəm"],
+        "or" => &["ɔr", "ɚ"],
+        "with" => &["wɪð", "wɪθ"],
+        "you" => &["ju", "jə"],
+        "because" => &["bɪˈkɔz", "bɪˈkʌz"],
         _ => &[],
     }
 }
@@ -108,10 +124,11 @@ fn mark(s: &Scale, x: &[f32; FEATURES], phone: usize, hidden: &[f32]) -> f32 {
 }
 
 /// Chọn cách đọc khớp nhất cho các từ chức năng.
-fn reading(f: &Frames, p: &Phrase) -> Vec<Vec<(&'static str, usize)>> {
-    let mut words: Vec<Vec<(&'static str, usize)>> = p.ipa.trim_matches('/').split(' ').map(sounds).collect();
+fn reading(f: &Frames, text: &str, ipa: &str) -> Vec<Vec<(&'static str, usize)>> {
+    let mut words: Vec<Vec<(&'static str, usize)>> = ipa.trim_matches('/').split(' ').map(sounds).collect();
     let flat = |w: &[Vec<(&'static str, usize)>]| w.iter().flatten().map(|s| s.1).collect::<Vec<_>>();
-    for (i, word) in p.text.to_lowercase().split(' ').enumerate() {
+    for (i, word) in text.to_lowercase().split(' ').enumerate() {
+        let word = word.trim_matches(|c: char| !c.is_alphanumeric());
         let mut best = f.likelihood(&flat(&words), 0, f.len());
         for v in variants(word) {
             let mut other = words.clone();
@@ -126,15 +143,16 @@ fn reading(f: &Frames, p: &Phrase) -> Vec<Vec<(&'static str, usize)>> {
     words
 }
 
-/// `logits` và `hidden` là hai đầu ra của model, mỗi khung một hàng.
-pub fn grade(p: &Phrase, logits: &[f32], vocab: usize, hidden: &[f32], dim: usize) -> Value {
+/// `logits` và `hidden` là hai đầu ra của model, mỗi khung một hàng. `sentence` là chấm cả câu ví dụ thay vì cụm.
+pub fn grade(p: &Phrase, sentence: bool, logits: &[f32], vocab: usize, hidden: &[f32], dim: usize) -> Value {
+    let (text, ipa) = if sentence { (p.example, p.example_ipa) } else { (p.text, p.ipa) };
     let unclear = json!({"ok": false, "score": 0, "words": [], "problem": "Không nghe rõ tiếng bạn. Hãy đọc to hơn, gần micrô hơn."});
     let s = scale();
     let f = Frames::new(logits, vocab, &s.classes, 0);
     if f.is_empty() || f.voiced() < 3 {
         return unclear;
     }
-    let words = reading(&f, p);
+    let words = reading(&f, text, ipa);
     let phones: Vec<usize> = words.iter().flatten().map(|x| x.1).collect();
     let Some(found) = f.features(&phones) else { return unclear };
     let marks: Vec<f32> = found
@@ -152,8 +170,7 @@ pub fn grade(p: &Phrase, logits: &[f32], vocab: usize, hidden: &[f32], dim: usiz
     let mean = |m: &[f32]| m.iter().sum::<f32>() / m.len().max(1) as f32;
     let mut at = 0;
     let mut lowest = f32::MAX;
-    let shown: Vec<Value> = p
-        .text
+    let shown: Vec<Value> = text
         .split(' ')
         .zip(&words)
         .map(|(text, sounds)| {
@@ -185,11 +202,14 @@ mod tests {
     #[test]
     fn every_word_has_sounds_that_can_be_scored() {
         for p in phrases::all() {
-            let words: Vec<_> = p.ipa.trim_matches('/').split(' ').map(sounds).collect();
-            assert_eq!(words.len(), p.text.split(' ').count(), "{}", p.text);
-            for (w, ipa) in words.iter().zip(p.ipa.trim_matches('/').split(' ')) {
-                let back: String = w.iter().map(|s| s.0).collect();
-                assert_eq!(back, ipa.replace(['ˈ', 'ˌ'], ""), "{}", p.text);
+            for (text, ipa) in [(p.text, p.ipa), (p.example, p.example_ipa)] {
+                let words: Vec<_> = ipa.trim_matches('/').split(' ').map(sounds).collect();
+                assert_eq!(words.len(), text.split(' ').count(), "{text}");
+                for (w, ipa) in words.iter().zip(ipa.trim_matches('/').split(' ')) {
+                    let back: String = w.iter().map(|s| s.0).collect();
+                    assert_eq!(back, ipa.replace(['ˈ', 'ˌ'], ""), "{text}");
+                    assert!(!w.is_empty(), "{text}");
+                }
             }
         }
     }
@@ -206,7 +226,7 @@ mod tests {
     }
 
     /// Bản ghi giả: mỗi âm giữ ba khung.
-    fn fake(p: &Phrase) -> (Vec<f32>, Vec<f32>) {
+    fn fake(ipa: &str) -> (Vec<f32>, Vec<f32>) {
         let mut logits = Vec::new();
         let mut row = |token: usize| {
             for _ in 0..3 {
@@ -216,7 +236,7 @@ mod tests {
             }
         };
         row(0);
-        for word in p.ipa.trim_matches('/').split(' ') {
+        for word in ipa.trim_matches('/').split(' ') {
             for s in sounds(word) {
                 row(scale().classes[s.1][0]);
                 row(0);
@@ -229,16 +249,26 @@ mod tests {
     #[test]
     fn right_phrase_beats_another_phrase() {
         let (a, b) = (phrases::get("v01").unwrap(), phrases::get("v02").unwrap());
-        let (l, h) = fake(a);
-        let raw = |p| grade(p, &l, 392, &h, 1024)["raw"].as_f64().unwrap();
+        let (l, h) = fake(a.ipa);
+        let raw = |p| grade(p, false, &l, 392, &h, 1024)["raw"].as_f64().unwrap();
         assert!(raw(a) > raw(b) + 0.3, "{} {}", raw(a), raw(b));
+    }
+
+    #[test]
+    fn a_whole_sentence_can_be_scored() {
+        let (a, b) = (phrases::get("t015").unwrap(), phrases::get("v02").unwrap());
+        let (l, h) = fake(a.example_ipa);
+        let r = grade(a, true, &l, 392, &h, 1024);
+        assert_eq!(r["words"].as_array().unwrap().len(), a.example.split(' ').count());
+        let other = grade(b, true, &l, 392, &h, 1024);
+        assert!(other["raw"].is_null() || r["raw"].as_f64() > other["raw"].as_f64(), "{r} {other}");
     }
 
     #[test]
     fn silence_is_reported() {
         let mut l = vec![0.0f32; 392 * 40];
         l.iter_mut().step_by(392).for_each(|x| *x = 12.0);
-        let r = grade(phrases::get("v01").unwrap(), &l, 392, &vec![0.0; 1024 * 40], 1024);
+        let r = grade(phrases::get("v01").unwrap(), false, &l, 392, &vec![0.0; 1024 * 40], 1024);
         assert_ne!(r["problem"], "");
         assert_eq!(r["ok"], false);
     }

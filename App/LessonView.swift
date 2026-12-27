@@ -1,15 +1,52 @@
 import SwiftUI
 
-/// Học một cụm: xem thẻ rồi đọc. Phát âm đạt thì cụm thành "Mới thuộc".
+/// Học một cụm: xem thẻ, ba vòng trắc nghiệm, tự gõ lại, rồi phát âm. Qua hết thì cụm thành "Mới thuộc".
+/// Thứ tự đi từ nhận ra nghĩa tới tự nhớ ra cụm. Vòng sai được hỏi lại sau các vòng khác, không hỏi lại ngay.
 struct LessonView: View {
-    enum Stage { case card, speak, result }
+    enum Stage { case card, choose, type, speak, result }
 
     @EnvironmentObject private var model: Model
     @Environment(\.dismiss) private var dismiss
     @State var card: Card
     @State var stage = Stage.card
-    /// Hiện điểm mẫu, chỉ dùng khi chụp ảnh kiểm tra.
+    /// Hiện điểm mẫu, đọc câu, câu đã trả lời: chỉ dùng khi chụp ảnh kiểm tra.
     var sample = false
+    var sentence = false
+    var shown: Bool?
+    var skip = 0
+    @State private var rounds: [QuizItem] = []
+    @State private var asked = 0
+    @State private var spoken = false
+
+    /// Ba vòng trắc nghiệm, một vòng gõ và một vòng phát âm.
+    private static let total = 5
+    private var cleared: Int {
+        switch stage {
+        case .card: 0
+        case .choose: max(0, 3 - rounds.count)
+        case .type: 3
+        case .speak: spoken ? 5 : 4
+        case .result: 5
+        }
+    }
+
+    private struct Lesson: Decodable { let questions: [QuizItem] }
+
+    private func begin() {
+        let l: Lesson? = Core.call("lesson", ["id": card.id, "salt": Int.random(in: 0..<1_000_000)])
+        rounds = Array((l?.questions ?? []).dropFirst(skip))
+        asked = 0
+        spoken = false
+        stage = rounds.isEmpty ? .type : .choose
+    }
+
+    private func answered(_ right: Bool) {
+        guard !rounds.isEmpty else { return }
+        let first = rounds.removeFirst()
+        if !right { rounds.append(first) }
+        asked += 1
+        if rounds.isEmpty { stage = .type }
+    }
 
     var body: some View {
         VStack(spacing: 20) {
@@ -19,17 +56,39 @@ struct LessonView: View {
                 }
                 .accessibilityLabel("Thoát")
                 Spacer()
-                Text(stage == .card ? "Cụm mới" : stage == .speak ? "Phát âm" : "Kết quả").font(.system(size: 16, weight: .semibold))
+                Text(stage == .card ? "Cụm mới" : stage == .result ? "Kết quả" : "Vòng \(min(cleared + 1, Self.total)) trên \(Self.total)").font(.system(size: 16, weight: .semibold))
                 Spacer()
                 Color.clear.frame(width: 44, height: 44)
             }
             .foregroundStyle(Color.cream)
+            if stage != .card, stage != .result {
+                HStack(spacing: 6) {
+                    ForEach(0..<Self.total, id: \.self) { i in
+                        Capsule().fill(i < cleared ? Color.gold : .white.opacity(0.14)).frame(height: 6)
+                    }
+                }
+                .animation(.snappy, value: cleared)
+                .accessibilityElement().accessibilityLabel("Đã qua \(cleared) trên \(Self.total) vòng")
+            }
             switch stage {
             case .card:
                 ScrollView { CardBody(card: card) }.scrollIndicators(.hidden)
-                Button("Luyện phát âm") { stage = .speak }.buttonStyle(GoldButton())
+                Button("Bắt đầu 5 vòng") { begin() }.buttonStyle(GoldButton())
+            case .choose:
+                if let item = rounds.first {
+                    ChooseRound(item: item, shown: shown, onNext: answered).id(asked)
+                } else {
+                    Color.clear.onAppear(perform: begin)
+                }
+            case .type:
+                if shown != nil {
+                    TypeRound(card: card, text: "abc", result: shown) { stage = .speak }
+                } else {
+                    TypeRound(card: card, hinted: sample) { stage = .speak }
+                }
             case .speak:
-                SpeakView(card: card, sample: sample) {
+                SpeakStep(card: card, sentence: sentence, sample: sample, done: spoken) {
+                    spoken = true
                     model.change("pass", ["id": card.id])
                 } onContinue: {
                     if let c = model.card(card.id) { card = c }
@@ -114,7 +173,7 @@ struct QuestionView: View {
                 .buttonStyle(.plain)
             }
             if let picked {
-                Text(picked == card.id ? "Đúng rồi" : "“\(card.text)” nghĩa là \(card.vi).")
+                Text(picked == card.id ? "Đúng rồi" : "“\(card.text)” nghĩa là: \(card.en) (\(card.vi)).")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(picked == card.id ? Color.good : .bad)
             }
@@ -134,17 +193,21 @@ struct QuestionView: View {
     }
 }
 
-/// Đọc cụm từ. iPhone tự chấm từng âm, cần từ 80 điểm.
+/// Đọc cụm từ hoặc câu ví dụ. iPhone tự chấm từng âm, cần từ 80 điểm.
 struct SpeakView: View {
     let card: Card
+    var sentence = false
     var sample = false
+    var done = false
     let onPass: () -> Void
-    let onContinue: () -> Void
+    var onContinue: (() -> Void)?
+    @State private var started = false
     @StateObject private var tape = Tape()
     @State private var grading = false
     @State private var score: Pronunciation?
     @State private var problem = ""
 
+    private var text: String { sentence ? card.example : card.text }
     private var passed: Bool { score?.ok ?? false }
     private var listening: Bool { tape.recording }
 
@@ -161,13 +224,17 @@ struct SpeakView: View {
                         status.frame(minHeight: 120)
                     }
                     VStack(spacing: 8) {
-                        PhraseMarks(text: card.text, words: scored?.words ?? [])
-                        Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist)
-                        Text(card.en).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
-                        Text(card.vi).font(.system(size: 15)).foregroundStyle(Color.mist)
+                        PhraseMarks(text: text, words: scored?.words ?? [])
+                        if sentence {
+                            Text(card.exampleVi).font(.system(size: 15)).foregroundStyle(Color.mist)
+                        } else {
+                            Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist)
+                            Text(card.en).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
+                            Text(card.vi).font(.system(size: 15)).foregroundStyle(Color.mist)
+                        }
                     }
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
-                    ListenButtons(text: card.text).disabled(listening || grading)
+                    ListenButtons(text: text).disabled(listening || grading)
                     if let scored { Fixes(words: scored.words) }
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 8)
@@ -176,8 +243,13 @@ struct SpeakView: View {
             controls
         }
         .onAppear {
-            if sample { score = Self.example(card) }
+            if sample { score = Self.example(card, text) }
             Task { await Grader.shared.warm() }
+        }
+        .task {
+            // Vào phần phát âm thì tự đọc mẫu một lần, trừ khi người học đã bấm đọc.
+            try? await Task.sleep(for: .milliseconds(400))
+            if !Task.isCancelled, !started, !sample { Voice.say(text) }
         }
         .onDisappear {
             tape.cancel()
@@ -194,8 +266,8 @@ struct SpeakView: View {
             } else if let trouble {
                 Text(trouble).font(.system(size: 16)).foregroundStyle(Color.bad)
             } else {
-                Text("Hãy đọc cụm này").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.cream)
-                Text("Cần từ 80 điểm để qua")
+                Text(sentence ? "Hãy đọc cả câu" : "Hãy đọc cụm này").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.cream)
+                Text(sentence ? "Luyện thêm, không bắt buộc. Đạt từ 80 điểm" : "Cần từ 80 điểm để qua")
                     .font(.system(size: 14)).foregroundStyle(Color.mist)
             }
         }
@@ -211,7 +283,7 @@ struct SpeakView: View {
             }
             .disabled(grading)
             .accessibilityLabel(listening ? "Dừng" : passed ? "Đọc lại" : "Bấm để đọc")
-            if passed, !listening {
+            if done || passed, !listening, let onContinue {
                 HStack {
                     Spacer()
                     Button(action: onContinue) { Label("Tiếp", systemImage: "arrow.right").labelStyle(.titleAndIcon) }
@@ -227,13 +299,14 @@ struct SpeakView: View {
     }
 
     private func listen() {
+        started = true
         Voice.stop()
         score = nil
         problem = ""
-        tape.start { audio in
+        tape.start(long: sentence) { audio in
             grading = true
             Task {
-                if let p = await Grader.shared.grade(audio, id: card.id) {
+                if let p = await Grader.shared.grade(audio, id: card.id, sentence: sentence) {
                     score = p
                     if p.ok { onPass() }
                 } else {
@@ -245,9 +318,9 @@ struct SpeakView: View {
     }
 
     /// Điểm mẫu để chụp ảnh. Cụm khác thì mọi từ đều có âm sai, là trường hợp cần nhiều chỗ nhất.
-    private static func example(_ card: Card) -> Pronunciation {
-        guard card.id != "v41" else { return example }
-        let words = card.text.split(separator: " ").map { w in
+    private static func example(_ card: Card, _ text: String) -> Pronunciation {
+        guard card.id != "v41" || text != card.text else { return example }
+        let words = text.split(separator: " ").map { w in
             Pronunciation.Word(text: String(w), score: 50, missed: false, parts: [.init(text: String(w), score: 50)],
                                sounds: [.init(ipa: "ʒ", score: 22), .init(ipa: "eɪ", score: 64)])
         }
@@ -305,7 +378,7 @@ struct PhraseMarks: View {
     let words: [Pronunciation.Word]
 
     var body: some View {
-        Text(marked).font(.title(text.count > 16 ? 30 : 38)).multilineTextAlignment(.center)
+        Text(marked).font(.title(text.count > 40 ? 24 : text.count > 16 ? 30 : 38)).multilineTextAlignment(.center)
             .accessibilityLabel(spoken)
     }
 

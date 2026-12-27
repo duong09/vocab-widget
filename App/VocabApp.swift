@@ -87,10 +87,11 @@ struct VocabApp: App {
 struct Tabs: View {
     @EnvironmentObject private var model: Model
     @State var tab = 0
+    var repick = false
 
     var body: some View {
         TabView(selection: $tab) {
-            TodayView().tabItem { Label("Hôm nay", systemImage: "sun.horizon.fill") }.tag(0)
+            TodayView(repick: repick).tabItem { Label("Hôm nay", systemImage: "sun.horizon.fill") }.tag(0)
             LibraryView().tabItem { Label("Kho cụm từ", systemImage: "books.vertical.fill") }.tag(1)
             WidgetTab().tabItem { Label("Widget", systemImage: "square.grid.2x2.fill") }.tag(2)
             PracticeView().tabItem { Label("Luyện tập", systemImage: "moon.stars.fill") }.tag(4)

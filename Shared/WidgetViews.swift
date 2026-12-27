@@ -90,7 +90,7 @@ struct HomeCard: View {
                         }
                     }
                 } else if entry.asking && compact {
-                    (Text(card.text).font(.title(20)).foregroundColor(.white) + Text("  nghĩa là gì?").font(.system(size: 14, weight: .semibold)).foregroundColor(.gold))
+                    (Text(entry.question).font(.title(20)).foregroundColor(.white) + Text("  \(entry.ending)").font(.system(size: 14, weight: .semibold)).foregroundColor(.gold))
                         .lineLimit(2).minimumScaleFactor(0.6)
                 } else {
                     Text(note.0).font(.system(size: 14, weight: .semibold)).foregroundStyle(note.1).lineLimit(1).minimumScaleFactor(0.7)
@@ -102,8 +102,8 @@ struct HomeCard: View {
             }
             if entry.asking {
                 if !compact {
-                    Text(card.text).font(.title(36)).lineLimit(2).minimumScaleFactor(0.6).foregroundStyle(.white)
-                    Text("nghĩa là gì?").font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
+                    Text(entry.question).font(.title(36)).lineLimit(2).minimumScaleFactor(0.6).foregroundStyle(.white)
+                    Text(entry.ending).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
                 }
                 answers
             } else {
@@ -188,10 +188,10 @@ struct LockCard: View {
 
     private var question: some View {
         VStack(alignment: .leading, spacing: 2) {
-            // Cụm dài thì bỏ chữ "nghĩa là gì?" để dành chiều cao cho đáp án.
+            // Cụm dài thì bỏ phần đuôi câu hỏi để dành chiều cao cho đáp án.
             ViewThatFits(in: .horizontal) {
-                (Text(card.text).bold() + Text(" nghĩa là gì?")).font(.system(size: 14)).fixedSize()
-                Text(card.text).bold().font(.system(size: 14)).lineLimit(1).minimumScaleFactor(0.6)
+                (Text(entry.question).bold() + Text(" \(entry.ending)")).font(.system(size: 14)).fixedSize()
+                Text(entry.question).bold().font(.system(size: 14)).lineLimit(1).minimumScaleFactor(0.6)
             }
             // Xếp dọc, mỗi đáp án rộng hết khung, để định nghĩa dài nhất vẫn đủ chỗ trong hai dòng.
             VStack(spacing: 3) {

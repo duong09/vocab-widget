@@ -23,6 +23,14 @@ shot 03-today-pick today profile
 shot 04-today today goal
 shot 05-card card
 shot 07-speak speak
+shot 04b-goal today-goal
+shot 06-round1 round-0-v05
+shot 06-round2 round-1-v05-wrong
+shot 06-round3 round-2-v05-right
+shot 06-type round-go-v05
+shot 06-type-wrong round-go-v05-wrong
+shot 07-sentence sentence-i098
+shot 08-scored-sentence scoreds-i098
 shot 08-scored scored
 shot 09-result result pass
 shot 10-library library
@@ -34,9 +42,11 @@ shot 17-customize customize
 shot 18-customize-lock customize-lock
 shot 13-widget-quiz widget quiz
 shot 14-gallery-ask gallery quiz,next
+shot 14a-gallery-ask2 gallery next
 shot 14b-gallery-right gallery right
 shot 14c-gallery-wrong gallery next,wrong
 for id in i099 i098 i049 t091 i019 h001; do shot "40-fit-$id" "fit-$id"; done
+for id in t110 i138 t093; do shot "43-fitr-$id" "fitr-$id"; done
 for id in i082 i121 i015; do
   shot "41-card-$id" "card-$id"
   shot "42-scored-$id" "scored-$id"

@@ -97,7 +97,12 @@ struct Entry: Codable, Hashable {
     let four, two: [Choice]
     let correct, advanced, quizMode: Bool
     let count, needed: Int
+    /// Câu hỏi và phần đuôi. Để trống được, vì khung đang chạy từ bản cũ chưa có hai mục này.
+    var ask: String?
+    var tail: String?
 
+    var question: String { ask ?? card.text }
+    var ending: String { tail ?? "nghĩa là gì?" }
     var asking: Bool { kind == "ask" }
     var answered: Bool { kind == "result" }
     var note: String { answered ? (correct ? "✓ \(count)/\(needed)" : "✕ \(count)/\(needed)") : "" }

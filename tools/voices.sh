@@ -18,12 +18,23 @@ while IFS='|' read -r id text; do
   speak Linh "$DIR/$id-viet.wav" "$text"
   LAST=$text
 done < "$DIR/list.txt"
+# Chấm cả câu ví dụ: đọc đúng câu, đọc câu khác, giọng Việt đọc.
+grep -v '^#' core/data/phrases.txt | awk 'NR % 20 == 3' | cut -d'|' -f1,8 > "$DIR/cau.txt"
+LAST=$(tail -1 "$DIR/cau.txt" | cut -d'|' -f2)
+while IFS='|' read -r id text; do
+  speak Samantha "$DIR/$id-caudung.wav" "$text"
+  speak Daniel "$DIR/$id-cauanh.wav" "$text"
+  speak Samantha "$DIR/$id-caukhac.wav" "$LAST"
+  speak Linh "$DIR/$id-cauviet.wav" "$text"
+  LAST=$text
+done < "$DIR/cau.txt"
 xcrun simctl launch --terminate-running-process booted "$ID" -grade "$DIR" >/dev/null
 for _ in $(seq 1 120); do
   grep -qs '^xong' "$DIR/cham.txt" && break
   sleep 5
 done
 cp "$DIR/cham.txt" "$OUT/cham.txt"
+cp "$DIR/toc-do.txt" "$OUT/toc-do.txt" && cat "$OUT/toc-do.txt" || true
 node -e '
   const rows = require("fs").readFileSync(process.argv[1], "utf8").split("\n").filter((l) => l.includes("|")).map((l) => l.split("|"));
   const by = {};

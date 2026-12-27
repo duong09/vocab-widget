@@ -103,7 +103,9 @@ pub fn scores(word: &str, sounds: &[(String, i64)]) -> Vec<i64> {
         i -= di;
         j -= dj;
     }
-    let first = out.iter().flatten().next().copied().unwrap_or(0);
+    // Chữ số không ứng với âm nào, nên cả số mang điểm trung bình của từ.
+    let average = sounds.iter().map(|s| s.1).sum::<i64>() / m as i64;
+    let first = out.iter().flatten().next().copied().unwrap_or(average);
     let mut last = first;
     out.into_iter()
         .map(|s| {
@@ -166,5 +168,6 @@ mod tests {
             }
         }
         assert_eq!(scores("a", &[]), vec![0]);
+        assert_eq!(scores("40", &[("f".into(), 90), ("i".into(), 70)]), vec![80, 80]);
     }
 }

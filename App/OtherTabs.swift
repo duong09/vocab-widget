@@ -64,7 +64,7 @@ struct WidgetTab: View {
                     Text("Widget").font(.title(34)).foregroundStyle(.white)
                     VStack(alignment: .leading, spacing: 10) {
                         mode("Hiện đủ", "Luôn hiện các thông tin bạn chọn ở phần tùy chỉnh.", false)
-                        mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi nghĩa trước bằng tiếng Anh, chọn xong mới hiện đủ. Cụm đã thuộc đúng 3 lần liên tiếp trong ngày thì lên mốc.", true)
+                        mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi trước: khi cho cụm để chọn nghĩa tiếng Anh, khi cho nghĩa tiếng Việt để chọn cụm tiếng Anh. Đúng 3 lần liên tiếp trong ngày thì cụm mới tính là đã thuộc, cụm đến hạn thì lên mốc.", true)
                         Text("Công tắc trên widget: xanh lá là Kiểm tra trước, xám là Hiện đủ.").font(.system(size: 14)).foregroundStyle(Color.mist)
                     }
                     NavigationLink {
@@ -188,11 +188,19 @@ struct SettingsView: View {
     @State private var profile = false
     @State private var confirmReset = false
 
+    private var goal: Binding<Int> {
+        Binding { model.today.goalChosen ? model.today.goal : 0 } set: { if $0 > 0 { model.change("goal", ["n": $0]) } }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
                 Group {
                     Section("Học") {
+                        Picker("Mục tiêu hôm nay", selection: goal) {
+                            if !model.today.goalChosen { Text("Chưa chọn").tag(0) }
+                            ForEach(Set(goals + [model.today.goal]).sorted(), id: \.self) { Text("\($0) cụm").tag($0) }
+                        }
                         Button("Đổi trình độ và chủ đề") { profile = true }
                         LabeledContent("Trình độ", value: model.today.level)
                         LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
@@ -213,12 +221,9 @@ struct SettingsView: View {
                         Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
                     }
                     Section {
-                        Button("Coi 10 cụm là đã thuộc và đến hạn hôm nay") { model.change("demo") }
                         Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
                     } header: {
-                        Text("Công cụ thử")
-                    } footer: {
-                        Text("Nút đầu giúp bạn thử trắc nghiệm trên widget ngay, không phải đợi 3 ngày.")
+                        Text("Dữ liệu học")
                     }
                     Section("Nguồn") {
                         Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC và từ học thuật đối chiếu với TOEIC Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Định nghĩa và câu ví dụ do AI viết, chưa có chuyên gia kiểm.")
@@ -255,6 +260,11 @@ enum Shots {
         case "level": Onboarding()
         case "topic": Onboarding(page: 1)
         case "today": Tabs()
+        case "today-goal": Tabs(repick: true)
+        case let r where r.hasPrefix("round-"): RoundShot(name: r)
+        case let f where f.hasPrefix("fitr-"): if let c = model.card(String(f.dropFirst(5))) { ReverseGallery(card: c) }
+        case let f where f.hasPrefix("sentence-"): if let c = model.card(String(f.dropFirst(9))) { LessonView(card: c, stage: .speak, sentence: true) }
+        case let f where f.hasPrefix("scoreds-"): if let c = model.card(String(f.dropFirst(8))) { LessonView(card: c, stage: .speak, sample: true, sentence: true) }
         case "library": Tabs(tab: 1)
         case "widget": Tabs(tab: 2)
         case "settings": Tabs(tab: 3)
@@ -281,13 +291,16 @@ enum Shots {
     static func gradeAll(_ folder: String) async {
         let dir = URL(filePath: folder)
         let files = ((try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []).filter { $0.pathExtension == "wav" }
+        var speeds: [String] = []
+        for t in ["face prejudice", "Older job seekers often face prejudice from companies that want young staff."] { speeds.append(await Voice.measure(t)) }
+        try? speeds.joined(separator: "\n").write(to: dir.appending(path: "toc-do.txt"), atomically: true, encoding: .utf8)
         var out = ""
         let clock = ContinuousClock()
         for f in files.sorted(by: { $0.path < $1.path }) {
             let name = f.deletingPathExtension().lastPathComponent
             guard let audio = Tape.samples(f) else { continue }
             let start = clock.now
-            let p = await Grader.shared.grade(audio, id: String(name.prefix { $0 != "-" }))
+            let p = await Grader.shared.grade(audio, id: String(name.prefix { $0 != "-" }), sentence: name.contains("-cau"))
             let marks = p?.words.flatMap { $0.sounds.map { "\($0.ipa):\($0.score)" } }.joined(separator: " ") ?? ""
             out += "\(name)|\(p?.score ?? -1)|\(p?.raw ?? 0)|\(start.duration(to: clock.now))|\(marks)|\(p?.problem ?? "lỗi")\n"
         }
@@ -341,6 +354,45 @@ private struct QuizShot: View {
     var body: some View {
         let p = name.split(separator: "-").map(String.init)
         QuizView(level: 1, at: Int(p[1]) ?? 0, shown: p.count > 2 ? p[2] == "right" : nil)
+    }
+}
+
+/// Từng vòng của phần học từ: `round-<vòng>-<mã cụm>`, thêm `-right` hoặc `-wrong` khi đã trả lời.
+struct RoundShot: View {
+    @EnvironmentObject private var model: Model
+    let name: String
+
+    var body: some View {
+        let p = name.split(separator: "-").map(String.init)
+        let shown: Bool? = p.count > 3 ? p[3] == "right" : nil
+        if let c = model.card(p[2]) {
+            if let n = Int(p[1]) {
+                LessonView(card: c, stage: .choose, shown: shown, skip: n)
+            } else {
+                LessonView(card: c, stage: .type, sample: true, shown: shown)
+            }
+        }
+    }
+}
+
+/// Câu hỏi cho nghĩa Việt để chọn cụm tiếng Anh, trên mọi khung. Bốn đáp án là các cụm dài nhất.
+struct ReverseGallery: View {
+    let card: Card
+
+    var body: some View {
+        let c = Choice(id: card.id, text: card.text)
+        let e = Entry(home: Look(), lock: Look(), start: 0, kind: "ask", card: card, four: [c, c, c, c], two: [c, c],
+                      correct: true, advanced: false, quizMode: true, count: 1, needed: 3, ask: card.vi, tail: "tiếng Anh là gì?")
+        VStack(spacing: 10) {
+            HomeFrame(entry: e).frame(width: 364, height: 300)
+            HomeFrame(entry: e, compact: true).frame(width: 364)
+            HomeCard(entry: e, compact: true).padding(12).frame(width: 321, height: 148)
+                .background { NightSky(stars: 0.35) }.clipShape(.rect(cornerRadius: 24))
+            LockCard(entry: e).frame(width: 172, height: 76).foregroundStyle(.white).background(Color.black)
+            LockCard(entry: e).frame(width: 157, height: 72).foregroundStyle(.white).background(Color.black)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(hex: 0x24364F))
     }
 }
 

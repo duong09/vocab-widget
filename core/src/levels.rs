@@ -89,7 +89,7 @@ impl State {
         four.sort_by_key(|o| hash(seed ^ 11, o.id));
         let show = |o: &Phrase| match form {
             "definition" => cap(o.en),
-            "fill" => o.text.to_string(),
+            "fill" | "reverse" => o.text.to_string(),
             _ => cap(o.vi),
         };
         let options: Value = four.iter().map(|o| json!({"id": o.id, "text": show(o)})).collect();
@@ -97,6 +97,7 @@ impl State {
             "definition" => ("Chọn định nghĩa đúng nhất", p.text.to_string(), ""),
             // Có câu dịch kèm theo để chỉ một cụm điền được.
             "fill" => ("Hoàn thành câu", text::blank(p.example, p.text), p.example_vi),
+            "reverse" => ("Cụm nào có nghĩa này?", cap(p.vi), ""),
             "listen" => ("Nghe và chọn nghĩa đúng", String::new(), ""),
             _ => ("Chọn nghĩa đúng", p.text.to_string(), ""),
         };
@@ -109,6 +110,17 @@ impl State {
             "form": form, "title": title, "prompt": prompt, "hint": hint, "say": p.text,
             "options": options, "answer": p.id, "why": why, "pairs": [], "phrases": [p.id],
         })
+    }
+
+    /// Ba vòng trắc nghiệm của phần học từ, dễ trước khó sau: hiểu nghĩa, nhớ ngược từ tiếng Việt, dùng trong câu.
+    pub fn lesson_json(&self, id: &str, salt: u64) -> Value {
+        let Some(p) = phrases::get(id) else { return json!({"questions": []}) };
+        let seed = hash(self.seed ^ salt, id);
+        let questions: Value = ["definition", "reverse", "fill"]
+            .iter()
+            .map(|form| self.single(form, p, hash(seed, form)))
+            .collect();
+        json!({"questions": questions})
     }
 
     fn matching(list: &[&'static Phrase], seed: u64) -> Value {
@@ -205,6 +217,24 @@ mod tests {
         let l = s.levels();
         assert_eq!(l[0].iter().map(|p| p.id).collect::<Vec<_>>(), first);
         assert!(l[1..].iter().flatten().all(|p| p.topic == "kid_daily"));
+    }
+
+    #[test]
+    fn every_lesson_has_three_kinds_of_questions() {
+        let s = learner(&[]);
+        for p in phrases::all() {
+            let v = s.lesson_json(p.id, 3);
+            let q = v["questions"].as_array().unwrap();
+            let forms: BTreeSet<&str> = q.iter().map(|q| q["form"].as_str().unwrap()).collect();
+            assert_eq!(forms.len(), 3);
+            for q in q {
+                let o = q["options"].as_array().unwrap();
+                let texts: BTreeSet<&str> = o.iter().map(|x| x["text"].as_str().unwrap()).collect();
+                assert_eq!(texts.len(), 4, "đáp án trùng: {q}");
+                assert!(o.iter().any(|x| x["id"] == p.id));
+                assert!(!q["prompt"].as_str().unwrap().is_empty());
+            }
+        }
     }
 
     #[test]

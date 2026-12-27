@@ -23,6 +23,8 @@ jobs:
           node tools/content.mjs ipa out/ipa.txt
           test -s core/data/ipa.txt || cp out/ipa.txt core/data/ipa.txt
           diff core/data/ipa.txt out/ipa.txt
+          node tools/content.mjs cau out/ipa_cau.txt
+          diff core/data/ipa_cau.txt out/ipa_cau.txt
       - name: Kiểm lõi Rust
         run: |
           rustup update stable --no-self-update

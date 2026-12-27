@@ -1,28 +1,10 @@
-import AVFoundation
 import SwiftUI
-
-/// Giọng đọc tiếng Anh có sẵn trong iPhone.
-@MainActor
-enum Voice {
-    private static let synth = AVSpeechSynthesizer()
-
-    static func say(_ text: String, slow: Bool = false) {
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
-        try? AVAudioSession.sharedInstance().setActive(true)
-        synth.stopSpeaking(at: .immediate)
-        let u = AVSpeechUtterance(string: text)
-        u.voice = AVSpeechSynthesisVoice(language: "en-US")
-        u.rate = AVSpeechUtteranceDefaultSpeechRate * (slow ? 0.6 : 0.9)
-        synth.speak(u)
-    }
-
-    static func stop() { synth.stopSpeaking(at: .immediate) }
-}
 
 /// Thẻ cụm từ đầy đủ.
 struct CardView: View {
     let card: Card
     @State private var lesson = false
+    @State private var speaking = false
 
     var body: some View {
         ScrollView {
@@ -33,6 +15,7 @@ struct CardView: View {
                 } else {
                     Text(status).font(.system(size: 15)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
                 }
+                Button("Luyện phát âm cụm và câu ví dụ") { speaking = true }.buttonStyle(QuietButton())
             }
             .padding(20)
         }
@@ -40,6 +23,7 @@ struct CardView: View {
         .night()
         .toolbarBackground(.hidden, for: .navigationBar)
         .fullScreenCover(isPresented: $lesson) { LessonView(card: card) }
+        .fullScreenCover(isPresented: $speaking) { SpeakPractice(card: card) }
     }
 
     private var status: String {
@@ -71,6 +55,7 @@ struct ListenButtons: View {
             Button { Voice.say(text, slow: true) } label: { Label("Nghe chậm", systemImage: "tortoise.fill").frame(maxWidth: .infinity) }
         }
         .buttonStyle(QuietButton())
+        .task(id: text) { await Voice.prepare(text) }
     }
 }
 

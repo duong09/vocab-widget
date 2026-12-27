@@ -1,6 +1,7 @@
 // Kiểm bộ cụm từ và sinh IPA giọng Mỹ từ CMU Pronouncing Dictionary.
 //   node tools/content.mjs check          kiểm trường, độ dài, trùng lặp
-//   node tools/content.mjs ipa <out.txt>  sinh IPA (cần gói cmu-pronouncing-dictionary)
+//   node tools/content.mjs ipa <out.txt>  sinh IPA của cụm (cần gói cmu-pronouncing-dictionary)
+//   node tools/content.mjs cau <out.txt>  sinh IPA của câu ví dụ, mỗi chữ trong câu một mục, để chấm phát âm cả câu
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const rows = readFileSync(new URL('../core/data/phrases.txt', import.meta.url), 'utf8')
@@ -121,5 +122,65 @@ async function ipa(out) {
   if (missing.length) console.error('Không có trong từ điển:', missing.join(', '));
 }
 
+// Từ có hai cách đọc, chọn theo nghĩa trong câu ví dụ. Mã đứng trước dấu hai chấm chỉ áp dụng cho câu đó.
+const IN_SENTENCE = {
+  survey: 'ˈsɝˌveɪ', use: 'juz', live: 'lɪv', subject: 'ˈsʌbdʒɪkt', read: 'rid', close: 'kloʊz', graduates: 'ˈɡrædʒəwəts',
+  wind: 'wɪnd', lead: 'lid', discount: 'ˈdɪskaʊnt', resume: 'ˈrɛzəˌmeɪ', tears: 'tɪrz', record: 'ˈrɛkɚd', insult: 'ˈɪnˌsʌlt',
+  impact: 'ˈɪmpækt', transport: 'ˈtrænspɔrt', rehabilitates: 'ˌrihəˈbɪləˌteɪts', "an's": 'ænz', 'p.m': 'ˌpiˈɛm', placated: 'ˈpleɪˌkeɪtɪd',
+  un: 'ˌjuˈɛn', 'x-rays': 'ˈɛksˌreɪz',
+  'h033:read': 'rɛd', 'h058:read': 'rɛd', 'g13:close': 'kloʊs', 'x071:lives': 'lɪvz', 'i084:lives': 'laɪvz',
+  'i126:address': 'əˈdrɛs', 'i046:advocate': 'ˈædvəˌkeɪt', 'i110:increase': 'ˈɪnˌkris',
+};
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const DAYS = { 1: 'first', 10: 'tenth', 31: 'thirty first' };
+
+function numberWords(n) {
+  if (n < 20) return [ONES[n]];
+  if (n < 100) return [TENS[Math.floor(n / 10)], ...(n % 10 ? [ONES[n % 10]] : [])];
+  const [unit, name] = n < 1000 ? [100, 'hundred'] : [1000, 'thousand'];
+  return [...numberWords(Math.floor(n / unit)), name, ...(n % unit ? numberWords(n % unit) : [])];
+}
+
+/** Cách đọc một chữ có số. `before` là chữ đứng trước, để đọc ngày thành số thứ tự. */
+function readNumber(w, before) {
+  if (w === '50th') return ['fiftieth'];
+  if (w === '1990s') return ['nineteen', 'nineties'];
+  if (w === '2020') return ['twenty', 'twenty'];
+  if (/^(may|june|december)$/i.test(before)) return DAYS[w].split(' ');
+  if (!/^[\d,]+$/.test(w)) throw new Error(`chưa biết đọc ${w}`);
+  return numberWords(+w.replaceAll(',', ''));
+}
+
+async function sentences(out) {
+  const { dictionary } = await import('cmu-pronouncing-dictionary');
+  const missing = [];
+  const lines = rows.map(([id, , , , , , , example]) => {
+    const words = example.split(' ').map((w) => w.replace(/[’‘]/g, "'").replace(/^[^\w]+|[^\w]+$/g, '').toLowerCase());
+    const parts = words.map((w, i) => {
+      const known = IN_SENTENCE[`${id}:${w}`] ?? IN_SENTENCE[w] ?? FIXED[w];
+      if (known) return known;
+      if (WEAK[w] && i < words.length - 1) return WEAK[w];
+      const pieces = /\d/.test(w) ? readNumber(w, words[i - 1] ?? '') : dictionary[w] ? [w] : w.split('-');
+      return pieces
+        .map((x) => {
+          const said = IN_SENTENCE[x] ?? FIXED[x] ?? (pieces.length > 1 ? WEAK[x] : undefined);
+          if (said) return said;
+          if (dictionary[x]) return wordIpa(dictionary[x].split(' '));
+          missing.push(`${id}:${x}`);
+          return '?';
+        })
+        .join('');
+    });
+    return `${id}|${parts.join(' ')}`;
+  });
+  writeFileSync(out, lines.join('\n') + '\n');
+  if (missing.length) {
+    console.error('Không có trong từ điển:', missing.join(', '));
+    process.exit(1);
+  }
+}
+
 if (process.argv[2] === 'ipa') await ipa(process.argv[3]);
+else if (process.argv[2] === 'cau') await sentences(process.argv[3]);
 else check();

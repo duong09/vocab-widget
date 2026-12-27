@@ -71,7 +71,7 @@ struct ModeWidget: Widget {
             RoundSwitch(quiz: moment.quizMode).containerBackground(.clear, for: .widget)
         }
         .configurationDisplayName("Công tắc hỏi")
-        .description("Bật thì widget hỏi nghĩa trước, tắt thì hiện đủ.")
+        .description("Bật thì widget hỏi trước, tắt thì hiện đủ.")
         .supportedFamilies([.accessoryCircular])
     }
 }

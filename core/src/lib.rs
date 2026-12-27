@@ -52,19 +52,22 @@ fn card(p: &Phrase, s: &State, day: i64) -> Value {
     })
 }
 
-fn choices(list: &[&'static Phrase]) -> Value {
-    // Widget hỏi nghĩa bằng tiếng Anh. Trả lời xong thì thẻ đầy đủ mới hiện nghĩa Việt.
-    list.iter().map(|p| json!({"id": p.id, "text": cap(p.en)})).collect()
+/// Đáp án là định nghĩa tiếng Anh, hoặc là cụm tiếng Anh khi câu hỏi cho nghĩa Việt.
+fn choices(list: &[&'static Phrase], reversed: bool) -> Value {
+    list.iter().map(|p| json!({"id": p.id, "text": if reversed { p.text.to_string() } else { cap(p.en) }})).collect()
 }
 
 fn entry(e: &Entry, s: &State, day: i64) -> Value {
     let (four, two) = s.options(e.phrase.id, e.slot);
+    let reversed = s.reversed(e.phrase.id, day);
     json!({
+        "ask": if reversed { cap(e.phrase.vi) } else { e.phrase.text.to_string() },
+        "tail": if reversed { "tiếng Anh là gì?" } else { "nghĩa là gì?" },
         "start": e.slot * s.span(),
         "home": s.home(), "lock": s.lock(),
         "kind": match e.kind { Kind::Full => "full", Kind::Ask => "ask", Kind::Result => "result" },
         "card": card(e.phrase, s, day),
-        "four": choices(&four), "two": choices(&two),
+        "four": choices(&four, reversed), "two": choices(&two, reversed),
         "correct": e.pin.as_ref().is_some_and(|p| p.correct),
         "count": e.pin.as_ref().map_or(0, |p| p.streak),
         "advanced": e.pin.as_ref().is_some_and(|p| p.advanced),
@@ -104,7 +107,7 @@ fn question(s: &State, id: &str, form: &str, clock: Clock) -> Value {
         _ => ("Nghĩa là gì?", p.text.to_string(), false),
     };
     let options: Value =
-        four.iter().map(|o| json!({"id": o.id, "text": if by_phrase { o.text.to_string() } else { cap(o.vi) }})).collect();
+        four.iter().map(|o| json!({"id": o.id, "text": if by_phrase { o.text.to_string() } else { cap(o.en) }})).collect();
     json!({"title": title, "prompt": prompt, "options": options})
 }
 
@@ -118,7 +121,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
         s.migrate(clock);
         s.ensure_plan(day);
     }
-    let fresh_plan = s.onboarded && !planned;
+    let tidied = s.onboarded && s.tidy();
+    let fresh_plan = s.onboarded && !planned || tidied;
     let mut changed = true;
     let out = match str_of("op") {
         "today" => {
@@ -188,6 +192,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 }
                 "levels" => s.levels_json(),
                 "quiz" => s.quiz_json(req["n"].as_u64().unwrap_or(1) as usize, req["salt"].as_u64().unwrap_or(0)),
+                "lesson" => s.lesson_json(id, req["salt"].as_u64().unwrap_or(0)),
+                "typed" => json!({"correct": phrases::get(id).is_some_and(|p| text::same_answer(str_of("text"), p.text))}),
                 "question" => question(s, id, str_of("form"), clock),
                 _ => json!({"error": format!("không có lệnh {other}")}),
             }
@@ -231,10 +237,11 @@ pub unsafe extern "C" fn vocab_call(input: *const c_char) -> *mut c_char {
 }
 
 /// # Safety
-/// `id` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
+/// `sentence` khác 0 là chấm câu ví dụ. `id` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
 #[no_mangle]
 pub unsafe extern "C" fn vocab_grade(
     id: *const c_char,
+    sentence: i32,
     logits: *const f32,
     frames: isize,
     vocab: isize,
@@ -246,7 +253,7 @@ pub unsafe extern "C" fn vocab_grade(
     let (frames, vocab, dim) = (frames.max(0) as usize, vocab.max(0) as usize, dim.max(0) as usize);
     let logits = unsafe { std::slice::from_raw_parts(logits, frames * vocab) };
     let hidden = unsafe { std::slice::from_raw_parts(hidden, frames * dim) };
-    let out = std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, logits, vocab, hidden, dim)));
+    let out = std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, sentence != 0, logits, vocab, hidden, dim)));
     let out = out.ok().flatten().unwrap_or_else(fail);
     CString::new(out.to_string()).unwrap_or_default().into_raw()
 }

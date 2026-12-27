@@ -143,7 +143,7 @@ struct Moon: View {
 }
 
 /// Khung bao cụm được hỏi và các đáp án.
-private struct QuizFrame: ViewModifier {
+struct QuizFrame: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.horizontal, 18).padding(.vertical, 20)
@@ -231,7 +231,6 @@ struct QuizView: View {
 
     private var item: QuizItem? { at < items.count ? items[at] : nil }
     private var right: Int { results.filter { $0 }.count }
-    private var wasRight: Bool { picked == item?.answer }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -251,7 +250,12 @@ struct QuizView: View {
                 }
                 .padding(.horizontal, 8)
                 Text(item.title).font(.system(size: 21, weight: .bold)).foregroundStyle(Color.gold).multilineTextAlignment(.center).padding(.top, 8)
-                if item.form == "match" { matching(item) } else { single(item) }
+                if item.form == "match" {
+                    matching(item)
+                } else {
+                    QuizSingle(item: item, options: item.options, picked: $picked, checked: $checked,
+                               go: at + 1 < items.count ? "Câu tiếp theo" : "Xem kết quả", onNext: next)
+                }
             } else {
                 Spacer()
                 Text("Chưa mở được bài này.").foregroundStyle(Color.mist)
@@ -277,80 +281,6 @@ struct QuizView: View {
             }
             .animation(.snappy, value: done)
             .accessibilityElement()
-    }
-
-    // MARK: Câu bốn đáp án
-
-    @ViewBuilder private func single(_ item: QuizItem) -> some View {
-        ScrollViewReader { reader in
-            ScrollView {
-                VStack(spacing: 12) {
-                    prompt(item).frame(maxWidth: .infinity, minHeight: 88).padding(.bottom, 4)
-                    ForEach(Array(item.options.enumerated()), id: \.element.id) { i, o in option(i, o, item) }
-                }
-                .modifier(QuizFrame())
-            }
-            .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
-            .onChange(of: checked) { _, now in if now { withAnimation { reader.scrollTo(item.answer) } } }
-        }
-        // Lời giải nằm dưới danh sách, không đè lên đáp án.
-        if checked {
-            HStack(spacing: 14) {
-                Moon(happy: wasRight)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(wasRight ? "Chính xác!" : "Chưa đúng, cố lên!").font(.system(size: 17, weight: .bold)).foregroundStyle(wasRight ? Color.good : .bad)
-                    Text(item.why).font(.system(size: 15)).fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(14).panel()
-        }
-        Button(!checked ? "Kiểm tra" : at + 1 < items.count ? "Câu tiếp theo" : "Xem kết quả") {
-            if checked { next(wasRight) } else { withAnimation(.snappy) { checked = true } }
-        }
-        .buttonStyle(GoldButton()).disabled(picked == nil)
-    }
-
-    @ViewBuilder private func prompt(_ item: QuizItem) -> some View {
-        if item.form == "listen" {
-            Button(action: speak) {
-                Image(systemName: "speaker.wave.2.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(Color.gold)
-                    .frame(width: 88, height: 88).background(Color.chip, in: .circle)
-                    .overlay(Circle().strokeBorder(Color.gold, lineWidth: 2))
-            }
-            .accessibilityLabel("Nghe lại")
-        } else {
-            VStack(spacing: 8) {
-                Text(item.prompt).font(.system(size: item.form == "fill" ? 22 : 30, weight: .bold)).foregroundStyle(.white)
-                if !item.hint.isEmpty { Text(item.hint).font(.system(size: 15)).foregroundStyle(Color.mist) }
-            }
-            .multilineTextAlignment(.center)
-        }
-    }
-
-    private func option(_ i: Int, _ o: Choice, _ item: QuizItem) -> some View {
-        let good = checked && o.id == item.answer
-        let bad = checked && o.id == picked && !good
-        let on = !checked && o.id == picked
-        let mark: Color? = good ? .good : bad ? .bad : on ? .gold : nil
-        return Button { if !checked { picked = o.id } } label: {
-            HStack(spacing: 12) {
-                Text(["A", "B", "C", "D"][min(i, 3)]).font(.system(size: 15, weight: .bold)).foregroundStyle(mark == nil ? Color.cream : Color.ink)
-                    .frame(width: 34, height: 34).background(mark ?? Color(hex: 0x3B5270), in: .circle)
-                    .overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 1))
-                Text(o.text).font(.system(size: 17, weight: .semibold)).multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                if good { Image(systemName: "checkmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.good) }
-                if bad { Image(systemName: "xmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.bad) }
-            }
-            .padding(.horizontal, 14).padding(.vertical, 14).frame(maxWidth: .infinity, minHeight: 64)
-            .background(good ? Color(hex: 0x1D3D30) : bad ? Color(hex: 0x47242B) : on ? Color(hex: 0x3A3428) : Color(hex: 0x112B4B), in: .rect(cornerRadius: 18))
-            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(mark ?? Color(hex: 0x2F4B70), lineWidth: mark == nil ? 1 : 1.5))
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain).id(o.id)
-        .accessibilityAddTraits(o.id == picked ? .isSelected : [])
-        .accessibilityValue(good ? "Đáp án đúng" : bad ? "Bạn chọn sai" : "")
     }
 
     // MARK: Câu ghép cặp
@@ -438,9 +368,20 @@ struct QuizView: View {
     }
 
     /// Cụm của những câu trả lời sai, không kể câu ghép cặp vì câu đó gồm bốn cụm.
+    /// Cụm chưa học thì chỉ gọi là trả lời sai, không gọi là cần ôn lại.
     private var review: [Card] {
         let ids = zip(items, results).filter { !$1 && $0.form != "match" }.flatMap { $0.0.phrases }
         return model.library().filter { ids.contains($0.id) }
+    }
+
+    @ViewBuilder private func missedList(_ name: String, _ cards: [Card]) -> some View {
+        if !cards.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(name).font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist).padding([.horizontal, .top], 20)
+                ForEach(cards) { CardRow(card: $0) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 8).panel().padding(.top, 12)
+        }
     }
 
     @ViewBuilder private var ending: some View {
@@ -450,13 +391,8 @@ struct QuizView: View {
                 Text(passed ? "Hoàn thành cấp \(level)" : "Chưa qua cấp \(level)").font(.title(34)).foregroundStyle(.white)
                 Text("Đúng \(right) trên \(items.count) câu").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
                 if !passed { Text("Cần đúng từ \(need) câu để mở cấp sau.").font(.system(size: 16)).foregroundStyle(Color.mist) }
-                if !review.isEmpty {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("Cụm nên xem lại").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist).padding([.horizontal, .top], 20)
-                        ForEach(review) { CardRow(card: $0) }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 8).panel().padding(.top, 12)
-                }
+                missedList("Cụm cần ôn lại", review.filter { $0.rank > 0 })
+                missedList("Trả lời sai, chưa học", review.filter { $0.rank == 0 })
             }
             .multilineTextAlignment(.center)
         }
@@ -467,5 +403,94 @@ struct QuizView: View {
             Button("Làm lại") { start(level) }.buttonStyle(GoldButton())
         }
         Button(passed && level < last ? "Để sau" : "Về bản đồ") { dismiss() }.buttonStyle(QuietButton())
+    }
+}
+
+/// Câu bốn đáp án, dùng cho bài kiểm tra và phần học từ.
+struct QuizSingle: View {
+    let item: QuizItem
+    let options: [Choice]
+    @Binding var picked: String?
+    @Binding var checked: Bool
+    /// Chữ trên nút sau khi đã kiểm tra.
+    let go: String
+    let onNext: (Bool) -> Void
+
+    private var wasRight: Bool { picked == item.answer }
+
+    var body: some View {
+        VStack(spacing: 16) { content }
+    }
+
+    @ViewBuilder private var content: some View {
+        ScrollViewReader { reader in
+            ScrollView {
+                VStack(spacing: 12) {
+                    prompt(item).frame(maxWidth: .infinity, minHeight: 88).padding(.bottom, 4)
+                    ForEach(Array(options.enumerated()), id: \.element.id) { i, o in option(i, o, item) }
+                }
+                .modifier(QuizFrame())
+            }
+            .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+            .onChange(of: checked) { _, now in if now { withAnimation { reader.scrollTo(item.answer) } } }
+        }
+        // Lời giải nằm dưới danh sách, không đè lên đáp án.
+        if checked {
+            HStack(spacing: 14) {
+                Moon(happy: wasRight)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(wasRight ? "Chính xác!" : "Chưa đúng, cố lên!").font(.system(size: 17, weight: .bold)).foregroundStyle(wasRight ? Color.good : .bad)
+                    Text(item.why).font(.system(size: 15)).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(14).panel()
+        }
+        Button(checked ? go : "Kiểm tra") {
+            if checked { onNext(wasRight) } else { withAnimation(.snappy) { checked = true } }
+        }
+        .buttonStyle(GoldButton()).disabled(picked == nil)
+    }
+
+    @ViewBuilder private func prompt(_ item: QuizItem) -> some View {
+        if item.form == "listen" {
+            Button { Voice.say(item.say) } label: {
+                Image(systemName: "speaker.wave.2.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(Color.gold)
+                    .frame(width: 88, height: 88).background(Color.chip, in: .circle)
+                    .overlay(Circle().strokeBorder(Color.gold, lineWidth: 2))
+            }
+            .accessibilityLabel("Nghe lại")
+        } else {
+            VStack(spacing: 8) {
+                Text(item.prompt).font(.system(size: item.form == "fill" ? 22 : 30, weight: .bold)).foregroundStyle(.white)
+                if !item.hint.isEmpty { Text(item.hint).font(.system(size: 15)).foregroundStyle(Color.mist) }
+            }
+            .multilineTextAlignment(.center)
+        }
+    }
+
+    private func option(_ i: Int, _ o: Choice, _ item: QuizItem) -> some View {
+        let good = checked && o.id == item.answer
+        let bad = checked && o.id == picked && !good
+        let on = !checked && o.id == picked
+        let mark: Color? = good ? .good : bad ? .bad : on ? .gold : nil
+        return Button { if !checked { picked = o.id } } label: {
+            HStack(spacing: 12) {
+                Text(["A", "B", "C", "D"][min(i, 3)]).font(.system(size: 15, weight: .bold)).foregroundStyle(mark == nil ? Color.cream : Color.ink)
+                    .frame(width: 34, height: 34).background(mark ?? Color(hex: 0x3B5270), in: .circle)
+                    .overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 1))
+                Text(o.text).font(.system(size: 17, weight: .semibold)).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                if good { Image(systemName: "checkmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.good) }
+                if bad { Image(systemName: "xmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.bad) }
+            }
+            .padding(.horizontal, 14).padding(.vertical, 14).frame(maxWidth: .infinity, minHeight: 64)
+            .background(good ? Color(hex: 0x1D3D30) : bad ? Color(hex: 0x47242B) : on ? Color(hex: 0x3A3428) : Color(hex: 0x112B4B), in: .rect(cornerRadius: 18))
+            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(mark ?? Color(hex: 0x2F4B70), lineWidth: mark == nil ? 1 : 1.5))
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain).id(o.id)
+        .accessibilityAddTraits(o.id == picked ? .isSelected : [])
+        .accessibilityValue(good ? "Đáp án đúng" : bad ? "Bạn chọn sai" : "")
     }
 }

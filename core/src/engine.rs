@@ -50,6 +50,14 @@ pub struct Progress {
     pub shown_day: i64,
 }
 
+impl Progress {
+    fn learn(&mut self, day: i64) {
+        self.class = 1;
+        self.passed_day = day;
+        self.due_day = day + GAPS[1];
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Plan {
@@ -139,6 +147,8 @@ pub struct State {
     pub log: BTreeMap<i64, DayLog>,
     /// Cụm của từng cấp đã qua ở phần Luyện tập, để đổi chủ đề thì cấp cũ không đổi.
     pub cleared: Vec<Vec<String>>,
+    /// Đã bỏ các cụm chưa học khỏi phần ôn lại, xem `tidy`.
+    pub tidied: bool,
 }
 
 /// Băm FNV-1a rồi trộn, cho kết quả giống nhau ở app và widget.
@@ -397,6 +407,14 @@ impl State {
         self.timeline(clock, 1).pop()
     }
 
+    /// Lần hỏi này cho nghĩa Việt để chọn cụm tiếng Anh, hay cho cụm để chọn định nghĩa.
+    /// Đổi chiều sau mỗi lần đúng, nên đủ 3 lần đúng là đã gặp cả hai chiều.
+    pub fn reversed(&self, id: &str, day: i64) -> bool {
+        let g = self.prog(id);
+        let right = if g.streak_day == day { g.streak as u64 } else { 0 };
+        (hash(self.seed ^ 5, id) + right) % 2 == 1
+    }
+
     /// Bốn nghĩa cho widget lớn và hai nghĩa cho Màn hình khóa.
     pub fn options(&self, id: &str, salt: i64) -> (Vec<&'static Phrase>, Vec<&'static Phrase>) {
         let Some(right) = phrases::get(id) else {
@@ -430,6 +448,7 @@ impl State {
         }
         phrases::get(id)?;
         let due = self.still_due(id, day);
+        let mut learned = false;
         let correct = choice == id;
         let g = self.prog_mut(id);
         if g.streak_day != day {
@@ -444,10 +463,17 @@ impl State {
                 g.class += 1;
                 g.due_day = day + GAPS[g.class as usize];
                 advanced = true;
+            } else if g.class == 0 {
+                // Đúng 3 lần liên tiếp trên widget cũng tính là đã học cụm này.
+                g.learn(day);
+                advanced = true;
+                learned = true;
             }
         }
         let pin = Pin { slot, id: id.to_string(), correct, streak: g.streak, advanced };
-        if advanced {
+        if learned {
+            self.log.entry(day).or_default().passed += 1;
+        } else if advanced {
             self.log.entry(day).or_default().reviewed += 1;
         }
         if on_widget {
@@ -482,6 +508,12 @@ impl State {
         self.goal = n.clamp(1, MAX_GOAL);
         self.goal_day = day;
         self.ensure_plan(day);
+        // Cụm đã thuộc hôm nay đứng trước, để giảm mục tiêu không làm mất chúng khỏi danh sách.
+        let done: Vec<String> =
+            self.progress.iter().filter(|(_, g)| g.class > 0 && g.passed_day == day).map(|(id, _)| id.clone()).collect();
+        if let Some(p) = &mut self.plan {
+            p.order.sort_by_key(|id| !done.contains(id));
+        }
         self.mark_shown(day);
     }
 
@@ -494,7 +526,7 @@ impl State {
         self.ensure_plan(clock.day());
     }
 
-    /// Phát âm đạt thì cụm thành "Mới thuộc".
+    /// Qua hết các vòng của phần học từ, vòng cuối là phát âm, thì cụm thành "Mới thuộc".
     pub fn pass(&mut self, id: &str, clock: Clock) -> bool {
         let day = clock.day();
         if phrases::get(id).is_none() {
@@ -502,9 +534,7 @@ impl State {
         }
         let g = self.prog_mut(id);
         if g.class == 0 {
-            g.class = 1;
-            g.passed_day = day;
-            g.due_day = day + GAPS[1];
+            g.learn(day);
             self.log.entry(day).or_default().passed += 1;
         }
         true
@@ -519,7 +549,33 @@ impl State {
         }
     }
 
-    /// Chỉ dùng cho bản thử: coi 10 cụm là đã thuộc và đến hạn hôm nay.
+    /// Chạy một lần. Nút thử cũ trong Cài đặt coi 10 cụm chưa học là đã thuộc, làm chúng nằm trong phần ôn lại.
+    /// Cụm học thật luôn có ghi trong nhật ký của ngày đó, còn cụm từ nút thử thì không. Cụm đã trả lời đúng
+    /// 3 lần trên widget thì vẫn giữ, và cụm mới đúng đủ 3 lần ở bản cũ nay được tính là đã học.
+    pub fn tidy(&mut self) -> bool {
+        if self.tidied {
+            return false;
+        }
+        self.tidied = true;
+        let log = &self.log;
+        for g in self.progress.values_mut() {
+            if g.class == 1 && log.get(&g.passed_day).is_none_or(|l| l.passed == 0) {
+                *g = Progress { shown_day: g.shown_day, ..Default::default() };
+            }
+        }
+        for g in self.progress.values_mut().filter(|g| g.class == 0 && g.done_day > 0) {
+            let day = g.done_day;
+            g.learn(day);
+            self.log.entry(day).or_default().passed += 1;
+        }
+        let progress = &self.progress;
+        if let Some(p) = &mut self.plan {
+            p.old.retain(|id| progress.get(id).is_some_and(|g| g.class > 0));
+        }
+        true
+    }
+
+    /// Chỉ dùng khi chụp ảnh kiểm tra: coi 10 cụm là đã thuộc và đến hạn hôm nay.
     pub fn demo(&mut self, clock: Clock) {
         let day = clock.day();
         self.ensure_plan(day);
@@ -661,14 +717,17 @@ mod tests {
     }
 
     #[test]
-    fn three_right_answers_do_not_make_a_new_phrase_learned() {
+    fn three_right_answers_make_a_new_phrase_learned() {
         let mut s = fresh();
         s.quiz_mode = true;
         let id = s.current(at(0, 0)).unwrap().phrase.id;
         for k in 0..3 {
-            assert!(!s.answer(id, id, at(0, k * 300), true).unwrap().advanced);
+            assert_eq!(s.prog(id).class, 0);
+            assert_eq!(s.answer(id, id, at(0, k * 300), true).unwrap().advanced, k == 2);
         }
-        assert_eq!(s.prog(id).class, 0);
+        assert_eq!(s.prog(id).class, 1);
+        assert_eq!(s.log[&at(0, 0).day()].passed, 1);
+        assert!(!s.is_due(id, at(2, 0).day()) && s.is_due(id, at(3, 0).day()));
         assert!(s.timeline(at(0, 1200), 60).iter().filter(|e| e.phrase.id == id).all(|e| e.kind == Kind::Full));
     }
 
@@ -776,6 +835,57 @@ mod tests {
             assert_eq!(four.iter().filter(|o| o.id == p.id).count(), 1);
             assert_eq!(two.iter().filter(|o| o.id == p.id).count(), 1);
         }
+    }
+
+    #[test]
+    fn unlearned_phrases_leave_the_review_list_once() {
+        let mut s = fresh();
+        let c = at(5, 0);
+        let real = s.new_ids(at(2, 0).day())[0].clone();
+        learn(&mut s, &real, at(2, 0));
+        s.demo(c);
+        let fake = s.plan_for(c.day()).old.into_iter().find(|id| *id != real && id != "v03").unwrap();
+        // Một cụm từ nút thử nhưng đã trả lời đúng 3 lần thì giữ.
+        let earned = s.plan_for(c.day()).old.into_iter().find(|id| *id != real && *id != fake && id != "v03").unwrap();
+        for _ in 0..3 {
+            s.answer(&earned, &earned, c, false);
+        }
+        s.progress.insert("v03".into(), Progress { done_day: at(4, 0).day(), ..Default::default() });
+        assert!(s.is_due(&real, c.day()) && s.is_due(&fake, c.day()));
+        // Nút thử ghi ngày thuộc lùi 3 ngày, nên chuyển cụm học thật sang ngày khác để tách hai loại.
+        s.log.remove(&at(2, 0).day());
+        s.progress.get_mut(&real).unwrap().passed_day = at(1, 0).day();
+        s.log.entry(at(1, 0).day()).or_default().passed = 1;
+        assert!(s.tidy());
+        assert!(s.is_due(&real, c.day()), "cụm học thật vẫn ở phần ôn lại");
+        assert_eq!(s.prog(&fake).class, 0);
+        assert_eq!(s.prog(&earned).class, 2);
+        assert_eq!(s.prog("v03").class, 1);
+        assert!(!s.plan_for(c.day()).old.contains(&fake));
+        assert!(!s.tidy());
+    }
+
+    #[test]
+    fn lowering_the_goal_keeps_learned_phrases() {
+        let mut s = fresh();
+        let c = at(0, 0);
+        s.set_goal(5, c);
+        let last = s.new_ids(c.day())[4].clone();
+        learn(&mut s, &last, c);
+        s.set_goal(3, c);
+        assert_eq!(s.new_ids(c.day()).len(), 3);
+        assert!(s.new_ids(c.day()).contains(&last));
+    }
+
+    #[test]
+    fn widget_questions_use_both_directions() {
+        let mut s = fresh();
+        let id = s.new_ids(at(0, 0).day())[0].clone();
+        let first = s.reversed(&id, at(0, 0).day());
+        s.answer(&id, &id, at(0, 0), true);
+        assert_ne!(s.reversed(&id, at(0, 0).day()), first);
+        let ids = s.new_ids(at(0, 0).day());
+        assert!(ids.iter().any(|i| s.reversed(i, 1)) && ids.iter().any(|i| !s.reversed(i, 1)));
     }
 
     #[test]

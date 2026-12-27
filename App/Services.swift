@@ -11,8 +11,12 @@ final class Tape: ObservableObject {
     private var done: (([Float]) -> Void)?
     private let file = FileManager.default.temporaryDirectory.appending(path: "doc.wav")
 
-    func start(_ done: @escaping ([Float]) -> Void) {
+    /// Đọc cả câu thì được đọc lâu hơn và ngắt nghỉ dài hơn.
+    private var long = false
+
+    func start(long: Bool = false, _ done: @escaping ([Float]) -> Void) {
         problem = nil
+        self.long = long
         self.done = done
         Task {
             guard await AVAudioApplication.requestRecordPermission() else {
@@ -38,12 +42,12 @@ final class Tape: ObservableObject {
         Task { await watch(r) }
     }
 
-    /// Dừng sau 1,3 giây im lặng kể từ khi đã nghe tiếng, hoặc sau 10 giây.
+    /// Dừng sau 1,3 giây im lặng kể từ khi đã nghe tiếng, hoặc sau 10 giây. Đọc cả câu thì 2 giây và 20 giây.
     private func watch(_ r: AVAudioRecorder) async {
         var floor: Float = -50
         var spoke = false
         var quiet = 0.0
-        for i in 0..<100 {
+        for i in 0..<(long ? 200 : 100) {
             try? await Task.sleep(for: .milliseconds(100))
             guard recording, recorder === r else { return }
             r.updateMeters()
@@ -55,7 +59,7 @@ final class Tape: ObservableObject {
             } else {
                 quiet += 0.1
             }
-            if spoke, quiet >= 1.3 { break }
+            if spoke, quiet >= (long ? 2 : 1.3) { break }
         }
         if recorder === r { finish() }
     }
@@ -97,7 +101,7 @@ actor Grader {
         session = phones_open(path)
     }
 
-    func grade(_ audio: [Float], id: String) -> Pronunciation? {
+    func grade(_ audio: [Float], id: String, sentence: Bool = false) -> Pronunciation? {
         warm()
         guard let audio = Self.trim(audio) else {
             return Pronunciation(ok: false, score: 0, words: [], problem: "Không nghe rõ tiếng bạn. Hãy đọc to hơn, gần micrô hơn.")
@@ -105,7 +109,7 @@ actor Grader {
         var logits: UnsafeMutablePointer<Float>?, hidden: UnsafeMutablePointer<Float>?
         var frames = 0, vocab = 0, dim = 0
         guard phones_run(session, audio, audio.count, &logits, &hidden, &frames, &vocab, &dim) == 1,
-              let raw = vocab_grade(id, logits, frames, vocab, hidden, dim)
+              let raw = vocab_grade(id, sentence ? 1 : 0, logits, frames, vocab, hidden, dim)
         else { return nil }
         defer {
             phones_free(logits)
