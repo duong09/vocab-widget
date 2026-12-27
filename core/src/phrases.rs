@@ -6,6 +6,7 @@ use std::sync::OnceLock;
 #[derive(Debug, Clone)]
 pub struct Phrase {
     pub id: &'static str,
+    /// Các danh mục của cụm, cách nhau bằng dấu phẩy. Danh mục đầu là danh mục chính.
     pub topic: &'static str,
     pub kind: &'static str,
     pub level: &'static str,
@@ -20,9 +21,13 @@ pub struct Phrase {
 }
 
 impl Phrase {
-    /// "vstep", "ielts", "toeic", "hard" hoặc "kid": dùng để chia đều cụm mới giữa các mục đích.
+    pub fn topics(&self) -> impl Iterator<Item = &'static str> {
+        self.topic.split(',')
+    }
+
+    /// Nhóm của danh mục chính, dùng để chọn đáp án sai cùng lĩnh vực.
     pub fn group(&self) -> &'static str {
-        self.topic.split('_').next().unwrap_or(self.topic)
+        group_of(self.topic.split(',').next().unwrap_or(self.topic))
     }
 
     pub fn kind_label(&self) -> &'static str {
@@ -37,6 +42,11 @@ impl Phrase {
             _ => "collocation",
         }
     }
+}
+
+/// "kid_bed" và "kid_play" cùng thuộc nhóm "kid". Danh mục khác tự là một nhóm.
+pub fn group_of(topic: &'static str) -> &'static str {
+    topic.split('_').next().unwrap_or(topic)
 }
 
 static PHRASES: OnceLock<Vec<Phrase>> = OnceLock::new();

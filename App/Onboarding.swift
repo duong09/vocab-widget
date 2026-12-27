@@ -14,11 +14,25 @@ let kidTopics = [
     Topic(id: "kid_praise", name: "Khen, động viên"), Topic(id: "kid_rules", name: "Dặn dò, giới hạn"),
     Topic(id: "kid_bed", name: "Giờ đi ngủ"),
 ]
-private let soon: [(String, [String])] = [
-    ("Luyện thi", ["TOEFL"]),
-    ("Giao tiếp", ["Hằng ngày", "Công sở", "Công nghệ", "Du lịch"]),
-    ("Khác", ["Nuôi dạy trẻ", "Phỏng vấn, CV", "Email", "Viết luận"]),
+let fieldTopics = [
+    Topic(id: "edu", name: "Giáo dục"), Topic(id: "med", name: "Y khoa"), Topic(id: "tech", name: "Công nghệ"),
+    Topic(id: "psy", name: "Tâm lý học"), Topic(id: "pol", name: "Chính trị"),
 ]
+let talkTopics = [Topic(id: "life", name: "Giao tiếp hằng ngày"), Topic(id: "work", name: "Giao tiếp văn phòng")]
+let youngTopics = [Topic(id: "young", name: "Từ vựng cho trẻ")]
+let allTopics = examTopics + talkTopics + fieldTopics + youngTopics + kidTopics
+
+/// Danh mục trong Kho cụm từ. Các chủ đề nói chuyện với con gộp thành một.
+let categories = youngTopics + examTopics + fieldTopics + talkTopics + [Topic(id: "kid", name: "Đồng hành cùng con")]
+
+extension Card {
+    func belongs(to category: String) -> Bool {
+        topic.split(separator: ",").contains { $0 == category || $0.hasPrefix(category + "_") }
+    }
+    var categoryNames: String { categories.filter { belongs(to: $0.id) }.map(\.name).joined(separator: ", ") }
+}
+
+private let soon = ["TOEFL", "Du lịch", "Phỏng vấn, CV", "Email", "Viết luận"]
 private let levels = [
     ("A1", "Mới bắt đầu"), ("A2", "Biết một vài từ cơ bản"), ("B1", "Giao tiếp hằng ngày khá tốt"),
     ("B2", "Thảo luận nhiều chủ đề"), ("C1", "Thành thạo, trôi chảy"),
@@ -30,7 +44,7 @@ struct Onboarding: View {
     @Environment(\.dismiss) private var dismiss
     @State var page = 0
     @State private var level = "B1"
-    @State private var topics: Set<String> = Set((examTopics + kidTopics).map(\.id))
+    @State private var topics: Set<String> = Set(allTopics.map(\.id))
 
     var body: some View {
         VStack(spacing: 20) {
@@ -95,11 +109,14 @@ struct Onboarding: View {
             VStack(alignment: .leading, spacing: 16) {
                 heading("Bạn học để làm gì?").frame(maxWidth: .infinity)
                 group("Luyện thi", examTopics)
-                group("Nói chuyện với con", kidTopics)
+                group("Giao tiếp", talkTopics)
+                group("Chuyên ngành", fieldTopics)
+                group("Cho trẻ học", youngTopics)
+                group("Đồng hành cùng con", kidTopics)
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Sắp có").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.mist)
                     Flow(gap: 8) {
-                        ForEach(soon.flatMap(\.1), id: \.self) { name in
+                        ForEach(soon, id: \.self) { name in
                             Text(name).font(.system(size: 14, weight: .medium)).foregroundStyle(Color(hex: 0xA9B6C9))
                                 .padding(.horizontal, 12).frame(height: 38)
                                 .overlay(

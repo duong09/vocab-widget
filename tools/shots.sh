@@ -34,6 +34,7 @@ shot 08-scored-sentence scoreds-i098
 shot 08-scored scored
 shot 09-result result pass
 shot 10-library library
+shot 10b-library-psy library-psy
 shot 11-widget-full widget demo,full
 shot 12-gallery-full gallery full
 shot 12b-gallery-all gallery all

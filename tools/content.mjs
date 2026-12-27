@@ -51,8 +51,13 @@ const BY_PHRASE = {
   'v07:impact': 'ˈɪmpækt', 'v62:transport': 'ˈtrænspɔrt', 'g04:inside': 'ˈɪnsaɪd',
   'i046:advocate': 'ˈædvəˌkeɪt', 'i107:implement': 'ˈɪmpləˌmɛnt', 'i110:increase': 'ˈɪnˌkris', 'i126:address': 'əˈdrɛs',
   't051:resume': 'ˈrɛzəˌmeɪ', 't099:conduct': 'kənˈdʌkt', 'h161:insult': 'ˈɪnˌsʌlt', 'h172:read': 'rid',
+  'c30:live': 'lɪv', 'w42:use': 'jus', 'y11:project': 'prəˈdʒɛkt', 'n21:update': 'ˈʌpˌdeɪt', 'w15:update': 'ˈʌpˌdeɪt',
 };
 const FIXED = {
+  ai: 'ˌeɪˈaɪ', sandcastle: 'ˈsændˌkæsəl', summative: 'ˈsʌmətɪv', biomarker: 'ˈbaɪoʊˌmɑrkɚ', comorbidity: 'ˌkoʊmɔrˈbɪdəti',
+  contraindication: 'ˌkɑntrəˌɪndɪˈkeɪʃən', chatbot: 'ˈtʃætˌbɑt', chatbots: 'ˈtʃætˌbɑts', individuation: 'ˌɪndəˌvɪdʒuˈeɪʃən',
+  overthink: 'ˌoʊvɚˈθɪŋk', conscientiousness: 'ˌkɑnʃiˈɛnʃəsnəs', agreeableness: 'əˈɡriəbəlnəs', neuroticism: 'nʊˈrɑtəˌsɪzəm',
+  "clown's": 'klaʊnz',
   tv: 'ˌtiˈvi', advantage: 'ədˈvæntɪdʒ', advice: 'ədˈvaɪs', outside: 'ˌaʊtˈsaɪd', bathroom: 'ˈbæθrum',
   reduce: 'rɪˈdus', progress: 'ˈprɑɡrɛs', access: 'ˈæksɛs', deadline: 'ˈdɛdlaɪn', okay: 'oʊˈkeɪ',
   verbose: 'vɚˈboʊs', outweigh: 'ˌaʊtˈweɪ', inventory: 'ˈɪnvənˌtɔri', audacity: 'ɔˈdæsəti', laconic: 'ləˈkɑnɪk', advertisement: 'ˌædvɚˈtaɪzmənt',
@@ -124,6 +129,7 @@ async function ipa(out) {
 
 // Từ có hai cách đọc, chọn theo nghĩa trong câu ví dụ. Mã đứng trước dấu hai chấm chỉ áp dụng cho câu đó.
 const IN_SENTENCE = {
+  update: 'ˈʌpˌdeɪt', 'w42:use': 'jus', 'y11:project': 'prəˈdʒɛkt', 'e30:read': 'rɛd', 'y18:read': 'rɛd', 'w38:estimate': 'ˈɛstəˌmeɪt',
   survey: 'ˈsɝˌveɪ', use: 'juz', live: 'lɪv', subject: 'ˈsʌbdʒɪkt', read: 'rid', close: 'kloʊz', graduates: 'ˈɡrædʒəwəts',
   wind: 'wɪnd', lead: 'lid', discount: 'ˈdɪskaʊnt', resume: 'ˈrɛzəˌmeɪ', tears: 'tɪrz', record: 'ˈrɛkɚd', insult: 'ˈɪnˌsʌlt',
   impact: 'ˈɪmpækt', transport: 'ˈtrænspɔrt', rehabilitates: 'ˌrihəˈbɪləˌteɪts', "an's": 'ænz', 'p.m': 'ˌpiˈɛm', placated: 'ˈpleɪˌkeɪtɪd',

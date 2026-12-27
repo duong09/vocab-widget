@@ -224,7 +224,12 @@ impl State {
     }
 
     pub(crate) fn in_topics(&self, p: &Phrase) -> bool {
-        self.topics.is_empty() || self.topics.iter().any(|t| t == p.topic)
+        self.topics.is_empty() || p.topics().any(|t| self.topics.iter().any(|s| s == t))
+    }
+
+    /// Nhóm danh mục đang học mà cụm này được tính vào khi chia đều cụm mới.
+    pub(crate) fn purpose(&self, p: &Phrase) -> &'static str {
+        p.topics().find(|t| self.topics.iter().any(|s| s == t)).map_or(p.group(), phrases::group_of)
     }
 
     pub fn goal_for(&self, day: i64) -> (usize, bool) {
@@ -271,10 +276,13 @@ impl State {
                 let is_recent = g.shown_day > 0 && g.shown_day < day && day - g.shown_day < REST_DAYS;
                 let taken = order.iter().any(|o| o == p.id);
                 if g.class == 0 && self.in_topics(p) && is_recent == recent && !taken {
-                    groups.entry(p.group()).or_default().push(p);
+                    groups.entry(self.purpose(p)).or_default().push(p);
                 }
             }
-            let mut lists: Vec<Vec<&Phrase>> = groups.into_values().collect();
+            // Số danh mục có thể nhiều hơn mục tiêu một ngày, nên mỗi ngày bắt đầu từ một danh mục khác.
+            let mut groups: Vec<(&str, Vec<&Phrase>)> = groups.into_iter().collect();
+            groups.sort_by_key(|(name, _)| hash(seed, name));
+            let mut lists: Vec<Vec<&Phrase>> = groups.into_iter().map(|(_, l)| l).collect();
             for l in &mut lists {
                 l.sort_by_key(|p| ((phrases::level_rank(p.level) - rank).abs(), hash(seed, p.id)));
                 l.reverse();
@@ -626,10 +634,40 @@ mod tests {
         let mut s = fresh();
         let ids = s.new_ids(at(0, 3600).day());
         assert_eq!(ids.len(), 10);
-        let kids = ids.iter().filter(|i| phrases::get(i).unwrap().group() == "kid").count();
+        let kids = ids.iter().filter(|i| s.purpose(phrases::get(i).unwrap()) == "kid").count();
         assert_eq!(kids, 5, "chia đều hai mục đích");
         s.ensure_plan(at(0, 80_000).day());
         assert_eq!(ids, s.new_ids(at(0, 80_000).day()));
+    }
+
+    #[test]
+    fn a_phrase_can_belong_to_many_topics() {
+        let p = phrases::all().iter().find(|p| p.text == "mental health").unwrap();
+        for t in ["ielts", "med", "psy", "vstep"] {
+            let mut s = fresh();
+            s.topics = vec![t.into()];
+            assert!(s.in_topics(p), "{t}");
+            assert_eq!(s.purpose(p), t);
+        }
+        let mut s = fresh();
+        s.topics = vec!["toeic".into()];
+        assert!(!s.in_topics(p));
+    }
+
+    #[test]
+    fn every_topic_gets_its_turn() {
+        let all = ["vstep", "ielts", "toeic", "hard", "edu", "med", "tech", "psy", "pol", "life", "work", "young", "kid_daily"];
+        for t in all {
+            assert!(phrases::all().iter().filter(|p| p.topics().any(|x| x == t)).count() >= 15, "{t}");
+        }
+        let mut s = State { seed: 42, ..Default::default() };
+        s.set_profile("B1", all.map(String::from).to_vec(), at(0, 0));
+        let mut seen = std::collections::BTreeSet::new();
+        for d in 0..7 {
+            s.ensure_plan(at(d, 0).day());
+            seen.extend(s.new_ids(at(d, 0).day()).iter().map(|i| s.purpose(phrases::get(i).unwrap())));
+        }
+        assert_eq!(seen.len(), all.len());
     }
 
     #[test]

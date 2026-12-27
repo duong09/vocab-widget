@@ -23,7 +23,7 @@ impl State {
         // Trong cùng độ khó, lấy lần lượt từng nhóm để cấp nào cũng có đủ hai mục đích.
         let mut groups: BTreeMap<(i32, &str), Vec<&'static Phrase>> = BTreeMap::new();
         for p in phrases::all().iter().filter(|p| self.in_topics(p) && !used.contains(&p.id)) {
-            groups.entry((level_rank(p.level), p.group())).or_default().push(p);
+            groups.entry((level_rank(p.level), self.purpose(p))).or_default().push(p);
         }
         let mut rest: Vec<(i32, usize, &'static Phrase)> = Vec::new();
         for ((rank, _), mut list) in groups {
@@ -216,7 +216,7 @@ mod tests {
         s.topics = vec!["kid_daily".into()];
         let l = s.levels();
         assert_eq!(l[0].iter().map(|p| p.id).collect::<Vec<_>>(), first);
-        assert!(l[1..].iter().flatten().all(|p| p.topic == "kid_daily"));
+        assert!(l[1..].iter().flatten().all(|p| p.topics().any(|t| t == "kid_daily")));
     }
 
     #[test]

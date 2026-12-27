@@ -5,10 +5,12 @@ struct LibraryView: View {
     @State private var cards: [Card] = []
     @State private var search = ""
     @State private var rank = -1
+    @State var category = ""
 
     private var shown: [Card] {
         cards.filter { c in
             (rank < 0 || c.rank == rank)
+                && (category.isEmpty || c.belongs(to: category))
                 && (search.isEmpty || c.text.localizedCaseInsensitiveContains(search) || c.vi.localizedCaseInsensitiveContains(search))
         }
     }
@@ -17,6 +19,15 @@ struct LibraryView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    HStack {
+                        Text("Danh mục").font(.system(size: 16, weight: .bold))
+                        Spacer()
+                        Picker("Danh mục", selection: $category) {
+                            Text("Tất cả danh mục").tag("")
+                            ForEach(categories) { Text($0.name).tag($0.id) }
+                        }
+                        .tint(.gold)
+                    }
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
                             ForEach(-1..<6, id: \.self) { r in
@@ -25,6 +36,7 @@ struct LibraryView: View {
                         }
                     }
                     .scrollIndicators(.hidden)
+                    Text("\(shown.count) cụm").font(.system(size: 14)).foregroundStyle(Color.mist)
                     if shown.isEmpty {
                         Text("Chưa có cụm nào ở mục này.").foregroundStyle(Color.mist).padding(.vertical, 30).frame(maxWidth: .infinity)
                     } else {
@@ -226,7 +238,7 @@ struct SettingsView: View {
                         Text("Dữ liệu học")
                     }
                     Section("Nguồn") {
-                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC và từ học thuật đối chiếu với TOEIC Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Định nghĩa và câu ví dụ do AI viết, chưa có chuyên gia kiểm.")
+                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC và từ học thuật đối chiếu với TOEIC Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa và câu ví dụ do AI viết, chưa có chuyên gia kiểm.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
@@ -266,6 +278,7 @@ enum Shots {
         case let f where f.hasPrefix("sentence-"): if let c = model.card(String(f.dropFirst(9))) { LessonView(card: c, stage: .speak, sentence: true) }
         case let f where f.hasPrefix("scoreds-"): if let c = model.card(String(f.dropFirst(8))) { LessonView(card: c, stage: .speak, sample: true, sentence: true) }
         case "library": Tabs(tab: 1)
+        case "library-psy": LibraryView(category: "psy")
         case "widget": Tabs(tab: 2)
         case "settings": Tabs(tab: 3)
         case "customize": NavigationStack { CustomizeView() }
@@ -316,7 +329,7 @@ enum Shots {
         let steps = a[i + 1]
         for s in steps.split(separator: ",") {
             switch s {
-            case "profile": Core.run("profile", ["level": "B1", "topics": (examTopics + kidTopics).map(\.id)])
+            case "profile": Core.run("profile", ["level": "B1", "topics": allTopics.map(\.id)])
             case "goal": Core.run("goal", ["n": 5])
             case "levels": for n in 1...3 { Core.run("level_end", ["n": n, "right": 10, "total": 10]) }
             case "demo": Core.run("demo")

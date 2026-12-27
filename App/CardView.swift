@@ -65,6 +65,7 @@ struct CardBody: View {
     var body: some View {
         VStack(spacing: 10) {
             Text(card.kind).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.mist)
+            Text(card.categoryNames).font(.system(size: 13)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
             Text(card.text).font(.title(38)).foregroundStyle(.white).multilineTextAlignment(.center)
                 .minimumScaleFactor(0.7)
             VStack(spacing: 4) {
