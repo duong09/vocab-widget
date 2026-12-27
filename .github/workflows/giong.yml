@@ -11,9 +11,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - run: |
           mkdir -p out
-          pip install -q numpy onnxruntime soundfile faster-whisper "misaki[en]" 2>&1 | tail -3
+          pip install -q numpy onnxruntime soundfile faster-whisper "misaki[en]"
           python -m spacy download en_core_web_sm 2>&1 | tail -1 || true
           python thu.py 2>&1 | tee out/log.txt
       - if: always()
