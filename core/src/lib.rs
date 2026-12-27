@@ -47,7 +47,7 @@ fn card(p: &Phrase, s: &State, day: i64) -> Value {
         "example": p.example, "exampleVi": p.example_vi,
         "rank": g.class,
         "due": s.still_due(p.id, day), "daysLeft": if g.class > 0 && g.class < LAST_CLASS { g.due_day - day } else { -1 },
-        "streak": g.right(day),
+        "streak": if g.streak_day == day { g.streak } else { 0 },
         "passedToday": g.class > 0 && g.passed_day == day,
     })
 }

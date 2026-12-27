@@ -48,7 +48,7 @@ struct HomeCard: View {
         guard entry.answered else { return (look.kind && look.kind_at == "phrase" ? card.kind : "", .mist) }
         if entry.advanced { return (compact ? "✓ Lên mốc" : "✓ Đủ \(entry.needed) lần, lên mốc", .good) }
         return entry.correct
-            ? ("✓ Đúng, \(entry.count)/\(entry.needed)", .good) : ("✕ Chưa đúng, \(entry.count)/\(entry.needed)", .bad)
+            ? ("✓ Đúng, \(entry.count)/\(entry.needed)", .good) : ("✕ Chưa đúng, 0/\(entry.needed)", .bad)
     }
 
     var body: some View {

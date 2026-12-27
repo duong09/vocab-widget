@@ -43,7 +43,6 @@ pub struct Progress {
     pub class: u8,
     pub passed_day: i64,
     pub due_day: i64,
-    /// Cụm chưa thuộc: tổng số lần đúng, sai không bị trừ. Cụm đã thuộc: số lần đúng liên tiếp trong ngày.
     pub streak: u8,
     pub streak_day: i64,
     /// Ngày đã đủ 3 lần đúng liên tiếp, hôm đó không hỏi nữa.
@@ -52,11 +51,6 @@ pub struct Progress {
 }
 
 impl Progress {
-    /// Số lần đúng đang được tính vào hôm nay.
-    pub fn right(&self, day: i64) -> u8 {
-        if self.class == 0 || self.streak_day == day { self.streak } else { 0 }
-    }
-
     fn learn(&mut self, day: i64) {
         self.class = 1;
         self.passed_day = day;
@@ -425,7 +419,8 @@ impl State {
     /// Đổi chiều sau mỗi lần đúng, nên đủ 3 lần đúng là đã gặp cả hai chiều.
     pub fn reversed(&self, id: &str, day: i64) -> bool {
         let g = self.prog(id);
-        (hash(self.seed ^ 5, id) + g.right(day) as u64) % 2 == 1
+        let right = if g.streak_day == day { g.streak as u64 } else { 0 };
+        (hash(self.seed ^ 5, id) + right) % 2 == 1
     }
 
     /// Bốn nghĩa cho widget lớn và hai nghĩa cho Màn hình khóa.
@@ -464,13 +459,11 @@ impl State {
         let mut learned = false;
         let correct = choice == id;
         let g = self.prog_mut(id);
-        let before = g.right(day);
-        g.streak_day = day;
-        g.streak = match correct {
-            true => (before + 1).min(NEEDED),
-            false if g.class == 0 => before,
-            false => 0,
-        };
+        if g.streak_day != day {
+            g.streak = 0;
+            g.streak_day = day;
+        }
+        g.streak = if correct { (g.streak + 1).min(NEEDED) } else { 0 };
         let mut advanced = false;
         if g.streak == NEEDED && g.done_day != day {
             g.done_day = day;
@@ -479,7 +472,7 @@ impl State {
                 g.due_day = day + GAPS[g.class as usize];
                 advanced = true;
             } else if g.class == 0 {
-                // Đúng tổng cộng 3 lần trên widget cũng tính là đã học cụm này.
+                // Đúng 3 lần liên tiếp trên widget cũng tính là đã học cụm này.
                 g.learn(day);
                 advanced = true;
                 learned = true;
@@ -759,19 +752,6 @@ mod tests {
         assert!(s.timeline(at(0, 0), 50).iter().all(|e| e.kind == Kind::Ask));
         s.demo(at(0, 0));
         assert!(s.timeline(at(0, 0), 50).iter().all(|e| e.kind == Kind::Ask));
-    }
-
-    #[test]
-    fn new_phrases_count_right_answers_across_days_and_mistakes() {
-        let mut s = fresh();
-        let id = s.new_ids(at(0, 0).day())[0].clone();
-        assert_eq!(s.answer(&id, &id, at(0, 0), false).unwrap().streak, 1);
-        assert_eq!(s.answer(&id, "x", at(0, 300), false).unwrap().streak, 1, "sai không mất lần đúng cũ");
-        assert_eq!(s.answer(&id, &id, at(2, 0), false).unwrap().streak, 2, "sang ngày vẫn cộng tiếp");
-        assert_eq!(s.prog(&id).class, 0);
-        assert!(s.answer(&id, &id, at(5, 0), false).unwrap().advanced);
-        assert_eq!(s.prog(&id).class, 1);
-        assert_eq!(s.prog(&id).passed_day, at(5, 0).day());
     }
 
     #[test]
