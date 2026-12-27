@@ -358,11 +358,8 @@ struct Hint: View {
     let text: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Dùng khi nào").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
-            Text(text).font(.system(size: 16)).foregroundStyle(Color.cream).fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(16).frame(maxWidth: .infinity, alignment: .leading).panel()
+        Text(text).font(.system(size: 16)).foregroundStyle(Color.cream).fixedSize(horizontal: false, vertical: true)
+            .padding(16).frame(maxWidth: .infinity, alignment: .leading).panel()
     }
 }
 

@@ -321,11 +321,12 @@ final class FakeAI: URLProtocol {
         let refused = Shots.name == "add-refused"
         let status = refused ? 403 : Self.calls == 1 ? 400 : 200
         let entry = """
-        {"valid": true, "text": "go stargazing", "kind": "c", "vi": "đi ngắm sao", "en": "to go out at night to look at the stars",
-         "examples": [{"en": "We went stargazing on the beach last night.", "vi": "Tối qua chúng tôi đi ngắm sao trên bãi biển."},
+        {"valid": true, "text": "self-deprecating", "kind": "a", "vi": "hay tự chê mình cho vui", "en": "joking about your own faults",
+         "hint": "Dùng khi ai đó đem tật xấu của mình ra đùa.",
+         "examples": [{"en": "His self-deprecating jokes made everyone like him.", "vi": "Mấy câu tự chê mình của anh ấy làm ai cũng quý."},
           {"en": "The sky is very dark tonight.", "vi": "Câu hỏng, không có cụm."},
-          {"en": "You need a dark, clear sky to go stargazing.", "vi": "Bạn cần bầu trời tối và quang để đi ngắm sao."}],
-         "sounds": [{"word": "stargazing", "phones": "S T AA1 R G EY2 Z IH0 NG"}]}
+          {"en": "She gave a short, self-deprecating speech.", "vi": "Cô ấy nói vài lời ngắn, tự đùa về mình."}],
+         "sounds": [{"word": "deprecating", "phones": "D EH1 P R AH0 K EY2 T IH0 NG"}]}
         """
         let body: [String: Any] = status == 200
             ? ["candidates": [["content": ["parts": [["text": "```json\n\(entry)\n```"]]]]]]
@@ -378,7 +379,7 @@ enum Shots {
         case "add-nokey": AddWord(text: "go stargazing")
         case "add-draft": AddWord(draft: sampleDraft)
         case "add-form": AddWord(draft: sampleDraft, form: true)
-        case "add-run": AddWord(text: "go stargazing", auto: true)
+        case "add-run": AddWord(text: "self-deprecating", auto: true)
         case "add-refused": AddWord(text: "put up", auto: true)
         case "library-own": NavigationStack { LibraryView(category: "own") }
         case "own": if let c = model.today.new.first(where: { $0.topic == "own" }) { NavigationStack { CardView(card: c) } }
@@ -443,7 +444,7 @@ enum Shots {
         struct Library: Decodable { let cards: [Card] }
         let library: Library? = Core.call("library")
         let cards = library?.cards ?? []
-        for (n, id) in ["v01", "v41", "i015", "i082", "t110", "m01", "v67", "h001", "t091", "i099"].enumerated() {
+        for (n, id) in (["v67", "t110", "t091"] + cards.enumerated().filter { $0.offset % 47 == 5 }.map(\.element.id)).enumerated() {
             guard let c = cards.first(where: { $0.id == id }) else { continue }
             for (k, text) in [c.text, c.example].enumerated() {
                 let start = clock.now

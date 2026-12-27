@@ -113,7 +113,7 @@ struct CardBody: View {
             }
             ListenButtons(text: card.text)
             VStack(alignment: .leading, spacing: 16) {
-                if let h = card.hint, !h.isEmpty { section("DÙNG KHI NÀO") { Text(h).fixedSize(horizontal: false, vertical: true) } }
+                if let h = card.hint, !h.isEmpty { Text(h).fixedSize(horizontal: false, vertical: true) }
                 section("VÍ DỤ") {
                     Text(highlighted(card, color: .gold))
                     Text(card.exampleVi).font(.system(size: 15)).foregroundStyle(Color.mist)
