@@ -61,6 +61,7 @@ const CONS = {
 const WEAK = { a: 'ə', an: 'ən', the: 'ðə', of: 'əv', to: 'tə', and: 'ənd', for: 'fɚ', your: 'jɚ', from: 'frəm' };
 // Từ điển lấy cách đọc đầu tiên, không biết từ loại. Các từ dưới đây phải đọc theo nghĩa trong cụm.
 const BY_PHRASE = {
+  'z060:elaborate': 'ɪˈlæbəˌreɪt', 'z017:coordinate': 'koʊˈɔrdəˌneɪt',
   'v28:lead': 'lid', 'v62:use': 'juz', 'g04:use': 'juz', 'p09:read': 'rid', 'b05:close': 'kloʊz',
   'v07:impact': 'ˈɪmpækt', 'v62:transport': 'ˈtrænspɔrt', 'g04:inside': 'ˈɪnsaɪd',
   'i046:advocate': 'ˈædvəˌkeɪt', 'i107:implement': 'ˈɪmpləˌmɛnt', 'i110:increase': 'ˈɪnˌkris', 'i126:address': 'əˈdrɛs',
@@ -77,6 +78,9 @@ const FIXED = {
   verbose: 'vɚˈboʊs', outweigh: 'ˌaʊtˈweɪ', inventory: 'ˈɪnvənˌtɔri', audacity: 'ɔˈdæsəti', laconic: 'ləˈkɑnɪk', advertisement: 'ˌædvɚˈtaɪzmənt',
   'work-life': 'ˈwɝkˌlaɪf', 'round-trip': 'ˈraʊndˌtrɪp', 'on-the-job': 'ˌɑnðəˈdʒɑb', 'carry-on': 'ˈkæriˌɑn', 'double-edged': 'ˌdʌbəlˈɛdʒd',
   epistrophe: 'ɪˈpɪstrəfi', "pinocchio's": 'pɪˈnoʊkioʊz', hai: 'haɪ', fastens: 'ˈfæsənz', "ex's": 'ˈɛksɪz', gaslighted: 'ˈɡæsˌlaɪtɪd',
+  // CMU chỉ có cách đọc của danh từ hoặc tính từ, trong kho là động từ.
+  combine: 'kəmˈbaɪn', recall: 'rɪˈkɔl', overlap: 'ˌoʊvɚˈlæp', overlaps: 'ˌoʊvɚˈlæps', exploit: 'ɪkˈsplɔɪt', duration: 'dʊˈreɪʃən', refund: 'ˈriˌfʌnd',
+  attribute: 'əˈtrɪbjut', attributes: 'əˈtrɪbjuts',
 };
 const ONSETS = new Set(
   ('P R|P L|B R|B L|T R|D R|K R|K L|K W|G R|G L|F R|F L|TH R|SH R|S P|S T|S K|S M|S N|S W|S L|T W|S P R|S T R|S K R|S P L|S K W|P Y|B Y|K Y|M Y|F Y|HH Y|V Y')
@@ -143,6 +147,8 @@ async function ipa(out) {
 
 // Từ có hai cách đọc, chọn theo nghĩa trong câu ví dụ. Mã đứng trước dấu hai chấm chỉ áp dụng cho câu đó.
 const IN_SENTENCE = {
+  'z060:elaborate': 'ɪˈlæbəˌreɪt', 'z060#1:elaborate': 'ɪˈlæbəˌreɪt', 'o039:read': 'rɛd', 'o135#1:use': 'jus', 'o135:use': 'jus', wound: 'wund',
+  'z017:coordinate': 'koʊˈɔrdəˌneɪt', 'z017#1:coordinate': 'koʊˈɔrdəˌneɪt',
   update: 'ˈʌpˌdeɪt', 'w42:use': 'jus', 'y11:project': 'prəˈdʒɛkt', 'e30:read': 'rɛd', 'y18:read': 'rɛd', 'w38:estimate': 'ˈɛstəˌmeɪt',
   survey: 'ˈsɝˌveɪ', use: 'juz', live: 'lɪv', subject: 'ˈsʌbdʒɪkt', read: 'rid', close: 'kloʊz', graduates: 'ˈɡrædʒəwəts',
   wind: 'wɪnd', lead: 'lid', discount: 'ˈdɪskaʊnt', resume: 'ˈrɛzəˌmeɪ', tears: 'tɪrz', record: 'ˈrɛkɚd', insult: 'ˈɪnˌsʌlt',

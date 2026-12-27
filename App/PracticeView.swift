@@ -13,6 +13,8 @@ struct PracticeView: View {
     @State private var levels: [Level] = []
     @State private var picked = 1
     @State private var playing: Playing?
+    /// Đang xem phần luyện đề Reading.
+    @State var exams = false
 
     private struct Playing: Identifiable { let id: Int }
     private struct Reply: Decodable { let levels: [Level] }
@@ -25,9 +27,21 @@ struct PracticeView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Luyện tập").font(.title(34)).foregroundStyle(.white)
                 Spacer()
-                Text("\(levels.filter(\.done).count) trên \(levels.count) cấp").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.mist)
+                Text(exams ? "Reading" : "\(levels.filter(\.done).count) trên \(levels.count) cấp").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.mist)
             }
             .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8)
+            Segments(names: ["Từ vựng", "Luyện đề"], at: Binding { exams ? 1 : 0 } set: { exams = $0 == 1 }).padding(.horizontal, 20).padding(.bottom, 8)
+            if exams { ExamList() } else { map }
+        }
+        .foregroundStyle(Color.cream)
+        .night()
+        .onAppear(perform: load)
+        .onReceive(model.$today) { _ in load() }
+        .fullScreenCover(item: $playing, onDismiss: load) { QuizView(level: $0.id, last: levels.count) }
+    }
+
+    private var map: some View {
+        VStack(spacing: 0) {
             ScrollViewReader { reader in
                 ScrollView {
                     LazyVStack(spacing: 0) {
@@ -47,10 +61,6 @@ struct PracticeView: View {
             Button(levels.first { $0.n == picked }?.done == true ? "Làm lại cấp \(picked)" : "Bắt đầu cấp \(picked)") { playing = Playing(id: picked) }
                 .buttonStyle(GoldButton()).disabled(levels.isEmpty).padding(20)
         }
-        .foregroundStyle(Color.cream)
-        .night()
-        .onReceive(model.$today) { _ in load() }
-        .fullScreenCover(item: $playing, onDismiss: load) { QuizView(level: $0.id, last: levels.count) }
     }
 
     private func load() {

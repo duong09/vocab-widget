@@ -42,7 +42,7 @@ struct VocabWidgetView: View {
                     HomeCard(entry: entry, compact: family == .systemMedium).padding(family == .systemMedium ? 12 : 16)
                 }
             } else {
-                Text("Mở app Từ vựng để chọn chủ đề.")
+                Text("Mở app Sumhy để chọn chủ đề.")
                     .font(family == .accessoryRectangular ? .caption : .body)
                     .foregroundStyle(.white)
             }
@@ -57,7 +57,7 @@ struct VocabWidgetView: View {
 struct VocabWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "VocabWidget", provider: Provider()) { VocabWidgetView(moment: $0) }
-            .configurationDisplayName("Từ vựng")
+            .configurationDisplayName("Sumhy")
             .description("Cụm từ hôm nay, tự đổi trong ngày.")
             .supportedFamilies([.systemLarge, .systemMedium, .accessoryRectangular])
             // Bỏ lề mặc định để nội dung dùng hết khung.

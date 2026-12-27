@@ -1,0 +1,5746 @@
+[
+ {
+  "id": "ielts1",
+  "kind": "ielts",
+  "title": "IELTS Academic Reading, đề số 1",
+  "minutes": 60,
+  "parts": [
+   {
+    "name": "Passage 1",
+    "minutes": 20,
+    "groups": [
+     {
+      "title": "The Lens That Lit the Sea",
+      "text": [
+       "For most of history, ships approaching a coast at night depended on luck. Fires had been lit on headlands since ancient times, and by the eighteenth century many harbours had proper lighthouses, but the light they gave was miserably weak. Even the best lamps, burning whale or vegetable oil, sent their rays in every direction: up into the sky, down onto the rocks, and back towards the land. Only a small fraction of the light travelled out to sea, where it was needed. Polished metal mirrors were placed behind the lamps to improve matters, but they absorbed around half of the light that struck them and were quickly dulled by smoke and salt.",
+       "In 1819 the French government's Commission on Lighthouses asked a young engineer to look into the problem. Augustin Fresnel was an unlikely candidate. He had been a slow pupil who could barely read at the age of eight, his health was poor, and he earned his living building roads, a job he disliked. In his spare time, however, he had been studying the behaviour of light, and he had become convinced that light travelled as a wave, an idea that most leading scientists of the day rejected.",
+       "Fresnel proposed to put a lens in front of the lamp instead of a mirror behind it. The principle was well known: a curved piece of glass can bend spreading rays so that they leave in a single parallel beam. The obstacle was size. A conventional lens large enough for a lighthouse would have been so thick that much of the light would have been lost inside the glass, and so heavy that no tower mechanism could have turned it. Fresnel realised that the bending takes place only at the surface of a lens. The glass in the middle does nothing useful. He therefore removed it, dividing the lens into a series of rings, each shaped like the edge of a thin prism and each set at a slightly different angle. The result looked like a giant glass beehive. It did the work of a huge solid lens with a fraction of the glass.",
+       "Making such an object was another matter. French glassmakers of the time were used to producing tableware and windows, not precise optical parts, and their glass was often greenish and full of bubbles. Fresnel worked with an instrument maker, François Soleil, who had to assemble the early lenses from many small pieces glued together. When the first of the new lights was tested in Paris, however, observers saw it clearly from a distance at which existing lamps had disappeared.",
+       "The first full-size Fresnel lens began operating in 1823 at Cordouan, a magnificent old tower at the mouth of the Gironde river in south-west France. Sailors reported seeing it from more than thirty kilometres away, the point at which the curve of the Earth itself hides a light of that height. Fresnel then drew up a plan to surround the whole coast of France with lights, spaced so that a ship would come within range of a new one before losing sight of the last. To prevent captains from mistaking one light for another, he arranged for lenses to rotate at different speeds, so that every lighthouse had its own pattern of flashes. He did not live to see the plan completed. He died of tuberculosis in 1827, at the age of thirty-nine.",
+       "Other countries followed, though not all at the same speed. Scotland, where the Stevenson family of engineers was responsible for lighthouses, adopted the system in the 1830s. In the United States, the official in charge of lighthouses was a Treasury auditor who had close ties to a supplier of the older reflectors, and he insisted that the French lenses were too expensive. American captains complained for years. Only after an official investigation in 1851 were the lights replaced, and it was soon found that the new lenses burned so much less oil that they paid for themselves.",
+       "Electric lamps and, later, satellite navigation have made the great lenses less essential. Many have been taken down and are now displayed in museums, where visitors are often surprised to learn that these glittering objects were built for a practical purpose. Fresnel's idea, though, is all around us. Thin, ridged lenses based on his design are found in car headlights, in overhead projectors, in the flat plastic magnifiers sold to people who have difficulty reading small print, and in some solar power stations, where they work in reverse, gathering sunlight from a wide area and concentrating it on a single point."
+      ],
+      "questions": [
+       {
+        "n": 1,
+        "head": "Questions 1-7. Các câu sau có đúng với thông tin trong bài không? Chọn TRUE nếu đúng, FALSE nếu trái với bài, NOT GIVEN nếu bài không nói tới.",
+        "q": "Before Fresnel's work, most of the light from lighthouse lamps was wasted.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "TRUE",
+          "t": ""
+         },
+         {
+          "k": "FALSE",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "TRUE"
+        ],
+        "why": "Đoạn 1: chỉ \"a small fraction of the light travelled out to sea\", phần còn lại đi lên trời, xuống đá hoặc vào đất liền."
+       },
+       {
+        "n": 2,
+        "head": "",
+        "q": "Metal mirrors became less effective after a period of use.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "TRUE",
+          "t": ""
+         },
+         {
+          "k": "FALSE",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "TRUE"
+        ],
+        "why": "Đoạn 1: gương \"were quickly dulled by smoke and salt\", tức mau bị mờ."
+       },
+       {
+        "n": 3,
+        "head": "",
+        "q": "Fresnel showed exceptional ability at school from an early age.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "TRUE",
+          "t": ""
+         },
+         {
+          "k": "FALSE",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "FALSE"
+        ],
+        "why": "Đoạn 2: ông là \"a slow pupil who could barely read at the age of eight\", trái với câu này."
+       },
+       {
+        "n": 4,
+        "head": "",
+        "q": "Fresnel was paid more for his work on lighthouses than for building roads.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "TRUE",
+          "t": ""
+         },
+         {
+          "k": "FALSE",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "NOT GIVEN"
+        ],
+        "why": "Bài nói ông sống bằng nghề làm đường và không thích nghề đó, nhưng không so sánh tiền công."
+       },
+       {
+        "n": 5,
+        "head": "",
+        "q": "The glass in the centre of a conventional lens is essential for bending light.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "TRUE",
+          "t": ""
+         },
+         {
+          "k": "FALSE",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "FALSE"
+        ],
+        "why": "Đoạn 3: ánh sáng chỉ bị bẻ ở bề mặt, còn \"the glass in the middle does nothing useful\"."
+       },
+       {
+        "n": 6,
+        "head": "",
+        "q": "François Soleil had made lenses for telescopes before he met Fresnel.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "TRUE",
+          "t": ""
+         },
+         {
+          "k": "FALSE",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "NOT GIVEN"
+        ],
+        "why": "Bài chỉ gọi ông là thợ làm dụng cụ, không nói trước đó ông từng làm thấu kính cho kính thiên văn hay không."
+       },
+       {
+        "n": 7,
+        "head": "",
+        "q": "The new lenses saved the United States money in the long term.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "TRUE",
+          "t": ""
+         },
+         {
+          "k": "FALSE",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "TRUE"
+        ],
+        "why": "Đoạn 6: thấu kính mới tốn ít dầu hơn hẳn nên \"they paid for themselves\", tức tự bù lại chi phí."
+       },
+       {
+        "n": 8,
+        "head": "Questions 8-13. Điền vào ghi chú. Mỗi chỗ trống dùng KHÔNG QUÁ HAI TỪ lấy nguyên từ bài đọc.",
+        "q": "Fresnel's lens was made up of separate ______, each at a different angle.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "rings"
+        ],
+        "why": "Đoạn 3: \"dividing the lens into a series of rings, each ... set at a slightly different angle\"."
+       },
+       {
+        "n": 9,
+        "head": "",
+        "q": "Problem with French glass: it was often green and contained ______.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "bubbles"
+        ],
+        "why": "Đoạn 4: thủy tinh \"was often greenish and full of bubbles\"."
+       },
+       {
+        "n": 10,
+        "head": "",
+        "q": "The first full-size lens was used in 1823 in a tower at the mouth of a ______.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "river"
+        ],
+        "why": "Đoạn 5: Cordouan nằm \"at the mouth of the Gironde river\"."
+       },
+       {
+        "n": 11,
+        "head": "",
+        "q": "Each lighthouse could be recognised by its own pattern of ______.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "flashes"
+        ],
+        "why": "Đoạn 5: các thấu kính quay với tốc độ khác nhau \"so that every lighthouse had its own pattern of flashes\"."
+       },
+       {
+        "n": 12,
+        "head": "",
+        "q": "In the US, the lenses were introduced after an ______ in 1851.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "investigation",
+         "official investigation"
+        ],
+        "why": "Đoạn 6: \"Only after an official investigation in 1851 were the lights replaced\"."
+       },
+       {
+        "n": 13,
+        "head": "",
+        "q": "Today, similar lenses are used to collect ______ in some power stations.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "sunlight"
+        ],
+        "why": "Đoạn 7: ở nhà máy điện mặt trời, chúng \"work in reverse, gathering sunlight from a wide area\"."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Passage 2",
+    "minutes": 20,
+    "groups": [
+     {
+      "title": "The Return of the Beaver",
+      "text": [
+       "A. Four hundred years ago, the last wild beavers in Britain were killed. They had been hunted for their thick fur, for their meat, and for castoreum, an oily substance produced by glands near the tail that was used in perfume and medicine. The same thing happened across most of Europe, and by 1900 only about 1,200 Eurasian beavers were left alive, scattered in a handful of isolated groups. Few people at the time considered this a serious loss. Rivers without beavers looked perfectly natural, because nobody alive could remember rivers with them.",
+       "B. What had disappeared, however, was not merely an animal but a builder. A beaver is a clumsy creature on land and feels safe only in water deep enough to hide the entrance to its home. Where a stream is too shallow, it makes the stream deeper. Using its teeth to cut down small trees, a family of beavers can construct a dam of branches, stones and mud in a matter of days, and will repair it every night. Behind the dam a pond forms, water spreads sideways into the surrounding land, and a narrow, fast-flowing channel becomes a broad and complicated wetland.",
+       "C. The consequences for other species are striking. In the still water behind a dam, insects breed in enormous numbers. These feed fish, frogs and bats. Dead trees standing in the water provide holes for woodpeckers, and the light that reaches the ground where trees have been felled allows flowers to grow. A study in Scotland which followed one site over twelve years found that the number of plant species there had risen by almost half after beavers were introduced. Biologists use the term \"keystone species\" for an animal whose influence is out of all proportion to its numbers, and few animals deserve the name more.",
+       "D. It is not only wildlife that may gain. In the county of Devon, in south-west England, scientists from the University of Exeter spent several years measuring the water that entered and left a small wooded site in which a pair of beavers had been released. The animals built a chain of thirteen dams. After heavy rain, water left the site far more slowly than it had entered, and the highest flows were reduced by about a third. For villages downstream that suffer regular flooding, such a delay can make the difference between a wet road and a ruined kitchen. In dry summers the effect is reversed: the ponds go on releasing water when neighbouring streams have shrunk to almost nothing. The dams also trapped mud and fertiliser that would otherwise have been washed off the fields and carried to the sea.",
+       "E. Not everybody is delighted. Farmers whose fields lie beside a river may find that valuable land has turned into a swamp. In the Tayside region of Scotland, where beavers escaped from private collections and multiplied, the animals have blocked drainage ditches and brought down fruit trees. Some anglers fear that dams will prevent salmon from swimming upstream to lay their eggs, although research from Norway suggests that the fish usually find a way past. What frustrates landowners most is often not the damage itself but the sense that decisions have been taken by people who do not have to live with the results.",
+       "F. Experience elsewhere in Europe shows that such conflicts can be managed, if not avoided. In the German state of Bavaria, which now has more than twenty thousand beavers, a network of trained volunteers visits farmers as soon as a problem is reported. Often a simple remedy is enough. A pipe laid through a dam lowers the water level without destroying the structure, and wire around the trunk of a tree protects it from teeth. Where nothing else works, the animals are moved. A fund pays for damage that could not be prevented. The key, according to those who run the scheme, is speed: an owner who receives help within a day or two rarely becomes an enemy of the beaver.",
+       "G. Britain is now learning these lessons. Beavers were officially released in Scotland in 2009, and in 2022 they became a legally protected species in England. Supporters hope that they will become a familiar sight within a generation. Whether they do will depend less on the beavers, which have shown that they need little help from us, than on the patience of the people who live beside them. We have grown used to rivers that stay where they are put. Sharing a landscape with an animal that has its own ideas about where water should go will take some practice."
+      ],
+      "questions": [
+       {
+        "n": 14,
+        "head": "Questions 14-19. Bài đọc có bảy đoạn, A đến G. Chọn tiêu đề phù hợp cho mỗi đoạn từ B đến G. Có nhiều tiêu đề hơn số đoạn.",
+        "q": "Paragraph B",
+        "type": "pick",
+        "options": [
+         {
+          "k": "i",
+          "t": "Practical answers to complaints"
+         },
+         {
+          "k": "ii",
+          "t": "An animal that changes its surroundings"
+         },
+         {
+          "k": "iii",
+          "t": "Why beaver fur became fashionable"
+         },
+         {
+          "k": "iv",
+          "t": "Success depends on human attitudes"
+         },
+         {
+          "k": "v",
+          "t": "Benefits for people living near rivers"
+         },
+         {
+          "k": "vi",
+          "t": "A disease that spread from Europe"
+         },
+         {
+          "k": "vii",
+          "t": "More life of many kinds"
+         },
+         {
+          "k": "viii",
+          "t": "Reasons for opposition"
+         },
+         {
+          "k": "ix",
+          "t": "The high cost of building dams"
+         }
+        ],
+        "answer": [
+         "ii"
+        ],
+        "why": "Đoạn B tả hải ly đắp đập, biến con suối hẹp thành vùng đất ngập nước rộng, tức làm thay đổi môi trường xung quanh."
+       },
+       {
+        "n": 15,
+        "head": "",
+        "q": "Paragraph C",
+        "type": "pick",
+        "options": [
+         {
+          "k": "i",
+          "t": "Practical answers to complaints"
+         },
+         {
+          "k": "ii",
+          "t": "An animal that changes its surroundings"
+         },
+         {
+          "k": "iii",
+          "t": "Why beaver fur became fashionable"
+         },
+         {
+          "k": "iv",
+          "t": "Success depends on human attitudes"
+         },
+         {
+          "k": "v",
+          "t": "Benefits for people living near rivers"
+         },
+         {
+          "k": "vi",
+          "t": "A disease that spread from Europe"
+         },
+         {
+          "k": "vii",
+          "t": "More life of many kinds"
+         },
+         {
+          "k": "viii",
+          "t": "Reasons for opposition"
+         },
+         {
+          "k": "ix",
+          "t": "The high cost of building dams"
+         }
+        ],
+        "answer": [
+         "vii"
+        ],
+        "why": "Đoạn C kể côn trùng, cá, ếch, dơi, chim gõ kiến và cây cỏ đều nhiều lên."
+       },
+       {
+        "n": 16,
+        "head": "",
+        "q": "Paragraph D",
+        "type": "pick",
+        "options": [
+         {
+          "k": "i",
+          "t": "Practical answers to complaints"
+         },
+         {
+          "k": "ii",
+          "t": "An animal that changes its surroundings"
+         },
+         {
+          "k": "iii",
+          "t": "Why beaver fur became fashionable"
+         },
+         {
+          "k": "iv",
+          "t": "Success depends on human attitudes"
+         },
+         {
+          "k": "v",
+          "t": "Benefits for people living near rivers"
+         },
+         {
+          "k": "vi",
+          "t": "A disease that spread from Europe"
+         },
+         {
+          "k": "vii",
+          "t": "More life of many kinds"
+         },
+         {
+          "k": "viii",
+          "t": "Reasons for opposition"
+         },
+         {
+          "k": "ix",
+          "t": "The high cost of building dams"
+         }
+        ],
+        "answer": [
+         "v"
+        ],
+        "why": "Đoạn D mở đầu \"It is not only wildlife that may gain\" rồi nói về giảm lũ cho làng ở hạ lưu và giữ nước mùa khô."
+       },
+       {
+        "n": 17,
+        "head": "",
+        "q": "Paragraph E",
+        "type": "pick",
+        "options": [
+         {
+          "k": "i",
+          "t": "Practical answers to complaints"
+         },
+         {
+          "k": "ii",
+          "t": "An animal that changes its surroundings"
+         },
+         {
+          "k": "iii",
+          "t": "Why beaver fur became fashionable"
+         },
+         {
+          "k": "iv",
+          "t": "Success depends on human attitudes"
+         },
+         {
+          "k": "v",
+          "t": "Benefits for people living near rivers"
+         },
+         {
+          "k": "vi",
+          "t": "A disease that spread from Europe"
+         },
+         {
+          "k": "vii",
+          "t": "More life of many kinds"
+         },
+         {
+          "k": "viii",
+          "t": "Reasons for opposition"
+         },
+         {
+          "k": "ix",
+          "t": "The high cost of building dams"
+         }
+        ],
+        "answer": [
+         "viii"
+        ],
+        "why": "Đoạn E nêu lý do nông dân và người câu cá phản đối."
+       },
+       {
+        "n": 18,
+        "head": "",
+        "q": "Paragraph F",
+        "type": "pick",
+        "options": [
+         {
+          "k": "i",
+          "t": "Practical answers to complaints"
+         },
+         {
+          "k": "ii",
+          "t": "An animal that changes its surroundings"
+         },
+         {
+          "k": "iii",
+          "t": "Why beaver fur became fashionable"
+         },
+         {
+          "k": "iv",
+          "t": "Success depends on human attitudes"
+         },
+         {
+          "k": "v",
+          "t": "Benefits for people living near rivers"
+         },
+         {
+          "k": "vi",
+          "t": "A disease that spread from Europe"
+         },
+         {
+          "k": "vii",
+          "t": "More life of many kinds"
+         },
+         {
+          "k": "viii",
+          "t": "Reasons for opposition"
+         },
+         {
+          "k": "ix",
+          "t": "The high cost of building dams"
+         }
+        ],
+        "answer": [
+         "i"
+        ],
+        "why": "Đoạn F nêu cách xử lý ở Bavaria: đặt ống qua đập, quấn lưới quanh cây, đền bù."
+       },
+       {
+        "n": 19,
+        "head": "",
+        "q": "Paragraph G",
+        "type": "pick",
+        "options": [
+         {
+          "k": "i",
+          "t": "Practical answers to complaints"
+         },
+         {
+          "k": "ii",
+          "t": "An animal that changes its surroundings"
+         },
+         {
+          "k": "iii",
+          "t": "Why beaver fur became fashionable"
+         },
+         {
+          "k": "iv",
+          "t": "Success depends on human attitudes"
+         },
+         {
+          "k": "v",
+          "t": "Benefits for people living near rivers"
+         },
+         {
+          "k": "vi",
+          "t": "A disease that spread from Europe"
+         },
+         {
+          "k": "vii",
+          "t": "More life of many kinds"
+         },
+         {
+          "k": "viii",
+          "t": "Reasons for opposition"
+         },
+         {
+          "k": "ix",
+          "t": "The high cost of building dams"
+         }
+        ],
+        "answer": [
+         "iv"
+        ],
+        "why": "Đoạn G nói kết quả phụ thuộc vào \"the patience of the people who live beside them\"."
+       },
+       {
+        "n": 20,
+        "head": "Questions 20-23. Đoạn nào chứa thông tin sau? Chọn chữ A đến G.",
+        "q": "a reference to financial support for people whose property is harmed",
+        "type": "pick",
+        "options": [
+         {
+          "k": "A",
+          "t": ""
+         },
+         {
+          "k": "B",
+          "t": ""
+         },
+         {
+          "k": "C",
+          "t": ""
+         },
+         {
+          "k": "D",
+          "t": ""
+         },
+         {
+          "k": "E",
+          "t": ""
+         },
+         {
+          "k": "F",
+          "t": ""
+         },
+         {
+          "k": "G",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "F"
+        ],
+        "why": "Đoạn F: \"A fund pays for damage that could not be prevented.\""
+       },
+       {
+        "n": 21,
+        "head": "",
+        "q": "an explanation of why an earlier change to the landscape was not noticed",
+        "type": "pick",
+        "options": [
+         {
+          "k": "A",
+          "t": ""
+         },
+         {
+          "k": "B",
+          "t": ""
+         },
+         {
+          "k": "C",
+          "t": ""
+         },
+         {
+          "k": "D",
+          "t": ""
+         },
+         {
+          "k": "E",
+          "t": ""
+         },
+         {
+          "k": "F",
+          "t": ""
+         },
+         {
+          "k": "G",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Đoạn A: sông không có hải ly trông vẫn tự nhiên vì không ai còn sống nhớ được sông có hải ly."
+       },
+       {
+        "n": 22,
+        "head": "",
+        "q": "a description of how a beaver protects its home",
+        "type": "pick",
+        "options": [
+         {
+          "k": "A",
+          "t": ""
+         },
+         {
+          "k": "B",
+          "t": ""
+         },
+         {
+          "k": "C",
+          "t": ""
+         },
+         {
+          "k": "D",
+          "t": ""
+         },
+         {
+          "k": "E",
+          "t": ""
+         },
+         {
+          "k": "F",
+          "t": ""
+         },
+         {
+          "k": "G",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Đoạn B: nước phải đủ sâu để giấu lối vào nhà, nên hải ly đắp đập cho nước sâu hơn."
+       },
+       {
+        "n": 23,
+        "head": "",
+        "q": "evidence that a common worry may not be justified",
+        "type": "pick",
+        "options": [
+         {
+          "k": "A",
+          "t": ""
+         },
+         {
+          "k": "B",
+          "t": ""
+         },
+         {
+          "k": "C",
+          "t": ""
+         },
+         {
+          "k": "D",
+          "t": ""
+         },
+         {
+          "k": "E",
+          "t": ""
+         },
+         {
+          "k": "F",
+          "t": ""
+         },
+         {
+          "k": "G",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "E"
+        ],
+        "why": "Đoạn E: người câu cá sợ đập chặn cá hồi, nhưng nghiên cứu ở Na Uy cho thấy cá thường tìm được đường qua."
+       },
+       {
+        "n": 24,
+        "head": "Questions 24-26. Hoàn thành câu. Mỗi chỗ trống dùng MỘT TỪ lấy nguyên từ bài đọc.",
+        "q": "Castoreum was once an ingredient in medicine and ______.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "perfume"
+        ],
+        "why": "Đoạn A: castoreum \"was used in perfume and medicine\"."
+       },
+       {
+        "n": 25,
+        "head": "",
+        "q": "In Devon, the dams caught mud and ______ coming from farmland.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "fertiliser",
+         "fertilizer"
+        ],
+        "why": "Đoạn D: các đập \"trapped mud and fertiliser that would otherwise have been washed off the fields\"."
+       },
+       {
+        "n": 26,
+        "head": "",
+        "q": "In Bavaria, a ______ can be put through a dam in order to lower the water.",
+        "type": "text",
+        "options": [],
+        "answer": [
+         "pipe"
+        ],
+        "why": "Đoạn F: \"A pipe laid through a dam lowers the water level\"."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Passage 3",
+    "minutes": 20,
+    "groups": [
+     {
+      "title": "In Praise of Boredom?",
+      "text": [
+       "Boredom has few friends. Parents fight it with timetables of activities, employers with motivational posters, and all of us with the small bright screen that is never more than an arm's length away. In 2014, a team led by the psychologist Timothy Wilson reported just how far people will go to escape it. Volunteers were left alone in an empty room for up to fifteen minutes with nothing to do but think. They were also given a button that delivered an electric shock, one which they had earlier said they would pay money to avoid. A quarter of the women and two thirds of the men pressed it anyway.",
+       "Yet in recent years boredom has acquired some unexpected defenders. Newspaper articles promise that it will make us more creative; books urge us to leave our children with nothing to do. Much of this enthusiasm can be traced to a handful of experiments. In one of the best known, carried out by Sandi Mann and Rebekah Cadman in England, some volunteers were asked to copy numbers out of a telephone directory, or simply to read them, before being asked to think of as many uses as possible for a pair of plastic cups. Those who had endured the directory produced more ideas than those who had gone straight to the cups, and those who had only read the numbers did best of all. The authors suggested that a dull task leaves the mind free to wander, and that a wandering mind makes connections that a busy one misses.",
+       "It is an attractive theory, and there may well be something in it. But it has been asked to carry more weight than it can bear. The number of uses a person can invent for a cup is, at best, a distant relative of what we normally mean by creativity. Later studies have produced mixed results, with some finding no benefit at all. More importantly, the popular version of the story confuses two things that ought to be kept apart: having nothing to do and being bored.",
+       "The distinction is not a trivial one. Psychologists generally define boredom as the unpleasant feeling of wanting to be engaged in something and being unable to manage it. A person lying in a field watching the clouds is doing nothing, but if she is content, she is not bored. A clerk may be extremely busy and bored to tears. If wandering thoughts are what we are after, it is the first of these conditions that we should be seeking, not the second. To praise boredom because idleness is good for us is rather like praising hunger because we enjoy dinner.",
+       "The comparison with hunger is useful in another way. James Danckert, a Canadian neuroscientist who has spent much of his career on the subject, argues that boredom is best understood as a signal. Like hunger or pain, it is unpleasant for a reason: it tells us that what we are doing is not satisfying us and that we should look for something else. The signal itself is neither good nor bad. What matters is how we respond. Some people answer it by picking up a guitar, others by picking a fight. Those who report being bored frequently, his research indicates, are more likely than others to gamble, to drive dangerously and to suffer from depression. Boredom did not make them creative. It merely told them that something was missing, and they did not know what to do about it.",
+       "Seen in this light, the modern habit of reaching for a telephone at the first hint of dullness looks less like a cure than like a way of switching off the alarm. The discomfort vanishes, but whatever caused it does not. It has even been suggested that constant entertainment makes the problem worse, by raising the level of stimulation that we need in order to feel interested. The evidence for this is still thin, and it would be unwise to repeat the mistake of those who built a philosophy on a pair of plastic cups. Still, anyone who has scrolled through a hundred short videos and put the telephone down feeling emptier than before will find the idea easy to believe.",
+       "What, then, should we tell the parent of a child who complains that there is nothing to do? Not, I think, that boredom is a gift. A child who is bored is not enjoying a creative holiday; he is stuck. But neither should we rush to rescue him with a screen or a new activity, because in doing so we answer a question that was addressed to him. The ability to notice that one is dissatisfied, to tolerate the feeling for a while, and to work out what one would actually like to do instead is among the more useful skills a person can acquire. It is learned as most skills are, by being given the chance to practise and an adult who is prepared to wait."
+      ],
+      "questions": [
+       {
+        "n": 27,
+        "head": "Questions 27-30. Chọn đáp án đúng.",
+        "q": "What does the writer illustrate with the experiment by Timothy Wilson?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "how money can change the way people behave"
+         },
+         {
+          "k": "B",
+          "t": "how difficult it is to study the way people think"
+         },
+         {
+          "k": "C",
+          "t": "how strongly people dislike having nothing to occupy them"
+         },
+         {
+          "k": "D",
+          "t": "how men and women differ in their experience of pain"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Đoạn 1: thí nghiệm cho thấy \"how far people will go to escape\" sự buồn chán. Khác biệt nam nữ chỉ là chi tiết của kết quả."
+       },
+       {
+        "n": 28,
+        "head": "",
+        "q": "In the experiment by Mann and Cadman, which volunteers had the most ideas?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "those who began thinking about the cups at once"
+         },
+         {
+          "k": "B",
+          "t": "those who read numbers from a directory"
+         },
+         {
+          "k": "C",
+          "t": "those who were given more than two cups"
+         },
+         {
+          "k": "D",
+          "t": "those who copied numbers from a directory"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Đoạn 2: \"those who had only read the numbers did best of all\"."
+       },
+       {
+        "n": 29,
+        "head": "",
+        "q": "Why does the writer mention a person watching the clouds?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "to show that being inactive is not the same as being bored"
+         },
+         {
+          "k": "B",
+          "t": "to argue that busy people are happier"
+         },
+         {
+          "k": "C",
+          "t": "to give an example of a creative activity"
+         },
+         {
+          "k": "D",
+          "t": "to recommend spending more time outdoors"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Đoạn 4: người đó không làm gì nhưng nếu thấy hài lòng thì không hề buồn chán."
+       },
+       {
+        "n": 30,
+        "head": "",
+        "q": "What does the writer say about using a telephone when we feel bored?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It helps us find out what is missing."
+         },
+         {
+          "k": "B",
+          "t": "It is the best way to respond to the signal."
+         },
+         {
+          "k": "C",
+          "t": "It has been proved to make us need more stimulation."
+         },
+         {
+          "k": "D",
+          "t": "It removes the feeling without dealing with its cause."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Đoạn 6: giống như tắt chuông báo, \"the discomfort vanishes, but whatever caused it does not\". Ý về nhu cầu kích thích tăng thì bằng chứng \"still thin\", tức chưa được chứng minh."
+       },
+       {
+        "n": 31,
+        "head": "Questions 31-36. Các câu sau có đúng với quan điểm của tác giả không? Chọn YES nếu đúng, NO nếu trái với tác giả, NOT GIVEN nếu không thể biết tác giả nghĩ gì.",
+        "q": "Popular articles have claimed more about boredom than the research supports.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "YES",
+          "t": ""
+         },
+         {
+          "k": "NO",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "YES"
+        ],
+        "why": "Đoạn 3: lý thuyết \"has been asked to carry more weight than it can bear\"."
+       },
+       {
+        "n": 32,
+        "head": "",
+        "q": "Finding uses for a cup is a good measure of creativity.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "YES",
+          "t": ""
+         },
+         {
+          "k": "NO",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "NO"
+        ],
+        "why": "Đoạn 3: việc đó chỉ là \"a distant relative\" của cái ta thường gọi là sáng tạo."
+       },
+       {
+        "n": 33,
+        "head": "",
+        "q": "It is possible to be bored while having a lot of work to do.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "YES",
+          "t": ""
+         },
+         {
+          "k": "NO",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "YES"
+        ],
+        "why": "Đoạn 4: \"A clerk may be extremely busy and bored to tears.\""
+       },
+       {
+        "n": 34,
+        "head": "",
+        "q": "Danckert's research was carried out mainly with young people.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "YES",
+          "t": ""
+         },
+         {
+          "k": "NO",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "NOT GIVEN"
+        ],
+        "why": "Đoạn 5 nói về nghiên cứu của Danckert nhưng không cho biết tuổi của người tham gia."
+       },
+       {
+        "n": 35,
+        "head": "",
+        "q": "People who are often bored tend to be more creative than others.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "YES",
+          "t": ""
+         },
+         {
+          "k": "NO",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "NO"
+        ],
+        "why": "Đoạn 5: \"Boredom did not make them creative.\" Họ dễ cờ bạc, lái xe ẩu và trầm cảm hơn."
+       },
+       {
+        "n": 36,
+        "head": "",
+        "q": "Schools should set aside time for children to do nothing.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "YES",
+          "t": ""
+         },
+         {
+          "k": "NO",
+          "t": ""
+         },
+         {
+          "k": "NOT GIVEN",
+          "t": ""
+         }
+        ],
+        "answer": [
+         "NOT GIVEN"
+        ],
+        "why": "Tác giả chỉ khuyên phụ huynh ở đoạn cuối, không nói gì về trường học."
+       },
+       {
+        "n": 37,
+        "head": "Questions 37-40. Hoàn thành phần tóm tắt bằng cách chọn từ trong danh sách.",
+        "q": "Danckert sees boredom as a kind of ______, similar to hunger or pain.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "A",
+          "t": "warning"
+         },
+         {
+          "k": "B",
+          "t": "patience"
+         },
+         {
+          "k": "C",
+          "t": "reward"
+         },
+         {
+          "k": "D",
+          "t": "solution"
+         },
+         {
+          "k": "E",
+          "t": "entertainment"
+         },
+         {
+          "k": "F",
+          "t": "punishment"
+         },
+         {
+          "k": "G",
+          "t": "imagination"
+         },
+         {
+          "k": "H",
+          "t": "dissatisfaction"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Đoạn 5: buồn chán là \"a signal\" báo rằng việc đang làm không làm ta thỏa mãn, tức một lời cảnh báo."
+       },
+       {
+        "n": 38,
+        "head": "",
+        "q": "According to the writer, parents should not immediately offer ______ to a bored child.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "A",
+          "t": "warning"
+         },
+         {
+          "k": "B",
+          "t": "patience"
+         },
+         {
+          "k": "C",
+          "t": "reward"
+         },
+         {
+          "k": "D",
+          "t": "solution"
+         },
+         {
+          "k": "E",
+          "t": "entertainment"
+         },
+         {
+          "k": "F",
+          "t": "punishment"
+         },
+         {
+          "k": "G",
+          "t": "imagination"
+         },
+         {
+          "k": "H",
+          "t": "dissatisfaction"
+         }
+        ],
+        "answer": [
+         "E"
+        ],
+        "why": "Đoạn 7: không nên vội cứu trẻ bằng \"a screen or a new activity\", tức trò giải trí."
+       },
+       {
+        "n": 39,
+        "head": "",
+        "q": "Children need to learn to recognise their own ______ and decide what to do about it.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "A",
+          "t": "warning"
+         },
+         {
+          "k": "B",
+          "t": "patience"
+         },
+         {
+          "k": "C",
+          "t": "reward"
+         },
+         {
+          "k": "D",
+          "t": "solution"
+         },
+         {
+          "k": "E",
+          "t": "entertainment"
+         },
+         {
+          "k": "F",
+          "t": "punishment"
+         },
+         {
+          "k": "G",
+          "t": "imagination"
+         },
+         {
+          "k": "H",
+          "t": "dissatisfaction"
+         }
+        ],
+        "answer": [
+         "H"
+        ],
+        "why": "Đoạn 7: \"The ability to notice that one is dissatisfied\", tức nhận ra sự không hài lòng của mình."
+       },
+       {
+        "n": 40,
+        "head": "",
+        "q": "For this to happen, the adults around them must show ______.",
+        "type": "pick",
+        "options": [
+         {
+          "k": "A",
+          "t": "warning"
+         },
+         {
+          "k": "B",
+          "t": "patience"
+         },
+         {
+          "k": "C",
+          "t": "reward"
+         },
+         {
+          "k": "D",
+          "t": "solution"
+         },
+         {
+          "k": "E",
+          "t": "entertainment"
+         },
+         {
+          "k": "F",
+          "t": "punishment"
+         },
+         {
+          "k": "G",
+          "t": "imagination"
+         },
+         {
+          "k": "H",
+          "t": "dissatisfaction"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Câu cuối cần \"an adult who is prepared to wait\", tức người lớn biết kiên nhẫn."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vstep1",
+  "kind": "vstep",
+  "title": "VSTEP Đọc, đề số 1",
+  "minutes": 60,
+  "parts": [
+   {
+    "name": "Bài đọc 1",
+    "minutes": 15,
+    "groups": [
+     {
+      "title": "The Repair Café",
+      "text": [
+       "On the first Saturday of every month, the hall behind St. Mark's Church fills with people carrying broken things. Some bring lamps that no longer light up. Others bring coats with torn pockets, toys that have lost a wheel, or radios that belonged to their grandparents. They have come to the Repair Café, where volunteers fix almost anything for free while the owners sit beside them, drink coffee and watch.",
+       "The idea began in Amsterdam in 2009. A journalist called Martine Postma was worried about how much people threw away. She noticed that many objects ended up in the rubbish not because they were impossible to repair, but because their owners did not know how to do it, and paying a professional often cost more than buying something new. She also noticed that there were many people, often retired, who had useful skills and nobody to share them with. Her solution was to bring the two groups together in one room. Today there are thousands of Repair Cafés around the world.",
+       "At St. Mark's, the most popular table belongs to Harold Finch, a former electrician who is seventy-four. He never simply takes an object and returns it when it is working. Instead, he hands the owner a screwdriver and explains what to do. \"If I do it for them, they will be back next month with the same problem,\" he says. \"If they do it themselves, they go home feeling proud.\" He admits that this takes longer, and that there is sometimes a line of people waiting at his table, but nobody seems to mind.",
+       "Not everything can be saved. The volunteers manage to repair about two out of every three objects. Clothes and bicycles are usually easy. Modern electronic goods are the hardest, because many of them are glued together or need special tools to open. Harold keeps a list of the worst examples, and the organizers send it to the companies that make them. So far, only one has replied.",
+       "For many visitors, however, the repairs are only part of the attraction. Ana Silva moved to the town last winter and knew no one. She came with a broken hairdryer and stayed for three hours. \"The hairdryer still doesn't work,\" she laughs, \"but I was invited to dinner twice.\" She now runs the coffee table. The organizers say that several visitors have become volunteers in the same way.",
+       "The café costs very little to run. The church lends the hall, local shops give cakes, and a box by the door collects small gifts of money, which pay for thread, glue and spare parts. The only thing the organizers would like more of is young volunteers. Most of the present ones are over sixty, and they worry that their skills will disappear with them. Next month, therefore, students from the local technical college will join them for the first time."
+      ],
+      "questions": [
+       {
+        "n": 1,
+        "head": "",
+        "q": "What is the passage mainly about?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "A place where people mend things and meet others"
+         },
+         {
+          "k": "B",
+          "t": "A course that trains people to be electricians"
+         },
+         {
+          "k": "C",
+          "t": "A shop that sells second-hand goods cheaply"
+         },
+         {
+          "k": "D",
+          "t": "A church that needs money for a new hall"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Cả bài tả một nơi người ta mang đồ hỏng tới sửa, đồng thời gặp gỡ và kết bạn."
+       },
+       {
+        "n": 2,
+        "head": "",
+        "q": "According to paragraph 2, why did people throw away objects that could be repaired?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "They could not find any shops that did repairs."
+         },
+         {
+          "k": "B",
+          "t": "They lacked the knowledge, and professional help was expensive."
+         },
+         {
+          "k": "C",
+          "t": "They believed that old objects were dangerous."
+         },
+         {
+          "k": "D",
+          "t": "They wanted to own the newest products."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Đoạn 2: chủ đồ \"did not know how to do it\", và thuê thợ thường đắt hơn mua mới."
+       },
+       {
+        "n": 3,
+        "head": "",
+        "q": "What do \"the two groups\" in paragraph 2 refer to?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Professional repairers and shop owners"
+         },
+         {
+          "k": "B",
+          "t": "People in Amsterdam and people in other countries"
+         },
+         {
+          "k": "C",
+          "t": "Journalists and retired people"
+         },
+         {
+          "k": "D",
+          "t": "People with broken objects and people with repair skills"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Trước đó tác giả nêu nhóm có đồ hỏng mà không biết sửa, và nhóm có tay nghề mà không có ai để chia sẻ."
+       },
+       {
+        "n": 4,
+        "head": "",
+        "q": "How does Harold Finch usually help visitors?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "He asks them to return the following month."
+         },
+         {
+          "k": "B",
+          "t": "He repairs the object while they wait outside."
+         },
+         {
+          "k": "C",
+          "t": "He guides them while they do the repair."
+         },
+         {
+          "k": "D",
+          "t": "He tells them where to buy spare parts."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Ông đưa tua vít cho chủ đồ và giải thích phải làm gì, chứ không sửa hộ."
+       },
+       {
+        "n": 5,
+        "head": "",
+        "q": "What can be inferred about Harold's method?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It makes many visitors complain."
+         },
+         {
+          "k": "B",
+          "t": "It was suggested by the organizers."
+         },
+         {
+          "k": "C",
+          "t": "It works only with simple objects."
+         },
+         {
+          "k": "D",
+          "t": "It is slower but gives people confidence."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Ông thừa nhận cách này lâu hơn, nhưng người ta \"go home feeling proud\". Bài nói không ai thấy phiền."
+       },
+       {
+        "n": 6,
+        "head": "",
+        "q": "According to paragraph 4, why are modern electronic goods difficult to repair?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Their spare parts are no longer produced."
+         },
+         {
+          "k": "B",
+          "t": "They are made in a way that makes them hard to open."
+         },
+         {
+          "k": "C",
+          "t": "They break more often than older goods."
+         },
+         {
+          "k": "D",
+          "t": "Their instructions are written in other languages."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "\"Many of them are glued together or need special tools to open.\""
+       },
+       {
+        "n": 7,
+        "head": "",
+        "q": "Why does the writer mention that only one company has replied?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To suggest that most companies show little interest in the problem"
+         },
+         {
+          "k": "B",
+          "t": "To praise a company for its good products"
+         },
+         {
+          "k": "C",
+          "t": "To explain why Harold stopped writing the list"
+         },
+         {
+          "k": "D",
+          "t": "To show that the list was sent to the wrong address"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Từ \"so far, only one\" cho thấy phần lớn hãng không quan tâm tới góp ý."
+       },
+       {
+        "n": 8,
+        "head": "",
+        "q": "What does Ana Silva's story show?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Volunteers must stay for at least three hours."
+         },
+         {
+          "k": "B",
+          "t": "New residents receive free meals."
+         },
+         {
+          "k": "C",
+          "t": "The café can help people make friends."
+         },
+         {
+          "k": "D",
+          "t": "The café is not good at repairing hairdryers."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Máy sấy của cô vẫn hỏng nhưng cô được mời ăn tối hai lần, tức quán giúp người mới quen bạn."
+       },
+       {
+        "n": 9,
+        "head": "",
+        "q": "The word \"spare\" in paragraph 6 is closest in meaning to",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "broken"
+         },
+         {
+          "k": "B",
+          "t": "cheap"
+         },
+         {
+          "k": "C",
+          "t": "heavy"
+         },
+         {
+          "k": "D",
+          "t": "extra"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"Spare parts\" là linh kiện dự phòng, để thay thế, gần nghĩa với \"extra\"."
+       },
+       {
+        "n": 10,
+        "head": "",
+        "q": "Why will students from the technical college join the café?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To keep the repair skills alive"
+         },
+         {
+          "k": "B",
+          "t": "To reduce the cost of the hall"
+         },
+         {
+          "k": "C",
+          "t": "To advertise their college to visitors"
+         },
+         {
+          "k": "D",
+          "t": "To replace the coffee table"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Tình nguyện viên lớn tuổi lo tay nghề mất theo họ, \"therefore\" quán mời sinh viên tham gia."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bài đọc 2",
+    "minutes": 15,
+    "groups": [
+     {
+      "title": "Why We Forget Names",
+      "text": [
+       "You are at a party. Someone smiles, shakes your hand and tells you her name. Thirty seconds later, you realize that it has gone. You can remember that she is a nurse, that she lives near the river and that she has just come back from Peru, but the one thing you need is missing. If this happens to you, there is nothing wrong with your memory. Names are simply harder to hold on to than other facts, and psychologists have a good idea why.",
+       "In a well-known type of experiment, two groups of people are shown the same photograph of a man's face. One group is told that the man's name is Baker. The other is told that he is a baker. Some days later, the people in the second group are far more likely to remember the word, although it is exactly the same one. The explanation lies in what each word brings to mind. A job creates pictures: a white hat, warm bread, the smell of an early morning kitchen. All of these connect the new fact to things we already know. A name, by contrast, tells us almost nothing about the person. It is a label with nothing attached to it.",
+       "There is a second reason, and it has less to do with memory than with attention. When we meet someone, we are usually busy with other thoughts. We wonder how we look, whether our hand is too cold, and what we are going to say next. The name is spoken at the very moment when we are listening least. In such cases, we have not really forgotten the name at all, because it never entered our memory in the first place.",
+       "Fortunately, both problems can be reduced. The simplest method is to use the name immediately: \"Nice to meet you, Irene.\" This forces us to listen and gives us a first chance to practice. Repeating it silently a few minutes later is even more useful, since bringing a fact back after a short delay strengthens it more than hearing it many times in a row. Those who are willing to make a little more effort can build a connection of their own. A man called Cliff can be imagined standing on the edge of one. The stranger the picture, the better it seems to work.",
+       "It is also worth remembering that most people are in the same situation. Many of us avoid asking for a name a second time because we fear that it will seem rude. Yet studies of conversation suggest that the opposite is often true. A person who says, \"I'm sorry, please tell me your name again,\" shows that the answer matters. What does cause offence is pretending to know, and then being found out. So the next time a name slips away, the most effective memory technique of all may be a simple, honest question."
+      ],
+      "questions": [
+       {
+        "n": 11,
+        "head": "",
+        "q": "What is the main purpose of the passage?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To show that people's memories are getting worse"
+         },
+         {
+          "k": "B",
+          "t": "To explain why names are hard to remember and what we can do"
+         },
+         {
+          "k": "C",
+          "t": "To compare the memories of nurses and bakers"
+         },
+         {
+          "k": "D",
+          "t": "To describe how to behave at a party"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Bài nêu hai lý do ta quên tên rồi đưa ra cách khắc phục."
+       },
+       {
+        "n": 12,
+        "head": "",
+        "q": "Why does the writer mention a nurse who has been to Peru?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To explain how people start a conversation"
+         },
+         {
+          "k": "B",
+          "t": "To give an example of a person with a good memory"
+         },
+         {
+          "k": "C",
+          "t": "To show that other facts are easier to remember than a name"
+         },
+         {
+          "k": "D",
+          "t": "To suggest that nurses travel more than other people"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Người nghe nhớ nghề, nơi ở và chuyến đi, chỉ quên mỗi tên."
+       },
+       {
+        "n": 13,
+        "head": "",
+        "q": "In the experiment described in paragraph 2, what was different for the two groups?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "The number of words they had to learn"
+         },
+         {
+          "k": "B",
+          "t": "The number of days they waited"
+         },
+         {
+          "k": "C",
+          "t": "The photograph they were shown"
+         },
+         {
+          "k": "D",
+          "t": "The meaning of the word they were given"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Hai nhóm xem cùng một ảnh và nghe cùng một từ, nhưng một bên là tên riêng, một bên là nghề."
+       },
+       {
+        "n": 14,
+        "head": "",
+        "q": "According to paragraph 2, why is a job easier to remember than a name?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It is usually a shorter word."
+         },
+         {
+          "k": "B",
+          "t": "It is linked to things we already know."
+         },
+         {
+          "k": "C",
+          "t": "It is printed below the photograph."
+         },
+         {
+          "k": "D",
+          "t": "It is repeated more often in conversation."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Nghề gợi ra hình ảnh như mũ trắng, bánh mì nóng và \"connect the new fact to things we already know\"."
+       },
+       {
+        "n": 15,
+        "head": "",
+        "q": "The word \"it\" at the end of paragraph 3 refers to",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "the name"
+         },
+         {
+          "k": "B",
+          "t": "our memory"
+         },
+         {
+          "k": "C",
+          "t": "the moment"
+         },
+         {
+          "k": "D",
+          "t": "our hand"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"We have not really forgotten the name at all, because it never entered our memory\": \"it\" là cái tên."
+       },
+       {
+        "n": 16,
+        "head": "",
+        "q": "What does the writer say about attention in paragraph 3?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "We are often thinking about ourselves when we hear a name."
+         },
+         {
+          "k": "B",
+          "t": "We pay more attention when our hands are cold."
+         },
+         {
+          "k": "C",
+          "t": "We listen more carefully to people we do not like."
+         },
+         {
+          "k": "D",
+          "t": "We forget a name because it is spoken too quietly."
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Lúc được giới thiệu, ta bận nghĩ mình trông thế nào và sắp nói gì."
+       },
+       {
+        "n": 17,
+        "head": "",
+        "q": "According to paragraph 4, which is the most useful way to practice a new name?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Writing it down immediately"
+         },
+         {
+          "k": "B",
+          "t": "Asking another person to repeat it"
+         },
+         {
+          "k": "C",
+          "t": "Recalling it after a short time has passed"
+         },
+         {
+          "k": "D",
+          "t": "Hearing it several times without a break"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"Bringing a fact back after a short delay strengthens it more than hearing it many times in a row.\""
+       },
+       {
+        "n": 18,
+        "head": "",
+        "q": "Why does the writer mention a man called Cliff?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To give an example of turning a name into a picture"
+         },
+         {
+          "k": "B",
+          "t": "To warn readers about a dangerous place"
+         },
+         {
+          "k": "C",
+          "t": "To show that some names are strange"
+         },
+         {
+          "k": "D",
+          "t": "To describe a person in the experiment"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"Cliff\" vừa là tên vừa có nghĩa là vách đá, nên có thể tưởng tượng người đó đứng ở mép vách."
+       },
+       {
+        "n": 19,
+        "head": "",
+        "q": "The word \"offence\" in paragraph 5 is closest in meaning to",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "great surprise"
+         },
+         {
+          "k": "B",
+          "t": "an attack in sport"
+         },
+         {
+          "k": "C",
+          "t": "a serious crime"
+         },
+         {
+          "k": "D",
+          "t": "hurt feelings"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"Cause offence\" là làm người khác phật ý. Ở đây không nói tới tội phạm."
+       },
+       {
+        "n": 20,
+        "head": "",
+        "q": "What would the writer most likely advise someone who has forgotten a name?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Avoid speaking to the person"
+         },
+         {
+          "k": "B",
+          "t": "Guess the name politely"
+         },
+         {
+          "k": "C",
+          "t": "Admit it and ask again"
+         },
+         {
+          "k": "D",
+          "t": "Wait until another person says it"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Câu cuối nói cách hiệu quả nhất có thể là một câu hỏi đơn giản và thành thật."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bài đọc 3",
+    "minutes": 15,
+    "groups": [
+     {
+      "title": "Cities Under Trees",
+      "text": [
+       "In the summer of 2003, a heatwave killed tens of thousands of people across Europe, many of them in cities. Since then, city planners have paid far more attention to something they once regarded as decoration: trees. On a hot afternoon, a street lined with mature trees can be several degrees cooler than a bare one a short walk away. Trees block sunlight before it reaches the ground, and they release water through their leaves, which cools the surrounding air in much the same way that sweat cools the skin. [A]",
+       "The benefits do not end there. Leaves trap some of the dust produced by traffic. Roots help the soil absorb heavy rain, reducing the risk of flooding. Researchers have also reported that hospital patients whose windows look out on trees tend to need less pain relief than those who face a wall. For such reasons, many cities have announced ambitious planting programs, often with a round number attached: one hundred thousand trees, or a million, by a certain year. [B]",
+       "Specialists in urban forestry are not always impressed by these promises. Planting a tree, they point out, is the cheap and easy part. A young tree in a city faces a hard life. Its roots are squeezed between pipes and concrete, dogs and bicycles damage its bark, and in its first few summers it needs regular watering that nobody may have budgeted for. In some programs, a large share of the new trees have died within five years. [C] A politician may be photographed with a spade, but no one is photographed with a watering can three years later.",
+       "Moreover, a young tree does very little to cool a street. The shade of one large tree, sixty years old, cannot be replaced by a dozen thin ones until decades have passed. This is why many experts argue that protecting existing trees matters more than planting new ones. Yet mature trees are frequently removed to make space for parking or new buildings, on the understanding that others will be planted elsewhere. On paper, the number of trees remains the same. On the street, the shade has gone.",
+       "There is also the question of where trees are planted. In many cities, wealthy districts have several times as much tree cover as poor ones, and the difference can be felt on the skin: the hottest neighborhoods are often those whose residents are least able to pay for air conditioning. Planting where land is easily available, such as in large parks, improves the total but leaves this inequality untouched. [D]",
+       "Some cities are now changing how they measure success. Instead of counting trees, they set a target for the percentage of the ground covered by leaves when seen from above, and they set it for each district separately. A target of this kind cannot be met simply by digging holes. It rewards the city that keeps its old trees alive, waters its young ones, and pays attention to the streets that need them most."
+      ],
+      "questions": [
+       {
+        "n": 21,
+        "head": "",
+        "q": "What is the main idea of the passage?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Trees are the only way to protect cities from hot weather."
+         },
+         {
+          "k": "B",
+          "t": "Cities should look after trees well and place them wisely, not just plant many."
+         },
+         {
+          "k": "C",
+          "t": "Cities should stop planting trees because most of them die."
+         },
+         {
+          "k": "D",
+          "t": "Rich districts should pay for trees in poor districts."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Tác giả công nhận lợi ích của cây, rồi chỉ ra số cây trồng không quan trọng bằng chăm sóc, giữ cây lớn và trồng đúng nơi."
+       },
+       {
+        "n": 22,
+        "head": "",
+        "q": "Why does the writer mention the summer of 2003?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To compare Europe with other parts of the world"
+         },
+         {
+          "k": "B",
+          "t": "To describe the first tree-planting program"
+         },
+         {
+          "k": "C",
+          "t": "To show that trees died in very hot weather"
+         },
+         {
+          "k": "D",
+          "t": "To explain why planners began to take trees more seriously"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"Since then, city planners have paid far more attention\" tới cây xanh."
+       },
+       {
+        "n": 23,
+        "head": "",
+        "q": "The writer compares the way trees release water to sweat in order to",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "make a cooling process easier to understand"
+         },
+         {
+          "k": "B",
+          "t": "suggest that wet streets are unhealthy"
+         },
+         {
+          "k": "C",
+          "t": "show that trees suffer in the heat"
+         },
+         {
+          "k": "D",
+          "t": "prove that people need trees to survive"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "So sánh với mồ hôi làm mát da giúp người đọc hình dung cách cây làm mát không khí."
+       },
+       {
+        "n": 24,
+        "head": "",
+        "q": "Which benefit of trees is NOT mentioned in paragraph 2?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Helping patients feel less pain"
+         },
+         {
+          "k": "B",
+          "t": "Reducing noise from traffic"
+         },
+         {
+          "k": "C",
+          "t": "Lowering the risk of floods"
+         },
+         {
+          "k": "D",
+          "t": "Catching dust"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Đoạn 2 nói tới bụi do xe cộ chứ không nói tới tiếng ồn."
+       },
+       {
+        "n": 25,
+        "head": "",
+        "q": "According to paragraph 3, what problem do many planting programs have?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "There are not enough young trees to buy."
+         },
+         {
+          "k": "B",
+          "t": "The trees are planted at the wrong time of year."
+         },
+         {
+          "k": "C",
+          "t": "There is no plan to care for the trees afterwards."
+         },
+         {
+          "k": "D",
+          "t": "Residents do not want trees near their homes."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Cây non cần tưới đều đặn mà có thể không ai dự trù kinh phí, nên nhiều cây chết trong năm năm."
+       },
+       {
+        "n": 26,
+        "head": "",
+        "q": "What does the writer suggest by mentioning a politician with a spade?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Photographs help cities raise money for trees."
+         },
+         {
+          "k": "B",
+          "t": "Trees planted by politicians usually survive."
+         },
+         {
+          "k": "C",
+          "t": "Public attention goes to planting, not to later care."
+         },
+         {
+          "k": "D",
+          "t": "Politicians should do more physical work."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Người ta chụp ảnh lúc trồng, còn việc tưới cây ba năm sau thì không ai để ý."
+       },
+       {
+        "n": 27,
+        "head": "",
+        "q": "What does paragraph 4 say about replacing a mature tree with new ones?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It keeps the number of trees but loses the shade."
+         },
+         {
+          "k": "B",
+          "t": "It is recommended by most experts."
+         },
+         {
+          "k": "C",
+          "t": "It is cheaper than protecting the old tree."
+         },
+         {
+          "k": "D",
+          "t": "It cools the street within a few years."
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"On paper, the number of trees remains the same. On the street, the shade has gone.\""
+       },
+       {
+        "n": 28,
+        "head": "",
+        "q": "What can be inferred about large parks from paragraph 5?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "They have no space for more trees."
+         },
+         {
+          "k": "B",
+          "t": "Trees there may not help the hottest neighborhoods."
+         },
+         {
+          "k": "C",
+          "t": "They are usually found in poor districts."
+         },
+         {
+          "k": "D",
+          "t": "They are cooler than wealthy districts."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Trồng trong công viên làm tổng số tăng nhưng \"leaves this inequality untouched\", tức khu nóng nhất vẫn nóng."
+       },
+       {
+        "n": 29,
+        "head": "",
+        "q": "In which position, [A], [B], [C] or [D], does this sentence best fit? \"The reason is rarely a mystery.\"",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "[A]"
+         },
+         {
+          "k": "B",
+          "t": "[B]"
+         },
+         {
+          "k": "C",
+          "t": "[C]"
+         },
+         {
+          "k": "D",
+          "t": "[D]"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Câu này nối với việc nhiều cây chết trong năm năm, và câu sau vị trí C cho lý do: không ai lo việc tưới cây về sau."
+       },
+       {
+        "n": 30,
+        "head": "",
+        "q": "What is the advantage of the target described in the last paragraph?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It can be measured without looking at the city from above."
+         },
+         {
+          "k": "B",
+          "t": "It is easier to reach than a target for the number of trees."
+         },
+         {
+          "k": "C",
+          "t": "It allows cities to plant all their trees in one place."
+         },
+         {
+          "k": "D",
+          "t": "It encourages cities to keep trees alive in every district."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Mục tiêu tính theo độ phủ lá ở từng quận nên thưởng cho nơi giữ cây lớn, tưới cây non và lo cho khu cần cây nhất."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bài đọc 4",
+    "minutes": 15,
+    "groups": [
+     {
+      "title": "The Trouble with Expertise",
+      "text": [
+       "We tend to assume that the best person to explain a subject is the one who knows most about it. Anyone who has sat through a brilliant professor's incomprehensible lecture has reason to doubt this. The difficulty is not that experts are unwilling to be clear. It is that knowledge, once acquired, is remarkably hard to set aside. Economists writing in 1989 gave this phenomenon a name: the curse of knowledge.",
+       "A simple demonstration was carried out a year later by Elizabeth Newton, then a graduate student at Stanford University. She divided volunteers into \"tappers\" and \"listeners.\" Each tapper chose a famous song and tapped its rhythm on a table; the listener had to identify it. Before the listeners answered, the tappers were asked to predict how often they would succeed. They guessed about half the time. In reality, listeners recognized roughly one song in forty. The tappers were astonished. As they tapped, they could hear the tune in their heads, complete with words and instruments, and they could not imagine what it was like to hear only a series of dull knocks.",
+       "The experiment captures what goes wrong in many classrooms, instruction manuals and medical consultations. The expert supplies the knocks and hears the music. A doctor who tells a patient that a result is \"negative\" may not suspect that the patient has taken this as bad news. A programmer who writes that users should \"simply\" change a setting has forgotten the afternoon he once lost in searching for it. What makes the curse so stubborn is that it is invisible to those who suffer from it. A speaker who knows she is speaking too quietly can raise her voice. One who has left out a vital step seldom notices the gap, because in her own mind there is none.",
+       "Is there a cure? Warning people about the problem turns out to have disappointingly little effect. Nor does it help much to ask experts to picture a beginner, for the beginner they picture is usually a slightly less informed version of themselves. What does appear to work is contact with real ones. Writers who watch someone attempt to follow their instructions, without interfering, are often horrified, and their next draft is usually far better. Some hospitals now ask patients to repeat, in their own words, what they have just been told. The aim is not to test the patient but to test the explanation.",
+       "There is a more encouraging side to all this. If expertise can obstruct teaching, then those who have only recently understood something possess an advantage that they rarely recognize. They can still remember which part was confusing, and what finally made it clear. This may be why students so often report learning more from a classmate than from the textbook. It would be foolish to conclude that ignorance is a qualification, since a guide must at least know the way. But the ideal guide may not be the person who has lived at the summit for thirty years. It may be the one who climbed up yesterday and has not yet forgotten where the path was steep."
+      ],
+      "questions": [
+       {
+        "n": 31,
+        "head": "",
+        "q": "What does the passage mainly discuss?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Why experts often find it hard to explain things clearly"
+         },
+         {
+          "k": "B",
+          "t": "Why students should not trust their professors"
+         },
+         {
+          "k": "C",
+          "t": "How to become an expert in a short time"
+         },
+         {
+          "k": "D",
+          "t": "How music can be used to improve teaching"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Bài bàn về \"curse of knowledge\": đã biết rồi thì khó hình dung người chưa biết nghĩ gì."
+       },
+       {
+        "n": 32,
+        "head": "",
+        "q": "The phrase \"set aside\" in paragraph 1 is closest in meaning to",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "learn by heart"
+         },
+         {
+          "k": "B",
+          "t": "share with others"
+         },
+         {
+          "k": "C",
+          "t": "save for later use"
+         },
+         {
+          "k": "D",
+          "t": "ignore for a time"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Ở đây là tạm gạt kiến thức sang một bên, tức hành xử như thể mình chưa biết."
+       },
+       {
+        "n": 33,
+        "head": "",
+        "q": "What did the tappers in Newton's experiment get wrong?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "They chose songs that nobody had heard before."
+         },
+         {
+          "k": "B",
+          "t": "They thought the songs would be much easier to recognize."
+         },
+         {
+          "k": "C",
+          "t": "They expected listeners to refuse to answer."
+         },
+         {
+          "k": "D",
+          "t": "They tapped the rhythm of the songs too quickly."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Họ đoán người nghe đúng khoảng một nửa, thực tế chỉ khoảng một trong bốn mươi bài."
+       },
+       {
+        "n": 34,
+        "head": "",
+        "q": "Why were the tappers so surprised by the results?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "They had practiced the songs for a long time."
+         },
+         {
+          "k": "B",
+          "t": "They believed that the listeners were not trying."
+         },
+         {
+          "k": "C",
+          "t": "They were hearing far more in their minds than the listeners could hear."
+         },
+         {
+          "k": "D",
+          "t": "They had been told that the listeners were musicians."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Người gõ nghe cả giai điệu, lời và nhạc cụ trong đầu, còn người nghe chỉ thấy tiếng gõ khô khan."
+       },
+       {
+        "n": 35,
+        "head": "",
+        "q": "In paragraph 3, what does the writer mean by \"The expert supplies the knocks and hears the music\"?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Experts enjoy their work more than beginners do."
+         },
+         {
+          "k": "B",
+          "t": "Experts expect beginners to be noisy."
+         },
+         {
+          "k": "C",
+          "t": "Experts give incomplete information without realizing it."
+         },
+         {
+          "k": "D",
+          "t": "Experts prefer practical work to theory."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Chuyên gia chỉ đưa ra một phần rời rạc nhưng trong đầu họ lại thấy đầy đủ, nên không biết mình thiếu."
+       },
+       {
+        "n": 36,
+        "head": "",
+        "q": "Why does the writer mention a doctor and a programmer?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To compare two jobs that need long training"
+         },
+         {
+          "k": "B",
+          "t": "To give examples of people affected by the curse of knowledge"
+         },
+         {
+          "k": "C",
+          "t": "To suggest that patients should learn about computers"
+         },
+         {
+          "k": "D",
+          "t": "To show that technical language is always wrong"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Đây là hai ví dụ người có chuyên môn không nhận ra điều người khác không hiểu."
+       },
+       {
+        "n": 37,
+        "head": "",
+        "q": "According to paragraph 3, why is the curse of knowledge difficult to notice?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "The person explaining does not feel that anything is missing."
+         },
+         {
+          "k": "B",
+          "t": "The mistakes appear only after a long time."
+         },
+         {
+          "k": "C",
+          "t": "The listeners are too polite to ask questions."
+         },
+         {
+          "k": "D",
+          "t": "The speaker is usually speaking too quietly."
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Người bỏ sót một bước \"seldom notices the gap, because in her own mind there is none\"."
+       },
+       {
+        "n": 38,
+        "head": "",
+        "q": "The word \"ones\" in paragraph 4 refers to",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "experts"
+         },
+         {
+          "k": "B",
+          "t": "instructions"
+         },
+         {
+          "k": "C",
+          "t": "writers"
+         },
+         {
+          "k": "D",
+          "t": "beginners"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"Contact with real ones\" đối lại với người mới học mà chuyên gia chỉ tưởng tượng ra, nên \"ones\" là \"beginners\"."
+       },
+       {
+        "n": 39,
+        "head": "",
+        "q": "Why do some hospitals ask patients to repeat what they have been told?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To save doctors from writing notes"
+         },
+         {
+          "k": "B",
+          "t": "To find out whether the explanation was clear"
+         },
+         {
+          "k": "C",
+          "t": "To check whether patients have a good memory"
+         },
+         {
+          "k": "D",
+          "t": "To give patients practice in medical language"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "\"The aim is not to test the patient but to test the explanation.\""
+       },
+       {
+        "n": 40,
+        "head": "",
+        "q": "What does the writer suggest with the image of the climber in the last paragraph?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "A guide does not need to know the way."
+         },
+         {
+          "k": "B",
+          "t": "Experts should live closer to their students."
+         },
+         {
+          "k": "C",
+          "t": "Teaching is as dangerous as climbing a mountain."
+         },
+         {
+          "k": "D",
+          "t": "A person who has just learned something may teach it well."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Người vừa leo lên hôm qua còn nhớ chỗ dốc, giống người mới hiểu bài còn nhớ chỗ khó. Tác giả vẫn nói người dẫn đường phải biết đường."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "toeic1",
+  "kind": "toeic",
+  "title": "TOEIC Reading, đề số 1",
+  "minutes": 75,
+  "parts": [
+   {
+    "name": "Part 5: Hoàn thành câu",
+    "minutes": 15,
+    "groups": [
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 101,
+        "head": "Chọn từ hoặc cụm từ phù hợp nhất để hoàn thành câu.",
+        "q": "Ms. Tran will present ------- findings to the board on Thursday morning.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "her"
+         },
+         {
+          "k": "B",
+          "t": "she"
+         },
+         {
+          "k": "C",
+          "t": "hers"
+         },
+         {
+          "k": "D",
+          "t": "herself"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Trước danh từ \"findings\" cần tính từ sở hữu, nên chọn \"her\". \"Hers\" là đại từ, đứng một mình, không đi với danh từ."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 102,
+        "head": "",
+        "q": "The new printers are much more ------- than the ones we bought in 2019.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "efficiencies"
+         },
+         {
+          "k": "B",
+          "t": "efficiently"
+         },
+         {
+          "k": "C",
+          "t": "efficiency"
+         },
+         {
+          "k": "D",
+          "t": "efficient"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Sau \"are much more\" cần tính từ để tả \"printers\". \"Efficiently\" là trạng từ, hai từ còn lại là danh từ."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 103,
+        "head": "",
+        "q": "All travel receipts must be submitted ------- ten days of returning to the office.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "among"
+         },
+         {
+          "k": "B",
+          "t": "within"
+         },
+         {
+          "k": "C",
+          "t": "since"
+         },
+         {
+          "k": "D",
+          "t": "until"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "\"Within ten days\" là trong vòng mười ngày. \"Until\" và \"since\" đi với mốc thời gian, \"among\" nghĩa là ở giữa nhiều người hoặc vật."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 104,
+        "head": "",
+        "q": "The museum shop has been closed ------- the roof is being repaired.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "despite"
+         },
+         {
+          "k": "B",
+          "t": "unless"
+         },
+         {
+          "k": "C",
+          "t": "while"
+         },
+         {
+          "k": "D",
+          "t": "during"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Phía sau là một mệnh đề có chủ ngữ và động từ, nghĩa là \"trong khi mái đang được sửa\". \"During\" và \"despite\" chỉ đi với danh từ, \"unless\" nghĩa là \"trừ khi\"."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 105,
+        "head": "",
+        "q": "Mr. Osei was ------- to regional manager after only two years with the company.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "promoted"
+         },
+         {
+          "k": "B",
+          "t": "delivered"
+         },
+         {
+          "k": "C",
+          "t": "reminded"
+         },
+         {
+          "k": "D",
+          "t": "advertised"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"Be promoted to\" là được thăng chức lên vị trí nào đó."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 106,
+        "head": "",
+        "q": "Please read the instructions ------- before assembling the bookcase.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "careful"
+         },
+         {
+          "k": "B",
+          "t": "carefully"
+         },
+         {
+          "k": "C",
+          "t": "cared"
+         },
+         {
+          "k": "D",
+          "t": "care"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Cần trạng từ để bổ nghĩa cho động từ \"read\"."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 107,
+        "head": "",
+        "q": "The hotel offers a free shuttle, ------- runs every thirty minutes from the airport.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "what"
+         },
+         {
+          "k": "B",
+          "t": "who"
+         },
+         {
+          "k": "C",
+          "t": "where"
+         },
+         {
+          "k": "D",
+          "t": "which"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Mệnh đề quan hệ bổ nghĩa cho vật \"shuttle\" và cần chủ ngữ cho \"runs\", nên dùng \"which\"."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 108,
+        "head": "",
+        "q": "Because of the storm, the outdoor concert has been ------- until next Saturday.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "resigned"
+         },
+         {
+          "k": "B",
+          "t": "expired"
+         },
+         {
+          "k": "C",
+          "t": "postponed"
+         },
+         {
+          "k": "D",
+          "t": "borrowed"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"Postponed until\" là hoãn tới một ngày khác. \"Expired\" là hết hạn, \"resigned\" là từ chức."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 109,
+        "head": "",
+        "q": "Neither the manager ------- the assistants were aware of the schedule change.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "but"
+         },
+         {
+          "k": "B",
+          "t": "or"
+         },
+         {
+          "k": "C",
+          "t": "nor"
+         },
+         {
+          "k": "D",
+          "t": "and"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Cặp cố định \"neither ... nor\" nghĩa là cả hai đều không."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 110,
+        "head": "",
+        "q": "By the end of this year, Halden Foods ------- fifteen new stores in the region.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "has opened"
+         },
+         {
+          "k": "B",
+          "t": "opens"
+         },
+         {
+          "k": "C",
+          "t": "was opening"
+         },
+         {
+          "k": "D",
+          "t": "will have opened"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"By the end of this year\" chỉ việc sẽ hoàn tất trước một mốc ở tương lai, nên dùng thì tương lai hoàn thành."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 111,
+        "head": "",
+        "q": "Customers who sign up today will receive a ten percent ------- on their first order.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "discount"
+         },
+         {
+          "k": "B",
+          "t": "amount"
+         },
+         {
+          "k": "C",
+          "t": "account"
+         },
+         {
+          "k": "D",
+          "t": "content"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"A ten percent discount\" là giảm giá mười phần trăm."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 112,
+        "head": "",
+        "q": "The factory tour is open to visitors, but children must be ------- by an adult.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "accompanying"
+         },
+         {
+          "k": "B",
+          "t": "accompanied"
+         },
+         {
+          "k": "C",
+          "t": "accompany"
+         },
+         {
+          "k": "D",
+          "t": "accompanies"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Câu bị động \"must be + quá khứ phân từ\": trẻ em phải được người lớn đi cùng."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 113,
+        "head": "",
+        "q": "Sales of electric bicycles have risen ------- over the past six months.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "sharpness"
+         },
+         {
+          "k": "B",
+          "t": "sharp"
+         },
+         {
+          "k": "C",
+          "t": "sharpen"
+         },
+         {
+          "k": "D",
+          "t": "sharply"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Trạng từ \"sharply\" bổ nghĩa cho \"have risen\", nghĩa là tăng mạnh."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 114,
+        "head": "",
+        "q": "The conference room on the third floor can ------- up to forty people.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "cooperate"
+         },
+         {
+          "k": "B",
+          "t": "participate"
+         },
+         {
+          "k": "C",
+          "t": "accommodate"
+         },
+         {
+          "k": "D",
+          "t": "celebrate"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"Accommodate up to forty people\" là chứa được tối đa bốn mươi người. \"Participate\" và \"cooperate\" không đi trực tiếp với tân ngữ như vậy."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 115,
+        "head": "",
+        "q": "------- the high cost of materials, the builders finished the project under budget.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "However"
+         },
+         {
+          "k": "B",
+          "t": "Despite"
+         },
+         {
+          "k": "C",
+          "t": "Although"
+         },
+         {
+          "k": "D",
+          "t": "Because"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Phía sau là cụm danh từ \"the high cost of materials\" và ý trái ngược, nên dùng \"Despite\". \"Although\" cần một mệnh đề."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 116,
+        "head": "",
+        "q": "Ms. Ferreira asked that the contract ------- by a lawyer before the meeting.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "be reviewed"
+         },
+         {
+          "k": "B",
+          "t": "reviewed"
+         },
+         {
+          "k": "C",
+          "t": "reviews"
+         },
+         {
+          "k": "D",
+          "t": "is reviewing"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Sau \"ask that\" dùng động từ nguyên mẫu. Hợp đồng được xem xét nên dùng bị động \"be reviewed\"."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 117,
+        "head": "",
+        "q": "The updated safety manual is available ------- on the company's internal website.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "exclusive"
+         },
+         {
+          "k": "B",
+          "t": "exclusion"
+         },
+         {
+          "k": "C",
+          "t": "exclude"
+         },
+         {
+          "k": "D",
+          "t": "exclusively"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Cần trạng từ bổ nghĩa cho cả cụm \"available on the website\": chỉ có trên trang nội bộ."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 118,
+        "head": "",
+        "q": "Our technicians are ------- to answer calls twenty-four hours a day.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "possible"
+         },
+         {
+          "k": "B",
+          "t": "available"
+         },
+         {
+          "k": "C",
+          "t": "convenient"
+         },
+         {
+          "k": "D",
+          "t": "frequent"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Người thì \"available to do something\", nghĩa là sẵn sàng làm việc gì. \"Possible\" và \"convenient\" không tả người theo cách này."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 119,
+        "head": "",
+        "q": "The restaurant's popularity is largely due ------- its friendly service.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "of"
+         },
+         {
+          "k": "B",
+          "t": "for"
+         },
+         {
+          "k": "C",
+          "t": "to"
+         },
+         {
+          "k": "D",
+          "t": "with"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"Due to\" là cụm cố định, nghĩa là nhờ hoặc do."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 120,
+        "head": "",
+        "q": "Anyone ------- in the photography workshop should contact Mr. Lindqvist by Friday.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "interested"
+         },
+         {
+          "k": "B",
+          "t": "interest"
+         },
+         {
+          "k": "C",
+          "t": "interests"
+         },
+         {
+          "k": "D",
+          "t": "interesting"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"Anyone (who is) interested in\" là bất cứ ai quan tâm tới. \"Interesting\" tả thứ gây hứng thú."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 121,
+        "head": "",
+        "q": "The company's profits this quarter were slightly ------- than analysts had predicted.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "higher"
+         },
+         {
+          "k": "B",
+          "t": "highest"
+         },
+         {
+          "k": "C",
+          "t": "high"
+         },
+         {
+          "k": "D",
+          "t": "highly"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Có \"than\" nên cần dạng so sánh hơn."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 122,
+        "head": "",
+        "q": "Before leaving the laboratory, make sure that all equipment has been turned -------.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "out"
+         },
+         {
+          "k": "B",
+          "t": "up"
+         },
+         {
+          "k": "C",
+          "t": "off"
+         },
+         {
+          "k": "D",
+          "t": "over"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"Turn off\" là tắt thiết bị."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 123,
+        "head": "",
+        "q": "Mr. Haddad has worked as an accountant ------- he graduated from university.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "from"
+         },
+         {
+          "k": "B",
+          "t": "during"
+         },
+         {
+          "k": "C",
+          "t": "for"
+         },
+         {
+          "k": "D",
+          "t": "since"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"Since\" đi với mốc bắt đầu là một mệnh đề ở quá khứ, dùng cùng thì hiện tại hoàn thành."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 124,
+        "head": "",
+        "q": "The marketing team is looking for ------- ways to reach younger customers.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "innovation"
+         },
+         {
+          "k": "B",
+          "t": "innovative"
+         },
+         {
+          "k": "C",
+          "t": "innovate"
+         },
+         {
+          "k": "D",
+          "t": "innovatively"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Trước danh từ \"ways\" cần tính từ."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 125,
+        "head": "",
+        "q": "A replacement part will be sent to you at no ------- charge.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "additional"
+         },
+         {
+          "k": "B",
+          "t": "eventual"
+         },
+         {
+          "k": "C",
+          "t": "numerous"
+         },
+         {
+          "k": "D",
+          "t": "punctual"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"At no additional charge\" là không tính thêm phí."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 126,
+        "head": "",
+        "q": "The staff cafeteria serves a wide ------- of vegetarian dishes.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "vary"
+         },
+         {
+          "k": "B",
+          "t": "various"
+         },
+         {
+          "k": "C",
+          "t": "variety"
+         },
+         {
+          "k": "D",
+          "t": "variously"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"A wide variety of\" là rất nhiều loại. Sau tính từ \"wide\" cần danh từ."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 127,
+        "head": "",
+        "q": "Employees should notify the front desk ------- they expect a visitor.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "so"
+         },
+         {
+          "k": "B",
+          "t": "nor"
+         },
+         {
+          "k": "C",
+          "t": "yet"
+         },
+         {
+          "k": "D",
+          "t": "if"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Điều kiện: hãy báo lễ tân nếu bạn chờ khách."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 128,
+        "head": "",
+        "q": "The agreement between the two airlines will ------- effect on March 1.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "have"
+         },
+         {
+          "k": "B",
+          "t": "take"
+         },
+         {
+          "k": "C",
+          "t": "bring"
+         },
+         {
+          "k": "D",
+          "t": "make"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "\"Take effect\" là bắt đầu có hiệu lực. \"Have an effect\" cần mạo từ và \"on\" chỉ thứ bị ảnh hưởng, không phải ngày."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 129,
+        "head": "",
+        "q": "Dr. Okafor, ------- research focuses on sleep, will give the opening speech.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "whom"
+         },
+         {
+          "k": "B",
+          "t": "who"
+         },
+         {
+          "k": "C",
+          "t": "whose"
+         },
+         {
+          "k": "D",
+          "t": "which"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Cần từ chỉ sở hữu trước danh từ \"research\": nghiên cứu của tiến sĩ Okafor."
+       }
+      ]
+     },
+     {
+      "title": "",
+      "text": [],
+      "questions": [
+       {
+        "n": 130,
+        "head": "",
+        "q": "The town council voted ------- in favor of building a new public library.",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "unanimously"
+         },
+         {
+          "k": "B",
+          "t": "accidentally"
+         },
+         {
+          "k": "C",
+          "t": "temporarily"
+         },
+         {
+          "k": "D",
+          "t": "approximately"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"Vote unanimously\" là bỏ phiếu nhất trí, mọi người cùng đồng ý."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Part 6: Hoàn thành đoạn văn",
+    "minutes": 10,
+    "groups": [
+     {
+      "title": "Email",
+      "text": [
+       "To: All Staff",
+       "From: Priya Nair, Facilities Manager",
+       "Date: April 6",
+       "Subject: Parking area",
+       "The north parking area will be closed from Monday, April 13, to Friday, April 17. During this time, workers will repaint the lines and ---(131)--- the old lamps with brighter ones.",
+       "Staff who normally use this area may park behind the warehouse instead. ---(132)---. We suggest arriving a few minutes earlier than usual to find a space.",
+       "If you have difficulty walking long distances, please contact me ---(133)--- a closer space can be reserved for you.",
+       "Thank you for your ---(134)--- while we improve the site."
+      ],
+      "questions": [
+       {
+        "n": 131,
+        "head": "",
+        "q": "Chỗ trống 131",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "replacing"
+         },
+         {
+          "k": "B",
+          "t": "replace"
+         },
+         {
+          "k": "C",
+          "t": "replaced"
+         },
+         {
+          "k": "D",
+          "t": "replacement"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Sau \"will repaint ... and\" cần động từ nguyên mẫu song song với \"repaint\"."
+       },
+       {
+        "n": 132,
+        "head": "",
+        "q": "Chỗ trống 132",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "The lamps can be ordered from our online store."
+         },
+         {
+          "k": "B",
+          "t": "Painting is a popular hobby among our staff."
+         },
+         {
+          "k": "C",
+          "t": "The warehouse was sold last year."
+         },
+         {
+          "k": "D",
+          "t": "That area is smaller, so it may fill up quickly."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Câu sau khuyên đến sớm để tìm chỗ, nên câu này phải nêu lý do: bãi sau kho nhỏ hơn và mau đầy."
+       },
+       {
+        "n": 133,
+        "head": "",
+        "q": "Chỗ trống 133",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "even though"
+         },
+         {
+          "k": "B",
+          "t": "so that"
+         },
+         {
+          "k": "C",
+          "t": "as if"
+         },
+         {
+          "k": "D",
+          "t": "in case of"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "\"So that\" chỉ mục đích: liên hệ để có thể giữ chỗ gần hơn cho bạn. \"In case of\" chỉ đi với danh từ."
+       },
+       {
+        "n": 134,
+        "head": "",
+        "q": "Chỗ trống 134",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "patience"
+         },
+         {
+          "k": "B",
+          "t": "patients"
+         },
+         {
+          "k": "C",
+          "t": "patiently"
+         },
+         {
+          "k": "D",
+          "t": "patient"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Sau \"your\" cần danh từ \"patience\" (sự kiên nhẫn). \"Patients\" là bệnh nhân."
+       }
+      ]
+     },
+     {
+      "title": "Thông báo",
+      "text": [
+       "Riverside Community Center: New Cooking Classes",
+       "Do you want to eat better without spending hours in the kitchen? Our new course, Simple Suppers, ---(135)--- on September 3. Over six evenings, chef Marco Bellini will show you how to prepare healthy meals in less than thirty minutes.",
+       "No experience is necessary. ---(136)---. All ingredients are included in the price, so you only need to bring an apron and a container for ---(137)---.",
+       "Each class is limited to twelve people. ---(138)---, we recommend booking early. To reserve a place, visit the center or call 555-0142."
+      ],
+      "questions": [
+       {
+        "n": 135,
+        "head": "",
+        "q": "Chỗ trống 135",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "beginning"
+         },
+         {
+          "k": "B",
+          "t": "began"
+         },
+         {
+          "k": "C",
+          "t": "to begin"
+         },
+         {
+          "k": "D",
+          "t": "begins"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Cần động từ chính. Thông báo về khóa sắp mở theo lịch, nên dùng thì hiện tại đơn \"begins\"."
+       },
+       {
+        "n": 136,
+        "head": "",
+        "q": "Chỗ trống 136",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "You must show your cooking certificate."
+         },
+         {
+          "k": "B",
+          "t": "The kitchen is not open to the public."
+         },
+         {
+          "k": "C",
+          "t": "Each recipe is explained step by step."
+         },
+         {
+          "k": "D",
+          "t": "Chef Bellini has closed his restaurant."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Câu trước nói không cần kinh nghiệm. Câu nói công thức được giải thích từng bước tiếp nối ý đó. Đòi chứng chỉ nấu ăn thì trái ngược."
+       },
+       {
+        "n": 137,
+        "head": "",
+        "q": "Chỗ trống 137",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "invitations"
+         },
+         {
+          "k": "B",
+          "t": "leftovers"
+         },
+         {
+          "k": "C",
+          "t": "receipts"
+         },
+         {
+          "k": "D",
+          "t": "directions"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Hộp đựng mang theo là để đựng thức ăn còn lại, \"leftovers\"."
+       },
+       {
+        "n": 138,
+        "head": "",
+        "q": "Chỗ trống 138",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "For this reason"
+         },
+         {
+          "k": "B",
+          "t": "In contrast"
+         },
+         {
+          "k": "C",
+          "t": "On the other hand"
+         },
+         {
+          "k": "D",
+          "t": "For example"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Lớp chỉ có mười hai chỗ, vì vậy nên đặt sớm. Quan hệ ở đây là nguyên nhân và kết quả."
+       }
+      ]
+     },
+     {
+      "title": "Thư",
+      "text": [
+       "Dear Mr. Kowalski,",
+       "Thank you for choosing Brightwell Windows. We are pleased to confirm that your order has been received and that production is now ---(139)---. We expect the windows to be ready by June 20.",
+       "One of our coordinators will call you next week to arrange a time for installation. ---(140)---. Please make sure that furniture is moved at least one meter away from the windows ---(141)--- our team arrives.",
+       "Your order is covered by a ten-year guarantee. The enclosed booklet explains what is included and how to ---(142)--- a claim.",
+       "Sincerely,",
+       "Dana Whitfield",
+       "Brightwell Windows"
+      ],
+      "questions": [
+       {
+        "n": 139,
+        "head": "",
+        "q": "Chỗ trống 139",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "in person"
+         },
+         {
+          "k": "B",
+          "t": "on sale"
+         },
+         {
+          "k": "C",
+          "t": "under way"
+         },
+         {
+          "k": "D",
+          "t": "by hand"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"Be under way\" là đang được tiến hành, hợp với câu sau nói cửa sẽ xong ngày 20 tháng 6."
+       },
+       {
+        "n": 140,
+        "head": "",
+        "q": "Chỗ trống 140",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Your windows were installed last month."
+         },
+         {
+          "k": "B",
+          "t": "Our showroom has moved to a new address."
+         },
+         {
+          "k": "C",
+          "t": "We are sorry that your order was canceled."
+         },
+         {
+          "k": "D",
+          "t": "The work usually takes one full day."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Câu trước nói về hẹn ngày lắp, nên câu tiếp nói việc lắp mất bao lâu. Đơn chưa bị hủy và cửa chưa lắp."
+       },
+       {
+        "n": 141,
+        "head": "",
+        "q": "Chỗ trống 141",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "because"
+         },
+         {
+          "k": "B",
+          "t": "after"
+         },
+         {
+          "k": "C",
+          "t": "before"
+         },
+         {
+          "k": "D",
+          "t": "whereas"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Đồ đạc phải được dời trước khi đội lắp đặt đến."
+       },
+       {
+        "n": 142,
+        "head": "",
+        "q": "Chỗ trống 142",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "do"
+         },
+         {
+          "k": "B",
+          "t": "make"
+         },
+         {
+          "k": "C",
+          "t": "say"
+         },
+         {
+          "k": "D",
+          "t": "hold"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "\"Make a claim\" là cụm cố định, nghĩa là yêu cầu bảo hành hoặc bồi thường."
+       }
+      ]
+     },
+     {
+      "title": "Bài báo",
+      "text": [
+       "LAKEWOOD (May 9): The city's oldest bookstore, Pages on Main, will move to a larger building this summer. Owner Helen Archer said the ---(143)--- was not an easy one, since the shop has been at its current address for sixty-two years.",
+       "\"We simply ran out of room,\" Ms. Archer explained. \"Our events now attract more than a hundred people, and many of them have to stand.\" The new building, ---(144)--- was once a bank, has space for two hundred seats and a small café.",
+       "---(145)---. Until then, the shop will remain open at its present location. Customers will ---(146)--- a free coffee on opening day."
+      ],
+      "questions": [
+       {
+        "n": 143,
+        "head": "",
+        "q": "Chỗ trống 143",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "decidedly"
+         },
+         {
+          "k": "B",
+          "t": "decisive"
+         },
+         {
+          "k": "C",
+          "t": "decide"
+         },
+         {
+          "k": "D",
+          "t": "decision"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Sau \"the\" và trước \"was\" cần danh từ. \"The decision was not an easy one\" là quyết định đó không dễ."
+       },
+       {
+        "n": 144,
+        "head": "",
+        "q": "Chỗ trống 144",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "which"
+         },
+         {
+          "k": "B",
+          "t": "that"
+         },
+         {
+          "k": "C",
+          "t": "it"
+         },
+         {
+          "k": "D",
+          "t": "where"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Mệnh đề quan hệ có dấu phẩy, bổ nghĩa cho \"building\", nên dùng \"which\". \"That\" không dùng sau dấu phẩy ở loại mệnh đề này."
+       },
+       {
+        "n": 145,
+        "head": "",
+        "q": "Chỗ trống 145",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "The move is expected to be completed in July."
+         },
+         {
+          "k": "B",
+          "t": "Coffee prices have increased this year."
+         },
+         {
+          "k": "C",
+          "t": "The bank will offer lower interest rates."
+         },
+         {
+          "k": "D",
+          "t": "Ms. Archer has never worked in a bookstore."
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Câu sau có \"until then\", nên câu này phải nêu một mốc thời gian là tháng 7."
+       },
+       {
+        "n": 146,
+        "head": "",
+        "q": "Chỗ trống 146",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "offer"
+         },
+         {
+          "k": "B",
+          "t": "be offered"
+         },
+         {
+          "k": "C",
+          "t": "offering"
+         },
+         {
+          "k": "D",
+          "t": "have offered"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Khách được mời cà phê, nên cần bị động \"will be offered\"."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Part 7: Đọc hiểu",
+    "minutes": 50,
+    "groups": [
+     {
+      "title": "Thông báo",
+      "text": [
+       "NOTICE TO RESIDENTS",
+       "The elevator in Building C will be out of service on Tuesday, October 8, from 9:00 A.M. to 1:00 P.M. for its yearly inspection. Please use the stairs or the elevator in Building B, which can be reached through the walkway on the fourth floor.",
+       "Residents who are expecting large deliveries on that day should ask for them to arrive in the afternoon.",
+       "Oakfield Apartments Management"
+      ],
+      "questions": [
+       {
+        "n": 147,
+        "head": "",
+        "q": "What is the purpose of the notice?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To invite residents to view a new building"
+         },
+         {
+          "k": "B",
+          "t": "To explain why a delivery was late"
+         },
+         {
+          "k": "C",
+          "t": "To ask residents to pay for a repair"
+         },
+         {
+          "k": "D",
+          "t": "To announce that some equipment will not be working"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Thông báo nói thang máy \"will be out of service\" để kiểm tra hằng năm."
+       },
+       {
+        "n": 148,
+        "head": "",
+        "q": "What are residents with large deliveries advised to do?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Cancel them"
+         },
+         {
+          "k": "B",
+          "t": "Send them to the management office"
+         },
+         {
+          "k": "C",
+          "t": "Schedule them for after the inspection"
+         },
+         {
+          "k": "D",
+          "t": "Carry them up the stairs"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Kiểm tra xong lúc 1 giờ trưa, và bài khuyên hẹn giao \"in the afternoon\", tức sau khi kiểm tra."
+       }
+      ]
+     },
+     {
+      "title": "Tin nhắn",
+      "text": [
+       "Lena Brandt (8:12 A.M.): Hi Omar. I'm at the train station, but the 8:05 was canceled. The next one leaves at 8:50.",
+       "Omar Said (8:14 A.M.): So you'll be here around 9:30? The client arrives at 9:15.",
+       "Lena Brandt (8:15 A.M.): Yes. Could you start with the product samples? They're in the blue box on my desk. I'll do the pricing part when I get there.",
+       "Omar Said (8:16 A.M.): No problem. I've shown those samples before.",
+       "Lena Brandt (8:17 A.M.): You're a lifesaver. Thanks!"
+      ],
+      "questions": [
+       {
+        "n": 149,
+        "head": "",
+        "q": "Why will Ms. Brandt be late?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "She forgot some samples."
+         },
+         {
+          "k": "B",
+          "t": "Her train did not run."
+         },
+         {
+          "k": "C",
+          "t": "Her client changed the time."
+         },
+         {
+          "k": "D",
+          "t": "She went to the wrong station."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Cô ấy viết \"the 8:05 was canceled\", tức chuyến tàu bị hủy."
+       },
+       {
+        "n": 150,
+        "head": "",
+        "q": "At 8:16 A.M., what does Mr. Said most likely mean when he writes, \"No problem\"?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "He is willing to begin the meeting without Ms. Brandt."
+         },
+         {
+          "k": "B",
+          "t": "He can pick Ms. Brandt up from the station."
+         },
+         {
+          "k": "C",
+          "t": "He will ask the client to come later."
+         },
+         {
+          "k": "D",
+          "t": "He has already prepared the prices."
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Cô Brandt nhờ anh mở đầu bằng phần hàng mẫu, và anh nói đã từng giới thiệu các mẫu đó, nên anh đồng ý bắt đầu trước."
+       }
+      ]
+     },
+     {
+      "title": "Quảng cáo",
+      "text": [
+       "GREENLEAF OFFICE CLEANING",
+       "Serving businesses in the Dalton area for over 20 years",
+       "- Evening and weekend service, so your work is never interrupted",
+       "- Plant-based products that are safe for people with allergies",
+       "- No long contracts: pay month by month",
+       "Book before March 31 and get your windows cleaned free on the first visit. Call 555-0177 for a free estimate."
+      ],
+      "questions": [
+       {
+        "n": 151,
+        "head": "",
+        "q": "What is suggested about Greenleaf's cleaners?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "They only clean windows."
+         },
+         {
+          "k": "B",
+          "t": "They sell products to the public."
+         },
+         {
+          "k": "C",
+          "t": "They sign contracts for one year."
+         },
+         {
+          "k": "D",
+          "t": "They work outside normal office hours."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"Evening and weekend service\" cho thấy họ làm ngoài giờ hành chính."
+       },
+       {
+        "n": 152,
+        "head": "",
+        "q": "What will customers receive if they book by March 31?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "A set of cleaning products"
+         },
+         {
+          "k": "B",
+          "t": "A lower monthly price"
+         },
+         {
+          "k": "C",
+          "t": "An extra service at no cost"
+         },
+         {
+          "k": "D",
+          "t": "A free month of cleaning"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Khách đặt trước 31 tháng 3 được lau cửa sổ miễn phí ở lần đầu, tức một dịch vụ thêm không mất tiền."
+       }
+      ]
+     },
+     {
+      "title": "Email",
+      "text": [
+       "To: Grace Mbeki",
+       "From: orders@harborkitchen.example",
+       "Date: November 14",
+       "Subject: Order 40718",
+       "Dear Ms. Mbeki,",
+       "Thank you for your order of November 12. The six dinner plates and the glass serving bowl were shipped this morning and should reach you by November 18.",
+       "Unfortunately, the blue tablecloth you selected is no longer made. We have returned the price of this item, $32.00, to your credit card. If you would like a similar product, our Coastal tablecloth comes in the same size and color and costs $35.00. We would be happy to send it with no delivery charge.",
+       "Please reply to this message if you would like us to add it.",
+       "Customer Care, Harbor Kitchen"
+      ],
+      "questions": [
+       {
+        "n": 153,
+        "head": "",
+        "q": "Why was the e-mail sent?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To explain a problem with part of an order"
+         },
+         {
+          "k": "B",
+          "t": "To confirm a change of address"
+         },
+         {
+          "k": "C",
+          "t": "To ask for a missing payment"
+         },
+         {
+          "k": "D",
+          "t": "To apologize for broken dishes"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Email báo khăn trải bàn không còn sản xuất, tức một phần của đơn có vấn đề."
+       },
+       {
+        "n": 154,
+        "head": "",
+        "q": "What has Harbor Kitchen already done?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Canceled the whole order"
+         },
+         {
+          "k": "B",
+          "t": "Sent a tablecloth"
+         },
+         {
+          "k": "C",
+          "t": "Refunded $32.00"
+         },
+         {
+          "k": "D",
+          "t": "Reduced the price of the plates"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"We have returned the price of this item, $32.00, to your credit card.\""
+       },
+       {
+        "n": 155,
+        "head": "",
+        "q": "What should Ms. Mbeki do if she wants the Coastal tablecloth?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Place a new order online"
+         },
+         {
+          "k": "B",
+          "t": "Answer the e-mail"
+         },
+         {
+          "k": "C",
+          "t": "Visit the store"
+         },
+         {
+          "k": "D",
+          "t": "Call before November 18"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Câu cuối: \"Please reply to this message if you would like us to add it.\""
+       }
+      ]
+     },
+     {
+      "title": "Bài báo",
+      "text": [
+       "Local Farm Finds Sweet Success",
+       "WINTON (August 21): When Peter and Rosa Lindgren bought a small farm outside Winton nine years ago, they planned to grow only vegetables. Then a neighbor gave them two beehives. \"We knew nothing about bees,\" Ms. Lindgren laughs. \"We read every book in the library.\"",
+       "Today the farm has more than ninety hives, and Lindgren Honey is sold in forty shops across the state. Last month it won first prize at the State Food Fair, where judges praised its light flavor.",
+       "The success has brought new challenges. The couple can no longer fill jars by hand in their kitchen, so they are building a small production room, which should be finished in October. They also plan to hire two part-time workers.",
+       "Visitors are welcome at the farm on Saturdays, when Mr. Lindgren gives short tours."
+      ],
+      "questions": [
+       {
+        "n": 156,
+        "head": "",
+        "q": "How did the Lindgrens start keeping bees?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "They took a course at a college."
+         },
+         {
+          "k": "B",
+          "t": "They bought a honey company."
+         },
+         {
+          "k": "C",
+          "t": "They worked for another farmer."
+         },
+         {
+          "k": "D",
+          "t": "They received some hives as a gift."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"A neighbor gave them two beehives\", tức họ được tặng hai tổ ong."
+       },
+       {
+        "n": 157,
+        "head": "",
+        "q": "What happened in July?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "The honey received an award."
+         },
+         {
+          "k": "B",
+          "t": "The farm opened a shop."
+         },
+         {
+          "k": "C",
+          "t": "Two workers were hired."
+         },
+         {
+          "k": "D",
+          "t": "A production room was completed."
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Bài đăng ngày 21 tháng 8 và nói \"last month it won first prize\", nên giải thưởng là vào tháng 7."
+       },
+       {
+        "n": 158,
+        "head": "",
+        "q": "What is indicated about the farm?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It sells honey only on the farm."
+         },
+         {
+          "k": "B",
+          "t": "It no longer grows vegetables."
+         },
+         {
+          "k": "C",
+          "t": "It is run by the state."
+         },
+         {
+          "k": "D",
+          "t": "It can be visited once a week."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Trang trại đón khách vào thứ Bảy, tức mỗi tuần một ngày. Mật ong được bán ở bốn mươi cửa hàng, không chỉ ở trang trại."
+       }
+      ]
+     },
+     {
+      "title": "Trang web",
+      "text": [
+       "Tidewater Bike Rentals: Frequently Asked Questions",
+       "How do I reserve a bicycle? Choose a date and a bicycle type on our Reservations page. You will be asked for a credit card number, but you will not be charged until you collect the bicycle.",
+       "What should I bring? Please bring photo identification. Helmets and locks are included with every rental. Baskets and child seats are available for a small fee.",
+       "What if it rains? If you cancel at least two hours before your reservation, you pay nothing. After that, we charge half the rental price.",
+       "Can I return the bicycle to a different shop? Yes. Bicycles may be returned to either our Harbor Street or our Old Mill location before 6:00 P.M."
+      ],
+      "questions": [
+       {
+        "n": 159,
+        "head": "",
+        "q": "When do customers pay for a rental?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "When they return the bicycle"
+         },
+         {
+          "k": "B",
+          "t": "Two hours before the rental"
+         },
+         {
+          "k": "C",
+          "t": "When they pick up the bicycle"
+         },
+         {
+          "k": "D",
+          "t": "When they make a reservation"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"You will not be charged until you collect the bicycle\": chỉ trả tiền khi nhận xe."
+       },
+       {
+        "n": 160,
+        "head": "",
+        "q": "What costs extra?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Returning a bicycle to another shop"
+         },
+         {
+          "k": "B",
+          "t": "A child seat"
+         },
+         {
+          "k": "C",
+          "t": "A lock"
+         },
+         {
+          "k": "D",
+          "t": "A helmet"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Mũ và khóa có sẵn, còn giỏ và ghế trẻ em \"are available for a small fee\"."
+       },
+       {
+        "n": 161,
+        "head": "",
+        "q": "What is indicated about Tidewater Bike Rentals?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It closes when it rains."
+         },
+         {
+          "k": "B",
+          "t": "It sells used bicycles."
+         },
+         {
+          "k": "C",
+          "t": "It has more than one location."
+         },
+         {
+          "k": "D",
+          "t": "It accepts only cash."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Xe trả được ở Harbor Street hoặc Old Mill, vậy có ít nhất hai cửa hàng."
+       }
+      ]
+     },
+     {
+      "title": "Thư nội bộ",
+      "text": [
+       "MEMO",
+       "To: All Sales Staff",
+       "From: Victor Amaro, Sales Director",
+       "Date: January 15",
+       "Re: New expense system",
+       "Starting February 1, all expense reports must be filed through the ClearPay application. Paper forms will no longer be accepted after that date.",
+       "ClearPay is easy to use. Take a photo of each receipt with your phone, choose a category, and press Send. Reports that are filed by Wednesday will be paid on the Friday of the same week. With the old system, payment often took a month.",
+       "Training sessions will be held on January 22 and January 24 at 10:00 A.M. in Room 210. You need to attend only one. If you will be traveling on both days, please contact Ines Duarte in Human Resources, who can send you a recorded version."
+      ],
+      "questions": [
+       {
+        "n": 162,
+        "head": "",
+        "q": "What is the memo mainly about?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "A change in how costs are reported"
+         },
+         {
+          "k": "B",
+          "t": "A schedule for sales meetings"
+         },
+         {
+          "k": "C",
+          "t": "A new telephone policy"
+         },
+         {
+          "k": "D",
+          "t": "A plan to reduce travel"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Thư báo từ 1 tháng 2 mọi báo cáo chi phí phải gửi qua ứng dụng ClearPay."
+       },
+       {
+        "n": 163,
+        "head": "",
+        "q": "What advantage of ClearPay is mentioned?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It costs less than the old system."
+         },
+         {
+          "k": "B",
+          "t": "Employees will be paid back sooner."
+         },
+         {
+          "k": "C",
+          "t": "It chooses categories automatically."
+         },
+         {
+          "k": "D",
+          "t": "It works without a telephone."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Hệ thống cũ thường mất một tháng, hệ thống mới trả ngay thứ Sáu cùng tuần."
+       },
+       {
+        "n": 164,
+        "head": "",
+        "q": "Who should contact Ms. Duarte?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Staff who have lost their receipts"
+         },
+         {
+          "k": "B",
+          "t": "Staff who want to lead a session"
+         },
+         {
+          "k": "C",
+          "t": "Staff who prefer paper forms"
+         },
+         {
+          "k": "D",
+          "t": "Staff who cannot attend either session"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Ai đi công tác cả hai ngày thì liên hệ cô Duarte để xin bản ghi lại."
+       }
+      ]
+     },
+     {
+      "title": "Thư mời",
+      "text": [
+       "The Halvorsen Foundation invites you to its Annual Science Evening",
+       "Friday, May 17, 6:30 P.M., Carrow Hall, 12 Museum Road",
+       "Program",
+       "6:30 Welcome drinks in the garden",
+       "7:15 Opening remarks by Dr. Ingrid Halvorsen",
+       "7:30 Talk: \"What Glaciers Remember\" by Professor Samuel Adeyemi, winner of this year's Halvorsen Prize",
+       "8:30 Dinner",
+       "All money raised from ticket sales supports science clubs in local schools. Tickets are $80 per person. Please reply by May 3 to events@halvorsen.example and tell us about any food that you cannot eat.",
+       "Parking on Museum Road is limited. Guests are encouraged to use the public parking garage on Elm Street, a five-minute walk away."
+      ],
+      "questions": [
+       {
+        "n": 165,
+        "head": "",
+        "q": "What will Professor Adeyemi do at the event?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Give a talk"
+         },
+         {
+          "k": "B",
+          "t": "Lead a tour of the museum"
+         },
+         {
+          "k": "C",
+          "t": "Welcome guests in the garden"
+         },
+         {
+          "k": "D",
+          "t": "Present a prize"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Lúc 7:30 giáo sư Adeyemi trình bày bài \"What Glaciers Remember\". Giáo sư là người nhận giải, không phải người trao."
+       },
+       {
+        "n": 166,
+        "head": "",
+        "q": "How will the money from tickets be used?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To repair Carrow Hall"
+         },
+         {
+          "k": "B",
+          "t": "To pay for a trip to a glacier"
+         },
+         {
+          "k": "C",
+          "t": "To help students learn science"
+         },
+         {
+          "k": "D",
+          "t": "To build a parking garage"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Tiền vé \"supports science clubs in local schools\", tức giúp học sinh học khoa học."
+       },
+       {
+        "n": 167,
+        "head": "",
+        "q": "What information are guests asked to provide?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Their arrival time"
+         },
+         {
+          "k": "B",
+          "t": "Their dietary needs"
+         },
+         {
+          "k": "C",
+          "t": "Their parking space number"
+         },
+         {
+          "k": "D",
+          "t": "Their job titles"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Khách được yêu cầu báo món nào không ăn được."
+       }
+      ]
+     },
+     {
+      "title": "Trao đổi trực tuyến",
+      "text": [
+       "Naomi Clarke (2:03 P.M.): Hi, everyone. Where are we with the brochure for the travel fair? The printer needs the final file by noon tomorrow.",
+       "Diego Ruiz (2:05 P.M.): The text is finished. I checked the prices again this morning, and two of them had changed.",
+       "Hana Sato (2:06 P.M.): I'm still waiting for the photos of the Lisbon hotel. Without them, page four is empty.",
+       "Naomi Clarke (2:07 P.M.): Can we use last year's pictures?",
+       "Hana Sato (2:08 P.M.): I wouldn't. The hotel has a completely new lobby now.",
+       "Diego Ruiz (2:10 P.M.): I know the manager there. Let me give her a call.",
+       "Naomi Clarke (2:11 P.M.): Great. If we don't have them by 5:00, let's put a map on page four instead.",
+       "Hana Sato (2:12 P.M.): That works. I'll prepare one just in case."
+      ],
+      "questions": [
+       {
+        "n": 168,
+        "head": "",
+        "q": "What are the writers working on?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "A contract with a printer"
+         },
+         {
+          "k": "B",
+          "t": "A map of an office building"
+         },
+         {
+          "k": "C",
+          "t": "The renovation of a hotel"
+         },
+         {
+          "k": "D",
+          "t": "Material for an upcoming event"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Họ đang làm tờ quảng cáo cho hội chợ du lịch sắp tới."
+       },
+       {
+        "n": 169,
+        "head": "",
+        "q": "What did Mr. Ruiz do this morning?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "He corrected some information."
+         },
+         {
+          "k": "B",
+          "t": "He took some photographs."
+         },
+         {
+          "k": "C",
+          "t": "He telephoned a hotel."
+         },
+         {
+          "k": "D",
+          "t": "He sent a file to the printer."
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Anh kiểm lại giá và thấy hai giá đã đổi, phần chữ nay đã xong, tức anh đã sửa thông tin. Anh chưa gọi cho khách sạn."
+       },
+       {
+        "n": 170,
+        "head": "",
+        "q": "At 2:08 P.M., why does Ms. Sato write, \"I wouldn't\"?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "She thinks the hotel is too expensive."
+         },
+         {
+          "k": "B",
+          "t": "The old pictures are owned by another company."
+         },
+         {
+          "k": "C",
+          "t": "The old pictures no longer show the hotel correctly."
+         },
+         {
+          "k": "D",
+          "t": "She does not know where the old pictures are."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Cô nói khách sạn nay có sảnh hoàn toàn mới, nên ảnh năm ngoái không còn đúng."
+       },
+       {
+        "n": 171,
+        "head": "",
+        "q": "What will Ms. Sato most likely do next?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Print the brochure"
+         },
+         {
+          "k": "B",
+          "t": "Call the hotel manager"
+         },
+         {
+          "k": "C",
+          "t": "Change the deadline"
+         },
+         {
+          "k": "D",
+          "t": "Create a map"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Cô viết \"I'll prepare one just in case\", \"one\" là tấm bản đồ cho trang bốn."
+       }
+      ]
+     },
+     {
+      "title": "Bài báo",
+      "text": [
+       "Working Four Days, Producing Five",
+       "When the design firm Pell & Moor began closing its doors on Fridays last spring, many clients were doubtful. — [1] — A year later, the company says it has completed more projects than ever before.",
+       "The idea came from co-founder Judith Pell, who noticed that staff spent almost eight hours a week in meetings. \"Most of those meetings could have been a short message,\" she says. The firm now allows only two meetings a week, and neither may last longer than thirty minutes. — [2] —",
+       "Employees receive the same salary as before, although they work thirty-two hours instead of forty. The number of people leaving the company has fallen by half, and sick days have dropped as well. — [3] —",
+       "Not everything has been simple. Some clients expect an answer on Fridays, so one employee now stays on duty each week, in turn. \"We also learned that the busiest weeks still need five days,\" Ms. Pell admits. — [4] — Even so, she has no plans to return to the old schedule."
+      ],
+      "questions": [
+       {
+        "n": 172,
+        "head": "",
+        "q": "What is the article mainly about?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "A disagreement between two owners"
+         },
+         {
+          "k": "B",
+          "t": "The results of a shorter working week"
+         },
+         {
+          "k": "C",
+          "t": "A course on how to run meetings"
+         },
+         {
+          "k": "D",
+          "t": "The opening of a new design firm"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Cả bài nói về công ty nghỉ thứ Sáu trong một năm và kết quả của việc đó."
+       },
+       {
+        "n": 173,
+        "head": "",
+        "q": "What did Ms. Pell notice?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Salaries were lower than at other firms."
+         },
+         {
+          "k": "B",
+          "t": "Messages were not being answered."
+         },
+         {
+          "k": "C",
+          "t": "Employees were spending too much time in meetings."
+         },
+         {
+          "k": "D",
+          "t": "Clients preferred to meet on Fridays."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Cô nhận thấy nhân viên mất gần tám giờ một tuần để họp."
+       },
+       {
+        "n": 174,
+        "head": "",
+        "q": "What is NOT mentioned as a change at Pell & Moor?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Meetings are limited in length."
+         },
+         {
+          "k": "B",
+          "t": "Employees are paid more."
+         },
+         {
+          "k": "C",
+          "t": "Fewer employees leave."
+         },
+         {
+          "k": "D",
+          "t": "Fewer sick days are taken."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Bài nói lương giữ nguyên, \"the same salary as before\". Ba thay đổi còn lại đều có trong bài."
+       },
+       {
+        "n": 175,
+        "head": "",
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"In those cases, staff are given an extra day off later.\"",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "[1]"
+         },
+         {
+          "k": "B",
+          "t": "[2]"
+         },
+         {
+          "k": "C",
+          "t": "[3]"
+         },
+         {
+          "k": "D",
+          "t": "[4]"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"In those cases\" nối với \"the busiest weeks still need five days\" ngay trước vị trí [4]: tuần bận phải làm năm ngày thì được nghỉ bù sau."
+       }
+      ]
+     },
+     {
+      "title": "Quảng cáo và email",
+      "text": [
+       "[1] Quảng cáo",
+       "Seaview Conference Center",
+       "Rooms for every event",
+       "Pearl Room: up to 20 guests, $150 per day",
+       "Coral Room: up to 50 guests, $280 per day",
+       "Harbor Hall: up to 120 guests, $520 per day",
+       "All rooms include a screen, a projector and wireless Internet. Lunch can be added for $18 per person. Groups that book two or more days receive 10 percent off the room price.",
+       "[2] Email",
+       "To: bookings@seaview.example",
+       "From: Tomas Novak",
+       "Date: February 2",
+       "Subject: Training event in April",
+       "Hello,",
+       "My company would like to hold a training event at your center on April 22 and 23. We expect 45 people on both days and would like lunch on the first day only, since we will finish at noon on the second day.",
+       "I attended a meeting in your Pearl Room last year and was impressed by the staff. The only difficulty was the sound: it was hard to hear the speaker from the back. As our room will be larger this time, could you tell me whether microphones are available?",
+       "We would also like to put up a sign near the entrance to help people find us. Please let me know if this is allowed.",
+       "Kind regards,",
+       "Tomas Novak, Bexley Software"
+      ],
+      "questions": [
+       {
+        "n": 176,
+        "head": "",
+        "q": "What is included in the price of every room?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Microphones"
+         },
+         {
+          "k": "B",
+          "t": "A sign"
+         },
+         {
+          "k": "C",
+          "t": "Lunch"
+         },
+         {
+          "k": "D",
+          "t": "Internet access"
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Quảng cáo ghi mọi phòng có màn hình, máy chiếu và Internet không dây."
+       },
+       {
+        "n": 177,
+        "head": "",
+        "q": "Which price will Mr. Novak most likely be charged for the room per day before any discount?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "$280"
+         },
+         {
+          "k": "B",
+          "t": "$520"
+         },
+         {
+          "k": "C",
+          "t": "$18"
+         },
+         {
+          "k": "D",
+          "t": "$150"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Có 45 người, nên phòng vừa nhất là Coral Room, tối đa 50 khách, giá 280 đô một ngày."
+       },
+       {
+        "n": 178,
+        "head": "",
+        "q": "What is suggested about Mr. Novak's booking?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It includes dinner."
+         },
+         {
+          "k": "B",
+          "t": "It is too late to be accepted."
+         },
+         {
+          "k": "C",
+          "t": "It needs two different rooms."
+         },
+         {
+          "k": "D",
+          "t": "It qualifies for a reduced price."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Ông đặt hai ngày, mà nhóm đặt từ hai ngày trở lên được giảm 10 phần trăm."
+       },
+       {
+        "n": 179,
+        "head": "",
+        "q": "What does Mr. Novak mention about his previous visit?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It was not easy to hear."
+         },
+         {
+          "k": "B",
+          "t": "The staff were slow."
+         },
+         {
+          "k": "C",
+          "t": "The meals were expensive."
+         },
+         {
+          "k": "D",
+          "t": "The room was too large."
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Ông viết \"it was hard to hear the speaker from the back\"."
+       },
+       {
+        "n": 180,
+        "head": "",
+        "q": "In the e-mail, the word \"allowed\" in paragraph 3 is closest in meaning to",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "given"
+         },
+         {
+          "k": "B",
+          "t": "permitted"
+         },
+         {
+          "k": "C",
+          "t": "admitted"
+         },
+         {
+          "k": "D",
+          "t": "expected"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "\"Allowed\" ở đây là được phép, cùng nghĩa với \"permitted\"."
+       }
+      ]
+     },
+     {
+      "title": "Thông báo tuyển dụng và email",
+      "text": [
+       "[1] Tuyển dụng",
+       "Museum Shop Manager, Alder Museum of Design",
+       "We are looking for an energetic person to manage our shop and its team of five.",
+       "Duties: choosing products, planning staff hours, preparing monthly sales reports.",
+       "Requirements: at least three years of experience in retail; excellent communication skills; ability to work two weekends a month. Knowledge of a second language is an advantage.",
+       "Benefits: 25 days of holiday, free entry to all partner museums.",
+       "Send your résumé to Carla Jensen at jobs@aldermuseum.example by June 10. Interviews will take place in the week of June 17.",
+       "[2] Email",
+       "To: Carla Jensen",
+       "From: Yusuf Demir",
+       "Date: June 5",
+       "Subject: Shop Manager position",
+       "Dear Ms. Jensen,",
+       "I would like to apply for the position of Museum Shop Manager. For the past four years I have been the assistant manager of Corner & Co., a busy gift shop near the central station. I order stock, train new staff and handle customer questions in both English and Turkish.",
+       "Last year I introduced a line of products by local artists, which quickly became our best sellers. I would love to bring the same idea to your museum, whose collection I have admired since I was a student.",
+       "My résumé is attached. Please note that I will be abroad from June 16 to June 19, but I am free on any other day that week.",
+       "Sincerely,",
+       "Yusuf Demir"
+      ],
+      "questions": [
+       {
+        "n": 181,
+        "head": "",
+        "q": "What is one duty of the shop manager?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Designing products"
+         },
+         {
+          "k": "B",
+          "t": "Guiding visitors through the museum"
+         },
+         {
+          "k": "C",
+          "t": "Reporting on sales"
+         },
+         {
+          "k": "D",
+          "t": "Cleaning the shop"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Nhiệm vụ gồm \"preparing monthly sales reports\". Người quản lý chọn sản phẩm chứ không thiết kế."
+       },
+       {
+        "n": 182,
+        "head": "",
+        "q": "What is offered to the successful applicant?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Free admission to certain museums"
+         },
+         {
+          "k": "B",
+          "t": "A discount at the shop"
+         },
+         {
+          "k": "C",
+          "t": "Language lessons"
+         },
+         {
+          "k": "D",
+          "t": "Every weekend off"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Phúc lợi có \"free entry to all partner museums\". Công việc cần làm hai cuối tuần mỗi tháng."
+       },
+       {
+        "n": 183,
+        "head": "",
+        "q": "What makes Mr. Demir especially suitable for the job?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "He has managed a museum."
+         },
+         {
+          "k": "B",
+          "t": "He has studied design."
+         },
+         {
+          "k": "C",
+          "t": "He lives near the museum."
+         },
+         {
+          "k": "D",
+          "t": "He speaks more than one language."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Tin tuyển ghi biết thêm ngôn ngữ là lợi thế, còn anh Demir phục vụ khách bằng tiếng Anh và tiếng Thổ Nhĩ Kỳ."
+       },
+       {
+        "n": 184,
+        "head": "",
+        "q": "What did Mr. Demir do last year?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "He completed his studies."
+         },
+         {
+          "k": "B",
+          "t": "He moved to another country."
+         },
+         {
+          "k": "C",
+          "t": "He began selling work by artists from the area."
+         },
+         {
+          "k": "D",
+          "t": "He opened his own gift shop."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "\"I introduced a line of products by local artists.\""
+       },
+       {
+        "n": 185,
+        "head": "",
+        "q": "When could Mr. Demir most likely be interviewed?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "On June 10"
+         },
+         {
+          "k": "B",
+          "t": "On June 20"
+         },
+         {
+          "k": "C",
+          "t": "On June 19"
+         },
+         {
+          "k": "D",
+          "t": "On June 17"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Phỏng vấn trong tuần có ngày 17 tháng 6. Anh vắng từ 16 đến 19, nên ngày 20 là hợp."
+       }
+      ]
+     },
+     {
+      "title": "Thông báo, lịch và email",
+      "text": [
+       "[1] Thông báo",
+       "Northgate Library: Volunteer Reading Program",
+       "Help a child discover the joy of reading! Volunteers meet the same child once a week for eight weeks. You do not need teaching experience, but you must be at least 18 and attend one training session before you start.",
+       "To join, complete the form at the information desk by March 5.",
+       "[2] Lịch",
+       "Training Sessions, Meeting Room 2",
+       "Session A: Saturday, March 7, 10:00 A.M. (leader: Judy Park)",
+       "Session B: Tuesday, March 10, 6:00 P.M. (leader: Alan Weir)",
+       "Session C: Thursday, March 12, 1:00 P.M. (leader: Judy Park)",
+       "Session D: Friday, March 13, 9:00 A.M. (leader: Alan Weir)",
+       "The first reading meetings take place in the week of March 16.",
+       "[3] Email",
+       "To: Judy Park",
+       "From: Stefan Hollis",
+       "Date: March 6",
+       "Subject: Training",
+       "Dear Ms. Park,",
+       "I gave in my form at the information desk on Wednesday and am looking forward to the reading program. I work until 5:00 P.M. from Monday to Friday, and I will be at my sister's wedding this Saturday. I therefore plan to come to the session that fits my schedule.",
+       "I have one question. My work sometimes takes me to other cities. If I have to miss a week, would it be possible to meet the child twice in the following week?",
+       "Thank you,",
+       "Stefan Hollis"
+      ],
+      "questions": [
+       {
+        "n": 186,
+        "head": "",
+        "q": "What must volunteers do before they meet a child?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Get a teaching certificate"
+         },
+         {
+          "k": "B",
+          "t": "Complete some training"
+         },
+         {
+          "k": "C",
+          "t": "Read eight books"
+         },
+         {
+          "k": "D",
+          "t": "Pay a small fee"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Thông báo ghi phải dự một buổi tập huấn trước khi bắt đầu. Không cần kinh nghiệm dạy học."
+       },
+       {
+        "n": 187,
+        "head": "",
+        "q": "What is true about all the training sessions?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "They are held in the morning."
+         },
+         {
+          "k": "B",
+          "t": "They are led by the same person."
+         },
+         {
+          "k": "C",
+          "t": "They take place in the same room."
+         },
+         {
+          "k": "D",
+          "t": "They last one hour."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Đầu lịch ghi chung \"Meeting Room 2\". Người dẫn và giờ của các buổi khác nhau, còn thời lượng không được nhắc."
+       },
+       {
+        "n": 188,
+        "head": "",
+        "q": "Which session will Mr. Hollis most likely attend?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Session B"
+         },
+         {
+          "k": "B",
+          "t": "Session A"
+         },
+         {
+          "k": "C",
+          "t": "Session D"
+         },
+         {
+          "k": "D",
+          "t": "Session C"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Anh làm tới 5 giờ chiều các ngày trong tuần và bận thứ Bảy, nên chỉ hợp buổi 6 giờ chiều thứ Ba."
+       },
+       {
+        "n": 189,
+        "head": "",
+        "q": "What is indicated about Mr. Hollis's form?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It was missing some information."
+         },
+         {
+          "k": "B",
+          "t": "It was given to Ms. Park."
+         },
+         {
+          "k": "C",
+          "t": "It was sent by e-mail."
+         },
+         {
+          "k": "D",
+          "t": "It was handed in on time."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Email viết thứ Sáu 6 tháng 3, vì thứ Bảy là ngày 7. Anh nộp đơn thứ Tư tức ngày 4, trước hạn ngày 5."
+       },
+       {
+        "n": 190,
+        "head": "",
+        "q": "What does Mr. Hollis ask about?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Leaving the program early"
+         },
+         {
+          "k": "B",
+          "t": "Bringing his sister to the program"
+         },
+         {
+          "k": "C",
+          "t": "Changing the usual meeting pattern"
+         },
+         {
+          "k": "D",
+          "t": "Working with two children"
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Anh hỏi nếu lỡ một tuần thì có thể gặp bé hai lần ở tuần sau không, tức đổi nhịp gặp thường lệ."
+       }
+      ]
+     },
+     {
+      "title": "Trang web, email và đánh giá",
+      "text": [
+       "[1] Trang web",
+       "Canyon Trails Walking Tours",
+       "Sunrise Walk (3 hours): easy, minimum age 6, $35",
+       "River Path (5 hours): moderate, minimum age 10, $55, lunch included",
+       "High Ridge (8 hours): difficult, minimum age 16, $90, lunch included",
+       "Star Walk (2 hours, evening): easy, minimum age 8, $30",
+       "All tours are led by certified guides. Groups of six or more should book by e-mail.",
+       "[2] Email",
+       "To: info@canyontrails.example",
+       "From: Melissa Grant",
+       "Date: July 8",
+       "Subject: Family booking",
+       "Hello,",
+       "I would like to book a tour for my family on July 20. There are seven of us, and the youngest is nine years old. We would like something easy in the morning, as we are driving home that afternoon.",
+       "Could you also tell me if your guides provide water, or should we bring our own?",
+       "Best regards,",
+       "Melissa Grant",
+       "[3] Đánh giá",
+       "★★★★☆ Great morning with the family",
+       "Reviewed by Melissa G., July 23",
+       "Our guide, Ravi, knew the name of every bird and was wonderful with the children. The view at the top was worth getting up for. I'm taking away one star because the meeting point was hard to find: the sign by the road had fallen down, and we almost missed the start. I told the office, and they promised to fix it the same day. We will be back next year to try the River Path!"
+      ],
+      "questions": [
+       {
+        "n": 191,
+        "head": "",
+        "q": "What do the River Path and High Ridge tours have in common?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "They have the same price."
+         },
+         {
+          "k": "B",
+          "t": "They take place in the evening."
+         },
+         {
+          "k": "C",
+          "t": "They are suitable for young children."
+         },
+         {
+          "k": "D",
+          "t": "They include a meal."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Cả hai đều ghi \"lunch included\"."
+       },
+       {
+        "n": 192,
+        "head": "",
+        "q": "Why did Ms. Grant send an e-mail instead of booking another way?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "She needed a refund."
+         },
+         {
+          "k": "B",
+          "t": "Her group has more than five people."
+         },
+         {
+          "k": "C",
+          "t": "She wanted a private guide."
+         },
+         {
+          "k": "D",
+          "t": "The website was not working."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Trang web yêu cầu nhóm từ sáu người đặt qua email, mà gia đình cô có bảy người."
+       },
+       {
+        "n": 193,
+        "head": "",
+        "q": "Which tour did Ms. Grant's family most likely take?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Sunrise Walk"
+         },
+         {
+          "k": "B",
+          "t": "High Ridge"
+         },
+         {
+          "k": "C",
+          "t": "River Path"
+         },
+         {
+          "k": "D",
+          "t": "Star Walk"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Họ muốn chuyến dễ vào buổi sáng và bé nhỏ nhất chín tuổi. Star Walk cũng dễ nhưng đi buổi tối."
+       },
+       {
+        "n": 194,
+        "head": "",
+        "q": "What problem did Ms. Grant have?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "The view was not clear."
+         },
+         {
+          "k": "B",
+          "t": "The guide arrived late."
+         },
+         {
+          "k": "C",
+          "t": "The children were tired."
+         },
+         {
+          "k": "D",
+          "t": "She had trouble finding where to meet."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "\"The meeting point was hard to find\" vì tấm biển bị đổ."
+       },
+       {
+        "n": 195,
+        "head": "",
+        "q": "What is suggested about the youngest child in Ms. Grant's family?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "The child paid a lower price."
+         },
+         {
+          "k": "B",
+          "t": "The child has been on the High Ridge tour."
+         },
+         {
+          "k": "C",
+          "t": "The child will be old enough for the River Path next year."
+         },
+         {
+          "k": "D",
+          "t": "The child did not enjoy the tour."
+         }
+        ],
+        "answer": [
+         "C"
+        ],
+        "why": "Bé chín tuổi, sang năm mười tuổi, vừa đủ tuổi tối thiểu của River Path mà gia đình định thử."
+       }
+      ]
+     },
+     {
+      "title": "Bài báo, email và hóa đơn",
+      "text": [
+       "[1] Bài báo",
+       "Harlow Street to Get New Life",
+       "HARLOW (September 4): The city has approved plans to turn the empty shops on Harlow Street into studios for small businesses. Rent will be kept low for the first two years. In return, each tenant must open to the public at least one day a week. Studios on the ground floor have large windows and are meant for shops, while those upstairs are better suited to quiet work. The first tenants will move in on November 1. Applications are open until September 30.",
+       "[2] Email",
+       "To: Bea Fontaine",
+       "From: Raymond Oduya, Harlow Street Project",
+       "Date: October 7",
+       "Subject: Your application",
+       "Dear Ms. Fontaine,",
+       "Congratulations! Your application for a studio has been successful. We were especially impressed by your plan to teach pottery to beginners on Saturdays, which more than meets our requirement for tenants.",
+       "We have reserved Studio 3 for you. As you requested, it is on the ground floor, and it has a strong floor that can support your oven. The rent is $400 a month, and we ask for one month's rent in advance.",
+       "Please sign the attached agreement and return it by October 15.",
+       "Raymond Oduya",
+       "[3] Hóa đơn",
+       "Harlow Street Project",
+       "Invoice for: Bea Fontaine, Studio 3",
+       "Date: October 16",
+       "Rent for November: $400",
+       "One month's rent in advance: $400",
+       "Extra electrical connection: $120",
+       "Total: $920",
+       "Please pay by October 28."
+      ],
+      "questions": [
+       {
+        "n": 196,
+        "head": "",
+        "q": "What is the purpose of the city's project?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "To build new apartments"
+         },
+         {
+          "k": "B",
+          "t": "To bring unused buildings back into use"
+         },
+         {
+          "k": "C",
+          "t": "To move shops out of the city center"
+         },
+         {
+          "k": "D",
+          "t": "To raise rents on Harlow Street"
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Thành phố muốn biến các cửa hàng bỏ trống thành xưởng cho doanh nghiệp nhỏ."
+       },
+       {
+        "n": 197,
+        "head": "",
+        "q": "In the article, the word \"meant\" is closest in meaning to",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "intended"
+         },
+         {
+          "k": "B",
+          "t": "averaged"
+         },
+         {
+          "k": "C",
+          "t": "said"
+         },
+         {
+          "k": "D",
+          "t": "explained"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "\"Are meant for shops\" là được dành cho cửa hàng, cùng nghĩa với \"intended\"."
+       },
+       {
+        "n": 198,
+        "head": "",
+        "q": "How will Ms. Fontaine meet the requirement for tenants?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "By holding classes"
+         },
+         {
+          "k": "B",
+          "t": "By paying two years' rent"
+         },
+         {
+          "k": "C",
+          "t": "By working upstairs"
+         },
+         {
+          "k": "D",
+          "t": "By selling electrical goods"
+         }
+        ],
+        "answer": [
+         "A"
+        ],
+        "why": "Yêu cầu là mở cửa cho công chúng ít nhất một ngày mỗi tuần. Cô sẽ dạy gốm vào thứ Bảy."
+       },
+       {
+        "n": 199,
+        "head": "",
+        "q": "What is suggested about Studio 3?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "It is close to a school."
+         },
+         {
+          "k": "B",
+          "t": "It is the cheapest studio."
+         },
+         {
+          "k": "C",
+          "t": "It has been used by a potter before."
+         },
+         {
+          "k": "D",
+          "t": "It has large windows."
+         }
+        ],
+        "answer": [
+         "D"
+        ],
+        "why": "Email nói Studio 3 ở tầng trệt, còn bài báo nói các xưởng tầng trệt có cửa sổ lớn."
+       },
+       {
+        "n": 200,
+        "head": "",
+        "q": "What can be concluded from the invoice?",
+        "type": "mc",
+        "options": [
+         {
+          "k": "A",
+          "t": "Ms. Fontaine paid her rent late."
+         },
+         {
+          "k": "B",
+          "t": "Studio 3 needed some additional electrical work."
+         },
+         {
+          "k": "C",
+          "t": "The agreement was never signed."
+         },
+         {
+          "k": "D",
+          "t": "The rent has increased since October 7."
+         }
+        ],
+        "answer": [
+         "B"
+        ],
+        "why": "Hóa đơn có mục \"Extra electrical connection\", 120 đô. Tiền thuê vẫn là 400 đô như trong email."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

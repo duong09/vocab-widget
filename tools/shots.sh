@@ -77,3 +77,23 @@ shot 25-quiz-listen quiz-3
 shot 26-quiz-match quiz-4
 shot 27-quiz-pass quiz-pass
 shot 28-quiz-fail quiz-fail
+shot 60-vocab vocab
+shot 61-vocab-ask vocab-ask
+shot 62-vocab-result vocab-result vocab
+shot 63-today-gaps today
+shot 64-library-core library-core
+shot 70-exams exams exam-draft,exam-done
+shot 71-exam-setup exam-setup-toeic1
+shot 71-exam-setup-full exam-setupfull-toeic1
+shot 72-exam-part5 exam-run-toeic1-0
+shot 72-exam-part6 exam-run-toeic1-30
+shot 72-exam-part7 exam-run-toeic1-46
+shot 73-exam-tfng exam-run-ielts1-0
+shot 73-exam-headings exam-run-ielts1-1
+shot 73-exam-words exam-words-ielts1-0
+shot 73-exam-vstep exam-run-vstep1-0
+shot 74-exam-map exam-map-toeic1-30
+shot 75-exam-result exam-result-toeic1
+shot 76-exam-review exam-review-toeic1-31
+shot 76-exam-review-words exam-reviewwords-ielts1-0
+shot 76-exam-review-tfng exam-review-ielts1-0

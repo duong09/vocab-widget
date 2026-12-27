@@ -9,6 +9,7 @@ let examTopics = [
     Topic(id: "vstep", name: "VSTEP"), Topic(id: "ielts", name: "IELTS"), Topic(id: "toeic", name: "TOEIC"),
     Topic(id: "hard", name: "Từ và cụm khó"),
 ]
+let baseTopics = [Topic(id: "core", name: "Từ nền thông dụng"), Topic(id: "acad", name: "Từ học thuật")]
 let kidTopics = [
     Topic(id: "kid_daily", name: "Sinh hoạt cùng con"), Topic(id: "kid_play", name: "Chơi, đọc sách"),
     Topic(id: "kid_praise", name: "Khen, động viên"), Topic(id: "kid_rules", name: "Dặn dò, giới hạn"),
@@ -20,10 +21,10 @@ let fieldTopics = [
 ]
 let talkTopics = [Topic(id: "life", name: "Giao tiếp hằng ngày"), Topic(id: "work", name: "Giao tiếp văn phòng")]
 let youngTopics = [Topic(id: "young", name: "Từ vựng cho trẻ")]
-let allTopics = examTopics + talkTopics + fieldTopics + youngTopics + kidTopics
+let allTopics = examTopics + baseTopics + talkTopics + fieldTopics + youngTopics + kidTopics
 
 /// Danh mục trong Kho cụm từ. Các chủ đề nói chuyện với con gộp thành một.
-let categories = [Topic(id: "own", name: "Từ của tôi")] + youngTopics + examTopics + fieldTopics + talkTopics + [Topic(id: "kid", name: "Đồng hành cùng con")]
+let categories = [Topic(id: "own", name: "Từ của tôi")] + youngTopics + baseTopics + examTopics + fieldTopics + talkTopics + [Topic(id: "kid", name: "Đồng hành cùng con")]
 
 extension Card {
     func belongs(to category: String) -> Bool {
@@ -109,6 +110,7 @@ struct Onboarding: View {
             VStack(alignment: .leading, spacing: 16) {
                 heading("Bạn học để làm gì?").frame(maxWidth: .infinity)
                 group("Luyện thi", examTopics)
+                group("Từ nền", baseTopics)
                 group("Giao tiếp", talkTopics)
                 group("Chuyên ngành", fieldTopics)
                 group("Cho trẻ học", youngTopics)

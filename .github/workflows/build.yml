@@ -9,7 +9,7 @@ permissions:
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 75
     defaults:
       run:
         shell: bash -eo pipefail {0}
@@ -55,8 +55,8 @@ jobs:
           test -f "$APP/PlugIns/VocabWidgetExtension.appex/VocabWidgetExtension"
           mkdir Payload
           cp -R "$APP" Payload/
-          zip -qry TuVung.ipa Payload
-          (ls -l TuVung.ipa; du -sh Payload) | tee out/ipa-size.log
+          zip -qry Sumhy.ipa Payload
+          (ls -l Sumhy.ipa; du -sh Payload) | tee out/ipa-size.log
       - name: Build bản giả lập và chụp màn hình
         run: |
           xcodebuild build -quiet -project VocabWidget.xcodeproj -scheme VocabApp -configuration Debug \
@@ -68,7 +68,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG=ban-thu-${{ github.run_number }}
-          gh release create "$TAG" TuVung.ipa --prerelease --target "$GITHUB_SHA" \
+          gh release create "$TAG" Sumhy.ipa --prerelease --target "$GITHUB_SHA" \
             --title "Bản thử ${{ github.run_number }}" --notes "IPA chưa ký, cài bằng iloader."
           echo "$TAG" > out/tag.txt
       - name: Chấm thử giọng đọc của máy

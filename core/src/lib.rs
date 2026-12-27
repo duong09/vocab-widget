@@ -2,6 +2,7 @@
 //! Trạng thái nằm trong `state.json` ở thư mục chung, có khóa file để app và widget không ghi đè nhau.
 
 pub mod engine;
+pub mod exam;
 pub mod gop;
 pub mod grade;
 pub mod letters;
@@ -10,6 +11,7 @@ pub mod phrases;
 pub mod reading;
 pub mod say;
 pub mod text;
+pub mod vocab;
 
 use engine::{Clock, Entry, Kind, Look, State, LAST_CLASS, NEEDED};
 use phrases::{Own, OwnSample, Phrase};
@@ -100,7 +102,7 @@ fn today(s: &State, clock: Clock) -> Value {
         "onboarded": s.onboarded, "level": s.level, "topics": s.topics, "quizMode": s.quiz_mode,
         "goal": goal, "goalChosen": chosen, "done": done,
         "new": cards(new), "due": cards(due),
-        "classes": classes, "oldCount": s.plan_for(day).old.len(),
+        "classes": classes, "oldCount": s.plan_for(day).old.len(), "vocab": s.vocab_json(),
     })
 }
 
@@ -259,6 +261,15 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
             s.reads.insert(id.to_string(), day);
             json!({"ok": true})
         }
+        "exam_draft" => {
+            s.save_draft(id, &req["draft"]);
+            json!({"ok": true})
+        }
+        "exam_submit" => s.submit_exam(id, req, day),
+        "vocab_score" => {
+            let list = |k: &str| -> Vec<&str> { req[k].as_array().into_iter().flatten().filter_map(|w| w.as_str()).collect() };
+            s.score_words(&list("asked"), &list("yes"), day)
+        }
         "demo" => {
             s.demo(clock);
             today(s, clock)
@@ -282,6 +293,13 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                     None => json!({"error": "không có từ này"}),
                 },
                 "layout" => reading_json(s, &req["paragraphs"], &req["ids"], day),
+                "vocab_words" => {
+                    let list = vocab::words(s.seed, req["salt"].as_u64().unwrap_or(0));
+                    json!({"words": list.iter().map(|(w, real)| json!({"text": w, "real": real})).collect::<Vec<_>>()})
+                }
+                "exams" => s.exams_json(),
+                "exam" => s.exam_json(id),
+                "exam_result" => s.exam_result(id),
                 "levels" => s.levels_json(),
                 "quiz" => s.quiz_json(req["n"].as_u64().unwrap_or(1) as usize, req["salt"].as_u64().unwrap_or(0)),
                 "lesson" => s.lesson_json(id, req["salt"].as_u64().unwrap_or(0), day),

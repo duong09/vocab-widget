@@ -134,6 +134,26 @@ struct Today: Decodable {
     var due: [Card] = []
     var classes: [Int] = []
     var oldCount = 0
+    /// Trống khi chưa đo vốn từ.
+    var vocab: VocabScore?
+}
+
+/// Kết quả đo vốn từ gần nhất.
+struct VocabScore: Decodable {
+    struct Band: Decodable { let to, known: Int }
+    struct Past: Decodable { let low, high: Int }
+    let low, high, top, gaps, learned: Int
+    let bands: [Band]
+    let before: Past?
+
+    static func range(_ low: Int, _ high: Int, _ top: Int) -> String {
+        high >= top ? "trên \(low.formatted(vn)) từ" : "\(low.formatted(vn)) đến \(high.formatted(vn)) từ"
+    }
+
+    private static let vn = IntegerFormatStyle<Int>(locale: Locale(identifier: "vi_VN"))
+    var text: String { Self.range(low, high, top) }
+    var earlier: String? { before.map { Self.range($0.low, $0.high, top) } }
+    static func number(_ n: Int) -> String { n.formatted(vn) }
 }
 
 struct Answer: Decodable {

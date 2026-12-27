@@ -1082,3 +1082,334 @@ q09|Grandpa walks slowly now, so we must be patient with him.|Giờ ông đi ch�
 q10|A calm bedtime routine helps children fall asleep faster.|Nếp đi ngủ yên ả giúp trẻ ngủ nhanh hơn.
 q11|When a child throws a tantrum, stay close and speak softly.|Khi trẻ ăn vạ, hãy ở gần và nói thật nhẹ.
 q12|My father set a good example by reading every evening.|Bố tôi làm gương tốt bằng cách đọc sách mỗi tối.
+o001|How can a family of five survive on a small income?|Làm sao gia đình năm người sống được với thu nhập ít ỏi?
+o002|Never ignore a warning from your own body, such as chest pain.|Đừng bao giờ phớt lờ cảnh báo của cơ thể, như đau ngực.
+o003|Many young people can't afford to rent a flat alone.|Nhiều người trẻ không đủ tiền thuê căn hộ một mình.
+o004|He was too proud to admit a mistake, so nothing changed.|Anh ấy quá tự cao để thừa nhận lỗi, nên chẳng gì thay đổi.
+o005|Our old paper books were replaced with tablets last year.|Năm ngoái sách giấy cũ của chúng tôi được thay bằng máy tính bảng.
+o006|Children feel encouraged to read when parents read too.|Trẻ thấy có động lực đọc sách khi bố mẹ cũng đọc.
+o007|It took the doctors two weeks to define the problem.|Các bác sĩ mất hai tuần để xác định rõ vấn đề.
+o008|Could you extend the deadline by two days, please?|Bạn gia hạn thêm hai ngày được không?
+o009|Three friends highly recommend the same dentist.|Ba người bạn đều rất khuyên đến cùng một nha sĩ.
+o010|Did the company announce a plan for the empty factory?|Công ty đã công bố kế hoạch cho nhà máy bỏ trống chưa?
+o011|He was nervous because he had to deliver a speech in English.|Anh ấy hồi hộp vì phải đọc bài phát biểu bằng tiếng Anh.
+o012|He promised to reveal the truth when the children were older.|Anh ấy hứa sẽ tiết lộ sự thật khi bọn trẻ lớn hơn.
+o013|Doctors warn people about sleeping too little.|Bác sĩ cảnh báo mọi người về việc ngủ quá ít.
+o014|A good product must satisfy a need that people really have.|Sản phẩm tốt phải đáp ứng nhu cầu mà người ta thật sự có.
+o015|What can we do to ensure the safety of children online?|Ta có thể làm gì để đảm bảo an toàn cho trẻ em trên mạng?
+o016|I still struggle to understand fast speakers.|Tôi vẫn chật vật để hiểu người nói nhanh.
+o017|They carefully selected ten photos for the exhibition.|Họ chọn lọc kỹ mười tấm ảnh cho triển lãm.
+o018|She refuses to accept that the shop must close.|Cô ấy không chịu chấp nhận rằng tiệm phải đóng cửa.
+o019|The country is slowly emerging from a long crisis.|Đất nước đang dần thoát ra khỏi cuộc khủng hoảng dài.
+o020|If this plan fails, we must adopt a new approach.|Nếu kế hoạch này hỏng, ta phải áp dụng cách làm mới.
+o021|She combined work with pleasure and visited friends in Rome.|Cô ấy kết hợp việc với vui chơi và thăm bạn ở Rome.
+o022|Could you demonstrate how to use the new printer?|Bạn chỉ cách dùng máy in mới được không?
+o023|We would appreciate your help at the school fair.|Chúng tôi rất biết ơn nếu bạn giúp ở hội chợ trường.
+o024|Famous cooks can promote healthy eating on television.|Đầu bếp nổi tiếng có thể cổ vũ ăn lành mạnh trên ti vi.
+o025|Lower prices could attract visitors in the winter.|Giá rẻ hơn có thể thu hút khách vào mùa đông.
+o026|Shy children rarely engage in conversation with strangers.|Trẻ nhút nhát hiếm khi trò chuyện với người lạ.
+o027|If you delay a decision too long, others will choose for you.|Nếu bạn trì hoãn quyết định quá lâu, người khác sẽ chọn thay.
+o028|After three tests, we concluded that the water was safe.|Sau ba lần thử, chúng tôi kết luận rằng nước an toàn.
+o029|I am convinced that this small shop will succeed.|Tôi tin chắc cửa hàng nhỏ này sẽ thành công.
+o030|How much sleep we need varies from person to person.|Lượng ngủ cần thiết mỗi người mỗi khác.
+o031|The bank decided to proceed with the sale.|Ngân hàng quyết định tiếp tục việc bán.
+o032|The witness can't recall what color the car was.|Nhân chứng không nhớ ra chiếc xe màu gì.
+o033|My parents strongly opposed our marriage at first.|Lúc đầu bố mẹ tôi phản đối mạnh mẽ cuộc hôn nhân này.
+o034|This bike can generate electricity while you ride.|Chiếc xe đạp này có thể tạo ra điện khi bạn đạp.
+o035|If the story is false, why doesn't he deny the rumor?|Nếu chuyện là sai, sao anh ấy không bác bỏ tin đồn?
+o036|Most of the hotels are located in the old town.|Hầu hết khách sạn nằm ở khu phố cổ.
+o037|This app reminds me to drink water every hour.|Ứng dụng này nhắc tôi uống nước mỗi giờ.
+o038|Reading helps me escape from my daily worries.|Đọc sách giúp tôi thoát khỏi lo toan hằng ngày.
+o039|Doctors suspect that the illness comes from the water.|Bác sĩ nghi rằng bệnh đến từ nguồn nước.
+o040|She works hard and never complains about anything.|Cô ấy làm việc chăm và không bao giờ phàn nàn gì.
+o041|It will take a week to assess the damage to the bridge.|Mất một tuần để đánh giá thiệt hại của cây cầu.
+o042|You need at least two days to explore the area.|Bạn cần ít nhất hai ngày để khám phá khu vực này.
+o043|He threatened to call the police if we didn't leave.|Ông ấy dọa gọi cảnh sát nếu chúng tôi không đi.
+o044|It can take years to investigate a crime like this.|Có thể mất nhiều năm để điều tra vụ án như thế này.
+o045|This year she wants to concentrate on her health.|Năm nay cô ấy muốn tập trung vào sức khỏe.
+o046|She insists on washing her car by hand.|Cô ấy khăng khăng tự rửa xe bằng tay.
+o047|Old sailors tried to predict the future from the stars.|Thủy thủ xưa cố đoán trước tương lai từ các vì sao.
+o048|Do you approve of children using phones at school?|Bạn có tán thành việc trẻ dùng điện thoại ở trường không?
+o049|Few people succeed in learning a language in a month.|Ít người thành công trong việc học ngoại ngữ trong một tháng.
+o050|How do people celebrate a birthday in your country?|Ở nước bạn người ta mừng sinh nhật thế nào?
+o051|Bad weather was to blame for the long delay.|Thời tiết xấu là nguyên nhân của sự chậm trễ lâu.
+o052|The town is still recovering from the flood.|Thị trấn vẫn đang hồi phục sau trận lụt.
+o053|The city has declared war on plastic waste.|Thành phố đã tuyên chiến với rác nhựa.
+o054|Many people retire from work but still teach part time.|Nhiều người nghỉ hưu nhưng vẫn dạy bán thời gian.
+o055|We analyzed the data and found a surprising pattern.|Chúng tôi phân tích dữ liệu và thấy một quy luật bất ngờ.
+o056|A strange title can capture the attention of readers.|Tựa đề lạ có thể thu hút sự chú ý của độc giả.
+o057|How can a plane disappear without a trace?|Làm sao một chiếc máy bay lại biến mất không dấu vết?
+o058|The two brothers always competed with each other at school.|Hai anh em luôn ganh đua với nhau ở trường.
+o059|Why did he reject an offer that was so good?|Sao anh ấy từ chối lời đề nghị tốt như vậy?
+o060|I strongly advise against driving when you are sleepy.|Tôi khuyên đừng lái xe khi buồn ngủ.
+o061|He has never been accused of being lazy.|Anh ấy chưa từng bị chê trách là lười.
+o062|Workers here are exposed to loud noise all day.|Công nhân ở đây tiếp xúc với tiếng ồn lớn cả ngày.
+o063|Children should learn to resolve a conflict without fighting.|Trẻ nên học cách giải quyết xung đột mà không đánh nhau.
+o064|When you feel the urge to shout, count to ten first.|Khi thấy muốn hét lên, hãy đếm đến mười trước.
+o065|He hopes to be appointed as the next coach.|Anh ấy hy vọng được bổ nhiệm làm huấn luyện viên kế tiếp.
+o066|A short story can illustrate a point better than numbers.|Một câu chuyện ngắn có thể minh họa ý tốt hơn con số.
+o067|Are you implying that I am too old for this job?|Bạn đang ngụ ý rằng tôi quá già cho việc này à?
+o068|The fever is often accompanied by a headache.|Cơn sốt thường đi kèm đau đầu.
+o069|The report emphasized the importance of clean water.|Báo cáo nhấn mạnh tầm quan trọng của nước sạch.
+o070|After such a long journey, the horses deserve a rest.|Sau hành trình dài như vậy, đàn ngựa xứng đáng được nghỉ.
+o071|That shelf will collapse under the weight of those books.|Cái kệ đó sẽ sập vì đống sách ấy quá nặng.
+o072|Is it wise to borrow money from a friend?|Mượn tiền bạn bè có phải là khôn ngoan không?
+o073|I can't distinguish between the two brothers on the phone.|Qua điện thoại tôi không phân biệt được hai anh em.
+o074|She learned to cope with life in a new country.|Cô ấy học cách thích ứng với cuộc sống ở nước mới.
+o075|We encountered a problem with the heating on the first night.|Chúng tôi gặp trục trặc với lò sưởi ngay đêm đầu.
+o076|Please do not occupy a seat that belongs to someone else.|Vui lòng không ngồi vào chỗ của người khác.
+o077|It is not weak to abandon a plan that isn't working.|Từ bỏ kế hoạch không hiệu quả không phải là yếu đuối.
+o078|The name of the village derives from an old tree.|Tên làng bắt nguồn từ một cái cây cổ.
+o079|The museum will undertake a project to repair the old ships.|Bảo tàng sẽ đảm nhận dự án sửa những con tàu cổ.
+o080|A good map eliminates the need for a guide.|Một bản đồ tốt giúp không cần người hướng dẫn.
+o081|Voters are not easily persuaded by empty promises.|Cử tri không dễ bị thuyết phục bởi lời hứa suông.
+o082|Many of her dresses are inspired by old paintings.|Nhiều chiếc váy của cô lấy cảm hứng từ tranh cổ.
+o083|The brand is perceived as old and boring by young people.|Giới trẻ xem thương hiệu này là cũ và chán.
+o084|The good results justified the cost of the training.|Kết quả tốt cho thấy khóa đào tạo đáng đồng tiền.
+o085|You can withdraw money here without a card.|Ở đây bạn có thể rút tiền mà không cần thẻ.
+o086|The two teams interpreted the results in different ways.|Hai nhóm diễn giải kết quả theo cách khác nhau.
+o087|She consulted a doctor about her constant headaches.|Cô ấy hỏi ý kiến bác sĩ về chứng đau đầu liên miên.
+o088|It is never too late to overcome a fear.|Không bao giờ quá muộn để vượt qua nỗi sợ.
+o089|Dancers often sustain an injury when they are tired.|Vũ công thường bị thương khi mệt.
+o090|He attributed the team's success to its young coach.|Ông cho rằng thành công của đội là nhờ huấn luyện viên trẻ.
+o091|The airline apologized for the long delay.|Hãng bay xin lỗi vì chuyến bay trễ lâu.
+o092|We did not anticipate a problem with the tickets.|Chúng tôi không lường trước vấn đề về vé.
+o093|Does this small snake constitute a threat to humans?|Con rắn nhỏ này có phải mối đe dọa với con người không?
+o094|Resist the temptation to check your phone in bed.|Hãy cưỡng lại cám dỗ xem điện thoại trên giường.
+o095|She possesses the skills that every team wants.|Cô ấy có những kỹ năng mà đội nào cũng muốn.
+o096|The robots accomplished a task that was too dangerous for us.|Robot hoàn thành nhiệm vụ quá nguy hiểm với con người.
+o097|The queen governed a country of only two islands.|Nữ hoàng cai quản một đất nước chỉ có hai hòn đảo.
+o098|We can modify the design if you want a bigger window.|Nếu bạn muốn cửa sổ to hơn, chúng tôi có thể chỉnh thiết kế.
+o099|Bags that exceed the limit must be left at the desk.|Túi vượt quá giới hạn phải gửi lại ở quầy.
+o100|The recipe evolved over time as people moved south.|Công thức biến đổi theo thời gian khi người ta xuống phía nam.
+o101|Going through hard times can strengthen the bond in a team.|Cùng qua khó khăn có thể thắt chặt sự gắn bó trong đội.
+o102|If you neglect your health now, you will pay for it later.|Nếu giờ bạn bỏ bê sức khỏe, sau này sẽ phải trả giá.
+o103|Simple experiments at home stimulate interest in science.|Thí nghiệm đơn giản ở nhà khơi gợi hứng thú với khoa học.
+o104|If the pain returns, don't hesitate to call us.|Nếu cơn đau trở lại, đừng ngần ngại gọi chúng tôi.
+o105|The last slide summarizes the main points of the talk.|Trang cuối tóm tắt các ý chính của bài nói.
+o106|Water is a valuable resource in dry countries.|Nước là nguồn tài nguyên quý giá ở các nước khô hạn.
+o107|They meet on a regular basis to discuss new books.|Họ gặp nhau đều đặn để bàn về sách mới.
+o108|Our town needs better sports facilities for young people.|Thị trấn cần cơ sở thể thao tốt hơn cho người trẻ.
+o109|People move to cities for a variety of reasons.|Người ta chuyển đến thành phố vì nhiều lý do.
+o110|I had difficulty in finding a parking space.|Tôi gặp khó khăn khi tìm chỗ đỗ xe.
+o111|We want someone with a positive attitude and basic skills.|Chúng tôi cần người có thái độ tích cực và kỹ năng cơ bản.
+o112|Is there an alternative to surgery for this knee?|Có cách nào thay cho phẫu thuật đầu gối này không?
+o113|The soil contains a high percentage of sand.|Đất chứa tỉ lệ cát cao.
+o114|Over the past decade, fewer people have bought newspapers.|Trong thập kỷ qua, ít người mua báo hơn.
+o115|Her answer was of great importance to the family.|Câu trả lời của cô ấy rất quan trọng với gia đình.
+o116|New nurses must follow the procedure for giving medicine.|Y tá mới phải làm theo quy trình phát thuốc.
+o117|The film shows a conflict between a farmer and a bank.|Bộ phim nói về xung đột giữa một nông dân và ngân hàng.
+o118|You did very well under the circumstances.|Trong hoàn cảnh như vậy, bạn đã làm rất tốt.
+o119|Our service still has room for improvement at weekends.|Dịch vụ của chúng tôi cuối tuần vẫn còn chỗ cần cải thiện.
+o120|A strong desire to help people led him to medicine.|Khao khát mãnh liệt giúp người đưa anh ấy đến ngành y.
+o121|She turned the job down after careful consideration.|Cô ấy từ chối công việc sau khi cân nhắc kỹ.
+o122|On a special occasion, my aunt cooks seven dishes.|Vào dịp đặc biệt, cô tôi nấu bảy món.
+o123|The factory runs at full capacity before Christmas.|Nhà máy chạy hết công suất trước Giáng sinh.
+o124|New staff often worry that they will not meet expectations.|Nhân viên mới thường lo không đáp ứng được kỳ vọng.
+o125|He made a good impression on her parents.|Anh ấy tạo ấn tượng tốt với bố mẹ cô.
+o126|He had no intention of hurting your feelings.|Anh ấy không hề có ý làm bạn buồn.
+o127|Shops that have a good reputation don't need many ads.|Cửa hàng có tiếng tốt không cần quảng cáo nhiều.
+o128|If nobody speaks, take the initiative and ask a question.|Nếu không ai nói, hãy chủ động đặt câu hỏi.
+o129|Job prospects are poor in small towns.|Triển vọng việc làm ở thị trấn nhỏ khá kém.
+o130|Anyone who tries something new will face criticism.|Ai thử điều mới cũng sẽ gặp chỉ trích.
+o131|The photos are not in the right sequence.|Mấy tấm ảnh không theo đúng thứ tự.
+o132|My parents always put emphasis on good manners.|Bố mẹ tôi luôn chú trọng phép lịch sự.
+o133|You have no obligation to buy after the free lesson.|Sau buổi học miễn phí, bạn không có nghĩa vụ phải mua.
+o134|The public perception of nuclear power varies by country.|Cách công chúng nhìn nhận điện hạt nhân khác nhau theo nước.
+o135|Should parents place restrictions on video games?|Bố mẹ có nên hạn chế trò chơi điện tử không?
+o136|Getting a job helped her gain independence from her parents.|Có việc làm giúp cô ấy tự lập khỏi bố mẹ.
+o137|Short exposure to sunlight every morning improves sleep.|Tắm nắng ngắn mỗi sáng giúp ngủ ngon hơn.
+o138|This small temple is of great significance to local people.|Ngôi chùa nhỏ này có ý nghĩa to lớn với dân địa phương.
+o139|Workers need an incentive to learn new skills.|Người lao động cần động lực để học kỹ năng mới.
+o140|We had the privilege of meeting the old writer at home.|Chúng tôi có vinh dự được gặp nhà văn già tại nhà.
+o141|She spent a day in a wheelchair to gain insight into his life.|Cô ấy ngồi xe lăn một ngày để hiểu sâu hơn cuộc sống của anh.
+o142|He left early and did not ask for permission.|Anh ấy về sớm mà không xin phép.
+o143|She did not receive compensation for her broken phone.|Cô ấy không được bồi thường cho chiếc điện thoại vỡ.
+o144|They built the park in partnership with local shops.|Họ xây công viên hợp tác cùng các cửa hàng địa phương.
+o145|She will, in all probability, win the final.|Rất có khả năng cô ấy sẽ thắng chung kết.
+o146|The cafe serves lunch at a reasonable price.|Quán phục vụ bữa trưa với giá phải chăng.
+o147|He is afraid of the sea for obvious reasons.|Anh ấy sợ biển vì lý do hiển nhiên.
+o148|New drivers must be familiar with the road signs.|Tài xế mới phải thuộc các biển báo.
+o149|I didn't know she was capable of such anger.|Tôi không biết cô ấy có thể giận đến thế.
+o150|I am grateful for a warm bed on nights like this.|Tôi biết ơn vì có giường ấm vào những đêm như thế này.
+o151|Luck played a crucial part in his success.|May mắn đóng vai trò cốt yếu trong thành công của anh ấy.
+o152|We have sufficient evidence that the method works.|Chúng tôi có đủ bằng chứng là cách này hiệu quả.
+o153|A good leader is sensitive to the feelings of others.|Lãnh đạo tốt nhạy cảm với cảm xúc của người khác.
+o154|He would rather travel than have a permanent job.|Anh ấy thích đi đây đó hơn là có việc cố định.
+o155|The tents were a temporary solution after the earthquake.|Lều là giải pháp tạm thời sau động đất.
+o156|The bridge was a remarkable achievement for its time.|Cây cầu là thành tựu đáng nể ở thời của nó.
+o157|She does not feel confident about speaking in public.|Cô ấy không tự tin khi nói trước đám đông.
+o158|Good results come from adequate preparation and rest.|Kết quả tốt đến từ chuẩn bị đầy đủ và nghỉ ngơi.
+o159|Rain in May is beneficial to the rice fields.|Mưa tháng Năm có lợi cho ruộng lúa.
+o160|For no apparent reason, all the lights went out.|Không rõ vì lý do gì, đèn tắt hết.
+o161|Speaking the local language is a distinct advantage.|Nói được tiếng địa phương là một lợi thế rõ rệt.
+o162|The weather will gradually improve after lunch.|Thời tiết sẽ dần dần tốt lên sau bữa trưa.
+o163|She spends approximately half of her salary on rent.|Cô ấy tiêu khoảng nửa lương vào tiền thuê nhà.
+z001|It took them a year to obtain permission to build.|Họ mất một năm mới xin được phép xây.
+z002|New taxes could change the distribution of wealth.|Thuế mới có thể thay đổi sự phân bố của cải.
+z003|She checks every aspect of the show herself.|Cô ấy tự kiểm tra mọi khía cạnh của buổi diễn.
+z004|A dynamic economy needs people who learn quickly.|Nền kinh tế năng động cần người học nhanh.
+z005|They published the findings after two years of work.|Họ công bố kết quả sau hai năm làm việc.
+z006|I don't have the authority to give you a refund.|Tôi không có thẩm quyền hoàn tiền cho bạn.
+z007|The study found a correlation between noise and stress.|Nghiên cứu thấy mối tương quan giữa tiếng ồn và căng thẳng.
+z008|Teenagers undergo a transformation in just a few years.|Thiếu niên trải qua sự biến đổi chỉ trong vài năm.
+z009|Statistical evidence shows that the road is now safer.|Bằng chứng thống kê cho thấy con đường nay an toàn hơn.
+z010|Pain that increases in intensity should be checked.|Cơn đau tăng dần cường độ thì nên đi khám.
+z011|It is hard to make a diagnosis over the phone.|Khó đưa ra chẩn đoán qua điện thoại.
+z012|She held my hand for the duration of the flight.|Cô ấy nắm tay tôi trong suốt chuyến bay.
+z013|Can you see a similarity between him and his uncle?|Bạn có thấy điểm giống nhau giữa cậu ấy và người chú?
+z014|Give explicit instructions when you teach young children.|Hãy chỉ dẫn rõ ràng khi dạy trẻ nhỏ.
+z015|The app allows the integration of maps and messages.|Ứng dụng cho phép tích hợp bản đồ và tin nhắn.
+z016|One company plays a dominant role in the phone market.|Một công ty giữ vai trò chi phối thị trường điện thoại.
+z017|We must coordinate efforts to save the last wild tigers.|Ta phải phối hợp nỗ lực để cứu những con hổ hoang cuối cùng.
+z018|Your handwriting is almost identical to your father's.|Chữ viết của bạn gần giống hệt bố bạn.
+z019|We cannot generalize about a country after one short trip.|Ta không thể khái quát về một nước sau một chuyến ngắn.
+z020|Dirty water leads to the transmission of disease.|Nước bẩn dẫn đến sự lây truyền bệnh.
+z021|Lost luggage is not a common occurrence with this airline.|Mất hành lý không phải chuyện thường với hãng này.
+z022|She waited a day so that she could make a rational decision.|Cô ấy đợi một ngày để có thể quyết định lý trí.
+z023|It is not fair to make a comparison between two children.|So sánh hai đứa trẻ là không công bằng.
+z024|We saw an adaptation of the play with modern clothes.|Chúng tôi xem một bản chuyển thể của vở kịch với trang phục hiện đại.
+z025|His duties overlap with those of the manager.|Nhiệm vụ của anh ấy trùng một phần với quản lý.
+z026|Visitors can interact with the robots at the museum.|Khách có thể tương tác với robot ở bảo tàng.
+z027|Quantitative data cannot explain why people feel lonely.|Dữ liệu định lượng không thể giải thích vì sao người ta cô đơn.
+z028|The storm was classified as dangerous on Friday.|Cơn bão được xếp loại nguy hiểm hôm thứ Sáu.
+z029|Resting heart rate is a reliable indicator of fitness.|Nhịp tim lúc nghỉ là dấu hiệu đáng tin của thể lực.
+z030|Local trains get you there at a fraction of the cost.|Tàu địa phương đưa bạn đến đó với chi phí rất nhỏ.
+z031|The rent does not include utility bills.|Tiền thuê chưa gồm hóa đơn điện nước.
+z032|As partners, they complement each other very well.|Là cộng sự, họ bổ sung cho nhau rất tốt.
+z033|Weak research methodology can lead to wrong answers.|Phương pháp nghiên cứu yếu có thể dẫn đến kết quả sai.
+z034|A diverse group of birds lives around the lake.|Nhiều loài chim đa dạng sống quanh hồ.
+z035|Clear signs reduce the likelihood of mistakes.|Biển báo rõ ràng giảm khả năng sai sót.
+z036|Rents here are comparable to those in the capital.|Giá thuê ở đây tương đương với thủ đô.
+z037|Many changes happen simultaneously when you move abroad.|Nhiều thay đổi xảy ra cùng lúc khi bạn ra nước ngoài.
+z038|A simple smile can initiate a conversation on a train.|Một nụ cười đơn giản có thể mở đầu câu chuyện trên tàu.
+z039|Contrary to popular belief, cold weather does not cause colds.|Trái với điều nhiều người nghĩ, trời lạnh không gây cảm.
+z040|The new technology may raise ethical questions about privacy.|Công nghệ mới có thể đặt ra vấn đề đạo đức về riêng tư.
+z041|Nobody is superior to others because of money.|Không ai hơn người khác vì có tiền.
+z042|The test has three parts, including reading comprehension.|Bài thi có ba phần, gồm cả đọc hiểu.
+z043|By staying silent, she gave an implicit agreement.|Bằng cách im lặng, cô ấy đã ngầm đồng ý.
+z044|Could you give an overview of the project for new staff?|Bạn trình bày tổng quan dự án cho người mới được không?
+z045|She studied biology to work in wildlife conservation.|Cô ấy học sinh học để làm về bảo tồn động vật hoang dã.
+z046|The software cannot differentiate between similar voices.|Phần mềm không phân biệt được những giọng giống nhau.
+z047|Don't tell the press about preliminary results.|Đừng nói với báo chí về kết quả sơ bộ.
+z048|He is a prominent figure in the fight against hunger.|Ông là nhân vật nổi bật trong cuộc chiến chống đói.
+z049|The museum tells the story of the island's indigenous people.|Bảo tàng kể câu chuyện về người bản địa của đảo.
+z050|Small schools must utilize resources with great care.|Trường nhỏ phải tận dụng nguồn lực thật cẩn thận.
+z051|Good lighting minimizes the risk of accidents at night.|Ánh sáng tốt giảm tối đa nguy cơ tai nạn ban đêm.
+z052|Her story reinforces the idea that anyone can learn.|Câu chuyện của cô củng cố ý rằng ai cũng học được.
+z053|Practice tests should simulate real conditions as much as possible.|Bài thi thử nên mô phỏng điều kiện thật càng sát càng tốt.
+z054|The law punishes companies that exploit workers.|Luật phạt những công ty bóc lột người lao động.
+z055|It may take months to reach a consensus on the new rules.|Có thể mất nhiều tháng để đạt đồng thuận về quy định mới.
+z056|We could simplify the process if we used one form.|Ta có thể đơn giản hóa quy trình nếu dùng một mẫu đơn.
+z057|To him, a cheap holiday is a contradiction in terms.|Với anh ấy, kỳ nghỉ rẻ là điều tự mâu thuẫn.
+z058|Please give me a straightforward answer: yes or no.|Hãy cho tôi câu trả lời thẳng thắn: có hay không.
+z059|Laws against racial discrimination were passed that year.|Luật chống phân biệt chủng tộc được thông qua năm đó.
+z060|He refused to elaborate on his reasons for leaving.|Anh ấy từ chối nói rõ lý do ra đi.
+z061|The allocation of funds depends on the number of patients.|Việc phân bổ kinh phí tùy vào số bệnh nhân.
+z062|She made a conscious effort to smile at new people.|Cô ấy cố ý thức mỉm cười với người mới.
+z063|Many mothers work at night out of necessity.|Nhiều người mẹ làm đêm vì buộc phải thế.
+z064|That is a subjective opinion, not a scientific fact.|Đó là ý kiến chủ quan, không phải sự thật khoa học.
+z065|It is hard to accumulate wealth when rents are high.|Khó tích lũy của cải khi giá thuê cao.
+z066|Children learn to show tolerance toward others at school.|Trẻ học cách khoan dung với người khác ở trường.
+z067|His jokes often cause controversy on the internet.|Mấy câu đùa của anh ấy thường gây tranh cãi trên mạng.
+z068|Left-handed children were once at a disadvantage in class.|Trẻ thuận tay trái từng ở thế bất lợi trong lớp.
+z069|You don't need sophisticated equipment to take good photos.|Bạn không cần thiết bị tinh vi để chụp ảnh đẹp.
+z070|It is a highly influential book, but few people finish it.|Đó là cuốn sách rất có ảnh hưởng, nhưng ít người đọc hết.
+z071|My grandfather is resistant to change and still writes letters.|Ông tôi ngại thay đổi và vẫn viết thư tay.
+z072|Good cooks can taste a subtle difference in the soup.|Đầu bếp giỏi nếm ra khác biệt tinh tế trong món súp.
+z073|Higher costs inevitably lead to higher prices.|Chi phí cao hơn tất yếu dẫn đến giá cao hơn.
+z074|That question is outside my area of expertise.|Câu hỏi đó nằm ngoài lĩnh vực chuyên môn của tôi.
+z075|This ticket is dearer, but it offers flexibility.|Vé này đắt hơn, nhưng cho bạn sự linh hoạt.
+z076|Half of the report was irrelevant to the question.|Một nửa báo cáo không liên quan đến câu hỏi.
+z077|A whale is fundamentally different from a fish.|Cá voi khác cá về căn bản.
+z078|The shop finally hired a competent manager.|Cửa hàng cuối cùng cũng thuê được quản lý có năng lực.
+z079|She had a vague idea for a novel, but no title.|Cô ấy có ý tưởng mơ hồ cho cuốn tiểu thuyết, chưa có tên.
+z080|He lost credibility after he changed his story twice.|Anh ta mất uy tín sau khi đổi lời hai lần.
+u001|Grapes do not always need fertile soil to grow well.|Nho không phải lúc nào cũng cần đất màu mỡ mới mọc tốt.
+u002|Most problems arise because people do not listen.|Hầu hết vấn đề nảy sinh vì người ta không lắng nghe.
+u003|To appeal to a wide audience, the museum added games.|Để thu hút nhiều giới, bảo tàng thêm trò chơi.
+u004|Thanks to an abundance of sunlight, solar farms do well here.|Nhờ nắng dồi dào, điện mặt trời ở đây rất hiệu quả.
+u005|Take one pill, and call us if symptoms persist.|Uống một viên, và gọi chúng tôi nếu triệu chứng kéo dài.
+u006|He moved to the city for the sole purpose of studying.|Anh ấy lên thành phố với mục đích duy nhất là học.
+u007|The rock changed form under immense pressure and heat.|Đá biến dạng dưới áp lực và sức nóng cực lớn.
+u008|Some birds fly south, whereas others stay all winter.|Vài loài chim bay về nam, trong khi loài khác ở lại cả mùa đông.
+u009|His comment triggered a reaction that he did not expect.|Lời bình của anh ấy gây ra phản ứng mà anh không ngờ.
+u010|They plan to introduce new legislation to protect renters.|Họ định ban hành luật mới để bảo vệ người thuê nhà.
+u011|Good scientists can explain ideas without technical jargon.|Nhà khoa học giỏi giải thích ý tưởng mà không cần biệt ngữ.
+u012|Investors must understand the inherent risk of new companies.|Nhà đầu tư phải hiểu rủi ro vốn có của công ty mới.
+u013|She gave a succinct summary of the book in one minute.|Cô ấy tóm tắt súc tích cuốn sách trong một phút.
+u014|Old pipes can contaminate drinking water with metal.|Đường ống cũ có thể làm nước uống nhiễm kim loại.
+u015|He looks calm, but beneath the surface he is worried.|Anh ấy trông bình tĩnh, nhưng trong lòng lại lo lắng.
+u016|It was an ingenious solution that cost almost nothing.|Đó là giải pháp tài tình mà gần như không tốn gì.
+u017|Volunteers form the backbone of this hospital.|Tình nguyện viên là trụ cột của bệnh viện này.
+u018|She smiled in spite of the pain in her back.|Cô ấy vẫn mỉm cười mặc dù đau lưng.
+u019|In this factory, robots work alongside humans.|Trong nhà máy này, robot làm việc bên cạnh con người.
+u020|We print on both sides, thereby reducing paper waste.|Chúng tôi in hai mặt, nhờ đó giảm lãng phí giấy.
+u021|Many animals will fight to protect their offspring.|Nhiều loài vật sẵn sàng chiến đấu để bảo vệ con non.
+u022|Rice makes up the bulk of their daily food.|Gạo chiếm phần lớn thức ăn hằng ngày của họ.
+u023|His sports career may come to an abrupt end.|Sự nghiệp thể thao của anh ấy có thể kết thúc đột ngột.
+u024|The drug was discovered by sheer coincidence in 1928.|Loại thuốc được phát hiện hoàn toàn tình cờ vào năm 1928.
+u025|The group has fought for years to abolish the death penalty.|Nhóm này đấu tranh nhiều năm để bãi bỏ án tử hình.
+u026|The advent of cheap flights changed the way we travel.|Sự ra đời của vé máy bay rẻ đổi cách ta du lịch.
+u027|The city is building homes on an unparalleled scale.|Thành phố đang xây nhà ở quy mô chưa từng có.
+u028|Her life challenges the notion that money brings happiness.|Cuộc đời cô bác lại quan niệm tiền mang lại hạnh phúc.
+u029|It is no exaggeration to say that bees feed the world.|Nói không ngoa rằng ong nuôi sống thế giới.
+u030|Drawing simple pictures helps children retain information.|Vẽ hình đơn giản giúp trẻ ghi nhớ thông tin.
+u031|From the outset, she wanted to do things her own way.|Ngay từ đầu cô ấy đã muốn làm theo cách riêng.
+u032|We need to devise a method that children can use too.|Ta cần nghĩ ra phương pháp mà trẻ em cũng dùng được.
+u033|Desert plants survive huge fluctuations in temperature.|Cây sa mạc sống được qua dao động nhiệt độ rất lớn.
+u034|Fear of failure is often an impediment to progress.|Nỗi sợ thất bại thường là trở ngại cho sự tiến bộ.
+u035|Only small trucks can cross this mountainous terrain.|Chỉ xe tải nhỏ mới qua được địa hình đồi núi này.
+u036|He saved for ten years to fulfill a dream of sailing.|Anh ấy dành dụm mười năm để thực hiện ước mơ lái thuyền.
+u037|There is widespread support for a longer school break.|Có sự ủng hộ rộng rãi cho kỳ nghỉ học dài hơn.
+u038|After the forest was cut, soil erosion became serious.|Sau khi rừng bị chặt, xói mòn đất trở nên nghiêm trọng.
+u039|It took weeks to clear away the debris from the beach.|Mất nhiều tuần để dọn rác vụn khỏi bãi biển.
+u040|In the realm of sport, small details decide the winner.|Trong lĩnh vực thể thao, chi tiết nhỏ quyết định người thắng.
+u041|Students can join a wide array of clubs after class.|Sinh viên có thể tham gia đủ loại câu lạc bộ sau giờ học.
+u042|Pictures help young learners grasp the concept quickly.|Hình ảnh giúp học sinh nhỏ nắm khái niệm nhanh.
+u043|Good schools are the key to economic prosperity.|Trường học tốt là chìa khóa cho thịnh vượng kinh tế.
+u044|To my dismay, nobody had read the instructions.|Tôi thất vọng khi chẳng ai đọc hướng dẫn.
+u045|A good story can captivate the audience for hours.|Một câu chuyện hay có thể cuốn hút khán giả hàng giờ.
+u046|Sports can build resilience as well as strong muscles.|Thể thao rèn sức bật tinh thần lẫn cơ bắp khỏe.
+u047|Fresh herbs are the hallmark of Vietnamese cooking.|Rau thơm tươi là đặc trưng của ẩm thực Việt Nam.
+u048|A holistic approach to education includes art and sport.|Giáo dục toàn diện gồm cả nghệ thuật và thể thao.
+u049|Scientists fear irreversible damage to the coral reef.|Nhà khoa học lo rạn san hô bị hại không thể phục hồi.
+u050|With a good friend, it is easier to overcome obstacles.|Có bạn tốt thì dễ vượt qua trở ngại hơn.
+u051|A successful entrepreneur learns quickly from mistakes.|Doanh nhân thành đạt học nhanh từ sai lầm.
+u052|A driving license is a prerequisite for this job.|Bằng lái xe là điều kiện tiên quyết cho công việc này.
+u053|Many lonely people find solace in caring for a pet.|Nhiều người cô đơn tìm được niềm an ủi khi nuôi thú cưng.
+u054|The old hotel was once the epitome of luxury.|Khách sạn cổ từng là biểu tượng của sự xa hoa.
+u055|You can pay with cash, a card or a gift voucher.|Bạn có thể trả bằng tiền mặt, thẻ hoặc phiếu quà tặng.
+u056|She redeemed a coupon and saved five dollars on shoes.|Cô ấy dùng phiếu giảm giá và tiết kiệm năm đô khi mua giày.
+u057|Let's postpone the meeting until everyone has read the report.|Hãy hoãn cuộc họp đến khi mọi người đọc xong báo cáo.
+u058|He rescheduled an appointment with the dentist twice.|Anh ấy dời lịch hẹn với nha sĩ hai lần.
+u059|Several guests inquired about parking near the hotel.|Vài khách hỏi về chỗ đỗ xe gần khách sạn.
+u060|A garden would be a lovely venue for the event.|Khu vườn sẽ là địa điểm tuyệt vời cho sự kiện.
+u061|Our largest van accommodates up to twelve passengers.|Chiếc xe lớn nhất của chúng tôi chở tối đa mười hai khách.
+u062|Fragile items are safer if you send by courier, not by mail.|Hàng dễ vỡ nên gửi qua chuyển phát, không qua bưu điện.
+u063|All library patrons must show a card at the desk.|Mọi bạn đọc phải xuất trình thẻ ở quầy.
+u064|If you omit a detail on the form, it will be sent back.|Nếu bạn bỏ sót chi tiết trên mẫu đơn, nó sẽ bị trả lại.
+u065|He proved his proficiency in English with a test score.|Anh ấy chứng minh trình độ tiếng Anh bằng điểm thi.
+u066|She is a buyer for a leading retailer of furniture.|Cô ấy thu mua cho một nhà bán lẻ nội thất hàng đầu.
+u067|You can change your flight once and not incur a fee.|Bạn có thể đổi chuyến một lần mà không bị tính phí.
+u068|The bank added mandatory training on online safety.|Ngân hàng thêm khóa đào tạo bắt buộc về an toàn mạng.
+u069|Report any equipment malfunction to the engineer at once.|Hãy báo ngay mọi sự cố thiết bị cho kỹ sư.
+u070|It is safer to replace outdated software than to keep it.|Thay phần mềm lỗi thời an toàn hơn là giữ lại.
+u071|A street vendor near my office sells excellent coffee.|Một người bán rong gần chỗ tôi làm bán cà phê rất ngon.
+u072|We will minimize disruption to your work during the move.|Chúng tôi sẽ hạn chế gián đoạn công việc khi chuyển chỗ.
+u073|Two editors proofread the report and found no errors.|Hai biên tập viên đọc soát báo cáo và không thấy lỗi.
+u074|After a good performance appraisal, she asked for a raise.|Sau buổi đánh giá tốt, cô ấy xin tăng lương.
+u075|Even in an economic downturn, people still buy bread.|Ngay cả khi suy thoái kinh tế, người ta vẫn mua bánh mì.
+u076|To streamline operations, the two offices were joined.|Để tinh gọn hoạt động, hai văn phòng được nhập lại.
+u077|New families choose this town for its local amenities.|Các gia đình trẻ chọn thị trấn này vì tiện ích ở đây.
+u078|If you order today, we will waive the fee for delivery.|Nếu bạn đặt hôm nay, chúng tôi sẽ miễn phí giao hàng.
+u079|He won the award for three consecutive years.|Anh ấy giành giải trong ba năm liên tiếp.
+u080|A major drawback of the house is the noisy street.|Hạn chế lớn của ngôi nhà là con phố ồn ào.
+u081|We hired two more people to expedite the process.|Chúng tôi thuê thêm hai người để đẩy nhanh quy trình.
+u082|Managers took lower pay in order to avoid layoffs.|Quản lý nhận lương thấp hơn để tránh sa thải.
+u083|The storm delayed a consignment of goods from Japan.|Cơn bão làm chậm một lô hàng từ Nhật.
+u084|Without care, wooden floors begin to deteriorate quickly.|Không chăm sóc, sàn gỗ nhanh chóng bắt đầu xuống cấp.
+u085|A small coffee shop, adjacent to the lobby, opens at six.|Một quán cà phê nhỏ ngay cạnh sảnh mở cửa lúc sáu giờ.
+u086|It is cheaper to store goods in a warehouse near the port.|Trữ hàng trong kho gần cảng thì rẻ hơn.
+u087|Please find enclosed the photographs that you ordered.|Xin gửi kèm theo những tấm ảnh mà bạn đã đặt.
+u088|The firm relocated to a new office near the station.|Công ty chuyển sang văn phòng mới gần nhà ga.

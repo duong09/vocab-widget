@@ -102,7 +102,7 @@ struct WidgetTab: View {
                         Text("Giống widget cỡ vừa ở Màn hình chính. Bấm Tiếp để đổi cụm. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
                             .font(.system(size: 14)).foregroundStyle(Color.mist)
                         if board, !Board.allowed {
-                            Text("Hãy bật Hoạt động trực tiếp cho app Từ vựng trong Cài đặt của iPhone.")
+                            Text("Hãy bật Hoạt động trực tiếp cho app Sumhy trong Cài đặt của iPhone.")
                                 .font(.system(size: 14)).foregroundStyle(Color.bad)
                         }
                     }
@@ -133,17 +133,17 @@ struct WidgetTab: View {
                     steps("Tự hiện khung to mỗi sáng", [
                         "Mở app Phím tắt, chọn Tự động hóa, chạm dấu cộng.",
                         "Chọn Thời gian trong ngày, đặt giờ, lặp hằng ngày, chọn Chạy ngay lập tức.",
-                        "Tìm Từ vựng, chọn Hiện khung từ vựng ở Màn hình khóa.",
+                        "Tìm Sumhy, chọn Hiện khung từ vựng ở Màn hình khóa.",
                     ])
                     steps("Thêm ô nhỏ vào Màn hình khóa", [
                         "Nhấn giữ Màn hình khóa, chọn Tùy chỉnh, rồi chọn Màn hình khóa.",
-                        "Chạm vào ô widget dưới đồng hồ, tìm Từ vựng.",
+                        "Chạm vào ô widget dưới đồng hồ, tìm Sumhy.",
                         "Thêm widget chữ nhật. Muốn có công tắc thì thêm cả widget tròn.",
                         "Khi máy đang khóa, nút chỉ chạy sau khi mở khóa bằng Face ID hoặc mật mã.",
                     ])
                     steps("Thêm vào Màn hình chính", [
                         "Nhấn giữ chỗ trống trên Màn hình chính, chạm Sửa, rồi Thêm tiện ích.",
-                        "Tìm Từ vựng, chọn cỡ vừa hoặc cỡ lớn rồi chạm Thêm tiện ích. Cả hai rộng hết hàng.",
+                        "Tìm Sumhy, chọn cỡ vừa hoặc cỡ lớn rồi chạm Thêm tiện ích. Cả hai rộng hết hàng.",
                     ])
                 }
                 .padding(20)
@@ -202,6 +202,7 @@ struct SettingsView: View {
     @EnvironmentObject private var model: Model
     @State private var profile = false
     @State private var confirmReset = false
+    @State private var measuring = false
 
     private var goal: Binding<Int> {
         Binding { model.today.goalChosen ? model.today.goal : 0 } set: { if $0 > 0 { model.change("goal", ["n": $0]) } }
@@ -219,6 +220,15 @@ struct SettingsView: View {
                         Button("Đổi trình độ và chủ đề") { profile = true }
                         LabeledContent("Trình độ", value: model.today.level)
                         LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
+                    }
+                    Section {
+                        Button { measuring = true } label: {
+                            LabeledContent(model.today.vocab == nil ? "Đo vốn từ" : "Xem kết quả hoặc đo lại", value: model.today.vocab?.text ?? "Chưa đo")
+                        }
+                    } header: {
+                        Text("Vốn từ")
+                    } footer: {
+                        Text("Con số là ước lượng. Nên đo lại sau vài tháng để thấy tiến bộ.")
                     }
                     Section {
                         NavigationLink { KeyView() } label: { LabeledContent("Khóa AI miễn phí", value: AI.ready ? "Đã có" : "Chưa có") }
@@ -250,7 +260,7 @@ struct SettingsView: View {
                         Text("Từ bạn tự thêm vẫn được giữ, chỉ xóa tiến độ.")
                     }
                     Section("Nguồn") {
-                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC và từ học thuật đối chiếu với TOEIC Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
+                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
@@ -263,6 +273,7 @@ struct SettingsView: View {
             .toolbarBackground(.hidden, for: .navigationBar)
         }
         .sheet(isPresented: $profile) { Onboarding() }
+        .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView(stage: model.today.vocab == nil ? .intro : .result) }
         .confirmationDialog("Xóa hết tiến độ học? Không khôi phục được.", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Xóa hết", role: .destructive) { model.change("reset") }
         }
@@ -316,8 +327,14 @@ enum Shots {
         case "write-good": if let c = model.card("v02") { SentenceView(card: c, text: "I put off my homework because I was tired.", verdict: good) }
         case "write-bad": if let c = model.card("v02") { SentenceView(card: c, text: "Yesterday I put off to call my mother.", verdict: bad) }
         case "write-nokey": if let c = model.card("v02") { SentenceView(card: c) }
+        case "vocab": VocabTestView()
+        case "vocab-ask": VocabTestView(stage: .asking, at: 20)
+        case "vocab-result": VocabTestView(stage: .result)
+        case "library-core": LibraryView(category: "core")
         case "gallery": WidgetGallery()
         case "practice": Tabs(tab: 4)
+        case "exams": Tabs(tab: 4, exams: true)
+        case let e where e.hasPrefix("exam-"): ExamShot(name: e)
         case "quiz-pass": QuizView(level: 1, results: Array(repeating: true, count: 9) + [false])
         case "quiz-fail": QuizView(level: 1, results: [true, false, true, false, false, true, true, true, false, true])
         case let q where q.hasPrefix("quiz-"): QuizShot(name: q)
@@ -370,6 +387,20 @@ enum Shots {
             case "full": Core.run("mode", ["quiz": false])
             case "next": Core.run("next")
             case "own": Core.run("own_save", sampleDraft.args)
+            case "vocab":
+                let t: TestWords? = Core.call("vocab_words", ["salt": 1])
+                let w = t?.words ?? []
+                Core.run("vocab_score", ["asked": w.map(\.text), "yes": w.filter { $0.real && $0.text.count <= 7 }.map(\.text)])
+            case "exam-draft": Core.run("exam_draft", ["id": "vstep1", "draft": ["parts": [0], "answers": ["1": "A"], "flags": [2], "left": 700, "at": 0]])
+            case "exam-done":
+                for (id, parts) in [("ielts1", [0]), ("toeic1", [0, 1, 2])] {
+                    let page: ExamPage? = Core.call("exam", ["id": id])
+                    var given: [String: String] = [:]
+                    for q in page?.exam.pages(parts).flatMap(\.group.questions) ?? [] where q.n % 5 != 0 {
+                        given["\(q.n)"] = q.n % 3 == 0 ? (q.options.last { $0.k != q.answer[0] }?.k ?? "glass") : q.answer[0]
+                    }
+                    Core.run("exam_submit", ["id": id, "parts": parts, "answers": given, "seconds": 1384])
+                }
             case "read":
                 let r: ReadingPage? = Core.call("reading")
                 Core.run("reading_done", ["id": r?.reading?.id ?? ""])

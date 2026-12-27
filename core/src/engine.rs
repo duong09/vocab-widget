@@ -2,6 +2,7 @@
 //! Mọi hàm chỉ làm việc trên `State` và thời gian truyền vào, nên kiểm được trên máy tính.
 
 use crate::phrases::{self, Own, Phrase, OWN};
+use crate::vocab::Measure;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -177,6 +178,11 @@ pub struct State {
     /// Bài đọc của ngày và ngày đọc xong từng bài.
     pub reading: Option<(i64, String)>,
     pub reads: BTreeMap<String, i64>,
+    /// Các lần đo vốn từ, cũ trước mới sau.
+    pub vocab: Vec<Measure>,
+    /// Các lần nộp đề, cũ trước mới sau, và bài đang làm dở của từng đề.
+    pub exams: Vec<crate::exam::Attempt>,
+    pub exam_drafts: BTreeMap<String, serde_json::Value>,
 }
 
 /// Băm FNV-1a rồi trộn, cho kết quả giống nhau ở app và widget.
@@ -312,6 +318,15 @@ impl State {
             }
         }
 
+        // Đã đo vốn từ thì xen một cụm bù từ nền còn thiếu với một cụm của chủ đề, và để cụm hiếm sau cùng.
+        let fresh = |id: &str| {
+            let g = self.prog(id);
+            g.shown_day == 0 || g.shown_day >= day || day - g.shown_day >= REST_DAYS
+        };
+        let mut gaps: Vec<&Phrase> = self.gaps().into_iter().filter(|p| fresh(p.id)).collect();
+        gaps.reverse();
+        let filling = !gaps.is_empty();
+
         // Rồi tới cụm mới, gần trình độ trước. Cụm vừa hiện trong 7 ngày chỉ dùng khi hết cụm khác.
         for recent in [false, true] {
             let mut groups: BTreeMap<&str, Vec<&Phrase>> = BTreeMap::new();
@@ -325,7 +340,7 @@ impl State {
             }
             // Số danh mục có thể nhiều hơn mục tiêu một ngày, nên mỗi ngày bắt đầu từ một danh mục khác.
             let mut groups: Vec<(&str, Vec<&Phrase>)> = groups.into_iter().collect();
-            groups.sort_by_key(|(name, _)| hash(seed, name));
+            groups.sort_by_key(|(name, _)| (filling && *name == "hard", hash(seed, name)));
             let mut lists: Vec<Vec<&Phrase>> = groups.into_iter().map(|(_, l)| l).collect();
             for l in &mut lists {
                 l.sort_by_key(|p| ((phrases::level_rank(p.level) - rank).abs(), hash(seed, p.id)));
@@ -334,9 +349,19 @@ impl State {
             while order.len() < MAX_GOAL && lists.iter().any(|l| !l.is_empty()) {
                 for l in &mut lists {
                     if let Some(p) = l.pop() {
-                        order.push(p.id.to_string());
+                        for id in [gaps.pop().map(|g| g.id), Some(p.id)].into_iter().flatten() {
+                            if !order.iter().any(|o| o == id) {
+                                order.push(id.to_string());
+                            }
+                        }
                     }
                 }
+            }
+        }
+        // Chủ đề đã học hết thì phần còn lại là từ nền.
+        for g in gaps.into_iter().rev() {
+            if order.len() < MAX_GOAL && !order.iter().any(|o| o == g.id) {
+                order.push(g.id.to_string());
             }
         }
         order.truncate(MAX_GOAL);

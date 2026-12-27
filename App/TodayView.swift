@@ -12,6 +12,7 @@ struct TodayView: View {
     @State private var adding = false
     @State private var reading = false
     @State private var page: ReadingPage?
+    @State private var measuring = false
 
     private var t: Today { model.today }
     private var picking: Bool { !t.goalChosen || repick }
@@ -51,6 +52,12 @@ struct TodayView: View {
                         row("Thêm từ muốn học", "plus", "App viết nghĩa, phiên âm và câu ví dụ, học ngay hôm nay.")
                     }
                     .buttonStyle(.plain)
+                    if t.vocab == nil {
+                        Button { measuring = true } label: {
+                            row("Đo vốn từ", "chart.bar.fill", "Khoảng 3 phút. App tìm từ thông dụng bạn còn thiếu để dạy trước.")
+                        }
+                        .buttonStyle(.plain)
+                    }
                     if !picking { list }
                     Text(footer).font(.system(size: 14)).foregroundStyle(Color(hex: 0xB4C0D2))
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
@@ -66,6 +73,7 @@ struct TodayView: View {
         .fullScreenCover(item: $review, onDismiss: model.reload) { MilestoneView(card: $0) }
         .fullScreenCover(isPresented: $adding, onDismiss: model.reload) { AddWord() }
         .fullScreenCover(isPresented: $reading, onDismiss: model.reload) { ReadingView() }
+        .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView() }
         .onReceive(model.$today) { _ in page = Core.call("reading") }
     }
 
