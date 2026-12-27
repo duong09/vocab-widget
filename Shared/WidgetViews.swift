@@ -86,7 +86,11 @@ struct HomeCard: View {
     private func small(_ width: CGFloat) -> some View {
         let title = entry.asking ? entry.question : look.phrase ? look.cased(card.text) : ""
         let size = oneLine(title, width, from: entry.asking ? 20 : 26)
-        let beside = besideButtons(width - SwitchStyle.small.width - 8 - (showsNext ? 68 : 0))
+        // Trừ cả khoảng cách hai bên Spacer, nếu không nghĩa vừa khít sẽ bị cắt đuôi.
+        let room = width - SwitchStyle.small.width - 16 - (showsNext ? 68 : 0)
+        let beside = besideButtons(room)
+        // Không đủ một dòng thì phiên âm xuống hẳn dòng dưới, không bị ngắt giữa chừng.
+        let gap = Self.wide(slotText, .systemFont(ofSize: 11, weight: .semibold)) > room ? "\n" : "  "
         return VStack(alignment: .leading, spacing: 3) {
             if !title.isEmpty {
                 Text(title).font(.title(size ?? 17)).foregroundStyle(.white)
@@ -99,11 +103,11 @@ struct HomeCard: View {
                         Text(entry.ending).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.gold).lineLimit(1)
                     } else {
                         if !slotText.isEmpty {
-                            (Text(note.0.isEmpty ? "" : note.0 + (look.ipa ? "  " : "")).fontWeight(.semibold).foregroundColor(note.1)
+                            (Text(note.0.isEmpty ? "" : note.0 + (look.ipa ? gap : "")).fontWeight(.semibold).foregroundColor(note.1)
                                 + Text(look.ipa ? card.ipa : "").foregroundColor(.mist))
                                 .font(.system(size: 14)).lineLimit(beside == nil ? 2 : 1).minimumScaleFactor(0.7)
                         }
-                        if let beside { meaning(beside).lineLimit(1) }
+                        if let beside { meaning(beside).lineLimit(1).minimumScaleFactor(0.8) }
                     }
                 }
                 Spacer(minLength: 0)
@@ -113,7 +117,7 @@ struct HomeCard: View {
             if entry.asking {
                 answers
             } else {
-                Fitted(scales: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65], drops: 1) {
+                Fitted(scales: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6], drops: 1) {
                     details($0, drop: $1, beside: beside != nil)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
