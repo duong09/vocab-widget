@@ -70,6 +70,18 @@ def run(s, ph, v, speed=1.0):
     a = s.run(None, {"input_ids": np.array([[0, *ids, 0]], dtype=np.int64), "style": style[v][len(ids)], "speed": np.array([speed], dtype=np.float32)})[0]
     return a.reshape(-1).astype(np.float32), time.time() - t
 
+import sys
+if "mau" in sys.argv:
+    get(f"{H}{R}/resolve/main/onnx/model_fp16.onnx", "model_fp16.onnx")
+    s = ort.InferenceSession("model_fp16.onnx", providers=["CPUExecutionProvider"])
+    gap = np.zeros(14400, np.float32)
+    say = [("sˈɛlf dˈɛpɹəkˌATɪŋ.", None), ("hi jˈuzd sˈɛlf dˈɛpɹəkˌATɪŋ hjˈumɚ".replace("ɚ", "əɹ") + " tə hˈændəl ði ˈɔkwəɹd sˌɪʧuˈAʃən.", None)]
+    say += [(convert(ph_ipa["v67"], phr["v67"][4]) + ".", None), (convert(sent["v67"], example("v67")), None), (convert(sent["v01"], example("v01")), None)]
+    for v, name in [("af_heart", "giong-nu"), ("am_michael", "giong-nam")]:
+        parts = []
+        for p, _ in say: print(v, p); parts += [run(s, p, v)[0], gap]
+        sf.write(f"out/{name}.wav", np.concatenate(parts), 24000)
+    raise SystemExit
 from faster_whisper import WhisperModel
 asr = WhisperModel("small.en", compute_type="int8")
 norm = lambda s: re.sub(r"[^a-z' ]", " ", s.lower().replace("-", " ")).split()

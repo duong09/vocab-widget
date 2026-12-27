@@ -17,7 +17,8 @@ jobs:
       - run: |
           mkdir -p out
           pip install -q scipy numpy onnxruntime soundfile faster-whisper
-          python -u -X faulthandler thu.py 2>&1 | tee out/log.txt
+          sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg >/dev/null
+          python -u thu.py mau 2>&1 | tee out/log.txt
       - if: always()
         run: |
           cd out
