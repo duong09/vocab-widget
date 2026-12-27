@@ -3,7 +3,7 @@
 set -euo pipefail
 APP=$1
 OUT=$2
-ID=vn.vocabwidget.hello
+ID=vn.sumhy.app
 mkdir -p "$OUT"
 UDID=$(xcrun simctl list devices available -j | node -e '
   const d = JSON.parse(require("fs").readFileSync(0)).devices;
@@ -94,6 +94,8 @@ shot 65-path path path,demo,pass
 shot 65-path-late path path-late
 shot 66-today-path today path
 shot 67-backup backup
+shot 68-account account
+for s in in late merge foreign; do shot "68-account-$s" "account-$s"; done
 shot 70-exams exams exam-draft,exam-done
 shot 71-exam-setup exam-setup-toeic1
 shot 71-exam-setup-full exam-setupfull-toeic1

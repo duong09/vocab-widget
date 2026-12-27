@@ -1,7 +1,7 @@
 #!/bin/bash
 # Chụp khung to trên Màn hình khóa của máy giả lập. Hỏng thì bỏ qua, không chặn việc build.
 OUT=$1
-ID=vn.vocabwidget.hello
+ID=vn.sumhy.app
 open -a Simulator
 sleep 8
 key() { osascript -e 'tell application "Simulator" to activate' -e "tell application \"System Events\" to keystroke \"$1\" using {$2}"; }

@@ -205,6 +205,7 @@ struct SettingsView: View {
     @State private var measuring = false
     @State private var hasKey = AI.ready
     @State private var voice = VoiceKind.chosen
+    @ObservedObject private var cloud = Cloud.shared
     private static let sample = "Good things take time, so keep going."
 
     private var version: String {
@@ -275,6 +276,17 @@ struct SettingsView: View {
                     } footer: {
                         Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
                     }
+                    if cloud.available {
+                        Section {
+                            NavigationLink { AccountView() } label: {
+                                LabeledContent { Text(cloud.account == nil ? "Chưa đăng nhập" : "Đang bật") } label: { Label("Tài khoản", systemImage: "arrow.triangle.2.circlepath") }
+                            }
+                        } header: {
+                            Text("Học trên nhiều máy")
+                        } footer: {
+                            Text("Đăng nhập bằng Google để các máy của bạn dùng chung tiến độ. Không đăng nhập vẫn học được bình thường.")
+                        }
+                    }
                     Section {
                         NavigationLink("Sao lưu và khôi phục") { BackupView() }
                         Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
@@ -302,7 +314,7 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $profile) { Onboarding() }
         .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView(stage: model.today.vocab == nil ? .intro : .result) }
-        .confirmationDialog("Xóa hết tiến độ học? Chỉ lấy lại được nếu bạn đã lưu ra tệp.", isPresented: $confirmReset, titleVisibility: .visible) {
+        .confirmationDialog(cloud.account == nil ? "Xóa hết tiến độ học? Chỉ lấy lại được nếu bạn đã lưu ra tệp." : "Xóa hết tiến độ học trên mọi máy của tài khoản này? Chỉ lấy lại được nếu bạn đã lưu ra tệp.", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Xóa hết", role: .destructive) { model.change("reset") }
         }
     }
@@ -356,6 +368,7 @@ enum Shots {
         case "path": PathView()
         case "path-fresh": PathView(fresh: true)
         case "backup": NavigationStack { BackupView() }
+        case let a where a.hasPrefix("account"): NavigationStack { AccountView() }.onAppear { Cloud.shared.pose(String(a.dropFirst(8))) }
         case "today": Tabs()
         case "today-goal": Tabs(repick: true)
         case let r where r.hasPrefix("round-"): RoundShot(name: r)

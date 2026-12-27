@@ -47,7 +47,7 @@ struct VocabWidgetView: View {
                     .foregroundStyle(.white)
             }
         }
-        .widgetURL(moment.entry.flatMap { URL(string: "vocabwidget://card/\($0.card.id)") })
+        .widgetURL(moment.entry.flatMap { URL(string: "sumhy://card/\($0.card.id)") })
         .containerBackground(for: .widget) {
             if family == .accessoryRectangular { Color.clear } else { NightSky(stars: 0.35) }
         }
@@ -112,7 +112,7 @@ struct LockBoard: Widget {
         c.isStale ? c.state.later ?? c.state.now : c.state.now
     }
 
-    private func link(_ e: Entry) -> URL? { URL(string: "vocabwidget://card/\(e.card.id)") }
+    private func link(_ e: Entry) -> URL? { URL(string: "sumhy://card/\(e.card.id)") }
 }
 
 @main

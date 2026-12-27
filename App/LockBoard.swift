@@ -5,7 +5,7 @@ import Foundation
 
 /// Bật, làm mới và tắt khung to ở Màn hình khóa. iOS tự tắt khung sau 8 giờ nên khung cũ được thay khi có dịp.
 extension Board {
-    static let task = "vn.vocabwidget.board"
+    static let task = "vn.sumhy.board"
 
     static var on: Bool {
         get { UserDefaults.standard.object(forKey: "board") as? Bool ?? true }

@@ -5,7 +5,7 @@ import Security
 enum KeyStore {
     private static let base: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "vn.vocabwidget.gemini",
+        kSecAttrService as String: "vn.sumhy.gemini",
         kSecAttrAccount as String: "key",
     ]
 

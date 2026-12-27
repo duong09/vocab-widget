@@ -1,0 +1,276 @@
+import AuthenticationServices
+import CryptoKit
+import Foundation
+import Security
+import UIKit
+
+/// Cấu hình công khai của dự án Firebase, đọc từ GoogleService-Info.plist. Không có tệp này thì app không hiện phần đăng nhập.
+struct FirebaseConfig {
+    let apiKey, clientID, scheme, project: String
+
+    static let main: FirebaseConfig? = {
+        guard let url = Bundle.main.url(forResource: "GoogleService-Info", withExtension: "plist"),
+              let data = try? Data(contentsOf: url),
+              let all = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+              let key = all["API_KEY"] as? String, let client = all["CLIENT_ID"] as? String,
+              let scheme = all["REVERSED_CLIENT_ID"] as? String, let project = all["PROJECT_ID"] as? String
+        else { return nil }
+        return FirebaseConfig(apiKey: key, clientID: client, scheme: scheme, project: project)
+    }()
+}
+
+struct Account: Codable, Equatable {
+    let uid, email: String
+    var refresh: String
+}
+
+enum CloudError: Error {
+    /// Người học tự đóng trang đăng nhập.
+    case cancelled
+    case offline
+    /// Phiên đăng nhập hết hiệu lực hoặc tài khoản đã bị xóa.
+    case signedOut
+    /// Máy khác vừa ghi trước.
+    case conflict
+    case refused(Int)
+}
+
+/// Bản tiến độ trên máy chủ. `body` là JSON do lõi viết, app chỉ nén và chuyển đi.
+struct RemoteCopy {
+    let body: Data
+    let version: Int
+    let updated: String
+}
+
+/// Gọi thẳng API web của Google và Firebase, để app không phải kèm bộ thư viện Firebase.
+actor Firebase {
+    private struct Token {
+        let id: String
+        let until: Date
+    }
+
+    /// Khớp với giới hạn trong firestore.rules.
+    private static let most = 900_000
+    private static let schema = 1
+
+    private let config: FirebaseConfig
+    private let web = URLSession(configuration: .ephemeral)
+    private var token: Token?
+
+    init(_ config: FirebaseConfig) { self.config = config }
+
+    // MARK: Đăng nhập
+
+    func signIn() async throws -> Account {
+        let verifier = Self.random(), state = Self.random()
+        let back = "\(config.scheme):/oauth2redirect"
+        var page = URLComponents(string: "https://accounts.google.com/o/oauth2/v2/auth")
+        page?.queryItems = [
+            "client_id": config.clientID, "redirect_uri": back, "response_type": "code", "scope": "openid email",
+            "code_challenge": Self.base64URL(Data(SHA256.hash(data: Data(verifier.utf8)))), "code_challenge_method": "S256",
+            "state": state, "prompt": "select_account",
+        ].map { URLQueryItem(name: $0.key, value: $0.value) }
+        guard let start = page?.url else { throw CloudError.refused(0) }
+        let answer = URLComponents(url: try await WebSignIn.open(start, scheme: config.scheme), resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let value = { (name: String) in answer.first { $0.name == name }?.value }
+        // `state` sai nghĩa là câu trả lời không phải cho lần đăng nhập này.
+        guard value("state") == state, let code = value("code") else { throw CloudError.cancelled }
+
+        let google = try await send(form("https://oauth2.googleapis.com/token", [
+            "client_id": config.clientID, "code": code, "code_verifier": verifier, "grant_type": "authorization_code", "redirect_uri": back,
+        ]))
+        guard let proof = google["id_token"] as? String else { throw CloudError.refused(0) }
+        let reply = try await send(json(identity("accounts:signInWithIdp"), [
+            "postBody": "id_token=\(proof)&providerId=google.com", "requestUri": "http://localhost", "returnSecureToken": true,
+        ]))
+        guard let uid = reply["localId"] as? String, let id = reply["idToken"] as? String, let refresh = reply["refreshToken"] as? String
+        else { throw CloudError.refused(0) }
+        keep(id, seconds: reply["expiresIn"])
+        return Account(uid: uid, email: reply["email"] as? String ?? "", refresh: refresh)
+    }
+
+    func forget() { token = nil }
+
+    /// Hỏi lại Google xem tài khoản còn không, thay vì tin mã đã có.
+    func check(_ account: Account) async throws {
+        token = nil
+        _ = try await idToken(account)
+    }
+
+    private func idToken(_ account: Account) async throws -> String {
+        if let token, token.until > .now { return token.id }
+        do {
+            let reply = try await send(form("https://securetoken.googleapis.com/v1/token?key=\(config.apiKey)", [
+                "grant_type": "refresh_token", "refresh_token": account.refresh,
+            ]))
+            guard let id = reply["id_token"] as? String else { throw CloudError.refused(0) }
+            keep(id, seconds: reply["expires_in"])
+            return id
+        } catch CloudError.refused(400) {
+            throw CloudError.signedOut
+        }
+    }
+
+    private func keep(_ id: String, seconds: Any?) {
+        // Bỏ mã sớm 1 phút để không hết hạn giữa chừng.
+        let life = (seconds as? String).flatMap(Double.init) ?? 3600
+        token = Token(id: id, until: .now.addingTimeInterval(life - 60))
+    }
+
+    // MARK: Tiến độ
+
+    private var root: String { "projects/\(config.project)/databases/(default)/documents" }
+
+    private func document(_ account: Account) -> String { "https://firestore.googleapis.com/v1/\(root)/learners/\(account.uid)" }
+
+    func fetch(_ account: Account) async throws -> RemoteCopy? {
+        do {
+            let reply = try await send(signed(request(document(account)), account))
+            guard let fields = reply["fields"] as? [String: [String: Any]], let updated = reply["updateTime"] as? String,
+                  let version = (fields["version"]?["integerValue"] as? String).flatMap(Int.init),
+                  let packed = (fields["data"]?["bytesValue"] as? String).flatMap({ Data(base64Encoded: $0) }),
+                  let body = try? (packed as NSData).decompressed(using: .zlib) as Data
+            else { throw CloudError.refused(0) }
+            return RemoteCopy(body: body, version: version, updated: updated)
+        } catch CloudError.refused(404) {
+            return nil
+        }
+    }
+
+    /// Chỉ ghi khi bản trên máy chủ vẫn là bản `old` đã tải.
+    func store(_ body: Data, over old: RemoteCopy?, _ account: Account) async throws {
+        let packed = try (body as NSData).compressed(using: .zlib) as Data
+        guard packed.count <= Self.most else { throw CloudError.refused(413) }
+        let expected: [String: Any] = if let old { ["updateTime": old.updated] } else { ["exists": false] }
+        let write: [String: Any] = [
+            "update": [
+                "name": "\(root)/learners/\(account.uid)",
+                "fields": [
+                    "schema": ["integerValue": "\(Self.schema)"],
+                    "version": ["integerValue": "\((old?.version ?? 0) + 1)"],
+                    "data": ["bytesValue": packed.base64EncodedString()],
+                ],
+            ],
+            "updateTransforms": [["fieldPath": "savedAt", "setToServerValue": "REQUEST_TIME"]],
+            "currentDocument": expected,
+        ]
+        do {
+            _ = try await send(signed(json("https://firestore.googleapis.com/v1/\(root):commit", ["writes": [write]]), account))
+        } catch CloudError.refused(let code) where [400, 403, 409].contains(code) {
+            // Bản cũ bị quy tắc bảo mật chặn trước khi tới bước so giờ, nên 403 ở đây cũng là máy khác ghi trước.
+            throw CloudError.conflict
+        }
+    }
+
+    /// Xóa tiến độ trước, vì xóa tài khoản xong thì không còn quyền xóa tiến độ.
+    func erase(_ account: Account) async throws {
+        var drop = request(document(account))
+        drop.httpMethod = "DELETE"
+        _ = try await send(signed(drop, account))
+        _ = try await send(json(identity("accounts:delete"), ["idToken": try await idToken(account)]))
+        token = nil
+    }
+
+    // MARK: Gửi và nhận
+
+    private func identity(_ call: String) -> String { "https://identitytoolkit.googleapis.com/v1/\(call)?key=\(config.apiKey)" }
+
+    private func request(_ address: String) -> URLRequest {
+        guard let url = URL(string: address) else { preconditionFailure("địa chỉ sai: \(address)") }
+        return URLRequest(url: url, timeoutInterval: 20)
+    }
+
+    private func form(_ address: String, _ values: [String: String]) -> URLRequest {
+        let safe = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-._~"))
+        let body = values.map { "\($0)=\($1.addingPercentEncoding(withAllowedCharacters: safe) ?? "")" }.joined(separator: "&")
+        return post(address, Data(body.utf8), type: "application/x-www-form-urlencoded")
+    }
+
+    private func json(_ address: String, _ body: [String: Any]) throws -> URLRequest {
+        post(address, try JSONSerialization.data(withJSONObject: body), type: "application/json")
+    }
+
+    private func post(_ address: String, _ body: Data, type: String) -> URLRequest {
+        var r = request(address)
+        r.httpMethod = "POST"
+        r.httpBody = body
+        r.setValue(type, forHTTPHeaderField: "Content-Type")
+        return r
+    }
+
+    private func signed(_ plain: URLRequest, _ account: Account) async throws -> URLRequest {
+        var r = plain
+        r.setValue("Bearer \(try await idToken(account))", forHTTPHeaderField: "Authorization")
+        return r
+    }
+
+    private func send(_ request: URLRequest) async throws -> [String: Any] {
+        let answer: (Data, URLResponse)
+        do {
+            answer = try await web.data(for: request)
+        } catch {
+            throw CloudError.offline
+        }
+        let code = (answer.1 as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(code) else {
+            // 429 là hết hạn mức trong ngày, 5xx là máy chủ bận. Cả hai chỉ cần thử lại sau.
+            throw code == 429 || code >= 500 ? CloudError.offline : CloudError.refused(code)
+        }
+        return (try? JSONSerialization.jsonObject(with: answer.0) as? [String: Any]) ?? [:]
+    }
+
+    private static func random() -> String {
+        base64URL(SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) })
+    }
+
+    private static func base64URL(_ data: Data) -> String {
+        data.base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+    }
+}
+
+/// Mở trang đăng nhập của Google trong app. Quay lại bằng địa chỉ của mã đăng nhập Google nên không phụ thuộc mã app,
+/// vốn bị iloader gắn thêm mã tài khoản Apple.
+@MainActor
+private final class WebSignIn: NSObject, ASWebAuthenticationPresentationContextProviding {
+    private var session: ASWebAuthenticationSession?
+
+    static func open(_ url: URL, scheme: String) async throws -> URL {
+        let page = WebSignIn()
+        defer { page.session = nil }
+        return try await withCheckedThrowingContinuation { done in
+            let session = ASWebAuthenticationSession(url: url, callbackURLScheme: scheme) { back, _ in
+                if let back { done.resume(returning: back) } else { done.resume(throwing: CloudError.cancelled) }
+            }
+            session.presentationContextProvider = page
+            page.session = session
+            session.start()
+        }
+    }
+
+    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        return scenes.flatMap(\.windows).first(where: \.isKeyWindow) ?? ASPresentationAnchor()
+    }
+}
+
+/// Giữ phiên đăng nhập trong Keychain, chỉ ở máy này và không vào bản sao lưu.
+enum AccountVault {
+    private static let query: [CFString: Any] = [
+        kSecClass: kSecClassGenericPassword, kSecAttrService: "sumhy.account", kSecAttrAccount: "google",
+    ]
+
+    static func load() -> Account? {
+        var found: CFTypeRef?
+        let ask = query.merging([kSecReturnData: true]) { $1 }
+        guard SecItemCopyMatching(ask as CFDictionary, &found) == errSecSuccess, let data = found as? Data else { return nil }
+        return try? JSONDecoder().decode(Account.self, from: data)
+    }
+
+    static func save(_ account: Account?) {
+        SecItemDelete(query as CFDictionary)
+        guard let account, let data = try? JSONEncoder().encode(account) else { return }
+        let item = query.merging([kSecValueData: data, kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]) { $1 }
+        SecItemAdd(item as CFDictionary, nil)
+    }
+}

@@ -48,7 +48,7 @@ private struct ChoiceRow<Lead: View>: View {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 22))
                     .foregroundStyle(on ? Color.gold : .mist)
             }
-            .padding(.horizontal, 16).padding(.vertical, 12).frame(minHeight: 64)
+            .padding(.horizontal, 16).padding(.vertical, 8).frame(minHeight: 56)
             .background(Color(hex: 0x182536), in: .rect(cornerRadius: 20))
             .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.gold : Color(hex: 0x3B4A60), lineWidth: 1.5))
             .contentShape(.rect)
@@ -72,6 +72,7 @@ struct PathSetup: View {
     @State private var exam = Calendar.current.date(byAdding: .month, value: 3, to: .now) ?? .now
     @State private var level = "B1"
     @State private var restoring = false
+    @State private var joining = false
 
     private var first: Bool { !model.today.onboarded }
 
@@ -93,9 +94,12 @@ struct PathSetup: View {
             }
             .buttonStyle(GoldButton()).disabled(purpose == nil)
             if first, page == 0 {
-                Button("Tôi đã có tệp sao lưu") { restoring = true }
-                    .font(.system(size: 16, weight: .medium)).foregroundStyle(Color.mist)
-                    .frame(minHeight: 44).buttonStyle(.plain)
+                HStack(spacing: 24) {
+                    if Cloud.shared.available { Button("Tôi đã có tài khoản") { joining = true } }
+                    Button("Tôi có tệp sao lưu") { restoring = true }
+                }
+                .font(.system(size: 16, weight: .medium)).foregroundStyle(Color.mist)
+                .frame(minHeight: 44).buttonStyle(.plain)
             }
         }
         .padding(20)
@@ -104,6 +108,7 @@ struct PathSetup: View {
         .night()
         .onAppear(perform: fill)
         .sheet(isPresented: $restoring) { NavigationStack { BackupView() } }
+        .sheet(isPresented: $joining) { NavigationStack { AccountView() } }
     }
 
     private var header: some View {
@@ -275,7 +280,7 @@ struct PathView: View {
             Divider().overlay(Color.line)
             line("Tổng số cụm đã thuộc", "\(p.known)")
             line("Nhớ từ 1 tuần trở lên", "\(p.lasting)")
-            line("Nhớ được khi ôn, 2 tuần qua", p.recall.map { "\($0)%" } ?? "Chưa đủ số liệu")
+            line("Nhớ khi ôn, 2 tuần qua", p.recall.map { "\($0)%" } ?? "Chưa đủ dữ liệu")
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(16).frame(maxWidth: .infinity, alignment: .leading).panel()
@@ -302,6 +307,6 @@ struct PathView: View {
 
     private func finish(_ p: PathPlan) -> String {
         let date = Calendar.current.date(byAdding: .day, value: p.finishIn, to: .now) ?? .now
-        return date.formatted(.dateTime.day().month(.twoDigits).year().locale(Locale(identifier: "vi_VN")))
+        return date.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year().locale(Locale(identifier: "vi_VN")))
     }
 }

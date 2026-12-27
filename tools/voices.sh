@@ -3,7 +3,7 @@
 set -euo pipefail
 OUT=$1
 DIR=$PWD/build/voices
-ID=vn.vocabwidget.hello
+ID=vn.sumhy.app
 rm -rf "$DIR"
 mkdir -p "$DIR"
 say -v '?' | grep -E 'en_US|en_GB|vi_VN' || true
@@ -28,14 +28,31 @@ while IFS='|' read -r id text; do
   speak Linh "$DIR/$id-cauviet.wav" "$text"
   LAST=$text
 done < "$DIR/cau.txt"
-xcrun simctl launch --terminate-running-process booted "$ID" -grade "$DIR" >/dev/null
-for _ in $(seq 1 120); do
+START=$(date '+%Y-%m-%d %H:%M:%S')
+touch "$DIR/bat-dau"
+# simctl in ra "<mã app>: <số tiến trình>".
+PID=$(xcrun simctl launch --terminate-running-process booted "$ID" -grade "$DIR" | awk '{ print $NF }')
+alive() { kill -0 "$PID" 2>/dev/null; }
+# Đợi tối đa 20 phút, dừng sớm nếu app đã thoát.
+for _ in $(seq 1 240); do
   grep -qs '^xong' "$DIR/cham.txt" && break
+  alive || break
   sleep 5
 done
+# Chép phần đọc giọng trước, để khi thiếu cham.txt vẫn biết app chạy tới đâu.
+for f in giong-doc.txt toc-do.txt; do
+  if [ -f "$DIR/$f" ]; then cp "$DIR/$f" "$OUT/$f"; cat "$OUT/$f"; echo; else echo "không có $f"; fi
+done
+if [ ! -f "$DIR/cham.txt" ]; then
+  if alive; then STATE="còn chạy, hết giờ chờ"; else STATE="đã thoát"; fi
+  echo "Không có cham.txt. App (tiến trình $PID) $STATE. Mở lúc $START, kiểm lúc $(date '+%Y-%m-%d %H:%M:%S')." | tee "$OUT/voices-app.txt"
+  xcrun simctl spawn booted log show --style compact --start "$START" --predicate 'process == "VocabApp"' 2>&1 | tail -n 5000 > "$OUT/voices-app.log" || true
+  # Máy cần ít giây để viết xong tệp .ips.
+  alive || sleep 20
+  find "$HOME/Library/Logs/DiagnosticReports" -name 'VocabApp*.ips' -newer "$DIR/bat-dau" -exec cp {} "$OUT/" \; 2>/dev/null || true
+  exit 1
+fi
 cp "$DIR/cham.txt" "$OUT/cham.txt"
-cp "$DIR/giong-doc.txt" "$OUT/giong-doc.txt" && cat "$OUT/giong-doc.txt" || true
-cp "$DIR/toc-do.txt" "$OUT/toc-do.txt" && cat "$OUT/toc-do.txt" || true
 node -e '
   const rows = require("fs").readFileSync(process.argv[1], "utf8").split("\n").filter((l) => l.includes("|")).map((l) => l.split("|"));
   const by = {};

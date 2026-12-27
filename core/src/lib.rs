@@ -27,6 +27,8 @@ const STATE: &str = "state.json";
 /// Bản tốt của khoảng một ngày trước, dùng khi `state.json` hỏng.
 const SPARE: &str = "state.bak.json";
 const BROKEN: &str = "state.hong.json";
+/// Tiến độ của người dùng máy trước khi chuyển sang tài khoản khác, giữ lại để còn cứu được.
+const PREVIOUS: &str = "state.truoc.json";
 const SPARE_AGE: std::time::Duration = std::time::Duration::from_secs(86_400);
 
 /// Nil khi chưa có tệp hoặc tệp hỏng. Lỗi khi có tệp mà chưa đọc được, ví dụ lúc iPhone đang khóa.
@@ -36,6 +38,15 @@ fn read_state(path: &Path) -> std::io::Result<Option<State>> {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(e) => Err(e),
     }
+}
+
+fn nanos() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(1, |d| d.as_nanos() as u64)
+}
+
+/// Giữ trong 53 bit để JSON không làm tròn.
+fn new_seed(nanos: u64) -> u64 {
+    (nanos | 1) & 0x1f_ffff_ffff_ffff
 }
 
 fn load(dir: &Path) -> std::io::Result<State> {
@@ -51,10 +62,9 @@ fn load(dir: &Path) -> std::io::Result<State> {
         }
     };
     state.own.iter().for_each(phrases::register);
-    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(1, |d| d.as_nanos() as u64);
+    let nanos = nanos();
     if state.seed == 0 {
-        // Giữ trong 53 bit để JSON không làm tròn.
-        state.seed = (nanos | 1) & 0x1f_ffff_ffff_ffff;
+        state.seed = new_seed(nanos);
     }
     if state.sync.device.is_empty() {
         state.sync.device = sync::new_device(state.seed, nanos);
@@ -90,6 +100,61 @@ fn merge(s: &mut State, req: &Value, clock: Clock) -> Value {
     s.own.iter().for_each(phrases::register);
     let after = json!(s.shared());
     json!({"ok": true, "changed": after != before, "upload": after != theirs, "send": s.envelope(clock.now)})
+}
+
+/// Thay tiến độ trên máy bằng bản của tài khoản vừa đăng nhập, hoặc bằng trạng thái trống khi không có `remote`.
+/// Khác `merge` ở chỗ không trộn tiến độ của hai người. Cách trình bày widget là của máy nên được giữ.
+fn adopt(dir: &Path, s: &mut State, req: &Value) -> Value {
+    let theirs = match &req["remote"] {
+        Value::Null => None,
+        v => match sync::open(v) {
+            Ok(o) => Some(o),
+            Err(e) => return e,
+        },
+    };
+    let nanos = nanos();
+    let seed = theirs.as_ref().map(|o| o.seed).filter(|n| *n > 0).unwrap_or_else(|| new_seed(nanos));
+    let mut fresh = State {
+        home_look: s.home_look.clone(),
+        lock_look: s.lock_look.clone(),
+        minutes: s.minutes,
+        quiz_mode: s.quiz_mode,
+        seed,
+        ..Default::default()
+    };
+    // Mã máy mới, để nhật ký của người trước không bị tính cho người này.
+    fresh.sync.device = sync::new_device(seed, nanos);
+    if let Some(o) = theirs {
+        fresh.merge(o);
+        fresh.own.iter().for_each(phrases::register);
+    }
+    match switch(dir, &fresh) {
+        Ok(()) => {
+            *s = fresh;
+            json!({"ok": true})
+        }
+        Err(e) => json!({"error": e.to_string()}),
+    }
+}
+
+/// Bỏ bản dự phòng của người trước, vì lúc tệp hỏng nó sẽ hiện ra cho người sau. Không lưu được thì trả lại như cũ.
+fn switch(dir: &Path, fresh: &State) -> std::io::Result<()> {
+    let (main, previous) = (dir.join(STATE), dir.join(PREVIOUS));
+    match fs::remove_file(dir.join(SPARE)) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
+        _ => {}
+    }
+    let had = main.exists();
+    if had {
+        fs::rename(&main, &previous)?;
+    }
+    if let Err(e) = save(dir, fresh) {
+        if had {
+            fs::rename(previous, main)?;
+        }
+        return Err(e);
+    }
+    Ok(())
 }
 
 /// Viết hoa chữ đầu của phần giải thích.
@@ -435,7 +500,10 @@ pub fn call(input: &str) -> Value {
         Err(e) => return json!({"error": e.to_string()}),
     };
     let before = state.clone();
-    let (mut out, changed) = run(&mut state, &req, clock);
+    let (mut out, changed) = match req["op"].as_str() {
+        Some("adopt") => (adopt(dir, &mut state, &req), false),
+        _ => run(&mut state, &req, clock),
+    };
     if changed {
         if !matches!(req["op"].as_str(), Some("merge" | "restore")) {
             sync::stamp(&before, &mut state, req["op"] == "reset", clock.now);
@@ -665,6 +733,65 @@ mod tests {
         req(&a, now + 8, json!({"op": "restore", "remote": file}));
         assert_eq!(req(&a, now + 9, json!({"op": "library"}))["cards"].as_array().unwrap().iter().find(|c| c["id"] == id).unwrap()["rank"], 1);
         assert!(req(&a, now, json!({"op": "restore", "remote": {}}))["error"].is_string());
+    }
+
+    /// Đổi mã app thì iOS coi là app mới, nên tệp sao lưu là đường duy nhất mang tiến độ sang.
+    #[test]
+    fn a_backup_carries_everything_into_a_new_install() {
+        let (old, new) = (temp("old_app"), temp("new_app"));
+        let now = 1_800_000_000;
+        req(&old, now, json!({"op": "demo"}));
+        req(&old, now, json!({"op": "path", "purpose": "ielts", "minutes": 15, "examIn": 90, "level": "B2"}));
+        let own = json!({"op": "own_save", "text": "go stargazing", "vi": "đi ngắm sao", "en": "to go out and look at the stars",
+            "samples": [{"en": "We go stargazing in summer.", "vi": "Mùa hè chúng tôi đi ngắm sao."}], "sounds": []});
+        let id = req(&old, now + 1, own)["id"].clone();
+        assert!(id.is_string());
+        req(&old, now + 2, json!({"op": "pass", "id": id}));
+        let file = req(&old, now + 3, json!({"op": "backup"}))["backup"].clone();
+        for list in ["progress", "own", "path"] {
+            assert!(!file["state"][list].is_null() && file["state"][list] != json!({}) && file["state"][list] != json!([]), "{list}");
+        }
+
+        assert_eq!(req(&new, now + 60, json!({"op": "today"}))["onboarded"], false);
+        assert_eq!(req(&new, now + 61, json!({"op": "restore", "remote": file}))["ok"], true);
+        let back = req(&new, now + 62, json!({"op": "backup"}))["backup"].clone();
+        assert_eq!(back["state"], file["state"]);
+    }
+
+    #[test]
+    fn another_account_never_mixes_with_the_previous_one() {
+        let (a, b) = (temp("owner_a"), temp("owner_b"));
+        let now = 1_800_000_000;
+        let learn = |d: &str, topic: &str, t: i64| {
+            req(d, t, json!({"op": "profile", "level": "B1", "topics": [topic]}));
+            let id = req(d, t, json!({"op": "today"}))["new"][0]["id"].clone();
+            req(d, t + 1, json!({"op": "pass", "id": id}));
+            id
+        };
+        let rank = |d: &str, id: &Value| {
+            req(d, now + 50, json!({"op": "library"}))["cards"].as_array().unwrap().iter().find(|c| c["id"] == *id).unwrap()["rank"].clone()
+        };
+        let (mine, theirs) = (learn(&a, "vstep", now), learn(&b, "psy", now));
+        // Máy A từng xóa hết sau khi B học. Lần xóa đó không được lan sang tài khoản của B.
+        req(&a, now + 5, json!({"op": "reset"}));
+        let mine = if mine == theirs { mine } else { learn(&a, "vstep", now + 6) };
+        let file = req(&b, now + 10, json!({"op": "backup"}))["backup"].clone();
+        req(&a, now + 11, json!({"op": "look", "minutes": 30}));
+
+        assert!(req(&a, now + 12, json!({"op": "adopt", "remote": {}}))["error"].is_string());
+        assert_eq!(rank(&a, &mine), 1, "bản lỗi thì giữ nguyên");
+        assert_eq!(req(&a, now + 13, json!({"op": "adopt", "remote": file}))["ok"], true);
+        assert_eq!((rank(&a, &theirs), rank(&a, &mine)), (json!(1), json!(0)));
+        assert_eq!(req(&a, now + 14, json!({"op": "today"}))["minutes"], 30);
+        let sent = req(&a, now + 15, json!({"op": "merge", "remote": file}));
+        assert_eq!(sent["changed"], false);
+        let dir = Path::new(&a);
+        assert!(dir.join(PREVIOUS).exists());
+
+        assert_eq!(req(&a, now + 16, json!({"op": "adopt"}))["ok"], true);
+        assert!(!dir.join(SPARE).exists(), "bản dự phòng của người trước phải bị bỏ");
+        assert_eq!(req(&a, now + 17, json!({"op": "today"}))["onboarded"], false);
+        assert_eq!(rank(&a, &theirs), 0);
     }
 
     #[test]

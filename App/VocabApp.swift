@@ -14,6 +14,7 @@ final class Model: ObservableObject {
         Shots.prepare()
         #endif
         reload()
+        Cloud.shared.changed = { [weak self] in self?.refresh() }
     }
 
     func reload() {
@@ -24,6 +25,7 @@ final class Model: ObservableObject {
     func change(_ op: String, _ args: [String: Any] = [:]) {
         Core.run(op, args)
         refresh()
+        Cloud.shared.later()
     }
 
     /// Làm mới app và widget sau khi dữ liệu đổi.
@@ -63,16 +65,23 @@ struct VocabApp: App {
                 .onOpenURL { url in
                     if url.host() == "card" { model.opened = model.card(url.lastPathComponent) }
                 }
-                .onReceive(NotificationCenter.default.publisher(for: .vocabChanged)) { _ in model.reload() }
+                .onReceive(NotificationCenter.default.publisher(for: .vocabChanged)) { _ in
+                    model.reload()
+                    Cloud.shared.later()
+                }
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
                     Task { await Narrator.shared.rest() }
                 }
                 .onChange(of: phase) { _, now in
-                    if now == .background { Task { await Narrator.shared.rest() } }
+                    if now == .background {
+                        Cloud.shared.leaving()
+                        Task { await Narrator.shared.rest() }
+                    }
                     guard now == .active else { return }
                     model.reload()
                     WidgetCenter.shared.reloadAllTimelines()
                     Task { await Board.refresh(start: true) }
+                    Task { await Cloud.shared.sync() }
                 }
         }
         .backgroundTask(.appRefresh(Board.task)) { await Board.refresh(start: false) }
