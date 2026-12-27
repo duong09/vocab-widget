@@ -6,6 +6,7 @@ struct LibraryView: View {
     @State private var search = ""
     @State private var rank = -1
     @State var category = ""
+    @State private var adding = false
 
     private var shown: [Card] {
         cards.filter { c in
@@ -30,7 +31,7 @@ struct LibraryView: View {
                     }
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
-                            ForEach(-1..<6, id: \.self) { r in
+                            ForEach(-1..<rankNames.count, id: \.self) { r in
                                 Button { rank = r } label: { Chip(text: r < 0 ? "Tất cả" : rankNames[r], on: rank == r) }.buttonStyle(.plain)
                             }
                         }
@@ -38,7 +39,7 @@ struct LibraryView: View {
                     .scrollIndicators(.hidden)
                     Text("\(shown.count) cụm").font(.system(size: 14)).foregroundStyle(Color.mist)
                     if shown.isEmpty {
-                        Text("Chưa có cụm nào ở mục này.").foregroundStyle(Color.mist).padding(.vertical, 30).frame(maxWidth: .infinity)
+                        Text(category == "own" && rank < 0 ? "Bạn chưa thêm từ nào. Bấm dấu cộng ở trên để thêm." : "Chưa có cụm nào ở mục này.").foregroundStyle(Color.mist).multilineTextAlignment(.center).padding(.vertical, 30).frame(maxWidth: .infinity)
                     } else {
                         LazyVStack(spacing: 0) {
                             ForEach(shown) { c in
@@ -56,6 +57,8 @@ struct LibraryView: View {
             .navigationTitle("Kho cụm từ")
             .toolbarBackground(.hidden, for: .navigationBar)
             .searchable(text: $search, prompt: "Tìm cụm hoặc nghĩa")
+            .toolbar { Button { adding = true } label: { Image(systemName: "plus") }.accessibilityLabel("Thêm từ muốn học") }
+            .fullScreenCover(isPresented: $adding) { AddWord() }
             .navigationDestination(for: Card.self) { CardView(card: $0) }
         }
         .onAppear { cards = model.library() }
@@ -218,6 +221,13 @@ struct SettingsView: View {
                         LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
                     }
                     Section {
+                        NavigationLink { KeyView() } label: { LabeledContent("Khóa AI miễn phí", value: AI.ready ? "Đã có" : "Chưa có") }
+                    } header: {
+                        Text("Viết từ mới và chấm câu")
+                    } footer: {
+                        Text("Khóa do bạn tự lấy ở Google, không mất tiền. Không có khóa thì app vẫn học, đọc và chấm phát âm bình thường.")
+                    }
+                    Section {
                         LabeledContent("Cách chấm", value: "Ngay trên iPhone")
                     } header: {
                         Text("Chấm phát âm")
@@ -236,9 +246,11 @@ struct SettingsView: View {
                         Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
                     } header: {
                         Text("Dữ liệu học")
+                    } footer: {
+                        Text("Từ bạn tự thêm vẫn được giữ, chỉ xóa tiến độ.")
                     }
                     Section("Nguồn") {
-                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC và từ học thuật đối chiếu với TOEIC Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa và câu ví dụ do AI viết, chưa có chuyên gia kiểm.")
+                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC và từ học thuật đối chiếu với TOEIC Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
@@ -291,6 +303,19 @@ enum Shots {
         case let f where f.hasPrefix("fit-"): if let c = model.card(String(f.dropFirst(4))) { FitGallery(card: c) }
         case let f where f.hasPrefix("card-"): if let c = model.card(String(f.dropFirst(5))) { LessonView(card: c) }
         case let f where f.hasPrefix("scored-"): if let c = model.card(String(f.dropFirst(7))) { LessonView(card: c, stage: .speak, sample: true) }
+        case "reading": ReadingView()
+        case "reading-quiz": ReadingView(atQuiz: true)
+        case "reading-phrase": ReadingView(tap: "phrase")
+        case let r where r.hasPrefix("reading-word-"): ReadingView(tap: String(r.dropFirst(13)))
+        case "add": AddWord(text: "go stargazing")
+        case "add-nokey": AddWord(text: "go stargazing")
+        case "add-draft": AddWord(draft: sampleDraft)
+        case "library-own": NavigationStack { LibraryView(category: "own") }
+        case "own": if let c = model.today.new.first(where: { $0.topic == "own" }) { NavigationStack { CardView(card: c) } }
+        case "key": NavigationStack { KeyView() }
+        case "write-good": if let c = model.card("v02") { SentenceView(card: c, text: "I put off my homework because I was tired.", verdict: good) }
+        case "write-bad": if let c = model.card("v02") { SentenceView(card: c, text: "Yesterday I put off to call my mother.", verdict: bad) }
+        case "write-nokey": if let c = model.card("v02") { SentenceView(card: c) }
         case "gallery": WidgetGallery()
         case "practice": Tabs(tab: 4)
         case "quiz-pass": QuizView(level: 1, results: Array(repeating: true, count: 9) + [false])
@@ -299,6 +324,14 @@ enum Shots {
         default: Tabs()
         }
     }
+
+    private static let good = Verdict(usesPhrase: true, grammar: true, context: true, corrected: "", comment: "Câu tự nhiên, bạn dùng đúng “put off” với một việc cụ thể.", suggestion: "She keeps putting off her visit to the dentist.")
+    private static let bad = Verdict(usesPhrase: true, grammar: false, context: true, corrected: "Yesterday I put off calling my mother.", comment: "Sau “put off” bạn cần dùng động từ thêm -ing, nên “to call” phải đổi thành “calling”.", suggestion: "He put off the meeting until Friday.")
+    static let sampleDraft = Draft(
+        text: "go stargazing", vi: "đi ngắm sao", en: "to go out at night to look at the stars", kind: "c",
+        samples: [Sample(en: "We went stargazing on the beach last night.", vi: "Tối qua chúng tôi đi ngắm sao trên bãi biển."),
+                  Sample(en: "You need a dark, clear sky to go stargazing.", vi: "Bạn cần bầu trời tối và quang để đi ngắm sao.")],
+        note: "AI viết phần này nên có thể sai. Bạn đọc lại và sửa trước khi lưu nhé.")
 
     /// Chấm mọi file `<mã cụm>-<tên>.wav` trong một thư mục của máy build, ghi kết quả ra `cham.txt`.
     static func gradeAll(_ folder: String) async {
@@ -313,7 +346,7 @@ enum Shots {
             let name = f.deletingPathExtension().lastPathComponent
             guard let audio = Tape.samples(f) else { continue }
             let start = clock.now
-            let p = await Grader.shared.grade(audio, id: String(name.prefix { $0 != "-" }), sentence: name.contains("-cau"))
+            let p = await Grader.shared.grade(audio, id: String(name.prefix { $0 != "-" }), sentence: name.contains("-cau") ? 1 : 0)
             let marks = p?.words.flatMap { $0.sounds.map { "\($0.ipa):\($0.score)" } }.joined(separator: " ") ?? ""
             out += "\(name)|\(p?.score ?? -1)|\(p?.raw ?? 0)|\(start.duration(to: clock.now))|\(marks)|\(p?.problem ?? "lỗi")\n"
         }
@@ -336,6 +369,10 @@ enum Shots {
             case "quiz": Core.run("mode", ["quiz": true])
             case "full": Core.run("mode", ["quiz": false])
             case "next": Core.run("next")
+            case "own": Core.run("own_save", sampleDraft.args)
+            case "read":
+                let r: ReadingPage? = Core.call("reading")
+                Core.run("reading_done", ["id": r?.reading?.id ?? ""])
             case "few":
                 var home = Look()
                 home.ipa = false

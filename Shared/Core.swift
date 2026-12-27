@@ -67,6 +67,12 @@ struct Card: Codable, Identifiable, Hashable {
     let rank: Int
     let due, passedToday: Bool
     let daysLeft, streak: Int
+    /// Bốn mục sau để trống được, vì khung đang chạy từ bản cũ chưa có.
+    var exampleNo: Int?
+    var exampleCount: Int?
+    /// Không có phiên âm nên không chấm phát âm được.
+    var mute: Bool?
+    var exampleMute: Bool?
 }
 
 struct Choice: Codable, Identifiable, Hashable {
@@ -154,4 +160,4 @@ struct Question: Decodable {
     let options: [Choice]
 }
 
-let rankNames = ["Chưa học", "Mới thuộc", "Nhớ sau 3 ngày", "Nhớ sau 1 tuần", "Nhớ sau 1 tháng", "Nhớ sau 3 tháng"]
+let rankNames = ["Chưa học", "Mới thuộc", "Nhớ sau 3 ngày", "Nhớ sau 1 tuần", "Nhớ sau 1 tháng", "Nhớ sau 3 tháng", "Nhớ sau 6 tháng", "Nhớ sau 1 năm"]

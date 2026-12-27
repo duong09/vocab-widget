@@ -37,7 +37,9 @@ jobs:
           path: vendor
           key: vendor-${{ hashFiles('tools/fetch.sh') }}
       - name: Tải model âm và ONNX Runtime
-        run: bash tools/fetch.sh
+        run: |
+          bash tools/fetch.sh
+          node tools/content.mjs dict vendor/cmudict.txt
       - name: Build lõi Rust và sinh project Xcode
         run: |
           bash tools/build-core.sh 2>&1 | tee out/core.log

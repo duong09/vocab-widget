@@ -1,7 +1,7 @@
 //! Phần Luyện tập: chia cụm từ thành các cấp từ dễ tới khó, mỗi cấp có một bài kiểm tra 10 câu.
 
 use crate::engine::{hash, State};
-use crate::phrases::{self, level_rank, Phrase};
+use crate::phrases::{self, level_rank, Phrase, Sample, OWN};
 use crate::{cap, text};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -72,7 +72,7 @@ impl State {
     /// Ba cụm khác làm đáp án sai, cùng mục đích và ưu tiên cùng loại, không trùng nghĩa.
     fn wrong(&self, right: &'static Phrase, seed: u64) -> Vec<&'static Phrase> {
         let mut list: Vec<&'static Phrase> =
-            phrases::all().iter().filter(|p| p.group() == right.group() && p.vi != right.vi && p.en != right.en).collect();
+            phrases::all().iter().filter(|p| (right.topic == OWN || p.group() == right.group()) && p.vi != right.vi && p.en != right.en).collect();
         list.sort_by_key(|p| (p.kind != right.kind, hash(seed, p.id)));
         let mut out: Vec<&'static Phrase> = Vec::new();
         for p in list {
@@ -83,7 +83,7 @@ impl State {
         out
     }
 
-    fn single(&self, form: &str, p: &'static Phrase, seed: u64) -> Value {
+    fn single(&self, form: &str, p: &'static Phrase, sample: Sample, seed: u64) -> Value {
         let mut four = self.wrong(p, seed);
         four.push(p);
         four.sort_by_key(|o| hash(seed ^ 11, o.id));
@@ -96,14 +96,14 @@ impl State {
         let (title, prompt, hint) = match form {
             "definition" => ("Chọn định nghĩa đúng nhất", p.text.to_string(), ""),
             // Có câu dịch kèm theo để chỉ một cụm điền được.
-            "fill" => ("Hoàn thành câu", text::blank(p.example, p.text), p.example_vi),
+            "fill" => ("Hoàn thành câu", text::blank(sample.en, p.text), sample.vi),
             "reverse" => ("Cụm nào có nghĩa này?", cap(p.vi), ""),
             "listen" => ("Nghe và chọn nghĩa đúng", String::new(), ""),
             _ => ("Chọn nghĩa đúng", p.text.to_string(), ""),
         };
         let why = match form {
             "definition" => format!("“{}” nghĩa là: {}.", p.text, cap(p.en)),
-            "fill" => p.example.to_string(),
+            "fill" => sample.en.to_string(),
             _ => format!("“{}” nghĩa là “{}”.", p.text, cap(p.vi)),
         };
         json!({
@@ -113,12 +113,12 @@ impl State {
     }
 
     /// Ba vòng trắc nghiệm của phần học từ, dễ trước khó sau: hiểu nghĩa, nhớ ngược từ tiếng Việt, dùng trong câu.
-    pub fn lesson_json(&self, id: &str, salt: u64) -> Value {
+    pub fn lesson_json(&self, id: &str, salt: u64, day: i64) -> Value {
         let Some(p) = phrases::get(id) else { return json!({"questions": []}) };
         let seed = hash(self.seed ^ salt, id);
         let questions: Value = ["definition", "reverse", "fill"]
             .iter()
-            .map(|form| self.single(form, p, hash(seed, form)))
+            .map(|form| self.single(form, p, p.sample(self.sample_no(id, day)), hash(seed, form)))
             .collect();
         json!({"questions": questions})
     }
@@ -163,7 +163,8 @@ impl State {
                     Self::matching(&four, seed)
                 } else {
                     at += 1;
-                    self.single(form, list[(at - 1) % list.len()], seed)
+                    let p = list[(at - 1) % list.len()];
+                    self.single(form, p, p.sample(seed as usize % 97), seed)
                 }
             })
             .collect();
@@ -223,7 +224,7 @@ mod tests {
     fn every_lesson_has_three_kinds_of_questions() {
         let s = learner(&[]);
         for p in phrases::all() {
-            let v = s.lesson_json(p.id, 3);
+            let v = s.lesson_json(p.id, 3, 0);
             let q = v["questions"].as_array().unwrap();
             let forms: BTreeSet<&str> = q.iter().map(|q| q["form"].as_str().unwrap()).collect();
             assert_eq!(forms.len(), 3);

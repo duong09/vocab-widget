@@ -1,0 +1,1308 @@
+[
+ {
+  "id": "b01",
+  "topic": "vstep",
+  "level": "B1",
+  "title": "A Small Library Makes a Big Change",
+  "titleVi": "Thư viện nhỏ, thay đổi lớn",
+  "paragraphs": [
+   "Three years ago, the village of An Phu had no library. Children did not have access to books outside school, and many of them spent their evenings watching videos. A young teacher called Hoa wanted to solve the problem, but she had very little money.",
+   "She came up with a simple plan. First, she asked friends in the city to send books that they no longer needed. Then her students sold cakes at the market to raise money for wooden shelves. An old farmer pointed out that one room in his house was empty, and he offered it for free.",
+   "Many people took part in the work. Some painted the walls, and others carried the books upstairs. On the first day, more than sixty children showed up, and there were not enough chairs.",
+   "Today the library has over two thousand books. Parents say that their children have made great progress at school. Hoa admits that the work is tiring, but she has never thought of giving up. \"Next year, I want to set up a second library,\" she says. \"We take books for granted in the city. Here, one good story can change a child's life.\""
+  ],
+  "gloss": [
+   {
+    "word": "shelves",
+    "vi": "những cái kệ"
+   },
+   {
+    "word": "admits",
+    "vi": "thừa nhận"
+   },
+   {
+    "word": "tiring",
+    "vi": "mệt nhọc"
+   },
+   {
+    "word": "upstairs",
+    "vi": "lên tầng trên"
+   },
+   {
+    "word": "empty",
+    "vi": "trống"
+   },
+   {
+    "word": "farmer",
+    "vi": "nông dân"
+   },
+   {
+    "word": "offered",
+    "vi": "đề nghị cho"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why did the students sell cakes at the market?",
+    "options": [
+     "To buy new books",
+     "To pay for shelves",
+     "To rent a room",
+     "To pay their teacher"
+    ],
+    "answer": 1,
+    "why": "Bài viết: học sinh bán bánh để gây quỹ mua kệ gỗ."
+   },
+   {
+    "question": "Where is the library?",
+    "options": [
+     "In the village school",
+     "At the market",
+     "In Hoa's home",
+     "In a room of a farmer's house"
+    ],
+    "answer": 3,
+    "why": "Một bác nông dân cho dùng miễn phí căn phòng trống trong nhà."
+   },
+   {
+    "question": "What does Hoa want to do next year?",
+    "options": [
+     "Move to the city",
+     "Start another library",
+     "Stop working at the library",
+     "Write a story"
+    ],
+    "answer": 1,
+    "why": "Cô nói năm tới muốn lập thư viện thứ hai."
+   }
+  ],
+  "ids": [
+   "v04",
+   "v08",
+   "v14",
+   "v33",
+   "v40",
+   "x042",
+   "v10",
+   "v22",
+   "v26",
+   "v45",
+   "x023"
+  ]
+ },
+ {
+  "id": "b02",
+  "topic": "ielts",
+  "level": "B2",
+  "title": "Can Cities Cool Themselves?",
+  "titleVi": "Thành phố có tự làm mát được không?",
+  "paragraphs": [
+   "On a summer afternoon, a city street can be several degrees hotter than the fields around it. Dark roads and roofs absorb heat all day and release it slowly at night. As global warming continues, this problem is becoming more serious, especially for older people who live alone.",
+   "Some cities have found that the cheapest answer is also the oldest one: trees. Green spaces give shade, and water leaving the leaves cools the air. In densely populated areas, however, land is expensive, and there is little room for new parks. For this reason, some local authorities now pay owners to plant gardens on their roofs.",
+   "Another idea is to paint roofs white, because light colors send the heat back to the sky. This can also reduce energy consumption, as people use their air conditioners less often.",
+   "None of these methods is perfect. Young trees need water, which may be scarce during a severe drought, and white paint must be cleaned regularly. There is no doubt that cutting greenhouse gas emissions remains the most important task. Even so, small changes can mitigate the effects of extreme weather while the world works on that larger goal."
+  ],
+  "gloss": [
+   {
+    "word": "absorb",
+    "vi": "hấp thụ"
+   },
+   {
+    "word": "release",
+    "vi": "tỏa ra"
+   },
+   {
+    "word": "shade",
+    "vi": "bóng râm"
+   },
+   {
+    "word": "roofs",
+    "vi": "mái nhà"
+   },
+   {
+    "word": "regularly",
+    "vi": "thường xuyên"
+   },
+   {
+    "word": "methods",
+    "vi": "phương pháp"
+   },
+   {
+    "word": "degrees",
+    "vi": "độ"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why are cities hotter than the fields around them?",
+    "options": [
+     "They have too many trees",
+     "People open their windows",
+     "Roads and roofs hold heat",
+     "They are closer to the sea"
+    ],
+    "answer": 2,
+    "why": "Đường và mái nhà tối màu hút nhiệt cả ngày rồi tỏa ra ban đêm."
+   },
+   {
+    "question": "What do some local authorities pay for?",
+    "options": [
+     "Gardens on roofs",
+     "New air conditioners",
+     "Wider roads",
+     "Homes for older people"
+    ],
+    "answer": 0,
+    "why": "Một số chính quyền trả tiền để chủ nhà làm vườn trên mái."
+   },
+   {
+    "question": "What is the writer's view of trees and white roofs?",
+    "options": [
+     "They solve the whole problem",
+     "They are a waste of money",
+     "They help, but they are not enough",
+     "They make cities hotter"
+    ],
+    "answer": 2,
+    "why": "Tác giả nói các cách này không hoàn hảo, cắt giảm khí thải vẫn quan trọng nhất."
+   }
+  ],
+  "ids": [
+   "i041",
+   "i006",
+   "i062",
+   "i065",
+   "i004",
+   "i067",
+   "i072",
+   "i073",
+   "i105",
+   "i108",
+   "h021"
+  ]
+ },
+ {
+  "id": "b03",
+  "topic": "toeic",
+  "level": "B1",
+  "title": "A Message to All Staff",
+  "titleVi": "Thông báo gửi toàn thể nhân viên",
+  "paragraphs": [
+   "Dear colleagues,",
+   "I am writing on behalf of the management team with some important news. As of March 1, our company headquarters will move to a new building near Central Station. The old office will be closed for renovation until further notice.",
+   "The new building is closer to public transport, so most of you will have a shorter trip to work. It also has a larger kitchen and four new meeting rooms. Ms. Tran from human resources is in charge of the move. If you need boxes or other office supplies, please put in a request with her at your earliest convenience.",
+   "All full-time employees must attend a meeting on Friday at two o'clock in the main hall. We will go over the safety regulations for the new building and answer your questions. If you cannot come, please tell your manager prior to the meeting.",
+   "Please pack your own desk by the end of next week. A moving company will carry the computers and other office equipment, so do not take them home. We are slightly ahead of schedule, and I would like to thank everyone for their help.",
+   "Best regards,",
+   "David Lee, Office Manager"
+  ],
+  "gloss": [
+   {
+    "word": "colleagues",
+    "vi": "đồng nghiệp"
+   },
+   {
+    "word": "management",
+    "vi": "ban quản lý"
+   },
+   {
+    "word": "hall",
+    "vi": "hội trường"
+   },
+   {
+    "word": "pack",
+    "vi": "đóng gói"
+   },
+   {
+    "word": "slightly",
+    "vi": "hơi, một chút"
+   },
+   {
+    "word": "desk",
+    "vi": "bàn làm việc"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the main purpose of the message?",
+    "options": [
+     "To introduce a new manager",
+     "To announce a holiday",
+     "To sell a building",
+     "To give information about an office move"
+    ],
+    "answer": 3,
+    "why": "Thư báo việc trụ sở chuyển sang tòa nhà mới."
+   },
+   {
+    "question": "What should staff do if they need boxes?",
+    "options": [
+     "Call the moving company",
+     "Ask Ms. Tran",
+     "Buy them near the station",
+     "Bring them from home"
+    ],
+    "answer": 1,
+    "why": "Cô Trần phụ trách việc chuyển, ai cần thùng thì gửi yêu cầu cho cô."
+   },
+   {
+    "question": "What will happen on Friday?",
+    "options": [
+     "The computers will be moved",
+     "The old office will open again",
+     "Staff will pack their desks",
+     "There will be a meeting about the new building"
+    ],
+    "answer": 3,
+    "why": "Nhân viên toàn thời gian phải dự họp lúc hai giờ thứ Sáu."
+   }
+  ],
+  "ids": [
+   "t110",
+   "t118",
+   "t008",
+   "t034",
+   "t036",
+   "t038",
+   "t049",
+   "t109",
+   "t114",
+   "t003",
+   "t023",
+   "t033",
+   "t079",
+   "t094",
+   "t111",
+   "t112",
+   "t121"
+  ]
+ },
+ {
+  "id": "b04",
+  "topic": "med",
+  "level": "B2",
+  "title": "Do Short Walks Lower Blood Sugar?",
+  "titleVi": "Đi bộ ngắn có hạ đường huyết không?",
+  "paragraphs": [
+   "Many adults sit for more than eight hours a day, and long sitting is associated with several health problems. Imagine a research team that wants to know whether short walks can help. How would they find out?",
+   "They could run a randomized controlled trial. Half of the volunteers would walk for five minutes after every meal, while the control group would continue with their usual habits. The primary outcome might be the level of sugar in the blood after three months.",
+   "Before the trial begins, every volunteer must give informed consent. The team must also choose a sample size that is large enough. With only ten people, even a real effect could be missed. With two hundred, a small difference may become statistically significant.",
+   "Readers should still be careful. A statistically significant result is not always a useful one, because the change may be too small to matter to patients. It is also hard to hide who is walking, so the placebo effect cannot be ruled out completely. This is why reports often end with the same sentence: further research is needed. One study can suggest an answer, but a systematic review of many studies gives us a much safer guide."
+  ],
+  "gloss": [
+   {
+    "word": "volunteers",
+    "vi": "tình nguyện viên"
+   },
+   {
+    "word": "effect",
+    "vi": "tác dụng"
+   },
+   {
+    "word": "missed",
+    "vi": "bị bỏ sót"
+   },
+   {
+    "word": "matter",
+    "vi": "quan trọng"
+   },
+   {
+    "word": "imagine",
+    "vi": "hãy hình dung"
+   },
+   {
+    "word": "difference",
+    "vi": "sự khác biệt"
+   },
+   {
+    "word": "hide",
+    "vi": "che giấu"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What would the control group do?",
+    "options": [
+     "Keep their usual habits",
+     "Walk after each meal",
+     "Take a sugar pill",
+     "Eat less sugar"
+    ],
+    "answer": 0,
+    "why": "Nhóm đối chứng tiếp tục thói quen thường ngày."
+   },
+   {
+    "question": "Why is a sample of ten people a problem?",
+    "options": [
+     "It costs too much",
+     "Ten people cannot give consent",
+     "A real effect may not be seen",
+     "The walks would be too long"
+    ],
+    "answer": 2,
+    "why": "Cỡ mẫu quá nhỏ thì có thể bỏ sót tác dụng có thật."
+   },
+   {
+    "question": "Which source does the writer trust most?",
+    "options": [
+     "A review of many studies",
+     "One large study",
+     "A report by a volunteer",
+     "A small trial"
+    ],
+    "answer": 0,
+    "why": "Câu cuối nói tổng quan hệ thống nhiều nghiên cứu là chỉ dẫn an toàn hơn."
+   }
+  ],
+  "ids": [
+   "m01",
+   "m51",
+   "m02",
+   "m03",
+   "m05",
+   "m21",
+   "m26",
+   "m27",
+   "v17",
+   "g01",
+   "m06",
+   "m24"
+  ]
+ },
+ {
+  "id": "b05",
+  "topic": "tech",
+  "level": "B2",
+  "title": "The Assistant That Makes Things Up",
+  "titleVi": "Trợ lý hay bịa chuyện",
+  "paragraphs": [
+   "Last month, a student asked a chatbot for five books about the history of tea. The answer looked perfect. Each book had a title, an author and a year. There was only one problem: two of the books did not exist.",
+   "Experts say that a large language model can hallucinate because it does not look facts up in a library. It has learned patterns from huge amounts of training data, and it predicts which words are likely to come next. Usually the result is correct, but sometimes it is only plausible.",
+   "This does not mean that generative AI is useless. It can explain a difficult idea, suggest a title or help you fix a bug. The quality of the answer often depends on the question, so it is worth learning how to write a prompt that is clear and gives an example.",
+   "The safest habit is to check. If a name, a number or a medical fact matters to you, find it in a second source. Do not share private information, because your digital footprint can last for years. Treat the machine like a clever new colleague: it is quick and helpful, but you would not sign a report that you had not read yourself."
+  ],
+  "gloss": [
+   {
+    "word": "patterns",
+    "vi": "quy luật, khuôn mẫu"
+   },
+   {
+    "word": "predicts",
+    "vi": "dự đoán"
+   },
+   {
+    "word": "exist",
+    "vi": "tồn tại"
+   },
+   {
+    "word": "useless",
+    "vi": "vô dụng"
+   },
+   {
+    "word": "source",
+    "vi": "nguồn"
+   },
+   {
+    "word": "treat",
+    "vi": "đối xử"
+   },
+   {
+    "word": "clever",
+    "vi": "thông minh"
+   },
+   {
+    "word": "likely",
+    "vi": "có khả năng"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What was wrong with the chatbot's answer?",
+    "options": [
+     "It was too short",
+     "Some of the books were not real",
+     "It had no authors",
+     "It was about coffee"
+    ],
+    "answer": 1,
+    "why": "Hai trong năm cuốn sách không tồn tại."
+   },
+   {
+    "question": "Why do language models make such mistakes?",
+    "options": [
+     "They read only old books",
+     "They are tired",
+     "They copy from students",
+     "They predict likely words"
+    ],
+    "answer": 3,
+    "why": "Mô hình đoán chữ có khả năng đứng tiếp theo, không tra sự thật."
+   },
+   {
+    "question": "What does the writer advise?",
+    "options": [
+     "Never use AI",
+     "Check important facts elsewhere",
+     "Ask shorter questions",
+     "Share more information"
+    ],
+    "answer": 1,
+    "why": "Lời khuyên là kiểm lại ở nguồn thứ hai."
+   }
+  ],
+  "ids": [
+   "n02",
+   "n08",
+   "n22",
+   "n29",
+   "x021",
+   "n03",
+   "n04",
+   "n42",
+   "h017",
+   "n06"
+  ]
+ },
+ {
+  "id": "b06",
+  "topic": "psy",
+  "level": "B2",
+  "title": "Meeting Your Shadow",
+  "titleVi": "Gặp phần bóng tối của mình",
+  "paragraphs": [
+   "Why does a small habit in another person sometimes make us so angry? Carl Jung, a Swiss psychiatrist, had an interesting answer. He believed that each of us has a shadow self, a part made of the qualities that we do not want to see.",
+   "A man who was punished for being lazy as a child may grow up to work without rest. He wears a persona of a hard worker, and he feels proud of it. When a coworker takes a long lunch, he becomes furious. According to Jung, the man is not only angry with the coworker. He is meeting something that he has pushed into the unconscious mind.",
+   "Jung did not think that the shadow is simply bad. It can also hold energy, humor and honesty. He used the word individuation for the long process of accepting both sides of ourselves.",
+   "Many of his ideas are hard to test, and modern psychologists do not all agree with him. Still, his question is useful in daily life. The next time someone gets on your nerves, take a deep breath and ask yourself: is this only about them, or is it also about me? An honest answer may help you regulate your emotions."
+  ],
+  "gloss": [
+   {
+    "word": "psychiatrist",
+    "vi": "bác sĩ tâm thần"
+   },
+   {
+    "word": "qualities",
+    "vi": "phẩm chất, nét tính"
+   },
+   {
+    "word": "furious",
+    "vi": "giận dữ"
+   },
+   {
+    "word": "punished",
+    "vi": "bị phạt"
+   },
+   {
+    "word": "honesty",
+    "vi": "sự thành thật"
+   },
+   {
+    "word": "process",
+    "vi": "quá trình"
+   },
+   {
+    "word": "proud",
+    "vi": "tự hào"
+   },
+   {
+    "word": "lazy",
+    "vi": "lười"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the shadow, according to Jung?",
+    "options": [
+     "A dream about the past",
+     "A kind of illness",
+     "Qualities that we do not want to see in ourselves",
+     "Our public face"
+    ],
+    "answer": 2,
+    "why": "Phần gồm những nét ta không muốn thấy ở mình."
+   },
+   {
+    "question": "Why is the hard worker angry with his coworker?",
+    "options": [
+     "He sees a part of himself that he hides",
+     "The coworker insulted him",
+     "He has no time for lunch",
+     "He wants a new job"
+    ],
+    "answer": 0,
+    "why": "Theo Jung, anh ta gặp lại điều mình đã đẩy vào vô thức."
+   },
+   {
+    "question": "What does the writer say about Jung's ideas?",
+    "options": [
+     "Everyone agrees with them",
+     "They have been proved wrong",
+     "They are hard to test but can be useful",
+     "They are only for doctors"
+    ],
+    "answer": 2,
+    "why": "Đoạn cuối nói khó kiểm chứng nhưng câu hỏi vẫn hữu ích."
+   }
+  ],
+  "ids": [
+   "l20",
+   "q03",
+   "y01",
+   "y04",
+   "y25",
+   "y05",
+   "y06"
+  ]
+ },
+ {
+  "id": "b07",
+  "topic": "pol",
+  "level": "B2",
+  "title": "How a Law Is Made",
+  "titleVi": "Một đạo luật ra đời thế nào",
+  "paragraphs": [
+   "Most laws begin with a complaint. In our imaginary country, people are angry because plastic waste is filling the rivers. A grassroots movement collects thousands of signatures, and newspapers start to write about it. Public opinion changes, and politicians notice.",
+   "A member of parliament then writes a first draft, which is called a bill. It is discussed by a small group who ask experts, shop owners and local residents for their views. The opposition party says that the plan will cost too many jobs. After weeks of talks, the two sides reach a compromise: shops will have three years to phase out plastic bags.",
+   "Now comes the vote. If parliament passes the bill, it goes to the president, who may sign it or veto it. This system of checks and balances slows things down, but it also makes mistakes less likely.",
+   "Even after a law begins, the work is not finished. Someone must make sure that companies comply with it, and leaders should be held accountable for the results. Citizens have a role too. They can ask questions, demand transparency and, at the next election, cast a vote. In the long run, a law works only if people believe that it is fair."
+  ],
+  "gloss": [
+   {
+    "word": "imaginary",
+    "vi": "tưởng tượng"
+   },
+   {
+    "word": "signatures",
+    "vi": "chữ ký"
+   },
+   {
+    "word": "parliament",
+    "vi": "quốc hội"
+   },
+   {
+    "word": "draft",
+    "vi": "bản nháp"
+   },
+   {
+    "word": "citizens",
+    "vi": "công dân"
+   },
+   {
+    "word": "demand",
+    "vi": "đòi hỏi"
+   },
+   {
+    "word": "fair",
+    "vi": "công bằng"
+   },
+   {
+    "word": "notice",
+    "vi": "để ý thấy"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What started the process in this example?",
+    "options": [
+     "A new president",
+     "A lack of shops",
+     "An election result",
+     "Anger about plastic in rivers"
+    ],
+    "answer": 3,
+    "why": "Người dân tức giận vì rác nhựa đầy sông."
+   },
+   {
+    "question": "What compromise do the two sides reach?",
+    "options": [
+     "The bill is thrown away",
+     "Shops get three years to change",
+     "Only small shops must obey",
+     "Plastic becomes cheaper"
+    ],
+    "answer": 1,
+    "why": "Cửa hàng có ba năm để bỏ dần túi nhựa."
+   },
+   {
+    "question": "What is one advantage of checks and balances?",
+    "options": [
+     "They make laws faster",
+     "They cost nothing",
+     "They stop all complaints",
+     "They make mistakes less likely"
+    ],
+    "answer": 3,
+    "why": "Hệ thống này làm chậm lại nhưng giảm khả năng sai."
+   }
+  ],
+  "ids": [
+   "v48",
+   "k30",
+   "r09",
+   "k02",
+   "k07",
+   "k09",
+   "k11",
+   "k25",
+   "k29",
+   "i070",
+   "t084",
+   "t123",
+   "k14",
+   "k32"
+  ]
+ },
+ {
+  "id": "b08",
+  "topic": "life",
+  "level": "A2",
+  "title": "A Rainy Saturday",
+  "titleVi": "Một thứ Bảy mưa",
+  "paragraphs": [
+   "Lan wanted a quiet Saturday, but her phone rang at eight. It was her old friend Minh. \"Long time no see!\" he said. \"I am in town for one day. Let's catch up over coffee.\"",
+   "Lan had to run errands in the morning, so they planned to meet at noon. Then it began to rain. The bus was full, and the streets were full too. \"Sorry, I am running late,\" she wrote. \"No big deal,\" Minh answered. \"I am looking at cakes.\"",
+   "When she arrived, her shoes were wet, but she was happy. They talked about school, work and their families, and they lost track of time. At two o'clock, they felt hungry again, so they went to a small noodle shop next door. Lan is allergic to seafood, so she asked the cook about the soup. It was fine.",
+   "Minh wanted to pay for everything, but Lan said, \"You came all this way. It's on me.\" In the end, they split the bill.",
+   "Outside, the rain had stopped. \"Can I give you a ride to the station?\" asked Lan's brother, who was driving past. Minh smiled. \"To be honest,\" he said, \"this was the best rainy day of my year. Let's keep in touch!\""
+  ],
+  "gloss": [
+   {
+    "word": "noon",
+    "vi": "giữa trưa"
+   },
+   {
+    "word": "noodle",
+    "vi": "mì"
+   },
+   {
+    "word": "cook",
+    "vi": "đầu bếp"
+   },
+   {
+    "word": "rang",
+    "vi": "reo"
+   },
+   {
+    "word": "wet",
+    "vi": "ướt"
+   },
+   {
+    "word": "smiled",
+    "vi": "mỉm cười"
+   },
+   {
+    "word": "planned",
+    "vi": "dự định"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why was Lan late?",
+    "options": [
+     "The rain and the full streets",
+     "She got up late",
+     "She forgot the time",
+     "She lost her phone"
+    ],
+    "answer": 0,
+    "why": "Trời mưa, xe buýt và đường phố đều đông."
+   },
+   {
+    "question": "Why did Lan ask the cook about the soup?",
+    "options": [
+     "She did not like noodles",
+     "It was expensive",
+     "She cannot eat seafood",
+     "It was cold"
+    ],
+    "answer": 2,
+    "why": "Lan dị ứng hải sản."
+   },
+   {
+    "question": "Who paid for the meal?",
+    "options": [
+     "Both of them",
+     "Only Minh",
+     "Only Lan",
+     "Lan's brother"
+    ],
+    "answer": 0,
+    "why": "Cuối cùng hai người chia tiền."
+   }
+  ],
+  "ids": [
+   "l01",
+   "l13",
+   "l25",
+   "v21",
+   "l03",
+   "l04",
+   "l08",
+   "l21",
+   "l37",
+   "l44",
+   "d12",
+   "l26"
+  ]
+ },
+ {
+  "id": "b09",
+  "topic": "work",
+  "level": "B2",
+  "title": "The Day the App Stopped",
+  "titleVi": "Ngày ứng dụng ngừng chạy",
+  "paragraphs": [
+   "At nine on Monday, the support team noticed that customers could not log in. By ten, there were four hundred messages. Mai, the product owner, asked everyone to join a short call.",
+   "\"Let's not jump to conclusions,\" she said. \"What do we know?\" An engineer called Tuan had released a small change on Friday evening. It had passed every test. Even so, the team agreed to roll back the release at once, and by half past ten the app was working again.",
+   "The next step was to find the root cause. Tuan was stuck on it for two hours. Then he saw that the new code made an assumption: every user must have a phone number. Older accounts did not have one. It was an edge case that nobody had written down.",
+   "In the afternoon, the team met to talk about what they had learned. No one was blamed. They wrote three action items, each with a name and a date. They also decided not to release anything on Friday evenings.",
+   "Mai sent a clear message to all customers, explaining what had happened. The key takeaway, she told her team, was simple. Mistakes will happen, but psychological safety lets people speak early, and that saves everyone time."
+  ],
+  "gloss": [
+   {
+    "word": "engineer",
+    "vi": "kỹ sư"
+   },
+   {
+    "word": "released",
+    "vi": "phát hành"
+   },
+   {
+    "word": "blamed",
+    "vi": "bị đổ lỗi"
+   },
+   {
+    "word": "accounts",
+    "vi": "tài khoản"
+   },
+   {
+    "word": "noticed",
+    "vi": "nhận thấy"
+   },
+   {
+    "word": "explaining",
+    "vi": "giải thích"
+   },
+   {
+    "word": "code",
+    "vi": "mã lập trình"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What did the team do first?",
+    "options": [
+     "They blamed Tuan",
+     "They returned to the old version",
+     "They wrote to customers",
+     "They added phone numbers"
+    ],
+    "answer": 1,
+    "why": "Họ quay lui bản phát hành ngay để app chạy lại."
+   },
+   {
+    "question": "What caused the problem?",
+    "options": [
+     "A customer changed the code",
+     "The tests were not run",
+     "The server was too old",
+     "Some accounts had no phone number"
+    ],
+    "answer": 3,
+    "why": "Mã mới giả định ai cũng có số điện thoại."
+   },
+   {
+    "question": "What new rule did the team make?",
+    "options": [
+     "No meetings on Mondays",
+     "No releases on Friday evenings",
+     "Two owners for each task",
+     "Shorter messages to customers"
+    ],
+    "answer": 1,
+    "why": "Họ quyết định không phát hành vào tối thứ Sáu."
+   }
+  ],
+  "ids": [
+   "w30",
+   "h183",
+   "w12",
+   "w18",
+   "w19",
+   "w21",
+   "w36",
+   "w44",
+   "v16",
+   "y55"
+  ]
+ },
+ {
+  "id": "b10",
+  "topic": "kid_daily",
+  "level": "A1",
+  "title": "The Bear Who Could Not Sleep",
+  "titleVi": "Chú gấu không ngủ được",
+  "paragraphs": [
+   "It was time for bed, but Little Bear was not sleepy. He brushed his teeth. He put on his pajamas. He got into bed and closed his eyes. One minute later, he sat up.",
+   "\"Mom,\" he said, \"I cannot fall asleep. I am afraid of the dark.\"",
+   "Mother Bear came in and sat on the bed. \"Take a deep breath,\" she said. \"What can you hear?\" Little Bear listened. He heard the wind in the trees. He heard an owl far away.",
+   "\"The night is not empty,\" said Mother Bear. \"The owl is awake, so you are not alone.\" She turned off the light, but she opened the window a little. The moon was big and round.",
+   "\"Can you read a story?\" asked Little Bear. \"One last story,\" said his mother. She read about a rabbit who landed on the moon and planted carrots there.",
+   "Little Bear smiled. \"Stay with me,\" he said. So Mother Bear held his hand and sang a quiet song. When the song was over, she gave him a good night kiss.",
+   "\"Sweet dreams,\" she said. Little Bear did not answer. He was already dreaming about carrots on the moon."
+  ],
+  "gloss": [
+   {
+    "word": "sleepy",
+    "vi": "buồn ngủ"
+   },
+   {
+    "word": "owl",
+    "vi": "con cú"
+   },
+   {
+    "word": "awake",
+    "vi": "đang thức"
+   },
+   {
+    "word": "moon",
+    "vi": "mặt trăng"
+   },
+   {
+    "word": "carrots",
+    "vi": "cà rốt"
+   },
+   {
+    "word": "quiet",
+    "vi": "khẽ, yên tĩnh"
+   },
+   {
+    "word": "rabbit",
+    "vi": "con thỏ"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why can't Little Bear sleep?",
+    "options": [
+     "He is hungry",
+     "He is cold",
+     "He is afraid of the dark",
+     "He is sick"
+    ],
+    "answer": 2,
+    "why": "Gấu con nói mình sợ bóng tối."
+   },
+   {
+    "question": "What does Little Bear hear?",
+    "options": [
+     "The wind and an owl",
+     "A car and a dog",
+     "Music and rain",
+     "His father and a cat"
+    ],
+    "answer": 0,
+    "why": "Gấu con nghe tiếng gió và tiếng cú."
+   },
+   {
+    "question": "What is the story about?",
+    "options": [
+     "A bear in the snow",
+     "An owl at school",
+     "A rabbit on the moon",
+     "A boy with a carrot"
+    ],
+    "answer": 2,
+    "why": "Mẹ đọc truyện về chú thỏ lên mặt trăng trồng cà rốt."
+   }
+  ],
+  "ids": [
+   "c37",
+   "b04",
+   "b06",
+   "c44",
+   "q03",
+   "d02",
+   "p09",
+   "g03",
+   "b01",
+   "b05",
+   "b08",
+   "b11",
+   "b15",
+   "b02",
+   "b12"
+  ]
+ },
+ {
+  "id": "b11",
+  "topic": "edu",
+  "level": "B2",
+  "title": "Why Forgetting Helps You Learn",
+  "titleVi": "Vì sao quên lại giúp bạn học",
+  "paragraphs": [
+   "Many students cram for an exam the night before. It feels effective, because the words are fresh in the mind. A week later, however, most of them are gone. Teachers have known this for a long time, and research on memory explains why.",
+   "Each time you bring a fact back from memory, you make it stronger. This is called retrieval practice. It works better than reading the same page again, even though it feels harder. In fact, the effort is the point.",
+   "Timing matters too. If you review a word when you still remember it well, you gain little. If you wait until it has almost disappeared, the review does more good. Spaced repetition uses this idea: the gaps between reviews grow from days to weeks and then to months.",
+   "There are other ways to learn by doing. Write your own sentence with a new word, or explain it to a friend. Link it to prior knowledge, such as a place you have visited. Students who learn by heart without understanding soon fall behind.",
+   "Do not worry about mistakes. A child with a growth mindset sees a wrong answer as useful information. Try to remember first, check second, and then rest. Forgetting a little is part of making progress."
+  ],
+  "gloss": [
+   {
+    "word": "effective",
+    "vi": "hiệu quả"
+   },
+   {
+    "word": "memory",
+    "vi": "trí nhớ"
+   },
+   {
+    "word": "gaps",
+    "vi": "khoảng cách"
+   },
+   {
+    "word": "effort",
+    "vi": "nỗ lực"
+   },
+   {
+    "word": "timing",
+    "vi": "thời điểm"
+   },
+   {
+    "word": "disappeared",
+    "vi": "biến mất"
+   },
+   {
+    "word": "fresh",
+    "vi": "còn mới"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is retrieval practice?",
+    "options": [
+     "Reading a page many times",
+     "Studying all night",
+     "Writing long notes",
+     "Bringing facts back from memory"
+    ],
+    "answer": 3,
+    "why": "Mỗi lần tự nhớ lại, trí nhớ mạnh hơn."
+   },
+   {
+    "question": "When is the best time to review a word?",
+    "options": [
+     "Right after you learn it",
+     "When you have almost forgotten it",
+     "Only before the exam",
+     "When you know it very well"
+    ],
+    "answer": 1,
+    "why": "Ôn khi sắp quên thì có ích nhất."
+   },
+   {
+    "question": "What does the writer think about mistakes?",
+    "options": [
+     "They should be avoided",
+     "They show a bad memory",
+     "They waste time",
+     "They give useful information"
+    ],
+    "answer": 3,
+    "why": "Người có tư duy phát triển xem câu sai là thông tin hữu ích."
+   }
+  ],
+  "ids": [
+   "e19",
+   "e29",
+   "e30",
+   "v22",
+   "e04",
+   "e06",
+   "e07",
+   "e08",
+   "e18"
+  ]
+ },
+ {
+  "id": "b12",
+  "topic": "hard",
+  "level": "C1",
+  "title": "The Man Who Kept Everything",
+  "titleVi": "Người đàn ông giữ lại mọi thứ",
+  "paragraphs": [
+   "My uncle was a frugal man. He was also the most meticulous person I have ever met. Every receipt, every ticket and every letter went into a box with a date on it. When he died, there were three hundred boxes in his small flat, and it fell to me to open them.",
+   "At first it seemed a daunting task, and a tedious one. I procrastinated for a month. Then, in the box for a rainy week in May, I found a train ticket to a town I had never heard him mention. In the next box there was another, and another. He had gone there every month for twenty years.",
+   "My taciturn uncle had never said a word about it, and I tried not to jump to conclusions. I drove to the town with an old photograph in my pocket. A woman in the bakery looked at it and smiled. \"He read to the children at the hospital,\" she said. \"Every first Sunday.\"",
+   "Going home, I felt nostalgic for a man I had hardly known. I had thought that his boxes were trivial. In fact, they were a laconic kind of diary, and you had to read between the lines. I kept only one ticket. The rest I let go."
+  ],
+  "gloss": [
+   {
+    "word": "receipt",
+    "vi": "biên lai"
+   },
+   {
+    "word": "flat",
+    "vi": "căn hộ"
+   },
+   {
+    "word": "mention",
+    "vi": "nhắc đến"
+   },
+   {
+    "word": "photograph",
+    "vi": "bức ảnh"
+   },
+   {
+    "word": "bakery",
+    "vi": "tiệm bánh"
+   },
+   {
+    "word": "diary",
+    "vi": "nhật ký"
+   },
+   {
+    "word": "pocket",
+    "vi": "túi áo quần"
+   },
+   {
+    "word": "hardly",
+    "vi": "hầu như không"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why did the writer open the boxes?",
+    "options": [
+     "The uncle had died",
+     "The uncle asked for help",
+     "A ticket was missing",
+     "The flat was on fire"
+    ],
+    "answer": 0,
+    "why": "Người chú qua đời, việc mở hộp đến tay người viết."
+   },
+   {
+    "question": "What did the uncle do in the town?",
+    "options": [
+     "He visited his wife",
+     "He worked in a bakery",
+     "He read to children in a hospital",
+     "He sold old letters"
+    ],
+    "answer": 2,
+    "why": "Người phụ nữ ở tiệm bánh kể ông đọc sách cho trẻ ở bệnh viện."
+   },
+   {
+    "question": "How did the writer's view of the boxes change?",
+    "options": [
+     "From unimportant to full of meaning",
+     "From exciting to boring",
+     "From funny to sad",
+     "It did not change"
+    ],
+    "answer": 0,
+    "why": "Lúc đầu tưởng vặt vãnh, sau thấy như một cuốn nhật ký kiệm lời."
+   }
+  ],
+  "ids": [
+   "h172",
+   "h183",
+   "h185",
+   "h003",
+   "h010",
+   "h011",
+   "h015",
+   "h028",
+   "h050",
+   "h070",
+   "h071"
+  ]
+ },
+ {
+  "id": "b13",
+  "topic": "young",
+  "level": "A2",
+  "title": "The Turtle and the Kite",
+  "titleVi": "Rùa và cánh diều",
+  "paragraphs": [
+   "Once upon a time, a small turtle lived by a river. Every day, he watched the children play outside. They rode their bikes, climbed trees and flew kites. \"I wish I could fly,\" said the turtle.",
+   "One windy morning, a red kite fell into the river. A girl called Mia stood on the grass and cried. \"My kite is lost,\" she said. The water was deep, and she could not swim across the river.",
+   "The turtle was slow on land, but he was quick in the water. He swam to the kite, held the string in his mouth and pulled it back. Mia clapped her hands. \"Good job!\" she said. \"How can I say thank you?\"",
+   "\"I have only one wish,\" said the turtle. \"I want to see the world from the sky.\"",
+   "Mia had a great idea. She put the turtle in a little basket and climbed the highest hill. From there, he could see the river, the school and the long road to the sea. \"The world is so big!\" he said.",
+   "Mia flew her kite next to him, and the wind sang. After that day, the two friends met by the river every weekend, and they took turns with the kite."
+  ],
+  "gloss": [
+   {
+    "word": "turtle",
+    "vi": "con rùa"
+   },
+   {
+    "word": "string",
+    "vi": "sợi dây"
+   },
+   {
+    "word": "clapped",
+    "vi": "vỗ tay"
+   },
+   {
+    "word": "basket",
+    "vi": "cái giỏ"
+   },
+   {
+    "word": "hill",
+    "vi": "ngọn đồi"
+   },
+   {
+    "word": "deep",
+    "vi": "sâu"
+   },
+   {
+    "word": "windy",
+    "vi": "có gió"
+   },
+   {
+    "word": "wish",
+    "vi": "điều ước"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why does Mia cry?",
+    "options": [
+     "She falls off her bike",
+     "Her kite is in the river",
+     "She cannot find the turtle",
+     "It is raining"
+    ],
+    "answer": 1,
+    "why": "Diều của Mia rơi xuống sông."
+   },
+   {
+    "question": "How does the turtle help Mia?",
+    "options": [
+     "He makes a new kite",
+     "He carries her home",
+     "He calls her mother",
+     "He pulls the kite out of the water"
+    ],
+    "answer": 3,
+    "why": "Rùa bơi ra, ngậm dây và kéo diều về."
+   },
+   {
+    "question": "How does Mia make the turtle's wish come true?",
+    "options": [
+     "She buys him wings",
+     "She takes him to a high hill",
+     "She throws him into the air",
+     "She draws a picture"
+    ],
+    "answer": 1,
+    "why": "Mia để rùa vào giỏ và leo lên ngọn đồi cao nhất."
+   }
+  ],
+  "ids": [
+   "r11",
+   "c29",
+   "c34",
+   "r07",
+   "c05",
+   "p01",
+   "p03",
+   "r01"
+  ]
+ },
+ {
+  "id": "b14",
+  "topic": "vstep",
+  "level": "B2",
+  "title": "Working From Home: Two Sides",
+  "titleVi": "Làm việc tại nhà: hai mặt",
+  "paragraphs": [
+   "Before 2020, few people in our city worked from home. Now, one in four office workers does so for at least part of the week. Is this change good for us?",
+   "For many people, the answer is yes. They no longer get stuck in traffic, so they save time and spend more of it with their children. Parents say that it is easier to strike a balance between work and family. Companies can cut costs as well, because they need smaller offices.",
+   "On the other hand, working alone can be hard. New staff find it difficult to make friends with their coworkers, and some people suffer from stress because they never really stop working. A kitchen table is not always a good desk, and a noisy home makes it hard to pay attention to details.",
+   "Many companies are now trying a middle way. Staff come to the office two or three days a week to share ideas, and they stay at home to do quiet tasks. This plan seems to meet the needs of most workers, but it only works if managers trust their teams.",
+   "In the long run, the place where we work may matter less than how we work. Clear goals, regular breaks and honest talks are useful in any room."
+  ],
+  "gloss": [
+   {
+    "word": "trust",
+    "vi": "tin tưởng"
+   },
+   {
+    "word": "details",
+    "vi": "chi tiết"
+   },
+   {
+    "word": "regular",
+    "vi": "đều đặn"
+   },
+   {
+    "word": "tasks",
+    "vi": "công việc"
+   },
+   {
+    "word": "noisy",
+    "vi": "ồn ào"
+   },
+   {
+    "word": "share",
+    "vi": "chia sẻ"
+   },
+   {
+    "word": "honest",
+    "vi": "thẳng thắn"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is one advantage of working from home?",
+    "options": [
+     "Offices become larger",
+     "New staff learn faster",
+     "People spend less time traveling",
+     "Managers work less"
+    ],
+    "answer": 2,
+    "why": "Không còn kẹt xe nên tiết kiệm thời gian."
+   },
+   {
+    "question": "Why do some people feel stressed at home?",
+    "options": [
+     "They never really stop working",
+     "They earn less money",
+     "Their goals are too clear",
+     "They have no children"
+    ],
+    "answer": 0,
+    "why": "Có người căng thẳng vì không bao giờ thật sự ngừng làm."
+   },
+   {
+    "question": "What do many companies do now?",
+    "options": [
+     "They close all offices",
+     "They ask everyone to come every day",
+     "They mix days at home and in the office",
+     "They hire only parents"
+    ],
+    "answer": 2,
+    "why": "Nhiều công ty chọn cách ở giữa: vài ngày ở văn phòng, vài ngày ở nhà."
+   }
+  ],
+  "ids": [
+   "v37",
+   "v39",
+   "v48",
+   "x015",
+   "v25",
+   "v43",
+   "v51",
+   "x043",
+   "l09",
+   "v16",
+   "t090"
+  ]
+ }
+]

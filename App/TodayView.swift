@@ -9,6 +9,9 @@ struct TodayView: View {
     @State private var lesson: Card?
     @State private var review: Card?
     @State var repick = false
+    @State private var adding = false
+    @State private var reading = false
+    @State private var page: ReadingPage?
 
     private var t: Today { model.today }
     private var picking: Bool { !t.goalChosen || repick }
@@ -43,6 +46,11 @@ struct TodayView: View {
                         }
                         .buttonStyle(.plain)
                     }
+                    readingRow
+                    Button { adding = true } label: {
+                        row("Thêm từ muốn học", "plus", "App viết nghĩa, phiên âm và câu ví dụ, học ngay hôm nay.")
+                    }
+                    .buttonStyle(.plain)
                     if !picking { list }
                     Text(footer).font(.system(size: 14)).foregroundStyle(Color(hex: 0xB4C0D2))
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
@@ -56,6 +64,32 @@ struct TodayView: View {
         }
         .fullScreenCover(item: $lesson, onDismiss: model.reload) { LessonView(card: $0) }
         .fullScreenCover(item: $review, onDismiss: model.reload) { MilestoneView(card: $0) }
+        .fullScreenCover(isPresented: $adding, onDismiss: model.reload) { AddWord() }
+        .fullScreenCover(isPresented: $reading, onDismiss: model.reload) { ReadingView() }
+        .onReceive(model.$today) { _ in page = Core.call("reading") }
+    }
+
+    private var readingRow: some View {
+        let own = Reader.saved()
+        return Button { reading = true } label: {
+            row("Bài đọc hôm nay", own == nil && page?.done == true ? "checkmark.circle.fill" : "book.fill", own?.title ?? page?.reading?.title ?? "")
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Hàng có hình, tên và một dòng tả ngắn.
+    private func row(_ name: String, _ icon: String, _ text: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
+                .frame(width: 42, height: 42).background(Color.chip, in: .circle)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(name).font(.system(size: 16, weight: .semibold))
+                Text(text).font(.system(size: 14)).foregroundStyle(Color.mist).multilineTextAlignment(.leading)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.mist)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 12).panel().contentShape(.rect)
     }
 
     private var footer: String {
@@ -110,9 +144,18 @@ struct TodayView: View {
     }
 
     /// Mỗi đèn sáng là một cụm đã thuộc hôm nay.
-    private var lamps: some View {
-        let size: CGFloat = t.goal <= 5 ? 40 : t.goal <= 10 ? 24 : 16
-        return HStack {
+    @ViewBuilder private var lamps: some View {
+        // Thêm nhiều từ thì đèn không đủ chỗ, đổi sang một thanh.
+        if t.goal > 20 {
+            ProgressView(value: Double(min(t.done, t.goal)), total: Double(t.goal)).tint(.gold).frame(height: 48)
+        } else {
+            lampRow
+        }
+    }
+
+    private var lampRow: some View {
+        let size: CGFloat = t.goal <= 5 ? 40 : t.goal <= 10 ? 24 : t.goal <= 15 ? 16 : 11
+        return HStack(spacing: t.goal > 15 ? 2 : nil) {
             ForEach(0..<t.goal, id: \.self) { i in
                 let on = i < t.done
                 Circle().fill(on ? Color.gold : Color(hex: 0x13294A))
@@ -162,8 +205,9 @@ struct CardRow: View {
             Spacer(minLength: 0)
             if card.rank > 0 {
                 HStack(spacing: 4) {
-                    ForEach(1..<5) { i in
-                        Circle().fill(i < card.rank || card.rank == 5 ? Color.gold : Color(hex: 0x2A3F63)).frame(width: 8, height: 8)
+                    // Sáu mốc: 3 ngày, 1 tuần, 1 tháng, 3 tháng, 6 tháng, 1 năm.
+                    ForEach(1..<7) { i in
+                        Circle().fill(i < card.rank ? Color.gold : Color(hex: 0x2A3F63)).frame(width: 7, height: 7)
                     }
                 }
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.gold)

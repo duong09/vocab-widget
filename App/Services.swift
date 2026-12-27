@@ -101,7 +101,8 @@ actor Grader {
         session = phones_open(path)
     }
 
-    func grade(_ audio: [Float], id: String, sentence: Bool = false) -> Pronunciation? {
+    /// `sentence` là số thứ tự câu ví dụ, tính từ 1. Số 0 là chấm cụm.
+    func grade(_ audio: [Float], id: String, sentence: Int = 0) -> Pronunciation? {
         warm()
         guard let audio = Self.trim(audio) else {
             return Pronunciation(ok: false, score: 0, words: [], problem: "Không nghe rõ tiếng bạn. Hãy đọc to hơn, gần micrô hơn.")
@@ -109,7 +110,7 @@ actor Grader {
         var logits: UnsafeMutablePointer<Float>?, hidden: UnsafeMutablePointer<Float>?
         var frames = 0, vocab = 0, dim = 0
         guard phones_run(session, audio, audio.count, &logits, &hidden, &frames, &vocab, &dim) == 1,
-              let raw = vocab_grade(id, sentence ? 1 : 0, logits, frames, vocab, hidden, dim)
+              let raw = vocab_grade(id, Int32(sentence), logits, frames, vocab, hidden, dim)
         else { return nil }
         defer {
             phones_free(logits)

@@ -2,9 +2,17 @@ import SwiftUI
 
 /// Thẻ cụm từ đầy đủ.
 struct CardView: View {
-    let card: Card
+    @EnvironmentObject private var model: Model
+    @Environment(\.dismiss) private var dismiss
+    @State var card: Card
     @State private var lesson = false
     @State private var speaking = false
+    @State private var writing = false
+    @State private var draft: Edited?
+    @State private var removing = false
+
+    private struct Edited: Identifiable { let id = UUID(); let draft: Draft }
+    private struct Own: Decodable { let id, text, vi, en, kind: String; let samples: [Sample] }
 
     var body: some View {
         ScrollView {
@@ -15,7 +23,17 @@ struct CardView: View {
                 } else {
                     Text(status).font(.system(size: 15)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
                 }
-                Button("Luyện phát âm cụm và câu ví dụ") { speaking = true }.buttonStyle(QuietButton())
+                if card.mute != true {
+                    Button("Luyện phát âm cụm và câu ví dụ") { speaking = true }.buttonStyle(QuietButton())
+                }
+                Button("Tự đặt câu với cụm này") { writing = true }.buttonStyle(QuietButton())
+                if card.topic == "own" {
+                    HStack(spacing: 10) {
+                        Button(action: edit) { Label("Sửa", systemImage: "pencil").frame(maxWidth: .infinity) }
+                        Button { removing = true } label: { Label("Xóa", systemImage: "trash").frame(maxWidth: .infinity).foregroundStyle(Color.bad) }
+                    }
+                    .buttonStyle(QuietButton())
+                }
             }
             .padding(20)
         }
@@ -24,10 +42,23 @@ struct CardView: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .fullScreenCover(isPresented: $lesson) { LessonView(card: card) }
         .fullScreenCover(isPresented: $speaking) { SpeakPractice(card: card) }
+        .fullScreenCover(isPresented: $writing) { SentenceView(card: card) }
+        .fullScreenCover(item: $draft, onDismiss: { if let c = model.card(card.id) { card = c } }) { AddWord(draft: $0.draft) }
+        .confirmationDialog("Xóa “\(card.text)” khỏi từ của bạn? Không khôi phục được.", isPresented: $removing, titleVisibility: .visible) {
+            Button("Xóa từ này", role: .destructive) {
+                model.change("own_remove", ["id": card.id])
+                dismiss()
+            }
+        }
+    }
+
+    private func edit() {
+        guard let o: Own = Core.call("own", ["id": card.id]) else { return }
+        draft = Edited(draft: Draft(id: o.id, text: o.text, vi: o.vi, en: o.en, kind: o.kind, samples: o.samples))
     }
 
     private var status: String {
-        let name = rankNames[card.rank]
+        let name = rankNames[min(card.rank, rankNames.count - 1)]
         if card.daysLeft < 0 { return name }
         return card.daysLeft == 0 ? "\(name). Đến hạn kiểm tra hôm nay." : "\(name). Kiểm tra lại sau \(card.daysLeft) ngày."
     }
@@ -73,8 +104,10 @@ struct CardBody: View {
                 Text(card.vi).font(.system(size: 16)).foregroundStyle(Color.mist)
             }
             .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-            Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
+            if !card.ipa.isEmpty {
+                Text(card.ipa).font(.system(size: 18)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
+            }
             ListenButtons(text: card.text)
             VStack(alignment: .leading, spacing: 16) {
                 section("VÍ DỤ") {

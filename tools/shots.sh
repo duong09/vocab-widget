@@ -23,6 +23,20 @@ shot 03-today-pick today profile
 shot 04-today today goal
 shot 05-card card
 shot 07-speak speak
+shot 50-today-own today goal,own,read
+shot 51-own-card own
+shot 52-library-own library-own
+shot 53-reading reading
+shot 53-reading-quiz reading-quiz
+shot 53-reading-phrase reading-phrase
+shot 53-reading-word reading-word-the
+shot 54-add add
+shot 54-add-nokey add-nokey
+shot 54-add-draft add-draft
+shot 55-write-good write-good
+shot 55-write-bad write-bad
+shot 55-write-nokey write-nokey
+shot 56-key key
 shot 04b-goal today-goal
 shot 06-round1 round-0-v05
 shot 06-round2 round-1-v05-wrong

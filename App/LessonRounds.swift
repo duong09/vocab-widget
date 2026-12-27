@@ -97,7 +97,7 @@ struct TypeRound: View {
                 }
                 .padding(14).panel()
             }
-            Button(result == nil ? "Kiểm tra" : result == true ? "Sang vòng phát âm" : "Gõ lại") {
+            Button(result == nil ? "Kiểm tra" : result == true ? (card.mute == true ? "Hoàn thành" : "Sang vòng phát âm") : "Gõ lại") {
                 switch result {
                 case nil: check()
                 case true?: onDone()
@@ -132,11 +132,13 @@ struct SpeakStep: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Picker("Phần luyện đọc", selection: $sentence) {
-                Text("Cụm từ").tag(false)
-                Text("Câu ví dụ").tag(true)
+            if card.exampleMute != true {
+                Picker("Phần luyện đọc", selection: $sentence) {
+                    Text("Cụm từ").tag(false)
+                    Text("Câu ví dụ").tag(true)
+                }
+                .pickerStyle(.segmented)
             }
-            .pickerStyle(.segmented)
             SpeakView(card: card, sentence: sentence, sample: sample, done: done, onPass: { if !sentence { onPass() } }, onContinue: onContinue)
                 .id(sentence)
         }

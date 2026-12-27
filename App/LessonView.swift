@@ -17,16 +17,17 @@ struct LessonView: View {
     @State private var rounds: [QuizItem] = []
     @State private var asked = 0
     @State private var spoken = false
+    @State private var writing = false
 
-    /// Ba vòng trắc nghiệm, một vòng gõ và một vòng phát âm.
-    private static let total = 5
+    /// Ba vòng trắc nghiệm, một vòng gõ và một vòng phát âm. Từ tự thêm mà thiếu phiên âm thì không có vòng phát âm.
+    private var total: Int { card.mute == true ? 4 : 5 }
     private var cleared: Int {
         switch stage {
         case .card: 0
         case .choose: max(0, 3 - rounds.count)
         case .type: 3
         case .speak: spoken ? 5 : 4
-        case .result: 5
+        case .result: total
         }
     }
 
@@ -56,24 +57,24 @@ struct LessonView: View {
                 }
                 .accessibilityLabel("Thoát")
                 Spacer()
-                Text(stage == .card ? "Cụm mới" : stage == .result ? "Kết quả" : "Vòng \(min(cleared + 1, Self.total)) trên \(Self.total)").font(.system(size: 16, weight: .semibold))
+                Text(stage == .card ? "Cụm mới" : stage == .result ? "Kết quả" : "Vòng \(min(cleared + 1, total)) trên \(total)").font(.system(size: 16, weight: .semibold))
                 Spacer()
                 Color.clear.frame(width: 44, height: 44)
             }
             .foregroundStyle(Color.cream)
             if stage != .card, stage != .result {
                 HStack(spacing: 6) {
-                    ForEach(0..<Self.total, id: \.self) { i in
+                    ForEach(0..<total, id: \.self) { i in
                         Capsule().fill(i < cleared ? Color.gold : .white.opacity(0.14)).frame(height: 6)
                     }
                 }
                 .animation(.snappy, value: cleared)
-                .accessibilityElement().accessibilityLabel("Đã qua \(cleared) trên \(Self.total) vòng")
+                .accessibilityElement().accessibilityLabel("Đã qua \(cleared) trên \(total) vòng")
             }
             switch stage {
             case .card:
                 ScrollView { CardBody(card: card) }.scrollIndicators(.hidden)
-                Button("Bắt đầu 5 vòng") { begin() }.buttonStyle(GoldButton())
+                Button("Bắt đầu \(total) vòng") { begin() }.buttonStyle(GoldButton())
             case .choose:
                 if let item = rounds.first {
                     ChooseRound(item: item, shown: shown, onNext: answered).id(asked)
@@ -82,17 +83,16 @@ struct LessonView: View {
                 }
             case .type:
                 if shown != nil {
-                    TypeRound(card: card, text: "abc", result: shown) { stage = .speak }
+                    TypeRound(card: card, text: "abc", result: shown, onDone: typed)
                 } else {
-                    TypeRound(card: card, hinted: sample) { stage = .speak }
+                    TypeRound(card: card, hinted: sample, onDone: typed)
                 }
             case .speak:
                 SpeakStep(card: card, sentence: sentence, sample: sample, done: spoken) {
                     spoken = true
                     model.change("pass", ["id": card.id])
                 } onContinue: {
-                    if let c = model.card(card.id) { card = c }
-                    stage = .result
+                    finish()
                 }
             case .result:
                 result
@@ -104,6 +104,21 @@ struct LessonView: View {
         .foregroundStyle(Color.cream)
         .night()
         .onDisappear { Voice.stop() }
+        .fullScreenCover(isPresented: $writing) { SentenceView(card: card) }
+    }
+
+    private func typed() {
+        guard card.mute == true else {
+            stage = .speak
+            return
+        }
+        model.change("pass", ["id": card.id])
+        finish()
+    }
+
+    private func finish() {
+        if let c = model.card(card.id) { card = c }
+        stage = .result
     }
 
     private var result: some View {
@@ -126,7 +141,12 @@ struct LessonView: View {
                 }
                 .buttonStyle(GoldButton())
             }
-            Button("Về Hôm nay") { dismiss() }.buttonStyle(QuietButton())
+            HStack(spacing: 10) {
+                Button { writing = true } label: { Text("Tự đặt câu").frame(maxWidth: .infinity) }
+                Button { dismiss() } label: { Text("Về Hôm nay").frame(maxWidth: .infinity) }
+            }
+            .buttonStyle(QuietButton())
+            Text("Tự đặt câu là phần luyện thêm, không bắt buộc.").font(.system(size: 14)).foregroundStyle(Color.mist)
         }
     }
 }
@@ -306,7 +326,7 @@ struct SpeakView: View {
         tape.start(long: sentence) { audio in
             grading = true
             Task {
-                if let p = await Grader.shared.grade(audio, id: card.id, sentence: sentence) {
+                if let p = await Grader.shared.grade(audio, id: card.id, sentence: sentence ? card.exampleNo ?? 1 : 0) {
                     score = p
                     if p.ok { onPass() }
                 } else {
@@ -480,7 +500,7 @@ struct MilestoneView: View {
             .foregroundStyle(Color.cream)
             if finished {
                 Spacer()
-                Text(rankNames[min(card.rank, 5)]).font(.title(34)).foregroundStyle(.white)
+                Text(rankNames[min(card.rank, rankNames.count - 1)]).font(.title(34)).foregroundStyle(.white)
                 Text(card.text).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
                 Text(advanced ? "Đúng 3 lần liên tiếp nên cụm lên mốc mới." : "Hôm nay cụm này đã đủ 3 lần đúng.")
                     .foregroundStyle(Color.mist)

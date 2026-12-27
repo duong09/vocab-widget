@@ -7,10 +7,12 @@ pub mod grade;
 pub mod letters;
 pub mod levels;
 pub mod phrases;
+pub mod reading;
+pub mod say;
 pub mod text;
 
 use engine::{Clock, Entry, Kind, Look, State, LAST_CLASS, NEEDED};
-use phrases::Phrase;
+use phrases::{Own, OwnSample, Phrase, OWN};
 use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
 use std::fs;
@@ -19,6 +21,7 @@ use std::path::Path;
 fn load(dir: &Path) -> State {
     let mut state: State =
         fs::read(dir.join("state.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    state.own.iter().for_each(phrases::register);
     if state.seed == 0 {
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
         // Giữ trong 53 bit để JSON không làm tròn.
@@ -41,10 +44,13 @@ pub(crate) fn cap(s: &str) -> String {
 
 fn card(p: &Phrase, s: &State, day: i64) -> Value {
     let g = s.prog(p.id);
+    let n = s.sample_no(p.id, day) % p.samples.len();
+    let example = p.sample(n);
     json!({
         "id": p.id, "topic": p.topic, "kind": p.kind_label(), "level": p.level,
         "text": p.text, "ipa": p.ipa, "vi": cap(p.vi), "en": cap(p.en),
-        "example": p.example, "exampleVi": p.example_vi,
+        "example": example.en, "exampleVi": example.vi, "exampleNo": n + 1, "exampleCount": p.samples.len(),
+        "mute": p.ipa.is_empty(), "exampleMute": example.ipa.is_empty(),
         "rank": g.class,
         "due": s.still_due(p.id, day), "daysLeft": if g.class > 0 && g.class < LAST_CLASS { g.due_day - day } else { -1 },
         "streak": if g.streak_day == day { g.streak } else { 0 },
@@ -83,7 +89,7 @@ fn today(s: &State, clock: Clock) -> Value {
         ids.iter().filter_map(|id| phrases::get(id)).map(|p| card(p, s, day)).collect()
     };
     let due: Vec<String> = s.progress.keys().filter(|id| s.still_due(id, day)).cloned().collect();
-    let mut classes = [0u32; 6];
+    let mut classes = [0u32; LAST_CLASS as usize + 1];
     for g in s.progress.values() {
         classes[g.class.min(LAST_CLASS) as usize] += 1;
     }
@@ -103,12 +109,75 @@ fn question(s: &State, id: &str, form: &str, clock: Clock) -> Value {
     let (four, _) = s.options(id, clock.now);
     let (title, prompt, by_phrase) = match form {
         "phrase" => ("Cụm nào có nghĩa này?", cap(p.vi), true),
-        "fill" => ("Điền cụm còn thiếu", text::blank(p.example, p.text), true),
+        "fill" => ("Điền cụm còn thiếu", text::blank(p.sample(s.sample_no(id, clock.day())).en, p.text), true),
         _ => ("Nghĩa là gì?", p.text.to_string(), false),
     };
     let options: Value =
         four.iter().map(|o| json!({"id": o.id, "text": if by_phrase { o.text.to_string() } else { cap(o.en) }})).collect();
     json!({"title": title, "prompt": prompt, "options": options})
+}
+
+/// Lưu một từ tự thêm. Phiên âm lấy từ từ điển trong app, chữ nào không có thì dùng cách đọc gửi kèm trong `sounds`.
+fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
+    let field = |v: &Value, k: &str| v[k].as_str().unwrap_or("").split_whitespace().collect::<Vec<_>>().join(" ");
+    let fail = |m: String| json!({"error": m});
+    let (id, text, vi, en) = (field(req, "id"), field(req, "text"), field(req, "vi"), field(req, "en"));
+    let samples: Vec<OwnSample> = req["samples"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|v| OwnSample { en: field(v, "en"), vi: field(v, "vi"), ipa: String::new() })
+        .filter(|x| !x.en.is_empty())
+        .collect();
+    for (name, value, most) in [("Từ hoặc cụm", &text, 40), ("Nghĩa tiếng Việt", &vi, 50), ("Nghĩa tiếng Anh", &en, 90)] {
+        if value.is_empty() {
+            return fail(format!("{name} đang để trống."));
+        }
+        if value.chars().count() > most {
+            return fail(format!("{name} dài quá {most} chữ cái, widget không hiện hết. Bạn rút gọn nhé."));
+        }
+    }
+    if text::tokens(&text).is_empty() || samples.is_empty() {
+        return fail("Cần ít nhất một câu ví dụ tiếng Anh.".into());
+    }
+    if let Some(x) = samples.iter().find(|x| x.en.chars().count() > 130 || x.vi.chars().count() > 160) {
+        return fail(format!("Câu “{}” quá dài. Bạn rút gọn nhé.", x.en));
+    }
+    if let Some(x) = samples.iter().find(|x| text::find_phrase(&x.en, &text).is_none()) {
+        return fail(format!("Câu “{}” chưa có “{text}”.", x.en));
+    }
+    if let Some(same) = own_find(s, &text).filter(|p| p.id != id) {
+        return json!({"error": "Cụm này đã có trong kho.", "id": same.id});
+    }
+    let dict = req["dict"].as_str().and_then(|p| fs::read_to_string(p).ok()).unwrap_or_default();
+    let extra: Vec<(String, String)> =
+        req["sounds"].as_array().into_iter().flatten().map(|v| (field(v, "word"), field(v, "phones"))).collect();
+    let texts: Vec<&str> = samples.iter().map(|x| x.en.as_str()).chain([text.as_str()]).collect();
+    let sounds = say::Sounds::new(&dict, &extra, &texts);
+    let samples = samples.iter().map(|x| OwnSample { ipa: sounds.ipa(&x.en), ..x.clone() }).collect();
+    let ipa = Some(sounds.ipa(&text)).filter(|i| !i.is_empty()).map_or(String::new(), |i| format!("/{i}/"));
+    // Sửa mà đổi chữ thì từ điển được tra lại, còn chữ lạ giữ cách đọc đã có.
+    let old = s.own.iter().find(|o| o.id == id).cloned();
+    let ipa = match &old {
+        Some(o) if ipa.is_empty() && o.text == text => o.ipa.clone(),
+        _ => ipa,
+    };
+    let id = old.map_or_else(|| (0..).map(|n| format!("u{}-{n}", clock.now)).find(|i| phrases::get(i).is_none()).unwrap_or_default(), |o| o.id);
+    let kind = Some(field(req, "kind")).filter(|k| ["p", "i", "s", "n", "v", "a", "d"].contains(&k.as_str())).unwrap_or("c".into());
+    s.save_own(Own { id: id.clone(), kind, level: s.level.clone(), text, vi, en, ipa, samples }, clock);
+    json!({"id": id})
+}
+
+/// Cụm đã có trong kho hoặc trong danh sách tự thêm.
+fn own_find(s: &State, text: &str) -> Option<&'static Phrase> {
+    let own = s.own.iter().filter_map(|o| phrases::get(&o.id));
+    phrases::all().iter().chain(own).find(|p| text::same_answer(text, p.text))
+}
+
+fn reading_json(s: &State, paragraphs: &Value, ids: &Value, day: i64) -> Value {
+    let ids: Vec<String> = ids.as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect();
+    let cards: Value = ids.iter().filter_map(|id| phrases::get(id)).map(|p| card(p, s, day)).collect();
+    json!({"layout": reading::layout(paragraphs, &ids), "cards": cards})
 }
 
 /// Trả về kết quả và cho biết có cần lưu trạng thái không.
@@ -122,7 +191,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
         s.ensure_plan(day);
     }
     let tidied = s.onboarded && s.tidy();
-    let fresh_plan = s.onboarded && !planned || tidied;
+    let lengthened = s.lengthen();
+    let fresh_plan = s.onboarded && !planned || tidied || lengthened;
     let mut changed = true;
     let out = match str_of("op") {
         "today" => {
@@ -175,24 +245,46 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
             json!({"ok": true})
         }
         "pass" => json!({"passed": s.pass(id, clock)}),
+        "own_save" => own_save(s, req, clock),
+        "own_remove" => json!({"ok": s.remove_own(id)}),
+        "promote" => json!({"ok": s.promote(id, clock)}),
+        "reading" => {
+            let v = s.choose_reading(clock, req["next"].as_bool().unwrap_or(false));
+            let mut out = reading_json(s, &v["paragraphs"], &v["ids"], day);
+            out["reading"] = v.clone();
+            out["done"] = json!(s.reads.get(v["id"].as_str().unwrap_or("")) == Some(&day));
+            out
+        }
+        "reading_done" => {
+            s.reads.insert(id.to_string(), day);
+            json!({"ok": true})
+        }
         "demo" => {
             s.demo(clock);
             today(s, clock)
         }
         "reset" => {
-            *s = State { seed: s.seed, ..Default::default() };
+            // Từ tự thêm là của người học viết ra, nên xóa tiến độ thì vẫn giữ.
+            *s = State { seed: s.seed, own: std::mem::take(&mut s.own), lengthened: true, ..Default::default() };
             today(s, clock)
         }
         other => {
             changed = fresh_plan;
             match other {
                 "library" => {
-                    let list: Value = phrases::all().iter().map(|p| card(p, s, day)).collect();
+                    let own = s.own.iter().rev().filter_map(|o| phrases::get(&o.id));
+                    let list: Value = own.chain(phrases::all()).map(|p| card(p, s, day)).collect();
                     json!({"cards": list})
                 }
+                "own_find" => json!({"card": own_find(s, str_of("text")).map(|p| card(p, s, day))}),
+                "own" => match s.own.iter().find(|o| o.id == id) {
+                    Some(o) => json!({"id": o.id, "text": o.text, "vi": o.vi, "en": o.en, "kind": o.kind, "samples": o.samples}),
+                    None => json!({"error": "không có từ này"}),
+                },
+                "layout" => reading_json(s, &req["paragraphs"], &req["ids"], day),
                 "levels" => s.levels_json(),
                 "quiz" => s.quiz_json(req["n"].as_u64().unwrap_or(1) as usize, req["salt"].as_u64().unwrap_or(0)),
-                "lesson" => s.lesson_json(id, req["salt"].as_u64().unwrap_or(0)),
+                "lesson" => s.lesson_json(id, req["salt"].as_u64().unwrap_or(0), day),
                 "typed" => json!({"correct": phrases::get(id).is_some_and(|p| text::same_answer(str_of("text"), p.text))}),
                 "question" => question(s, id, str_of("form"), clock),
                 _ => json!({"error": format!("không có lệnh {other}")}),
@@ -237,7 +329,7 @@ pub unsafe extern "C" fn vocab_call(input: *const c_char) -> *mut c_char {
 }
 
 /// # Safety
-/// `sentence` khác 0 là chấm câu ví dụ. `id` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
+/// `sentence` là câu ví dụ cần chấm, tính từ 1, còn 0 là chấm cụm. `id` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
 #[no_mangle]
 pub unsafe extern "C" fn vocab_grade(
     id: *const c_char,
@@ -253,7 +345,7 @@ pub unsafe extern "C" fn vocab_grade(
     let (frames, vocab, dim) = (frames.max(0) as usize, vocab.max(0) as usize, dim.max(0) as usize);
     let logits = unsafe { std::slice::from_raw_parts(logits, frames * vocab) };
     let hidden = unsafe { std::slice::from_raw_parts(hidden, frames * dim) };
-    let out = std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, sentence != 0, logits, vocab, hidden, dim)));
+    let out = std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, sentence.max(0) as usize, logits, vocab, hidden, dim)));
     let out = out.ok().flatten().unwrap_or_else(fail);
     CString::new(out.to_string()).unwrap_or_default().into_raw()
 }
@@ -323,6 +415,56 @@ mod tests {
         };
         assert_eq!(ids(&a).len(), 10);
         assert_eq!(ids(&a), ids(&b));
+    }
+
+    #[test]
+    fn a_word_can_be_added_edited_and_removed() {
+        let d = temp("own");
+        let now = 1_800_000_000;
+        req(&d, now, json!({"op": "profile", "level": "B1", "topics": ["vstep"]}));
+        let dict = Path::new(&d).join("dict.txt");
+        fs::write(&dict, "go G OW1\nwe W IY1\nwent W EH1 N T\n").unwrap();
+        let word = |en: &str| json!({
+            "op": "own_save", "text": "go stargazing", "vi": "đi ngắm sao", "en": "to go out and look at the stars", "kind": "c",
+            "samples": [{"en": en, "vi": "Chúng tôi đi ngắm sao."}], "dict": dict.to_string_lossy(),
+            "sounds": [{"word": "stargazing", "phones": "S T AA1 R G EY2 Z IH0 NG"}],
+        });
+        assert!(req(&d, now, word("We looked at the sky."))["error"].is_string());
+        let id = req(&d, now, word("We went stargazing."))["id"].as_str().unwrap().to_string();
+        assert!(req(&d, now, word("We went stargazing."))["error"].is_string(), "không thêm trùng");
+        let t = req(&d, now, json!({"op": "today"}));
+        assert_eq!(t["new"][0]["id"], id.as_str());
+        assert_eq!(t["new"][0]["ipa"], "/ɡoʊ ˈstɑrˌɡeɪzɪŋ/");
+        assert_eq!((&t["new"][0]["mute"], &t["new"][0]["exampleMute"], &t["new"][0]["topic"]), (&json!(false), &json!(false), &json!(OWN)));
+        let mut v = word("We went stargazing together.");
+        v["id"] = json!(id);
+        v["sounds"] = json!([]);
+        assert_eq!(req(&d, now, v)["id"], id.as_str());
+        let c = req(&d, now, json!({"op": "own_find", "text": "Go stargazing"}));
+        assert_eq!(c["card"]["example"], "We went stargazing together.");
+        assert_eq!((&c["card"]["mute"], &c["card"]["exampleMute"]), (&json!(false), &json!(true)));
+        let q = req(&d, now, json!({"op": "lesson", "id": id}));
+        assert_eq!(q["questions"][2]["prompt"], "We ____ together.");
+        assert_eq!(req(&d, now, json!({"op": "own", "id": id}))["samples"].as_array().unwrap().len(), 1);
+        req(&d, now, json!({"op": "reset"}));
+        assert!(req(&d, now, json!({"op": "own_find", "text": "go stargazing"}))["card"].is_object());
+        req(&d, now, json!({"op": "own_remove", "id": id}));
+        assert!(req(&d, now, json!({"op": "own_find", "text": "go stargazing"}))["card"].is_null());
+        assert_eq!(req(&d, now, json!({"op": "own_find", "text": "put off"}))["card"]["id"], "v02");
+    }
+
+    #[test]
+    fn reading_of_the_day_marks_its_phrases() {
+        let d = temp("reading");
+        let now = 1_800_000_000;
+        req(&d, now, json!({"op": "profile", "level": "B1", "topics": ["vstep"]}));
+        let r = req(&d, now, json!({"op": "reading"}));
+        assert!(!r["cards"].as_array().unwrap().is_empty() && r["done"] == false);
+        req(&d, now, json!({"op": "reading_done", "id": r["reading"]["id"]}));
+        assert_eq!(req(&d, now, json!({"op": "reading"}))["done"], true);
+        let l = req(&d, now, json!({"op": "layout", "paragraphs": ["We had to put the meeting off, sadly."], "ids": ["v02"]}));
+        let ids: Vec<&str> = l["layout"][0].as_array().unwrap().iter().map(|w| w["id"].as_str().unwrap()).collect();
+        assert_eq!(ids, ["", "", "", "v02", "v02", "v02", "v02", ""]);
     }
 
     #[test]

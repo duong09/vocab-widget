@@ -23,7 +23,7 @@ let youngTopics = [Topic(id: "young", name: "Từ vựng cho trẻ")]
 let allTopics = examTopics + talkTopics + fieldTopics + youngTopics + kidTopics
 
 /// Danh mục trong Kho cụm từ. Các chủ đề nói chuyện với con gộp thành một.
-let categories = youngTopics + examTopics + fieldTopics + talkTopics + [Topic(id: "kid", name: "Đồng hành cùng con")]
+let categories = [Topic(id: "own", name: "Từ của tôi")] + youngTopics + examTopics + fieldTopics + talkTopics + [Topic(id: "kid", name: "Đồng hành cùng con")]
 
 extension Card {
     func belongs(to category: String) -> Bool {

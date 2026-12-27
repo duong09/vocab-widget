@@ -9,6 +9,12 @@ const rows = readFileSync(new URL('../core/data/phrases.txt', import.meta.url), 
   .filter((l) => l && !l.startsWith('#'))
   .map((l) => l.split('|'));
 
+/** Câu ví dụ thứ hai trở đi: "mã|câu|dịch". */
+const more = readFileSync(new URL('../core/data/cau.txt', import.meta.url), 'utf8')
+  .split(/\r?\n/)
+  .filter(Boolean)
+  .map((l) => l.split('|'));
+
 function check() {
   const ids = new Set();
   const meanings = new Map();
@@ -28,7 +34,15 @@ function check() {
     meanings.set(vi, id);
     counts[topic] = (counts[topic] ?? 0) + 1;
   }
-  console.log(rows.length, counts);
+  const first = new Map(rows.map((r) => [r[0], r[7]]));
+  const seen = new Set();
+  for (const r of more) {
+    if (r.length !== 3 || !first.has(r[0])) problems.push(`cau.txt: dòng sai ${r.join('|')}`);
+    else if (r[1].length > 95) problems.push(`${r[0]}: ví dụ thêm dài ${r[1].length}`);
+    if (seen.has(r[1]) || first.get(r[0]) === r[1]) problems.push(`${r[0]}: lặp câu ví dụ`);
+    seen.add(r[1]);
+  }
+  console.log(rows.length, 'cụm,', more.length, 'câu thêm', counts);
   if (problems.length) {
     console.error(problems.join('\n'));
     process.exit(1);
@@ -62,7 +76,7 @@ const FIXED = {
   reduce: 'rɪˈdus', progress: 'ˈprɑɡrɛs', access: 'ˈæksɛs', deadline: 'ˈdɛdlaɪn', okay: 'oʊˈkeɪ',
   verbose: 'vɚˈboʊs', outweigh: 'ˌaʊtˈweɪ', inventory: 'ˈɪnvənˌtɔri', audacity: 'ɔˈdæsəti', laconic: 'ləˈkɑnɪk', advertisement: 'ˌædvɚˈtaɪzmənt',
   'work-life': 'ˈwɝkˌlaɪf', 'round-trip': 'ˈraʊndˌtrɪp', 'on-the-job': 'ˌɑnðəˈdʒɑb', 'carry-on': 'ˈkæriˌɑn', 'double-edged': 'ˌdʌbəlˈɛdʒd',
-  epistrophe: 'ɪˈpɪstrəfi',
+  epistrophe: 'ɪˈpɪstrəfi', "pinocchio's": 'pɪˈnoʊkioʊz', hai: 'haɪ', fastens: 'ˈfæsənz', "ex's": 'ˈɛksɪz', gaslighted: 'ˈɡæsˌlaɪtɪd',
 };
 const ONSETS = new Set(
   ('P R|P L|B R|B L|T R|D R|K R|K L|K W|G R|G L|F R|F L|TH R|SH R|S P|S T|S K|S M|S N|S W|S L|T W|S P R|S T R|S K R|S P L|S K W|P Y|B Y|K Y|M Y|F Y|HH Y|V Y')
@@ -136,6 +150,7 @@ const IN_SENTENCE = {
   un: 'ˌjuˈɛn', 'x-rays': 'ˈɛksˌreɪz',
   'h033:read': 'rɛd', 'h058:read': 'rɛd', 'g13:close': 'kloʊs', 'x071:lives': 'lɪvz', 'i084:lives': 'laɪvz',
   'i126:address': 'əˈdrɛs', 'i046:advocate': 'ˈædvəˌkeɪt', 'i110:increase': 'ˈɪnˌkris',
+  'g13#1:close': 'kloʊs', 'i115#1:close': 'kloʊs', 'h129#1:close': 'kloʊs', 'h157#1:close': 'kloʊs', 'q11#1:close': 'kloʊs', 't082#1:read': 'rɛd', 'h127#1:read': 'rɛd', 'm21#1:read': 'rɛd', 'w42#1:use': 'jus', 't041#1:live': 'laɪv', 'h040#1:live': 'laɪv', 'y11#1:projects': 'prəˈdʒɛkts', 'n04#1:record': 'rəˈkɔrd', 'i126#1:address': 'əˈdrɛs', 'i107#1:implement': 'ˈɪmpləˌmɛnt', 'i110#1:increase': 'ˈɪnˌkris',
 };
 const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
@@ -161,7 +176,13 @@ function readNumber(w, before) {
 async function sentences(out) {
   const { dictionary } = await import('cmu-pronouncing-dictionary');
   const missing = [];
-  const lines = rows.map(([id, , , , , , , example]) => {
+  // Câu thêm có mã kèm số thứ tự: "v01#1".
+  const order = {};
+  const all = [
+    ...rows.map((r) => [r[0], r[7]]),
+    ...more.map(([id, en]) => [`${id}#${(order[id] = (order[id] ?? 0) + 1)}`, en]),
+  ];
+  const lines = all.map(([id, example]) => {
     const words = example.split(' ').map((w) => w.replace(/[’‘]/g, "'").replace(/^[^\w]+|[^\w]+$/g, '').toLowerCase());
     const parts = words.map((w, i) => {
       const known = IN_SENTENCE[`${id}:${w}`] ?? IN_SENTENCE[w] ?? FIXED[w];
@@ -189,4 +210,9 @@ async function sentences(out) {
 
 if (process.argv[2] === 'ipa') await ipa(process.argv[3]);
 else if (process.argv[2] === 'cau') await sentences(process.argv[3]);
+else if (process.argv[2] === 'dict') {
+  // Từ điển phát âm cho từ người học tự thêm. Mỗi dòng: "hello HH AH0 L OW1".
+  const { dictionary } = await import('cmu-pronouncing-dictionary');
+  writeFileSync(process.argv[3], Object.entries(dictionary).filter(([w]) => !w.includes('(')).map(([w, p]) => `${w} ${p}`).join('\n') + '\n');
+}
 else check();
