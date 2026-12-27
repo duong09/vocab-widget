@@ -216,6 +216,10 @@ struct AddWord: View {
                 }
             }
             .scrollIndicators(.hidden)
+            .task(id: d) {
+                Voice.sounds = d.sounds
+                await Voice.prepare(d.text)
+            }
             if !problem.isEmpty { Text(problem).font(.system(size: 15)).foregroundStyle(Color.bad).frame(maxWidth: .infinity, alignment: .leading) }
             Button(d.id.isEmpty ? "Lưu và học hôm nay" : "Lưu thay đổi", action: save).buttonStyle(GoldButton()).disabled(busy)
             HStack(spacing: 10) {

@@ -10,6 +10,7 @@ pub mod levels;
 pub mod phrases;
 pub mod reading;
 pub mod say;
+pub mod speech;
 pub mod text;
 pub mod vocab;
 
@@ -180,6 +181,26 @@ fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
     json!({"id": id})
 }
 
+/// Mã âm cho giọng đọc trong app. Ưu tiên phiên âm đã lưu, rồi tới từ điển. Thiếu một chữ thì trả về rỗng và app dùng giọng của iPhone.
+fn speak(s: &State, req: &Value) -> Value {
+    let text = req["text"].as_str().unwrap_or("").trim();
+    let own = s.own.iter().filter_map(|o| phrases::get(&o.id));
+    let saved = phrases::all().iter().chain(own).find_map(|p| {
+        if p.text == text {
+            return Some(p.ipa.to_string());
+        }
+        p.samples.iter().find(|x| x.en == text).map(|x| x.ipa.to_string())
+    });
+    let ipa = saved.filter(|i| !i.is_empty()).unwrap_or_else(|| {
+        let dict = req["dict"].as_str().and_then(|p| fs::read_to_string(p).ok()).unwrap_or_default();
+        let part = |v: &Value, k: &str| v[k].as_str().unwrap_or("").to_string();
+        let extra: Vec<(String, String)> =
+            req["sounds"].as_array().into_iter().flatten().map(|v| (part(v, "word"), part(v, "phones"))).collect();
+        say::Sounds::new(&dict, &extra, &[text]).ipa(text)
+    });
+    json!({"codes": speech::codes(&ipa, text)})
+}
+
 /// Cụm đã có trong kho hoặc trong danh sách tự thêm.
 fn own_find(s: &State, text: &str) -> Option<&'static Phrase> {
     let own = s.own.iter().filter_map(|o| phrases::get(&o.id));
@@ -258,6 +279,10 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
         }
         "pass" => json!({"passed": s.pass(id, clock)}),
         "own_save" => own_save(s, req, clock),
+        "speak" => {
+            changed = fresh_plan;
+            speak(s, req)
+        }
         "own_try" => {
             changed = fresh_plan;
             own_save(s, req, clock)
@@ -490,6 +515,8 @@ mod tests {
         req(&d, now, json!({"op": "own_remove", "id": id}));
         assert!(req(&d, now, json!({"op": "own_find", "text": "go stargazing"}))["card"].is_null());
         assert_eq!(req(&d, now, json!({"op": "own_find", "text": "put off"}))["card"]["id"], "v02");
+        let said = |text: &str| req(&d, now, json!({"op": "speak", "text": text, "dict": dict.to_string_lossy()}))["codes"].as_array().unwrap().len();
+        assert!(said("put off") > 5 && said("We go.") > 4 && said("We zorb.") == 0);
     }
 
     #[test]

@@ -34,6 +34,7 @@ for _ in $(seq 1 120); do
   sleep 5
 done
 cp "$DIR/cham.txt" "$OUT/cham.txt"
+cp "$DIR/giong-doc.txt" "$OUT/giong-doc.txt" && cat "$OUT/giong-doc.txt" || true
 cp "$DIR/toc-do.txt" "$OUT/toc-do.txt" && cat "$OUT/toc-do.txt" || true
 node -e '
   const rows = require("fs").readFileSync(process.argv[1], "utf8").split("\n").filter((l) => l.includes("|")).map((l) => l.split("|"));

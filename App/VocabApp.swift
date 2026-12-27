@@ -57,7 +57,11 @@ struct VocabApp: App {
                     if url.host() == "card" { model.opened = model.card(url.lastPathComponent) }
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .vocabChanged)) { _ in model.reload() }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
+                    Task { await Narrator.shared.rest() }
+                }
                 .onChange(of: phase) { _, now in
+                    if now == .background { Task { await Narrator.shared.rest() } }
                     guard now == .active else { return }
                     model.reload()
                     WidgetCenter.shared.reloadAllTimelines()

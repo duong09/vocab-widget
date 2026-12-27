@@ -81,3 +81,35 @@ int phones_run(void *session, const float *audio, long count, float **logits, fl
 }
 
 void phones_free(float *p) { free(p); }
+
+void phones_close(void *session) {
+    if (session) api->ReleaseSession(session);
+}
+
+float *speech_run(void *session, const long long *codes, long count, const float *style, float speed, long *length) {
+    if (!session) return NULL;
+    OrtMemoryInfo *memory = NULL;
+    OrtValue *inputs[3] = {NULL, NULL, NULL}, *output = NULL;
+    OrtTensorTypeAndShapeInfo *info = NULL;
+    const char *in[] = {"input_ids", "style", "speed"}, *out[] = {"waveform"};
+    int64_t a[2] = {1, count}, b[2] = {1, 256}, c[1] = {1};
+    float *data = NULL, *copied = NULL;
+    size_t size = 0;
+    int ok = !failed(api->CreateCpuMemoryInfo(OrtArenaAllocator, OrtMemTypeDefault, &memory))
+        && !failed(api->CreateTensorWithDataAsOrtValue(memory, (void *)codes, (size_t)count * sizeof(long long), a, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &inputs[0]))
+        && !failed(api->CreateTensorWithDataAsOrtValue(memory, (void *)style, 256 * sizeof(float), b, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &inputs[1]))
+        && !failed(api->CreateTensorWithDataAsOrtValue(memory, &speed, sizeof(float), c, 1, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &inputs[2]))
+        && !failed(api->Run(session, NULL, in, (const OrtValue *const *)inputs, 3, out, 1, &output))
+        && !failed(api->GetTensorTypeAndShape(output, &info))
+        && !failed(api->GetTensorShapeElementCount(info, &size))
+        && !failed(api->GetTensorMutableData(output, (void **)&data));
+    if (ok && size && (copied = malloc(size * sizeof(float)))) {
+        memcpy(copied, data, size * sizeof(float));
+        *length = (long)size;
+    }
+    if (info) api->ReleaseTensorTypeAndShapeInfo(info);
+    for (int i = 0; i < 3; i++) if (inputs[i]) api->ReleaseValue(inputs[i]);
+    if (output) api->ReleaseValue(output);
+    if (memory) api->ReleaseMemoryInfo(memory);
+    return copied;
+}

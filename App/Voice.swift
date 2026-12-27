@@ -1,6 +1,6 @@
 import AVFoundation
 
-/// Giọng đọc tiếng Anh có sẵn trong iPhone.
+/// Phát giọng đọc mẫu. Giọng chính là Kokoro trong `Narrator`, giọng của iPhone chỉ dùng khi người học chọn hoặc khi có chữ lạ.
 /// Có giọng của iOS bỏ qua `rate` của `AVSpeechUtterance`, nên đọc nhanh hay chậm nghe như nhau. Vì vậy app cho iPhone
 /// đọc ra file một lần rồi tự phát file đó ở tốc độ cần, giữ nguyên cao độ.
 @MainActor
@@ -12,6 +12,9 @@ enum Voice {
     private static var ready: [String: URL] = [:]
     /// Tăng mỗi lần đọc hoặc dừng, để bản đọc chuẩn bị xong muộn không phát chồng lên.
     private static var turn = 0
+
+    /// Cách đọc của chữ lạ trong từ AI vừa viết, chưa lưu nên lõi chưa biết.
+    static var sounds: [Sound] = []
 
     static func say(_ text: String, slow: Bool = false) {
         stop()
@@ -49,6 +52,7 @@ enum Voice {
     }
 
     private static func file(_ text: String) async -> URL? {
+        if let url = await Narrator.shared.file(text, voice: .chosen, sounds: sounds) { return url }
         // Mã giọng nằm trong khóa, nên vừa tải giọng mới thì câu cũ được đọc lại bằng giọng đó.
         let key = "\(best?.identifier ?? "")|\(text)"
         if let url = ready[key], FileManager.default.fileExists(atPath: url.path) { return url }

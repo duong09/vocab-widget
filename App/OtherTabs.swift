@@ -204,7 +204,8 @@ struct SettingsView: View {
     @State private var confirmReset = false
     @State private var measuring = false
     @State private var hasKey = AI.ready
-    @State private var voice = Voice.name
+    @State private var voice = VoiceKind.chosen
+    private static let sample = "Good things take time, so keep going."
 
     private var version: String {
         let i = Bundle.main.infoDictionary ?? [:]
@@ -245,12 +246,18 @@ struct SettingsView: View {
                         Text("Con số là ước lượng. Nên đo lại sau vài tháng để thấy tiến bộ.")
                     }
                     Section {
-                        LabeledContent("Giọng đang dùng", value: voice)
-                        Button("Nghe thử") { Voice.say("Good things take time, so keep going.") }
+                        Picker("Giọng", selection: $voice) { ForEach(VoiceKind.allCases) { Text($0.name).tag($0) } }
+                            .onChange(of: voice) { _, now in
+                                VoiceKind.chosen = now
+                                Voice.say(Self.sample)
+                            }
+                        Button("Nghe thử") { Voice.say(Self.sample) }
                     } header: {
                         Text("Giọng đọc mẫu")
                     } footer: {
-                        Text("App tự chọn giọng Mỹ tự nhiên nhất đã có trong iPhone. Để có giọng giống người hơn, mở Cài đặt của iPhone, chọn Trợ năng, Nội dung được đọc (iOS mới ghi là Đọc và nói), Giọng nói, Tiếng Anh, rồi tải Ava hoặc Zoe bản Premium. Giọng miễn phí và đọc được khi không có mạng.")
+                        Text(voice == .iphone
+                            ? "App đang dùng giọng \(Voice.name). Muốn hay hơn, mở Cài đặt của iPhone, Trợ năng, Đọc và nói (bản cũ ghi Nội dung được đọc), Giọng nói, Tiếng Anh, rồi tải Ava hoặc Zoe bản Premium."
+                            : "Giọng Kokoro nằm sẵn trong app, miễn phí và không cần mạng. Câu nào nghe lần đầu có thể phải đợi một chút, lần sau nghe ngay.")
                     }
                     Section {
                         LabeledContent("Cách chấm", value: "Ngay trên iPhone")
@@ -276,7 +283,7 @@ struct SettingsView: View {
                         Text("Từ bạn tự thêm vẫn được giữ, chỉ xóa tiến độ.")
                     }
                     Section("Nguồn") {
-                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
+                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Giọng đọc mẫu là Kokoro-82M của hexgrad (Apache-2.0). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
@@ -284,7 +291,7 @@ struct SettingsView: View {
             }
             .onAppear {
                 hasKey = AI.ready
-                voice = Voice.name
+                voice = .chosen
             }
             .scrollContentBackground(.hidden)
             .environment(\.defaultMinListRowHeight, 48)
@@ -402,7 +409,7 @@ enum Shots {
     private static let bad = Verdict(usesPhrase: true, grammar: false, context: true, corrected: "Yesterday I put off calling my mother.", comment: "Sau “put off” bạn cần dùng động từ thêm -ing, nên “to call” phải đổi thành “calling”.", suggestion: "He put off the meeting until Friday.")
     static let sampleDraft = Draft(
         text: "go stargazing", vi: "đi ngắm sao", en: "to go out at night to look at the stars",
-        hint: "Nói khi ra ngoài trời ban đêm chỉ để ngắm sao, thường đi cùng bạn bè hay người yêu.", kind: "c",
+        hint: "Dùng khi ra ngoài buổi tối chỉ để ngắm sao.", kind: "c",
         samples: [Sample(en: "We went stargazing on the beach last night.", vi: "Tối qua chúng tôi đi ngắm sao trên bãi biển."),
                   Sample(en: "You need a dark, clear sky to go stargazing.", vi: "Bạn cần bầu trời tối và quang để đi ngắm sao.")],
         sounds: [Sound(word: "stargazing", phones: "S T AA1 R G EY2 Z IH0 NG")], ipa: "/ɡoʊ ˈstɑrˌɡeɪzɪŋ/",
@@ -417,6 +424,7 @@ enum Shots {
         try? speeds.joined(separator: "\n").write(to: dir.appending(path: "toc-do.txt"), atomically: true, encoding: .utf8)
         var out = ""
         let clock = ContinuousClock()
+        await readAll(dir)
         for f in files.sorted(by: { $0.path < $1.path }) {
             let name = f.deletingPathExtension().lastPathComponent
             guard let audio = Tape.samples(f) else { continue }
@@ -426,6 +434,36 @@ enum Shots {
             out += "\(name)|\(p?.score ?? -1)|\(p?.raw ?? 0)|\(start.duration(to: clock.now))|\(marks)|\(p?.problem ?? "lỗi")\n"
         }
         try? (out + "xong\n").write(to: dir.appending(path: "cham.txt"), atomically: true, encoding: .utf8)
+    }
+
+    /// Cho giọng Kokoro đọc các cụm và câu ví dụ rồi tự chấm, để biết app đọc đúng và mất bao lâu.
+    static func readAll(_ dir: URL) async {
+        var out = ""
+        let clock = ContinuousClock()
+        struct Library: Decodable { let cards: [Card] }
+        let library: Library? = Core.call("library")
+        let cards = library?.cards ?? []
+        for (n, id) in ["v01", "v41", "i015", "i082", "t110", "m01", "v67", "h001", "t091", "i099"].enumerated() {
+            guard let c = cards.first(where: { $0.id == id }) else { continue }
+            for (k, text) in [c.text, c.example].enumerated() {
+                let start = clock.now
+                guard let url = await Narrator.shared.file(text, voice: n % 2 == 0 ? .heart : .michael, sounds: []), let high = Tape.samples(url), high.count > 100 else {
+                    out += "\(id)|\(k)|không đọc được\n"
+                    continue
+                }
+                let took = start.duration(to: clock.now)
+                // Máy chấm nghe ở 16 kHz, giọng đọc ghi ở 24 kHz.
+                let audio = (0..<(high.count - 2) * 2 / 3).map { i -> Float in
+                    let k = i * 3 / 2
+                    return i % 2 == 0 ? (high[max(0, k - 1)] + 2 * high[k] + high[k + 1]) / 4 : (high[k] + high[k + 1]) / 2
+                }
+                let p = await Grader.shared.grade(audio, id: id, sentence: k == 0 ? 0 : c.exampleNo ?? 1)
+                out += "\(id)|\(k)|điểm \(p?.score ?? -1)|đọc \(Double(audio.count) / 16000) giây|mất \(took)|\(text)\n"
+            }
+        }
+        let strange = await Narrator.shared.file("We zorbify it.", voice: .heart, sounds: [])
+        out += "chữ lạ: \(strange == nil ? "dùng giọng iPhone" : "SAI")\n"
+        try? out.write(to: dir.appending(path: "giong-doc.txt"), atomically: true, encoding: .utf8)
     }
 
     /// Chuẩn bị dữ liệu mẫu trước khi chụp.
