@@ -53,11 +53,14 @@ def example(i):
 ids = [i for i in sent if i in phr and example(i)][::23][:50]
 print(len(ids), "câu")
 try:
+    if "so" not in __import__("sys").argv: raise Exception("bỏ qua")
     from misaki import en
     g2p = en.G2P(trf=False, british=False, fallback=None)
     for i in ids[:25]:
         print("APP   ", convert(sent[i], example(i))); print("MISAKI", g2p(example(i))[0])
 except Exception as e: print("misaki", e)
+
+if "so" in __import__("sys").argv: raise SystemExit
 
 def run(s, ph, v, speed=1.0):
     ids = [vocab[c] for c in ph if c in vocab]
