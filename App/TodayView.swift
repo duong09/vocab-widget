@@ -13,6 +13,7 @@ struct TodayView: View {
     @State private var reading = false
     @State private var page: ReadingPage?
     @State private var measuring = false
+    @State private var planning = false
 
     private var t: Today { model.today }
     private var picking: Bool { !t.goalChosen || repick }
@@ -47,6 +48,7 @@ struct TodayView: View {
                         }
                         .buttonStyle(.plain)
                     }
+                    pathRow
                     readingRow
                     Button { adding = true } label: {
                         row("Thêm từ muốn học", "plus", "App viết nghĩa, phiên âm và câu ví dụ, học ngay hôm nay.")
@@ -74,7 +76,21 @@ struct TodayView: View {
         .fullScreenCover(isPresented: $adding, onDismiss: model.reload) { AddWord() }
         .fullScreenCover(isPresented: $reading, onDismiss: model.reload) { ReadingView() }
         .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView() }
+        .fullScreenCover(isPresented: $planning, onDismiss: model.reload) {
+            if t.path == nil { PathSetup() } else { PathView() }
+        }
         .onReceive(model.$today) { _ in page = Core.call("reading") }
+    }
+
+    private var pathRow: some View {
+        Button { planning = true } label: {
+            if let p = t.path {
+                row("Lộ trình của tôi", "map.fill", "\(Purpose(rawValue: p.purpose)?.name ?? ""), \(p.minutes) phút mỗi ngày")
+            } else {
+                row("Lập lộ trình riêng", "map.fill", "Trả lời 3 câu. App tự chọn cụm và số cụm mỗi ngày cho bạn.")
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private var readingRow: some View {

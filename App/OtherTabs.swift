@@ -276,11 +276,12 @@ struct SettingsView: View {
                         Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
                     }
                     Section {
+                        NavigationLink("Sao lưu và khôi phục") { BackupView() }
                         Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
                     } header: {
                         Text("Dữ liệu học")
                     } footer: {
-                        Text("Từ bạn tự thêm vẫn được giữ, chỉ xóa tiến độ.")
+                        Text("Khi xóa, từ bạn tự thêm vẫn được giữ. Nên lưu tiến độ ra tệp trước khi đổi điện thoại hoặc xóa app.")
                     }
                     Section("Nguồn") {
                         Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Giọng đọc mẫu là Kokoro-82M của hexgrad (Apache-2.0). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
@@ -301,7 +302,7 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $profile) { Onboarding() }
         .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView(stage: model.today.vocab == nil ? .intro : .result) }
-        .confirmationDialog("Xóa hết tiến độ học? Không khôi phục được.", isPresented: $confirmReset, titleVisibility: .visible) {
+        .confirmationDialog("Xóa hết tiến độ học? Chỉ lấy lại được nếu bạn đã lưu ra tệp.", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Xóa hết", role: .destructive) { model.change("reset") }
         }
     }
@@ -351,6 +352,10 @@ enum Shots {
         switch name {
         case "level": Onboarding()
         case "topic": Onboarding(page: 1)
+        case let p where p.hasPrefix("setup-"): PathSetup(page: Int(p.suffix(1)) ?? 0, purpose: .ielts, hasExam: true)
+        case "path": PathView()
+        case "path-fresh": PathView(fresh: true)
+        case "backup": NavigationStack { BackupView() }
         case "today": Tabs()
         case "today-goal": Tabs(repick: true)
         case let r where r.hasPrefix("round-"): RoundShot(name: r)
@@ -478,6 +483,8 @@ enum Shots {
         for s in steps.split(separator: ",") {
             switch s {
             case "profile": Core.run("profile", ["level": "B1", "topics": allTopics.map(\.id)])
+            case "path": Core.run("path", ["purpose": "ielts", "minutes": 15, "examIn": 400, "level": "B1"])
+            case "path-late": Core.run("path", ["purpose": "ielts", "minutes": 10, "examIn": 20, "level": "B1"])
             case "goal": Core.run("goal", ["n": 5])
             case "levels": for n in 1...3 { Core.run("level_end", ["n": n, "right": 10, "total": 10]) }
             case "demo": Core.run("demo")

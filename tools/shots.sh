@@ -17,7 +17,10 @@ shot() { # tên ảnh, màn hình, chuẩn bị
   sleep "${WAIT:-3}"
   xcrun simctl io "$UDID" screenshot "$OUT/$1.png" >/dev/null 2>&1
 }
-WAIT=8 shot 01-level level
+WAIT=8 shot 00-setup-purpose setup-0
+shot 00-setup-time setup-1
+shot 00-setup-level setup-2
+shot 01-level level
 shot 02-topic topic
 shot 03-today-pick today profile
 shot 04-today today goal
@@ -86,6 +89,11 @@ shot 61-vocab-ask vocab-ask
 shot 62-vocab-result vocab-result vocab
 shot 63-today-gaps today
 shot 64-library-core library-core
+shot 65-path-fresh path-fresh path
+shot 65-path path path,demo,pass
+shot 65-path-late path path-late
+shot 66-today-path today path
+shot 67-backup backup
 shot 70-exams exams exam-draft,exam-done
 shot 71-exam-setup exam-setup-toeic1
 shot 71-exam-setup-full exam-setupfull-toeic1

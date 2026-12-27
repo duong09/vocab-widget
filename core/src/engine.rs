@@ -37,7 +37,7 @@ fn day_of(t: i64, tz: i64) -> i64 {
     (t + tz).div_euclid(86_400)
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Progress {
     /// Ba bài của bản thử cũ. Chỉ còn đọc để giữ tiến độ, xem `migrate`.
@@ -80,13 +80,15 @@ impl Progress {
     }
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Plan {
     pub day: i64,
     /// Luôn giữ tối đa 15 cụm, để đổi mục tiêu thì không phải chọn lại từ đầu.
     pub order: Vec<String>,
     pub old: Vec<String>,
+    /// Số cụm mới theo lộ trình, chốt từ đầu ngày. 0 là chưa có lộ trình.
+    pub goal: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -98,11 +100,14 @@ pub struct Pin {
     pub advanced: bool,
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DayLog {
     pub passed: u32,
     pub reviewed: u32,
+    /// Số cụm đến hạn đã hỏi và số cụm trả lời sai, mỗi cụm tính một lần một ngày.
+    pub asked: u32,
+    pub missed: u32,
 }
 
 /// Thông tin hiện trên widget và cách trình bày.
@@ -183,6 +188,10 @@ pub struct State {
     /// Các lần nộp đề, cũ trước mới sau, và bài đang làm dở của từng đề.
     pub exams: Vec<crate::exam::Attempt>,
     pub exam_drafts: BTreeMap<String, serde_json::Value>,
+    /// Lộ trình riêng, trống khi người học chưa lập.
+    pub path: Option<crate::path::Path>,
+    /// Giờ sửa của từng mục, để gộp với máy khác. Xem `sync`.
+    pub sync: crate::sync::Meta,
 }
 
 /// Băm FNV-1a rồi trộn, cho kết quả giống nhau ở app và widget.
@@ -268,10 +277,19 @@ impl State {
 
     pub fn goal_for(&self, day: i64) -> (usize, bool) {
         if self.goal_day == day && self.goal > 0 {
-            (self.goal, true)
-        } else {
-            (DEFAULT_GOAL, false)
+            return (self.goal, true);
         }
+        let kept = self.plan.as_ref().filter(|p| p.day == day && p.goal > 0).map(|p| p.goal);
+        match kept.or_else(|| self.daily(day)) {
+            Some(n) => (n, true),
+            None => (DEFAULT_GOAL, false),
+        }
+    }
+
+    /// Cụm chưa học có thể đưa vào hôm nay: chưa hiện lần nào, hoặc đã nghỉ đủ ngày.
+    pub(crate) fn rested(&self, id: &str, day: i64) -> bool {
+        let g = self.prog(id);
+        g.shown_day == 0 || g.shown_day >= day || day - g.shown_day >= REST_DAYS
     }
 
     pub fn is_due(&self, id: &str, day: i64) -> bool {
@@ -300,7 +318,6 @@ impl State {
 
     fn build_plan(&self, day: i64) -> Plan {
         let seed = hash(self.seed, &day.to_string());
-        let rank = phrases::level_rank(&self.level);
         let mut order: Vec<String> = Vec::new();
 
         // Cụm đã thuộc hôm nay đi trước.
@@ -312,19 +329,38 @@ impl State {
         }
 
         // Từ tự thêm mà chưa học thì luôn được ưu tiên.
-        for o in &self.own {
-            if self.prog(&o.id).class == 0 {
-                order.push(o.id.clone());
+        let own = self.own.iter().filter(|o| self.prog(&o.id).class == 0);
+        order.extend(own.take(self.own_room(day)).map(|o| o.id.clone()));
+
+        let mut gaps: Vec<&'static Phrase> = self.gaps().into_iter().filter(|p| self.rested(p.id, day)).collect();
+        match &self.path {
+            Some(path) => self.fill_by_path(path, &mut order, gaps, day, seed),
+            None => {
+                gaps.reverse();
+                self.fill_by_topics(&mut order, gaps, day, seed);
             }
         }
+        order.truncate(MAX_GOAL);
 
-        // Đã đo vốn từ thì xen một cụm bù từ nền còn thiếu với một cụm của chủ đề, và để cụm hiếm sau cùng.
-        let fresh = |id: &str| {
-            let g = self.prog(id);
-            g.shown_day == 0 || g.shown_day >= day || day - g.shown_day >= REST_DAYS
-        };
-        let mut gaps: Vec<&Phrase> = self.gaps().into_iter().filter(|p| fresh(p.id)).collect();
-        gaps.reverse();
+        let mut due: Vec<(&String, i64)> =
+            self.progress.iter().filter(|(id, _)| self.is_due(id, day)).map(|(id, p)| (id, p.due_day)).collect();
+        due.sort_by_key(|(id, d)| (*d, hash(seed, id)));
+        let mut old: Vec<String> = due.into_iter().take(OLD_MAX).map(|(id, _)| id.clone()).collect();
+        let mut rest: Vec<&String> = self
+            .progress
+            .iter()
+            .filter(|(id, p)| p.class > 0 && p.passed_day != day && !old.contains(id))
+            .map(|(id, _)| id)
+            .collect();
+        rest.sort_by_key(|id| hash(seed, id));
+        let missing = OLD_MIN.saturating_sub(old.len());
+        old.extend(rest.into_iter().take(missing).cloned());
+        Plan { day, order, old, goal: self.daily(day).unwrap_or(0) }
+    }
+
+    /// Khi chưa có lộ trình: đã đo vốn từ thì xen một cụm bù từ nền còn thiếu với một cụm của chủ đề, và để cụm hiếm sau cùng.
+    fn fill_by_topics(&self, order: &mut Vec<String>, mut gaps: Vec<&'static Phrase>, day: i64, seed: u64) {
+        let rank = phrases::level_rank(&self.level);
         let filling = !gaps.is_empty();
 
         // Rồi tới cụm mới, gần trình độ trước. Cụm vừa hiện trong 7 ngày chỉ dùng khi hết cụm khác.
@@ -364,22 +400,6 @@ impl State {
                 order.push(g.id.to_string());
             }
         }
-        order.truncate(MAX_GOAL);
-
-        let mut due: Vec<(&String, i64)> =
-            self.progress.iter().filter(|(id, _)| self.is_due(id, day)).map(|(id, p)| (id, p.due_day)).collect();
-        due.sort_by_key(|(id, d)| (*d, hash(seed, id)));
-        let mut old: Vec<String> = due.into_iter().take(OLD_MAX).map(|(id, _)| id.clone()).collect();
-        let mut rest: Vec<&String> = self
-            .progress
-            .iter()
-            .filter(|(id, p)| p.class > 0 && p.passed_day != day && !old.contains(id))
-            .map(|(id, _)| id)
-            .collect();
-        rest.sort_by_key(|id| hash(seed, id));
-        let missing = OLD_MIN.saturating_sub(old.len());
-        old.extend(rest.into_iter().take(missing).cloned());
-        Plan { day, order, old }
     }
 
     pub fn plan_for(&self, day: i64) -> Plan {
@@ -528,12 +548,14 @@ impl State {
         let mut learned = false;
         let correct = choice == id;
         let g = self.prog_mut(id);
-        if g.streak_day != day {
+        let first = g.streak_day != day;
+        if first {
             g.streak = 0;
             g.streak_day = day;
         }
         g.streak = if correct { (g.streak + 1).min(NEEDED) } else { 0 };
-        if !correct && due && g.lapse_day != day {
+        let missed = !correct && due && g.lapse_day != day;
+        if missed {
             g.lapse_day = day;
             g.lapses = (g.lapses + 1).min(MAX_LAPSES);
         }
@@ -564,6 +586,11 @@ impl State {
             g.review_day = day;
         }
         let pin = Pin { slot, id: id.to_string(), correct, streak: g.streak, advanced };
+        if due && (first || missed) {
+            let log = self.log.entry(day).or_default();
+            log.asked += u32::from(first);
+            log.missed += u32::from(missed);
+        }
         if learned {
             self.log.entry(day).or_default().passed += 1;
         } else if checked {
@@ -753,8 +780,7 @@ impl State {
             g.passed_day = day - 3;
             g.due_day = day;
         }
-        let old = self.build_plan(day).old;
-        self.plan = Some(Plan { day, order, old });
+        self.plan = Some(Plan { order, ..self.build_plan(day) });
         self.pin = None;
     }
 }

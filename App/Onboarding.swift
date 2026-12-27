@@ -34,7 +34,7 @@ extension Card {
 }
 
 private let soon = ["TOEFL", "Du lịch", "Phỏng vấn, CV", "Email", "Viết luận"]
-private let levels = [
+let levels = [
     ("A1", "Mới bắt đầu"), ("A2", "Biết một vài từ cơ bản"), ("B1", "Giao tiếp hằng ngày khá tốt"),
     ("B2", "Thảo luận nhiều chủ đề"), ("C1", "Thành thạo, trôi chảy"),
 ]

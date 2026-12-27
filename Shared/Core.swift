@@ -42,6 +42,15 @@ enum SharedFolder {
 /// Gửi lệnh JSON cho lõi Rust và nhận kết quả.
 enum Core {
     static func call<T: Decodable>(_ op: String, _ args: [String: Any] = [:]) -> T? {
+        raw(op, args).flatMap { try? JSONDecoder().decode(T.self, from: $0) }
+    }
+
+    /// Kết quả để nguyên dạng JSON, cho dữ liệu mà giao diện chỉ chuyển đi chứ không đọc.
+    static func object(_ op: String, _ args: [String: Any] = [:]) -> [String: Any]? {
+        raw(op, args).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+    }
+
+    private static func raw(_ op: String, _ args: [String: Any]) -> Data? {
         var request = args
         request["op"] = op
         request["dir"] = SharedFolder.place.url.path(percentEncoded: false)
@@ -52,7 +61,7 @@ enum Core {
               let raw = vocab_call(text)
         else { return nil }
         defer { vocab_free(raw) }
-        return try? JSONDecoder().decode(T.self, from: Data(String(cString: raw).utf8))
+        return Data(String(cString: raw).utf8)
     }
 
     static func run(_ op: String, _ args: [String: Any] = [:]) {
@@ -138,6 +147,19 @@ struct Today: Decodable {
     var oldCount = 0
     /// Trống khi chưa đo vốn từ.
     var vocab: VocabScore?
+    /// Trống khi chưa lập lộ trình.
+    var path: PathPlan?
+}
+
+/// Lộ trình riêng do lõi tính.
+struct PathPlan: Decodable {
+    let purpose: String
+    /// `daily` là số cụm mới hôm nay, `planned` là số theo lộ trình khi người học không tự đổi.
+    let minutes, daily, planned: Int
+    let reason: String
+    let due, left, total, known, lasting, finishIn: Int
+    let recall, examIn: Int?
+    let enough: Bool
 }
 
 /// Kết quả đo vốn từ gần nhất.

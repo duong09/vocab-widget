@@ -6,6 +6,8 @@ final class Model: ObservableObject {
     @Published var today = Today()
     /// Cụm mở từ widget.
     @Published var opened: Card?
+    /// Vừa lập lộ trình lần đầu, cần mở phần tóm tắt.
+    @Published var welcome = false
 
     init() {
         #if DEBUG
@@ -21,6 +23,11 @@ final class Model: ObservableObject {
     /// Chạy một lệnh có đổi dữ liệu, rồi làm mới app và widget.
     func change(_ op: String, _ args: [String: Any] = [:]) {
         Core.run(op, args)
+        refresh()
+    }
+
+    /// Làm mới app và widget sau khi dữ liệu đổi.
+    func refresh() {
         reload()
         WidgetCenter.shared.reloadAllTimelines()
         Task { await Board.refresh(start: true) }
@@ -84,7 +91,7 @@ struct VocabApp: App {
     }
 
     @ViewBuilder private var main: some View {
-        if model.today.onboarded { Tabs() } else { Onboarding() }
+        if model.today.onboarded { Tabs() } else { PathSetup() }
     }
 }
 
@@ -103,6 +110,7 @@ struct Tabs: View {
             SettingsView().tabItem { Label("Cài đặt", systemImage: "gearshape.fill") }.tag(3)
         }
         .sheet(item: $model.opened) { CardSheet(card: $0) }
+        .fullScreenCover(isPresented: $model.welcome, onDismiss: model.reload) { PathView(fresh: true) }
     }
 }
 

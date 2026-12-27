@@ -7,10 +7,12 @@ pub mod gop;
 pub mod grade;
 pub mod letters;
 pub mod levels;
+pub mod path;
 pub mod phrases;
 pub mod reading;
 pub mod say;
 pub mod speech;
+pub mod sync;
 pub mod text;
 pub mod vocab;
 
@@ -21,22 +23,73 @@ use std::ffi::{c_char, CStr, CString};
 use std::fs;
 use std::path::Path;
 
-fn load(dir: &Path) -> State {
-    let mut state: State =
-        fs::read(dir.join("state.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
-    state.own.iter().for_each(phrases::register);
-    if state.seed == 0 {
-        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
-        // Giữ trong 53 bit để JSON không làm tròn.
-        state.seed = (now.map(|d| d.as_nanos() as u64).unwrap_or(1) | 1) & 0x1f_ffff_ffff_ffff;
+const STATE: &str = "state.json";
+/// Bản tốt của khoảng một ngày trước, dùng khi `state.json` hỏng.
+const SPARE: &str = "state.bak.json";
+const BROKEN: &str = "state.hong.json";
+const SPARE_AGE: std::time::Duration = std::time::Duration::from_secs(86_400);
+
+/// Nil khi chưa có tệp hoặc tệp hỏng. Lỗi khi có tệp mà chưa đọc được, ví dụ lúc iPhone đang khóa.
+fn read_state(path: &Path) -> std::io::Result<Option<State>> {
+    match fs::read(path) {
+        Ok(b) => Ok(serde_json::from_slice(&b).ok()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e),
     }
-    state
+}
+
+fn load(dir: &Path) -> std::io::Result<State> {
+    let main = dir.join(STATE);
+    let mut state = match read_state(&main)? {
+        Some(s) => s,
+        None => {
+            // Giữ lại tệp hỏng để còn cứu được, rồi dùng bản dự phòng.
+            if main.exists() {
+                fs::rename(&main, dir.join(BROKEN))?;
+            }
+            read_state(&dir.join(SPARE))?.unwrap_or_default()
+        }
+    };
+    state.own.iter().for_each(phrases::register);
+    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(1, |d| d.as_nanos() as u64);
+    if state.seed == 0 {
+        // Giữ trong 53 bit để JSON không làm tròn.
+        state.seed = (nanos | 1) & 0x1f_ffff_ffff_ffff;
+    }
+    if state.sync.device.is_empty() {
+        state.sync.device = sync::new_device(state.seed, nanos);
+    }
+    Ok(state)
 }
 
 fn save(dir: &Path, state: &State) -> std::io::Result<()> {
+    let (main, spare) = (dir.join(STATE), dir.join(SPARE));
+    let fresh = fs::metadata(&spare).and_then(|m| m.modified()).is_ok_and(|t| t.elapsed().is_ok_and(|age| age < SPARE_AGE));
+    if !fresh && main.exists() {
+        // Không chép được bản dự phòng thì vẫn phải lưu tiến độ.
+        let _ = fs::copy(&main, spare);
+    }
     let tmp = dir.join("state.tmp");
     fs::write(&tmp, serde_json::to_vec(state)?)?;
-    fs::rename(tmp, dir.join("state.json"))
+    fs::rename(tmp, main)
+}
+
+/// Gộp bản của máy khác, hoặc khôi phục từ tệp sao lưu. `send` là bản đã gộp để gửi lên máy chủ.
+fn merge(s: &mut State, req: &Value, clock: Clock) -> Value {
+    let mut other = match sync::open(&req["remote"]) {
+        Ok(o) => o,
+        Err(e) => return e,
+    };
+    if req["op"] == "restore" {
+        // Người học chủ động lấy lại, nên tiến độ trong tệp vẫn được nhận dù sau đó đã bấm xóa hết.
+        other.sync.era = other.sync.era.max(s.sync.era);
+    }
+    let theirs = json!(other.shared());
+    let before = json!(s.shared());
+    s.merge(other);
+    s.own.iter().for_each(phrases::register);
+    let after = json!(s.shared());
+    json!({"ok": true, "changed": after != before, "upload": after != theirs, "send": s.envelope(clock.now)})
 }
 
 /// Viết hoa chữ đầu của phần giải thích.
@@ -105,6 +158,7 @@ fn today(s: &State, clock: Clock) -> Value {
         "goal": goal, "goalChosen": chosen, "done": done,
         "new": cards(new), "due": cards(due),
         "classes": classes, "oldCount": s.plan_for(day).old.len(), "vocab": s.vocab_json(),
+        "path": s.path_json(day),
     })
 }
 
@@ -175,7 +229,7 @@ fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
         let kept: Value = samples.iter().map(|x: &OwnSample| json!({"en": x.en, "vi": x.vi})).collect();
         return json!({"ipa": ipa, "samples": kept});
     }
-    let id = old.map_or_else(|| (0..).map(|n| format!("u{}-{n}", clock.now)).find(|i| phrases::get(i).is_none()).unwrap_or_default(), |o| o.id);
+    let id = old.map_or_else(|| (0..).map(|n| format!("u{}-{}{n}", clock.now, s.sync.device)).find(|i| phrases::get(i).is_none()).unwrap_or_default(), |o| o.id);
     let kind = Some(field(req, "kind")).filter(|k| ["p", "i", "s", "n", "v", "a", "d"].contains(&k.as_str())).unwrap_or("c".into());
     s.save_own(Own { id: id.clone(), kind, level: s.level.clone(), text, vi, en, ipa, hint, samples }, clock);
     json!({"id": id})
@@ -248,6 +302,13 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
             s.set_profile(str_of("level"), topics.filter_map(|t| t.as_str().map(String::from)).collect(), clock);
             today(s, clock)
         }
+        "path" => {
+            let n = |k: &str| req[k].as_i64().unwrap_or(0);
+            if !s.set_path(str_of("purpose"), n("minutes"), n("examIn"), str_of("level"), clock) {
+                return (json!({"error": "không có mục đích này"}), false);
+            }
+            today(s, clock)
+        }
         "goal" => {
             s.set_goal(req["n"].as_u64().unwrap_or(10) as usize, clock);
             today(s, clock)
@@ -309,6 +370,11 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
             let list = |k: &str| -> Vec<&str> { req[k].as_array().into_iter().flatten().filter_map(|w| w.as_str()).collect() };
             s.score_words(&list("asked"), &list("yes"), day)
         }
+        "backup" => {
+            changed = fresh_plan;
+            json!({"backup": s.envelope(clock.now)})
+        }
+        "merge" | "restore" => merge(s, req, clock),
         "demo" => {
             s.demo(clock);
             today(s, clock)
@@ -363,9 +429,17 @@ pub fn call(input: &str) -> Value {
     if let Ok(f) = &lock {
         let _ = f.lock();
     }
-    let mut state = load(dir);
+    let mut state = match load(dir) {
+        Ok(s) => s,
+        // Chưa đọc được thì dừng, vì lưu tiếp sẽ ghi đè tiến độ bằng trạng thái trống.
+        Err(e) => return json!({"error": e.to_string()}),
+    };
+    let before = state.clone();
     let (mut out, changed) = run(&mut state, &req, clock);
     if changed {
+        if !matches!(req["op"].as_str(), Some("merge" | "restore")) {
+            sync::stamp(&before, &mut state, req["op"] == "reset", clock.now);
+        }
         if let Err(e) = save(dir, &state) {
             out["saveError"] = json!(e.to_string());
         }
@@ -531,6 +605,66 @@ mod tests {
         let l = req(&d, now, json!({"op": "layout", "paragraphs": ["We had to put the meeting off, sadly."], "ids": ["v02"]}));
         let ids: Vec<&str> = l["layout"][0].as_array().unwrap().iter().map(|w| w["id"].as_str().unwrap()).collect();
         assert_eq!(ids, ["", "", "", "v02", "v02", "v02", "v02", ""]);
+    }
+
+    #[test]
+    fn a_path_sets_the_day_and_travels_to_another_phone() {
+        let (a, b) = (temp("path_a"), temp("path_b"));
+        let now = 1_800_000_000;
+        let t = req(&a, now, json!({"op": "path", "purpose": "ielts", "minutes": 15, "examIn": 400, "level": "B1"}));
+        assert_eq!((&t["onboarded"], &t["goal"], &t["goalChosen"]), (&json!(true), &json!(8), &json!(true)));
+        assert_eq!((&t["path"]["purpose"], &t["path"]["examIn"], &t["path"]["planned"]), (&json!("ielts"), &json!(400), &json!(8)));
+        assert!(req(&a, now, json!({"op": "path", "purpose": "lạ"}))["error"].is_string());
+        let t = req(&a, now + 1, json!({"op": "goal", "n": 5}));
+        assert_eq!((&t["path"]["daily"], &t["path"]["planned"]), (&json!(5), &json!(8)), "đổi tay chỉ cho hôm nay");
+        assert_eq!(req(&a, now + 86_400, json!({"op": "today"}))["goal"], 8);
+        let file = req(&a, now + 86_401, json!({"op": "backup"}))["backup"].clone();
+        req(&b, now + 86_402, json!({"op": "merge", "remote": file}));
+        assert_eq!(req(&b, now + 86_403, json!({"op": "today"}))["path"]["examIn"], 399);
+    }
+
+    #[test]
+    fn a_broken_file_falls_back_to_the_spare() {
+        let d = temp("broken");
+        let now = 1_800_000_000;
+        req(&d, now, json!({"op": "profile", "level": "C1", "topics": ["vstep"]}));
+        req(&d, now, json!({"op": "goal", "n": 5}));
+        assert!(Path::new(&d).join(SPARE).exists());
+        fs::write(Path::new(&d).join(STATE), "{\"level\": ").unwrap();
+        let t = req(&d, now, json!({"op": "today"}));
+        assert_eq!((&t["level"], &t["onboarded"]), (&json!("C1"), &json!(true)));
+        assert!(Path::new(&d).join(BROKEN).exists());
+    }
+
+    #[test]
+    fn an_unreadable_file_is_never_overwritten() {
+        let d = temp("locked");
+        // Một thư mục cùng tên cũng không đọc được, giống tệp đang bị iPhone khóa.
+        fs::create_dir(Path::new(&d).join(STATE)).unwrap();
+        assert!(req(&d, 1_800_000_000, json!({"op": "goal", "n": 5}))["error"].is_string());
+        assert!(!Path::new(&d).join("state.tmp").exists());
+    }
+
+    #[test]
+    fn two_phones_share_progress_and_a_backup_undoes_a_reset() {
+        let (a, b) = (temp("phone_a"), temp("phone_b"));
+        let now = 1_800_000_000;
+        req(&a, now, json!({"op": "profile", "level": "B1", "topics": ["vstep"]}));
+        let id = req(&a, now, json!({"op": "today"}))["new"][0]["id"].clone();
+        req(&a, now + 1, json!({"op": "pass", "id": id}));
+        let file = req(&a, now + 2, json!({"op": "backup"}))["backup"].clone();
+
+        let r = req(&b, now + 3, json!({"op": "merge", "remote": file}));
+        assert_eq!((&r["ok"], &r["changed"], &r["upload"]), (&json!(true), &json!(true), &json!(false)));
+        assert_eq!(req(&b, now + 4, json!({"op": "today"}))["done"], 1);
+        let r = req(&a, now + 5, json!({"op": "merge", "remote": r["send"]}));
+        assert_eq!((&r["changed"], &r["upload"]), (&json!(false), &json!(false)), "hai máy đã giống nhau");
+
+        req(&a, now + 6, json!({"op": "reset"}));
+        assert_eq!(req(&a, now + 7, json!({"op": "today"}))["onboarded"], false);
+        req(&a, now + 8, json!({"op": "restore", "remote": file}));
+        assert_eq!(req(&a, now + 9, json!({"op": "library"}))["cards"].as_array().unwrap().iter().find(|c| c["id"] == id).unwrap()["rank"], 1);
+        assert!(req(&a, now, json!({"op": "restore", "remote": {}}))["error"].is_string());
     }
 
     #[test]
