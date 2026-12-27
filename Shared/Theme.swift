@@ -71,16 +71,18 @@ struct NightSky: View {
 
 /// Công tắc hai nấc, chạm thì nút trượt ngang.
 struct SwitchStyle: ToggleStyle {
-    static let width: CGFloat = 88
+    /// Cỡ nhỏ hơn cho widget cỡ vừa, cùng dáng.
+    static let small = CGSize(width: 74, height: 30)
+    var size = CGSize(width: 88, height: 36)
 
     /// Công tắc không chữ: xanh lá là đang hỏi, xám là hiện đủ. Giữ dáng bo cong của nút cũ. Vị trí con trượt cũng cho biết trạng thái
     /// khi Màn hình chính bị phủ một màu.
     func makeBody(configuration: Configuration) -> some View {
         ZStack(alignment: configuration.isOn ? .trailing : .leading) {
             Capsule().fill(configuration.isOn ? Color(hex: 0x34C759) : Color(hex: 0x66728A))
-            Capsule().fill(.white).frame(width: 44, height: 30).padding(3).shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+            Capsule().fill(.white).frame(width: size.width / 2, height: size.height - 6).padding(3).shadow(color: .black.opacity(0.25), radius: 2, y: 1)
         }
-        .frame(width: Self.width, height: 36)
+        .frame(width: size.width, height: size.height)
         .contentShape(.rect)
         .animation(.snappy, value: configuration.isOn)
     }

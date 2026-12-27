@@ -27,7 +27,7 @@ struct LibraryView: View {
                             Text("Tất cả danh mục").tag("")
                             ForEach(categories) { Text($0.name).tag($0.id) }
                         }
-                        .tint(.gold)
+                        .tint(.gold).lineLimit(1).fixedSize()
                     }
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
@@ -203,6 +203,12 @@ struct SettingsView: View {
     @State private var profile = false
     @State private var confirmReset = false
     @State private var measuring = false
+    @State private var hasKey = AI.ready
+
+    private var version: String {
+        let i = Bundle.main.infoDictionary ?? [:]
+        return "\(i["CFBundleShortVersionString"] ?? "") (\(i["CFBundleVersion"] ?? ""))"
+    }
 
     private var goal: Binding<Int> {
         Binding { model.today.goalChosen ? model.today.goal : 0 } set: { if $0 > 0 { model.change("goal", ["n": $0]) } }
@@ -212,6 +218,13 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Group {
+                    Section {
+                        NavigationLink { KeyView() } label: { LabeledContent { Text(hasKey ? "Đã có" : "Chưa có") } label: { Label("Khóa AI miễn phí", systemImage: "key.fill") } }
+                    } header: {
+                        Text("Viết từ mới và chấm câu")
+                    } footer: {
+                        Text("Bấm vào để xem 3 bước lấy khóa. Khóa do bạn tự lấy ở Google, không mất tiền. Không có khóa thì app vẫn học, đọc và chấm phát âm bình thường.")
+                    }
                     Section("Học") {
                         Picker("Mục tiêu hôm nay", selection: goal) {
                             if !model.today.goalChosen { Text("Chưa chọn").tag(0) }
@@ -231,13 +244,6 @@ struct SettingsView: View {
                         Text("Con số là ước lượng. Nên đo lại sau vài tháng để thấy tiến bộ.")
                     }
                     Section {
-                        NavigationLink { KeyView() } label: { LabeledContent("Khóa AI miễn phí", value: AI.ready ? "Đã có" : "Chưa có") }
-                    } header: {
-                        Text("Viết từ mới và chấm câu")
-                    } footer: {
-                        Text("Khóa do bạn tự lấy ở Google, không mất tiền. Không có khóa thì app vẫn học, đọc và chấm phát âm bình thường.")
-                    }
-                    Section {
                         LabeledContent("Cách chấm", value: "Ngay trên iPhone")
                     } header: {
                         Text("Chấm phát âm")
@@ -245,6 +251,7 @@ struct SettingsView: View {
                         Text("Không cần mạng, tài khoản hay khóa. Bản ghi không rời iPhone và bị xóa sau khi chấm.")
                     }
                     Section {
+                        LabeledContent("Phiên bản Sumhy", value: version)
                         LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
                         if let g = SharedFolder.place.group { Text(g).font(.footnote).foregroundStyle(.secondary) }
                     } header: {
@@ -266,6 +273,7 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Color.panel)
             }
+            .onAppear { hasKey = AI.ready }
             .scrollContentBackground(.hidden)
             .environment(\.defaultMinListRowHeight, 48)
             .night()
@@ -331,6 +339,10 @@ enum Shots {
         case "vocab-ask": VocabTestView(stage: .asking, at: 20)
         case "vocab-result": VocabTestView(stage: .result)
         case "library-core": LibraryView(category: "core")
+        case "wide": WidthGallery(ids: ["v02", "v67", "t110", "m01"])
+        case "wide-ask": WidthGallery(ids: ["v02", "v67", "t110", "m01"], kind: "ask")
+        case "wide-plain": WidthGallery(ids: ["v02", "v67", "t110", "m01"], look: Look())
+        case "wide-result": WidthGallery(ids: ["v02", "v67", "t110", "m01"], kind: "result")
         case "gallery": WidgetGallery()
         case "practice": Tabs(tab: 4)
         case "exams": Tabs(tab: 4, exams: true)
@@ -513,6 +525,35 @@ struct FitGallery: View {
 
     private func lock(_ kind: String, _ w: CGFloat, _ h: CGFloat) -> some View {
         LockCard(entry: entry(kind)).frame(width: w, height: h).foregroundStyle(.white).background(Color.black)
+    }
+}
+
+/// Khung to với cụm từ ngắn tới dài, để kiểm cụm dùng hết chiều ngang rồi mới xuống dòng.
+struct WidthGallery: View {
+    @EnvironmentObject private var model: Model
+    let ids: [String]
+    var kind = "full"
+    var look: Look = {
+        var l = Look()
+        l.upper = true
+        l.kind = true
+        return l
+    }()
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ForEach(ids, id: \.self) { id in
+                if let c = model.card(id) {
+                    let four = ids.compactMap { model.card($0) }.map { Choice(id: $0.id, text: $0.en) }
+                    HomeCard(entry: Entry(home: look, lock: look, start: 0, kind: kind, card: c, four: four, two: Array(four.prefix(2)),
+                                          correct: false, advanced: false, quizMode: kind != "full", count: 0, needed: 3), compact: true, always: true)
+                        .padding(12).frame(width: 370, height: 160)
+                        .background { NightSky(stars: 0.35) }.clipShape(.rect(cornerRadius: 24))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(hex: 0x24364F))
     }
 }
 

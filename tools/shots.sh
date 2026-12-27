@@ -53,6 +53,7 @@ shot 11-widget-full widget demo,full
 shot 12-gallery-full gallery full
 shot 12b-gallery-all gallery all
 shot 12c-gallery-few gallery few
+for w in wide wide-ask wide-plain wide-result; do shot "19-$w" "$w"; done
 shot 17-customize customize
 shot 18-customize-lock customize-lock
 shot 13-widget-quiz widget quiz

@@ -275,9 +275,9 @@ struct KeyView: View {
                 Text("Dùng để viết nội dung cho từ bạn thêm, chấm câu bạn viết và soạn bài đọc theo cụm hôm nay. Phần còn lại của app chạy không cần khóa.")
                     .font(.system(size: 15)).foregroundStyle(Color.mist)
                 VStack(alignment: .leading, spacing: 12) {
-                    step(1, "Bấm nút dưới đây, đăng nhập tài khoản Google của bạn.")
-                    step(2, "Chọn Create API key, rồi chép khóa. Không cần nhập thẻ, đừng bật thanh toán (billing) thì không thể mất tiền.")
-                    step(3, "Quay lại đây, dán khóa rồi bấm Lưu.")
+                    step(1, "Bấm nút dưới đây, đăng nhập Google rồi đồng ý điều khoản nếu được hỏi.")
+                    step(2, "Có sẵn khóa trong danh sách thì bấm vào để chép. Chưa có thì bấm Create API key rồi chép. Không cần nhập thẻ, đừng bật thanh toán (billing).")
+                    step(3, "Quay lại đây, dán khóa vào ô dưới rồi bấm Kiểm tra và lưu.")
                     Link(destination: URL(string: "https://aistudio.google.com/apikey")!) { Label("Mở trang lấy khóa của Google", systemImage: "arrow.up.right.square") }
                         .buttonStyle(QuietButton())
                 }

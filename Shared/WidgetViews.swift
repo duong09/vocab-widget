@@ -53,65 +53,98 @@ struct HomeCard: View {
 
     var body: some View {
         if compact {
-            GeometryReader { g in board(titled: titleSize(g.size.width)) }
+            GeometryReader { g in small(g.size.width) }
         } else {
-            board(titled: nil)
+            large
         }
     }
-
-    private var titleInBar: Bool { compact && look.phrase && !entry.asking }
 
     private var showsNext: Bool { compact && (entry.answered || (always && !entry.asking)) }
 
-    /// Cỡ chữ để cụm nằm cạnh các nút ở hàng đầu, nhường chỗ bên dưới cho phiên âm và định nghĩa.
-    /// Không vừa một dòng thì trả về nil, cụm xuống hai dòng ngay ở hàng đầu.
-    private func titleSize(_ width: CGFloat) -> CGFloat? {
-        guard titleInBar else { return nil }
-        let room = width - SwitchStyle.width - 8 - (showsNext ? 72 : 0) - 4
-        let text = look.cased(card.text)
-        func wide(_ s: String, _ size: CGFloat) -> CGFloat {
+    private static func wide(_ s: String, _ font: UIFont) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
+
+    /// Cỡ chữ lớn nhất để cả cụm nằm trên một dòng rộng hết khung. Trả về nil khi cỡ nhỏ nhất vẫn không đủ, lúc đó cụm mới xuống dòng.
+    private func oneLine(_ text: String, _ width: CGFloat, from top: Int) -> CGFloat? {
+        stride(from: top, through: 16, by: -1).map { CGFloat($0) }.first { size in
             let base = UIFont.systemFont(ofSize: size)
             let font = base.fontDescriptor.withDesign(.serif).map { UIFont(descriptor: $0, size: size) } ?? base
-            return (s as NSString).size(withAttributes: [.font: font]).width
+            return Self.wide(text, font) <= width - 4
         }
-        return (note.0.isEmpty ? [30, 28, 26, 24, 22, 20] : [22, 20, 18]).first { wide(text, $0) <= room }
     }
 
-    private func board(titled: CGFloat?) -> some View {
-        VStack(alignment: .leading, spacing: compact ? 4 : 8) {
+    /// Nghĩa tiếng Việt đứng cạnh các nút nếu vừa một dòng, để dành chiều cao cho định nghĩa và câu ví dụ.
+    private func besideButtons(_ room: CGFloat) -> CGFloat? {
+        guard look.meaning, !entry.asking else { return nil }
+        if look.ipa, Self.wide(slotText, .systemFont(ofSize: 11, weight: .semibold)) > room { return nil }
+        let text = look.prefix(card, at: "meaning") + look.cased(card.vi)
+        return [19, 18, 17, 16, 15, 14].first { Self.wide(text, .systemFont(ofSize: $0, weight: .semibold)) <= room - 4 }
+    }
+
+    private var slotText: String { [note.0, look.ipa ? card.ipa : ""].filter { !$0.isEmpty }.joined(separator: "  ") }
+
+    /// Cỡ vừa và khung to ở Màn hình khóa. Cụm từ có riêng một hàng rộng hết khung, các nút nằm ở hàng dưới, bên phải phiên âm.
+    private func small(_ width: CGFloat) -> some View {
+        let title = entry.asking ? entry.question : look.phrase ? look.cased(card.text) : ""
+        let size = oneLine(title, width, from: entry.asking ? 20 : 26)
+        let beside = besideButtons(width - SwitchStyle.small.width - 8 - (showsNext ? 68 : 0))
+        return VStack(alignment: .leading, spacing: 3) {
+            if !title.isEmpty {
+                Text(title).font(.title(size ?? 17)).foregroundStyle(.white)
+                    .lineLimit(size == nil ? 2 : 1).minimumScaleFactor(size == nil ? 0.8 : 0.9)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             HStack(spacing: 8) {
-                if titleInBar {
-                    VStack(alignment: .leading, spacing: 0) {
-                        if !note.0.isEmpty { Text(note.0).font(.system(size: 12, weight: .semibold)).foregroundStyle(note.1).lineLimit(1) }
-                        if let titled {
-                            Text(look.cased(card.text)).font(.title(titled)).foregroundStyle(.white).fixedSize()
-                        } else {
-                            Text(look.cased(card.text)).font(.title(18)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                VStack(alignment: .leading, spacing: 0) {
+                    if entry.asking {
+                        Text(entry.ending).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.gold).lineLimit(1)
+                    } else {
+                        if !slotText.isEmpty {
+                            (Text(note.0.isEmpty ? "" : note.0 + (look.ipa ? "  " : "")).fontWeight(.semibold).foregroundColor(note.1)
+                                + Text(look.ipa ? card.ipa : "").foregroundColor(.mist))
+                                .font(.system(size: 14)).lineLimit(beside == nil ? 2 : 1).minimumScaleFactor(0.7)
                         }
+                        if let beside { meaning(beside).lineLimit(1) }
                     }
-                } else if entry.asking && compact {
-                    (Text(entry.question).font(.title(20)).foregroundColor(.white) + Text("  \(entry.ending)").font(.system(size: 14, weight: .semibold)).foregroundColor(.gold))
-                        .lineLimit(2).minimumScaleFactor(0.6)
-                } else {
-                    Text(note.0).font(.system(size: 14, weight: .semibold)).foregroundStyle(note.1).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 Spacer(minLength: 0)
-                if showsNext { next(height: 32).frame(width: 64) }
-                Toggle(isOn: entry.quizMode, intent: ModeIntent(quiz: !entry.quizMode)) { Text("Kiểm tra trước") }
-                    .toggleStyle(SwitchStyle())
+                if showsNext { next(height: 30).frame(width: 60) }
+                toggle(SwitchStyle(size: SwitchStyle.small))
             }
             if entry.asking {
-                if !compact {
-                    Text(entry.question).font(.title(36)).lineLimit(2).minimumScaleFactor(0.6).foregroundStyle(.white)
-                    Text(entry.ending).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
-                }
                 answers
             } else {
-                Fitted(scales: compact ? [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65] : [1.6, 1.45, 1.3, 1.2, 1.1, 1, 0.9, 0.8, 0.72], drops: 2) {
-                    details($0, drop: $1, phrase: !titleInBar)
+                Fitted(scales: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65], drops: 1) {
+                    details($0, drop: $1, beside: beside != nil)
                 }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: compact ? .leading : .topLeading)
-                if entry.answered && !compact { next(height: 44) }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func toggle(_ style: SwitchStyle) -> some View {
+        Toggle(isOn: entry.quizMode, intent: ModeIntent(quiz: !entry.quizMode)) { Text("Kiểm tra trước") }.toggleStyle(style)
+    }
+
+    private func meaning(_ size: CGFloat) -> some View {
+        Text(look.prefix(card, at: "meaning") + look.cased(card.vi)).font(.system(size: size, weight: .semibold)).foregroundStyle(Color.gold)
+    }
+
+    private var large: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Text(note.0).font(.system(size: 14, weight: .semibold)).foregroundStyle(note.1).lineLimit(1).minimumScaleFactor(0.7)
+                Spacer(minLength: 0)
+                toggle(SwitchStyle())
+            }
+            if entry.asking {
+                Text(entry.question).font(.title(36)).lineLimit(2).minimumScaleFactor(0.6).foregroundStyle(.white)
+                Text(entry.ending).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
+                answers
+            } else {
+                Fitted(scales: [1.6, 1.45, 1.3, 1.2, 1.1, 1, 0.9, 0.8, 0.72], drops: 2) { details($0, drop: $1) }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                if entry.answered { next(height: 44) }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -128,7 +161,7 @@ struct HomeCard: View {
     }
 
     private var answers: some View {
-        Grid(horizontalSpacing: 8, verticalSpacing: compact ? 6 : 8) {
+        Grid(horizontalSpacing: 8, verticalSpacing: compact ? 5 : 8) {
             if compact {
                 GridRow { ForEach(entry.four.prefix(2)) { answer($0) } }
                 GridRow { ForEach(entry.four.suffix(2)) { answer($0) } }
@@ -142,22 +175,20 @@ struct HomeCard: View {
         Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
             Text(c.text)
                 .font(.system(size: compact ? 15 : 17, weight: .semibold)).foregroundStyle(Color.cream)
-                .lineLimit(compact ? 3 : 2).minimumScaleFactor(0.7).multilineTextAlignment(.leading)
+                .lineLimit(compact ? 3 : 2).minimumScaleFactor(compact ? 0.62 : 0.7).multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                .padding(.horizontal, compact ? 12 : 16)
+                .padding(.horizontal, compact ? 9 : 16)
                 .background(Color.chip, in: .rect(cornerRadius: compact ? 13 : 16))
         }
         .buttonStyle(.plain)
     }
 
-    /// `drop` 1 là bỏ câu ví dụ, 2 là bỏ thêm phiên âm. Chỉ dùng khi chữ đã nhỏ hết mức mà vẫn không đủ chỗ.
-    private func details(_ k: CGFloat, drop: Int, phrase: Bool) -> some View {
+    /// `drop` 1 là bỏ câu ví dụ, 2 là bỏ thêm phiên âm. `beside` là nghĩa đã nằm cạnh các nút. Chỉ dùng khi chữ đã nhỏ hết mức mà vẫn không đủ chỗ.
+    private func details(_ k: CGFloat, drop: Int, beside: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (compact ? 2 : 6) * k) {
-            if look.phrase && phrase { Text(look.cased(card.text)).font(.title((compact ? 26 : 32) * k)).foregroundStyle(.white) }
-            if look.ipa && drop < 2 { Text(card.ipa).font(.system(size: 16 * k)).foregroundStyle(Color.mist) }
-            if look.meaning {
-                Text(look.prefix(card, at: "meaning") + look.cased(card.vi)).font(.system(size: 21 * k, weight: .semibold)).foregroundStyle(Color.gold)
-            }
+            if look.phrase && !compact { Text(look.cased(card.text)).font(.title(32 * k)).foregroundStyle(.white) }
+            if look.ipa && !compact && drop < 2 { Text(card.ipa).font(.system(size: 16 * k)).foregroundStyle(Color.mist) }
+            if look.meaning && !beside { meaning(21 * k) }
             if look.definition { Text(look.prefix(card, at: "definition") + card.en).font(.system(size: 16 * k)).foregroundStyle(.white) }
             if look.example && drop < 1 {
                 Text(highlighted(card, color: .gold)).font(.system(size: 16 * k)).foregroundStyle(.white)
