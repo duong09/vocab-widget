@@ -16,10 +16,7 @@ jobs:
           python-version: "3.12"
       - run: |
           mkdir -p out
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu || true
-          pip install -q scipy numpy onnxruntime soundfile faster-whisper "misaki[en]"
-          python -m spacy download en_core_web_sm 2>&1 | tail -1 || true
-          python -u thu.py so > out/so.txt 2>&1 || true
+          pip install -q scipy numpy onnxruntime soundfile faster-whisper
           python -u -X faulthandler thu.py 2>&1 | tee out/log.txt
       - if: always()
         run: |

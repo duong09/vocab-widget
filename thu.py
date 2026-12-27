@@ -81,26 +81,33 @@ def wer(a, b):
     return d[-1]
 import scipy.signal as sg
 def res(a): return sg.resample_poly(a, 2, 3).astype(np.float32)
-FILES = [t["path"] for t in tree if t["path"].endswith((".onnx")) and any(k in t["path"] for k in ["model.onnx", "model_quantized", "q8f16", "model_uint8.onnx", "fp16.onnx", "uint8f16"])]
-ref = {}
-for f in FILES:
-    get(f"{H}{R}/resolve/main/{f}", os.path.basename(f))
+import sys, subprocess, pickle
+def test(f, level):
+    p = os.path.basename(f)
+    get(f"{H}{R}/resolve/main/{f}", p)
     o = ort.SessionOptions(); o.intra_op_num_threads = 2
-    try: s = ort.InferenceSession(os.path.basename(f), o, providers=["CPUExecutionProvider"])
-    except Exception as e: print(f, "không mở được", str(e)[:200]); continue
-    audio = work = err = n = 0; diff = []
+    o.graph_optimization_level = getattr(ort.GraphOptimizationLevel, level)
+    s = ort.InferenceSession(p, o, providers=["CPUExecutionProvider"])
+    ref = pickle.load(open("ref.pkl", "rb")) if os.path.exists("ref.pkl") else {}
+    audio = work = err = n = 0; diff = []; parts = []
     for i in ids[:20]:
-        t = example(i)
-        try: a, w = run(s, convert(sent[i], t), "af_heart")
-        except Exception as e: print(f, str(e)[:200]); break
-        audio += len(a) / 24000; work += w
-        hyp = " ".join(x.text for x in asr.transcribe(res(a), language="en")[0])
-        k = wer(norm(t), norm(hyp)); err += k; n += len(norm(t))
-        if k and f.endswith("/model.onnx"): print("  nghe thành:", hyp, "| gốc:", t)
+        t = example(i); a, w = run(s, convert(sent[i], t), "af_heart"); audio += len(a) / 24000; work += w
+        err += wer(norm(t), norm(" ".join(x.text for x in asr.transcribe(res(a), language="en")[0]))); n += len(norm(t))
         S = np.log(np.abs(sg.stft(a, nperseg=1024)[2]) + 1e-4)
-        if f.endswith("/model.onnx"): ref[i] = S
-        elif i in ref: m = min(S.shape[1], ref[i].shape[1]); diff.append((np.abs(S[:, :m] - ref[i][:, :m]).mean(), S.shape[1] - ref[i].shape[1]))
-    if audio: print(f, "RTF %.2f" % (work / audio), "sai từ %.1f%%" % (100 * err / n), "lệch phổ", np.mean(diff, axis=0) if diff else "gốc")
+        if p == "model.onnx": ref[i] = S
+        else: m = min(S.shape[1], ref[i].shape[1]); diff.append((np.abs(S[:, :m] - ref[i][:, :m]).mean(), S.shape[1] - ref[i].shape[1]))
+        if len(parts) < 4: parts += [a, np.zeros(12000, np.float32)]
+    if p == "model.onnx": pickle.dump(ref, open("ref.pkl", "wb"))
+    sf.write("out/ban-" + p[:-5] + ".wav", np.concatenate(parts), 24000)
+    import resource
+    print("KQ", p, level, "RTF %.2f" % (work / audio), "sai từ %.1f%%" % (100 * err / n), "lệch phổ", np.mean(diff, axis=0) if diff else "gốc", "RAM MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
+if len(sys.argv) > 2: test(sys.argv[1], sys.argv[2]); raise SystemExit
+for f in ["model.onnx", "model_fp16.onnx", "model_quantized.onnx", "model_q8f16.onnx", "model_uint8f16.onnx"]:
+    for level in ["ORT_ENABLE_ALL", "ORT_ENABLE_EXTENDED", "ORT_ENABLE_BASIC", "ORT_DISABLE_ALL"]:
+        r = subprocess.run([sys.executable, "thu.py", "onnx/" + f, level], capture_output=True, text=True)
+        k = [l for l in r.stdout.splitlines() if l.startswith("KQ")]
+        print(k[0] if k else (f, level, "hỏng", r.returncode, r.stderr[-200:]), flush=True)
+        if k: break
 s = ort.InferenceSession("model.onnx", providers=["CPUExecutionProvider"])
 for v in VOICES:
     err = n = 0; parts = []
