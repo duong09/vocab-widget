@@ -35,7 +35,7 @@ impl State {
         let first = out.len();
         out.extend(rest.chunks(SIZE).map(<[_]>::to_vec));
         // Cấp cuối quá ít cụm thì nhập vào cấp trước.
-        if out.len() > first + 1 && out.last().is_some_and(|l| l.len() < 4) {
+        if out.len() > first + 1 && out.last().is_some_and(|l| l.len() < SIZE) {
             let tail = out.pop().unwrap_or_default();
             if let Some(l) = out.last_mut() {
                 l.extend(tail);
