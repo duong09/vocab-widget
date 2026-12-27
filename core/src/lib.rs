@@ -12,7 +12,7 @@ pub mod say;
 pub mod text;
 
 use engine::{Clock, Entry, Kind, Look, State, LAST_CLASS, NEEDED};
-use phrases::{Own, OwnSample, Phrase, OWN};
+use phrases::{Own, OwnSample, Phrase};
 use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
 use std::fs;
@@ -435,7 +435,7 @@ mod tests {
         let t = req(&d, now, json!({"op": "today"}));
         assert_eq!(t["new"][0]["id"], id.as_str());
         assert_eq!(t["new"][0]["ipa"], "/ɡoʊ ˈstɑrˌɡeɪzɪŋ/");
-        assert_eq!((&t["new"][0]["mute"], &t["new"][0]["exampleMute"], &t["new"][0]["topic"]), (&json!(false), &json!(false), &json!(OWN)));
+        assert_eq!((&t["new"][0]["mute"], &t["new"][0]["exampleMute"], &t["new"][0]["topic"]), (&json!(false), &json!(false), &json!(phrases::OWN)));
         let mut v = word("We went stargazing together.");
         v["id"] = json!(id);
         v["sounds"] = json!([]);

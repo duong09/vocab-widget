@@ -915,7 +915,8 @@ mod tests {
             assert_eq!(r.advanced, k == 3);
         }
         assert_eq!(s.prog(id).class, 2);
-        assert_eq!(s.prog(id).due_day, at(4, 0).day());
+        // Hôm nay có một lần sai, nên app hỏi thêm ở giữa trước khi tới mốc 1 tuần.
+        assert_eq!((s.prog(id).lapses, s.prog(id).due_day, s.prog(id).full_day), (1, at(2, 0).day(), at(4, 0).day()));
         // Hết ngày hôm đó không hỏi lại cụm này.
         assert!(s.timeline(at(0, 3000), 200).iter().filter(|e| e.phrase.id == id).all(|e| e.kind != Kind::Ask));
     }
