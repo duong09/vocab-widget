@@ -93,7 +93,7 @@ struct HomeCard: View {
         let gap = Self.wide(slotText, .systemFont(ofSize: 11, weight: .semibold)) > room ? "\n" : "  "
         return VStack(alignment: .leading, spacing: 3) {
             if !title.isEmpty {
-                Text(title).font(.title(size ?? 17)).foregroundStyle(.white)
+                Text(title).font(.title(size ?? 17)).foregroundStyle(Color.snow)
                     .lineLimit(size == nil ? 2 : 1).minimumScaleFactor(size == nil ? 0.8 : 0.9)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -142,7 +142,7 @@ struct HomeCard: View {
                 toggle(SwitchStyle())
             }
             if entry.asking {
-                Text(entry.question).font(.title(36)).lineLimit(2).minimumScaleFactor(0.6).foregroundStyle(.white)
+                Text(entry.question).font(.title(36)).lineLimit(2).minimumScaleFactor(0.6).foregroundStyle(Color.snow)
                 Text(entry.ending).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
                 answers
             } else {
@@ -159,7 +159,7 @@ struct HomeCard: View {
             Text("Tiếp")
                 .font(.system(size: compact ? 14 : 16, weight: .bold)).foregroundStyle(Color.ink)
                 .frame(maxWidth: .infinity).frame(height: height)
-                .background(Color.gold, in: .capsule)
+                .background(Color.glow, in: .capsule)
         }
         .buttonStyle(.plain)
     }
@@ -190,12 +190,12 @@ struct HomeCard: View {
     /// `drop` 1 là bỏ câu ví dụ, 2 là bỏ thêm phiên âm. `beside` là nghĩa đã nằm cạnh các nút. Chỉ dùng khi chữ đã nhỏ hết mức mà vẫn không đủ chỗ.
     private func details(_ k: CGFloat, drop: Int, beside: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (compact ? 2 : 6) * k) {
-            if look.phrase && !compact { Text(look.cased(card.text)).font(.title(32 * k)).foregroundStyle(.white) }
+            if look.phrase && !compact { Text(look.cased(card.text)).font(.title(32 * k)).foregroundStyle(Color.snow) }
             if look.ipa && !compact && drop < 2 { Text(card.ipa).font(.system(size: 16 * k)).foregroundStyle(Color.mist) }
             if look.meaning && !beside { meaning(21 * k) }
-            if look.definition { Text(look.prefix(card, at: "definition") + card.en).font(.system(size: 16 * k)).foregroundStyle(.white) }
+            if look.definition { Text(look.prefix(card, at: "definition") + card.en).font(.system(size: 16 * k)).foregroundStyle(Color.snow) }
             if look.example && drop < 1 {
-                Text(highlighted(card, color: .gold)).font(.system(size: 16 * k)).foregroundStyle(.white)
+                Text(highlighted(card, color: .gold)).font(.system(size: 16 * k)).foregroundStyle(Color.snow)
                 if !compact { Text(card.exampleVi).font(.system(size: 14 * k)).foregroundStyle(Color.mist) }
             }
         }

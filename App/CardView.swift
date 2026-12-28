@@ -100,7 +100,7 @@ struct CardBody: View {
         VStack(spacing: 10) {
             Text(card.kind).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.mist)
             Text(card.categoryNames).font(.system(size: 13)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
-            Text(card.text).font(.title(38)).foregroundStyle(.white).multilineTextAlignment(.center)
+            Text(card.text).font(.title(38)).foregroundStyle(Color.snow).multilineTextAlignment(.center)
                 .minimumScaleFactor(0.7)
             VStack(spacing: 4) {
                 Text(card.en).font(.title(23)).foregroundStyle(Color.gold)
@@ -127,13 +127,13 @@ struct CardBody: View {
         .font(.system(size: 17))
         .padding(24)
         .frame(maxWidth: .infinity)
-        .background(Color(hex: 0x0C1E3A).opacity(0.92), in: .rect(cornerRadius: 34))
-        .overlay(RoundedRectangle(cornerRadius: 34).strokeBorder(Color(hex: 0x3A5E94), lineWidth: 1.5))
+        .background(Color.sheet.opacity(0.92), in: .rect(cornerRadius: 34))
+        .overlay(RoundedRectangle(cornerRadius: 34).strokeBorder(Color.frame, lineWidth: 1.5))
     }
 
     private func section(_ name: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(name).font(.system(size: 12, weight: .bold)).tracking(1).foregroundStyle(Color(hex: 0xE0B568))
+            Text(name).font(.system(size: 12, weight: .bold)).tracking(1).foregroundStyle(Color.label)
             content()
         }
     }

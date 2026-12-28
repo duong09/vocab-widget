@@ -15,8 +15,8 @@ struct Field: View {
                 .font(.system(size: 17)).lineLimit(lines)
                 .textInputAutocapitalization(english ? .never : .sentences).autocorrectionDisabled(english)
                 .padding(.horizontal, 14).padding(.vertical, 12).frame(minHeight: 48)
-                .background(Color(hex: 0x112B4B), in: .rect(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
+                .background(Color.field, in: .rect(cornerRadius: 14))
+                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.edge, lineWidth: 1.5))
                 .accessibilityLabel(name)
         }
     }
@@ -90,7 +90,7 @@ struct AddWord: View {
     private var entry: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Bạn muốn học\ntừ hay cụm nào?").font(.title(32)).foregroundStyle(.white)
+                Text("Bạn muốn học\ntừ hay cụm nào?").font(.title(32)).foregroundStyle(Color.snow)
                 if AI.ready {
                     Text("Bạn chỉ cần gõ từ. App tự viết nghĩa, phiên âm và câu ví dụ.").font(.system(size: 16)).foregroundStyle(Color.mist)
                 }
@@ -191,7 +191,7 @@ struct AddWord: View {
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(spacing: 10) {
-                        Text(d.text).font(.title(36)).foregroundStyle(.white).minimumScaleFactor(0.7)
+                        Text(d.text).font(.title(36)).foregroundStyle(Color.snow).minimumScaleFactor(0.7)
                         if !d.ipa.isEmpty { Text(d.ipa).font(.system(size: 18)).foregroundStyle(Color.mist) }
                         Text(d.en.prefix(1).uppercased() + d.en.dropFirst()).font(.title(22)).foregroundStyle(Color.gold)
                         Text(d.vi.prefix(1).uppercased() + d.vi.dropFirst()).font(.system(size: 17)).foregroundStyle(Color.mist)
@@ -332,7 +332,7 @@ struct AddWord: View {
         VStack(spacing: 14) {
             Spacer()
             Moon(happy: true, size: 96).padding(.bottom, 10)
-            Text("Đã đưa vào hôm nay").font(.title(32)).foregroundStyle(.white)
+            Text("Đã đưa vào hôm nay").font(.title(32)).foregroundStyle(Color.snow)
             Text(c.text).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
             if !c.ipa.isEmpty { Text(c.ipa).font(.system(size: 17)).foregroundStyle(Color.mist) }
             Text(c.mute == true
@@ -387,7 +387,7 @@ struct KeyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Khóa AI miễn phí").font(.title(32)).foregroundStyle(.white)
+                Text("Khóa AI miễn phí").font(.title(32)).foregroundStyle(Color.snow)
                 Text("Dùng để viết nội dung cho từ bạn thêm, chấm câu bạn viết và soạn bài đọc theo cụm hôm nay. Phần còn lại của app chạy không cần khóa.")
                     .font(.system(size: 15)).foregroundStyle(Color.mist)
                 VStack(alignment: .leading, spacing: 12) {
@@ -401,8 +401,8 @@ struct KeyView: View {
                 SecureField(has ? "Đã có khóa. Dán khóa khác để thay" : "Dán khóa vào đây", text: $key)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .padding(.horizontal, 14).frame(minHeight: 52)
-                    .background(Color(hex: 0x112B4B), in: .rect(cornerRadius: 14))
-                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
+                    .background(Color.field, in: .rect(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.edge, lineWidth: 1.5))
                 Button(action: save) {
                     if busy { ProgressView().tint(Color.ink) } else { Text("Kiểm tra và lưu") }
                 }

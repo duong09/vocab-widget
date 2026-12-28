@@ -44,7 +44,7 @@ struct LibraryView: View {
                         LazyVStack(spacing: 0) {
                             ForEach(shown) { c in
                                 NavigationLink(value: c) { CardRow(card: c) }.buttonStyle(.plain)
-                                if c.id != shown.last?.id { Divider().overlay(Color(hex: 0x23416A)) }
+                                if c.id != shown.last?.id { Divider().overlay(Color.rule) }
                             }
                         }
                         .panel()
@@ -134,6 +134,7 @@ struct WidgetTab: View {
                         .padding(12).frame(height: 160)
                         .background { NightSky(stars: 0.35) }
                         .clipShape(.rect(cornerRadius: 24)).padding(.horizontal, -12)
+                        .environment(\.colorScheme, .dark)
                     label("Màn hình chính, cỡ lớn")
                     HomeFrame(entry: entry).padding(.horizontal, -12)
                     label("Màn hình khóa, ô nhỏ dưới đồng hồ")
@@ -143,7 +144,7 @@ struct WidgetTab: View {
                     }
                     .foregroundStyle(.white)
                     .padding(18).frame(maxWidth: .infinity)
-                    .background(Color(hex: 0x0A1830), in: .rect(cornerRadius: 24))
+                    .background(Color.deep, in: .rect(cornerRadius: 24))
                     Text("Bấm được ngay ở đây để thử. Bấm ở đây tính như bấm trên widget thật.")
                         .font(.system(size: 14)).foregroundStyle(Color.mist)
                 }
@@ -290,6 +291,13 @@ struct SettingsView: View {
                     Text("Viết từ mới và chấm câu")
                 } footer: {
                     Text("Bấm vào để xem 3 bước lấy khóa. Khóa do bạn tự lấy ở Google, không mất tiền. Không có khóa thì app vẫn học, đọc và chấm phát âm bình thường.")
+                }
+                Section {
+                    AppearancePicker()
+                } header: {
+                    Text("Giao diện")
+                } footer: {
+                    Text("Hệ thống là đổi theo cài đặt Sáng, Tối của iPhone. Widget ở Màn hình chính cũng đổi theo lựa chọn này.")
                 }
                 Section("Học") {
                     Picker("Mục tiêu hôm nay", selection: goal) {
@@ -543,6 +551,12 @@ enum Shots {
 
     /// Chuẩn bị dữ liệu mẫu trước khi chụp.
     static func prepare() {
+        // Không ghi gì thì chụp giao diện tối, để ảnh so được với các bản trước.
+        if name != nil {
+            let args = ProcessInfo.processInfo.arguments
+            let light = args.firstIndex(of: "-theme").map { $0 + 1 < args.count && args[$0 + 1] == "light" } ?? false
+            Appearance.store.set((light ? Appearance.light : .dark).rawValue, forKey: Appearance.key)
+        }
         if name == "add-run" || name == "add-refused" { URLProtocol.registerClass(FakeAI.self) }
         let args = ProcessInfo.processInfo.arguments
         if let g = args.firstIndex(of: "-grade"), g + 1 < args.count { Task.detached { await gradeAll(args[g + 1]) } }

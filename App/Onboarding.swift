@@ -51,7 +51,7 @@ struct Onboarding: View {
         VStack(spacing: 20) {
             HStack(spacing: 8) {
                 ForEach(0..<2) { i in
-                    Capsule().fill(i <= page ? Color.gold : Color(hex: 0x2A3850)).frame(height: 6)
+                    Capsule().fill(i <= page ? Color.gold : Color.step).frame(height: 6)
                 }
             }
             if page == 0 { levelPage } else { topicPage }
@@ -86,17 +86,17 @@ struct Onboarding: View {
                     HStack(spacing: 12) {
                         Text(code).font(.system(size: 14, weight: .bold)).foregroundStyle(Color.gold)
                             .frame(width: 50, height: 36)
-                            .background(Color(hex: 0x10192A), in: .rect(cornerRadius: 12))
+                            .background(Color.nest, in: .rect(cornerRadius: 12))
                         Text(name).font(.system(size: 16, weight: .semibold))
                         Spacer()
                         Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 22))
                             .foregroundStyle(on ? Color.gold : .mist)
                     }
                     .padding(.horizontal, 16).frame(height: 66)
-                    .background(Color(hex: 0x182536), in: .rect(cornerRadius: 18))
+                    .background(Color.tray, in: .rect(cornerRadius: 18))
                     .overlay(
                         RoundedRectangle(cornerRadius: 18)
-                            .strokeBorder(on ? Color.gold : Color(hex: 0x3B4A60), lineWidth: 1.5))
+                            .strokeBorder(on ? Color.gold : Color.trayLine, lineWidth: 1.5))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? .isSelected : [])
@@ -119,11 +119,11 @@ struct Onboarding: View {
                     Text("Sắp có").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.mist)
                     Flow(gap: 8) {
                         ForEach(soon, id: \.self) { name in
-                            Text(name).font(.system(size: 14, weight: .medium)).foregroundStyle(Color(hex: 0xA9B6C9))
+                            Text(name).font(.system(size: 14, weight: .medium)).foregroundStyle(Color(dark: 0xA9B6C9, light: 0x4A5A74))
                                 .padding(.horizontal, 12).frame(height: 38)
                                 .overlay(
                                     Capsule().strokeBorder(
-                                        Color(hex: 0x46638D), style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])))
+                                        Color.edge, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])))
                         }
                     }
                 }

@@ -56,7 +56,7 @@ struct SignInView: View {
     @ViewBuilder private var form: some View {
         HStack(alignment: .top, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
-                Text(creating ? "Tạo tài khoản" : "Đăng nhập").font(.title(32)).foregroundStyle(.white)
+                Text(creating ? "Tạo tài khoản" : "Đăng nhập").font(.title(32)).foregroundStyle(Color.snow)
                 Text("Để giữ tiến độ và học trên nhiều máy.").font(.system(size: 16)).foregroundStyle(Color.mist)
             }
             Spacer(minLength: 0)
@@ -172,7 +172,7 @@ struct SignInView: View {
     // MARK: Chọn cách ghép tiến độ
 
     @ViewBuilder private func ask(_ choice: Cloud.Choice) -> some View {
-        Text("Tiến độ trên máy này").font(.title(32)).foregroundStyle(.white)
+        Text("Tiến độ trên máy này").font(.title(32)).foregroundStyle(Color.snow)
         Text(choice.account.email).font(.system(size: 18, weight: .semibold))
         Text(choice.foreign
             ? "Tiến độ trên máy này là của một tài khoản khác. Nếu tiếp tục, máy sẽ chuyển sang tiến độ của tài khoản này. Phần của người trước mà chưa đồng bộ sẽ không còn trong app, nên hãy lưu ra tệp trước."
@@ -204,7 +204,7 @@ private struct InputBox: ViewModifier {
         content
             .font(.system(size: 18)).textInputAutocapitalization(.never).autocorrectionDisabled()
             .padding(.leading, 16).padding(.trailing, trailing).frame(minHeight: 52)
-            .background(Color(hex: 0x112B4B), in: .rect(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
+            .background(Color.field, in: .rect(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.edge, lineWidth: 1.5))
     }
 }

@@ -13,7 +13,7 @@ xcrun simctl boot "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b
 xcrun simctl install "$UDID" "$APP"
 shot() { # tên ảnh, màn hình, chuẩn bị
-  xcrun simctl launch --terminate-running-process "$UDID" "$ID" -shot "$2" -prep "${3:-none}" >/dev/null
+  xcrun simctl launch --terminate-running-process "$UDID" "$ID" -shot "$2" -prep "${3:-none}" -theme "${THEME:-dark}" >/dev/null
   sleep "${WAIT:-3}"
   xcrun simctl io "$UDID" screenshot "$OUT/$1.png" >/dev/null 2>&1
 }
@@ -118,3 +118,35 @@ shot 75-exam-result exam-result-toeic1
 shot 76-exam-review exam-review-toeic1-31
 shot 76-exam-review-words exam-reviewwords-ielts1-0
 shot 76-exam-review-tfng exam-review-ielts1-0
+# Giao diện sáng: mỗi kiểu màn một ảnh, dùng dữ liệu đã có từ các ảnh trên.
+export THEME=light
+light() { shot "90-sang-$1" "$2" "${3:-none}"; }
+light today today full
+light goal today-goal
+light library library
+light widget widget
+light practice practice
+light exams exams
+light settings settings
+light card card
+light round-wrong round-1-v05-wrong
+light type-wrong round-go-v05-wrong
+light scored scored
+light result result
+light milestone milestone
+light quiz-wrong quiz-0-wrong
+light quiz-match quiz-4
+light quiz-pass quiz-pass
+light reading reading
+light reading-quiz reading-quiz
+light path path
+light vocab-ask vocab-ask
+light customize customize
+light gallery gallery
+light signin signin
+light setup setup-0
+light topic topic
+light exam-run exam-run-toeic1-0
+light exam-map exam-map-toeic1-30
+light exam-review exam-review-toeic1-31
+light gallery-ask gallery quiz,next

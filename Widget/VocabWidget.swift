@@ -44,12 +44,13 @@ struct VocabWidgetView: View {
             } else {
                 Text("Mở app Sumhy để chọn chủ đề.")
                     .font(family == .accessoryRectangular ? .caption : .body)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.snow)
             }
         }
+        .themed()
         .widgetURL(moment.entry.flatMap { URL(string: "sumhy://card/\($0.card.id)") })
         .containerBackground(for: .widget) {
-            if family == .accessoryRectangular { Color.clear } else { NightSky(stars: 0.35) }
+            if family == .accessoryRectangular { Color.clear } else { NightSky(stars: 0.35).themed() }
         }
     }
 }
@@ -84,7 +85,9 @@ struct LockBoard: Widget {
             HomeCard(entry: entry, compact: true, always: true)
                 .padding(12).frame(height: 160)
                 .background { NightSky(stars: 0.35) }
-                .activityBackgroundTint(Color(hex: 0x0A1830))
+                // Khung nằm trên Màn hình khóa, để tối cho khỏi chói và khớp chế độ luôn bật.
+                .environment(\.colorScheme, .dark)
+                .activityBackgroundTint(Color.deep)
                 .widgetURL(link(entry))
         } dynamicIsland: { context in
             let entry = shown(context)
@@ -93,16 +96,16 @@ struct LockBoard: Widget {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(entry.card.text).font(.title(24)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
                         Text(entry.asking ? "Nghĩa là gì?" : entry.card.vi)
-                            .font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.gold).lineLimit(1).minimumScaleFactor(0.6)
+                            .font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.glow).lineLimit(1).minimumScaleFactor(0.6)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } compactLeading: {
-                Image(systemName: "moon.stars.fill").foregroundStyle(Color.gold)
+                Image(systemName: "moon.stars.fill").foregroundStyle(Color.glow)
             } compactTrailing: {
                 EmptyView()
             } minimal: {
-                Image(systemName: "moon.stars.fill").foregroundStyle(Color.gold)
+                Image(systemName: "moon.stars.fill").foregroundStyle(Color.glow)
             }
             .widgetURL(link(entry))
         }

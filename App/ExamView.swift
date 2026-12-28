@@ -92,15 +92,15 @@ struct Segments: View {
                 Button { withAnimation(.snappy) { at = i } } label: {
                     Text(n).font(.system(size: 15, weight: .semibold)).foregroundStyle(i == at ? Color.ink : .cream)
                         .frame(maxWidth: .infinity).frame(height: 44)
-                        .background(i == at ? Color.gold : .clear, in: .capsule).contentShape(.capsule)
+                        .background(i == at ? Color.glow : .clear, in: .capsule).contentShape(.capsule)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(i == at ? .isSelected : [])
             }
         }
         .padding(4)
-        .background(Color(hex: 0x14253F), in: .capsule)
-        .overlay(Capsule().strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
+        .background(Color.pill, in: .capsule)
+        .overlay(Capsule().strokeBorder(Color.edge, lineWidth: 1.5))
     }
 }
 
@@ -238,7 +238,7 @@ struct ExamSetup: View {
                 }
                 Spacer(minLength: 0)
             }
-            .padding(16).background(Color(hex: 0x112B4B), in: .rect(cornerRadius: 20))
+            .padding(16).background(Color.field, in: .rect(cornerRadius: 20))
             .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.gold : .line, lineWidth: 1.5)).contentShape(.rect)
         }
         .buttonStyle(.plain).disabled(mode == 1)
@@ -365,7 +365,7 @@ struct ExamRun: View {
                     VStack(spacing: 0) {
                         // Đang gõ đáp án thì bàn phím chiếm nửa màn hình, nên bài đọc thu lại.
                         passage(page.group).frame(height: max(80, (g.size.height - 28) * (typing ? 0.4 : split)))
-                        Capsule().fill(Color(hex: 0x7F90AC)).frame(width: 48, height: 5)
+                        Capsule().fill(Color.dim).frame(width: 48, height: 5)
                             .frame(maxWidth: .infinity).frame(height: 28).contentShape(.rect)
                             .gesture(
                                 DragGesture(coordinateSpace: .global)
@@ -408,7 +408,7 @@ struct ExamRun: View {
                 Countdown(end: end, over: submit)
                 Button { asking = true } label: {
                     Text("Nộp bài").font(.system(size: 15, weight: .bold)).foregroundStyle(Color.ink)
-                        .padding(.horizontal, 14).frame(height: 44).background(Color.gold, in: .capsule)
+                        .padding(.horizontal, 14).frame(height: 44).background(Color.glow, in: .capsule)
                 }
                 .buttonStyle(.plain)
             }
@@ -418,7 +418,7 @@ struct ExamRun: View {
     private func passage(_ g: ExamGroup) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(g.title).font(.title(22)).foregroundStyle(.white)
+                Text(g.title).font(.title(22)).foregroundStyle(Color.snow)
                 ForEach(Array(g.text.enumerated()), id: \.0) { _, p in
                     if p.hasPrefix("["), p.dropFirst(2).hasPrefix("] ") {
                         Text(p.dropFirst(4)).font(.system(size: 16, weight: .bold)).foregroundStyle(Color.gold).padding(.top, 8)
@@ -430,8 +430,8 @@ struct ExamRun: View {
             .modifier(Selectable(on: review))
             .frame(maxWidth: .infinity, alignment: .leading).padding(18)
         }
-        .background(Color(hex: 0x0B2542).opacity(0.75), in: .rect(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
+        .background(Color.glass.opacity(0.75), in: .rect(cornerRadius: 24))
+        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.edge, lineWidth: 1.5))
         .clipShape(.rect(cornerRadius: 24))
         .id("p\(at)")
     }
@@ -455,8 +455,8 @@ struct ExamRun: View {
             .onChange(of: target) { _, t in if let t { withAnimation { reader.scrollTo(t, anchor: .top) } } }
         }
         .frame(maxHeight: .infinity)
-        .background(Color(hex: 0x0B2542).opacity(0.62), in: .rect(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(.white.opacity(0.16), lineWidth: 1))
+        .background(Color.glass.opacity(0.62), in: .rect(cornerRadius: 24))
+        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.veil.opacity(0.16), lineWidth: 1))
         .clipShape(.rect(cornerRadius: 24))
         .id("q\(at)")
     }
@@ -512,12 +512,12 @@ struct ExamRun: View {
     /// Màu của một lựa chọn: đang chọn khi làm bài, đúng hay sai khi xem lại.
     private func paint(_ q: ExamQuestion, _ k: String, _ given: String) -> (fill: Color, edge: Color) {
         if review {
-            if q.answer.contains(k) { return (Color(hex: 0x1D3D30), .good) }
-            if given == k { return (Color(hex: 0x47242B), .bad) }
+            if q.answer.contains(k) { return (Color.goodBack, .good) }
+            if given == k { return (Color.badBack, .bad) }
         } else if given == k {
-            return (Color(hex: 0x3A3426), .gold)
+            return (Color.onBack, .gold)
         }
-        return (Color(hex: 0x112B4B), Color(hex: 0x2F4B70))
+        return (Color.field, Color.soft)
     }
 
     private func row(_ q: ExamQuestion, _ o: ExamOption, _ key: String) -> some View {
@@ -584,8 +584,8 @@ struct ExamRun: View {
     }
 
     private func edge(_ q: ExamQuestion, _ given: String) -> Color {
-        if review { return result?.marks["\(q.n)"] == true ? .good : given.isEmpty ? Color(hex: 0x46638D) : .bad }
-        return given.isEmpty ? Color(hex: 0x46638D) : .gold
+        if review { return result?.marks["\(q.n)"] == true ? .good : given.isEmpty ? Color.edge : .bad }
+        return given.isEmpty ? Color.edge : .gold
     }
 
     private func why(_ q: ExamQuestion, _ given: String, _ right: Bool) -> some View {
@@ -621,9 +621,9 @@ struct ExamRun: View {
 
     private func arrow(_ icon: String, _ name: String, _ on: Bool, _ act: @escaping () -> Void) -> some View {
         Button(action: act) {
-            Image(systemName: icon).font(.system(size: 18, weight: .bold)).foregroundStyle(on ? Color.gold : Color(hex: 0x5A749C))
-                .frame(width: 52, height: 48).background(Color(hex: 0x14253F), in: .capsule)
-                .overlay(Capsule().strokeBorder(Color(hex: on ? 0x46638D : 0x2A3F63), lineWidth: 1.5))
+            Image(systemName: icon).font(.system(size: 18, weight: .bold)).foregroundStyle(on ? Color.gold : Color.dust)
+                .frame(width: 52, height: 48).background(Color.pill, in: .capsule)
+                .overlay(Capsule().strokeBorder(on ? Color.edge : .track, lineWidth: 1.5))
         }
         .buttonStyle(.plain).disabled(!on).accessibilityLabel(name)
     }
@@ -631,7 +631,7 @@ struct ExamRun: View {
     private var sheet: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Danh sách câu").font(.title(26)).foregroundStyle(.white)
+                Text("Danh sách câu").font(.title(26)).foregroundStyle(Color.snow)
                 Text(review ? "Xanh là đúng, đỏ là sai, viền xám là bỏ trống." : "Nền vàng là đã trả lời, có cờ là câu bạn đánh dấu.")
                     .font(.system(size: 14)).foregroundStyle(Color.mist)
                 ForEach(picked, id: \.self) { p in
@@ -650,16 +650,16 @@ struct ExamRun: View {
     private func cell(_ q: ExamQuestion) -> some View {
         let given = !(answers["\(q.n)"] ?? "").isEmpty
         let right = result?.marks["\(q.n)"] == true
-        let fill = !given ? Color(hex: 0x112B4B) : !review ? .gold : right ? .good : .bad
+        let fill = !given ? Color.field : !review ? .gold : right ? .good : .bad
         return Button {
             map = false
             jump(q.n)
         } label: {
-            Text("\(q.n)").font(.system(size: 16, weight: .bold)).foregroundStyle(given ? Color.ink : .cream)
+            Text("\(q.n)").font(.system(size: 16, weight: .bold)).foregroundStyle(given ? Color.onMark : .cream)
                 .frame(maxWidth: .infinity).frame(height: 46).background(fill, in: .rect(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(given ? .clear : Color(hex: 0x46638D), lineWidth: 1.5))
+                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(given ? .clear : Color.edge, lineWidth: 1.5))
                 .overlay(alignment: .topTrailing) {
-                    if flags.contains(q.n) { Image(systemName: "flag.fill").font(.system(size: 12)).foregroundStyle(given ? Color.ink : .gold).padding(4) }
+                    if flags.contains(q.n) { Image(systemName: "flag.fill").font(.system(size: 12)).foregroundStyle(given ? Color.onMark : .gold).padding(4) }
                 }
         }
         .buttonStyle(.plain)
@@ -673,7 +673,7 @@ private struct Box: ViewModifier {
 
     func body(content: Content) -> some View {
         content.padding(.horizontal, 14).padding(.vertical, 10).frame(maxWidth: .infinity, minHeight: 50)
-            .background(Color(hex: 0x112B4B), in: .rect(cornerRadius: 16))
+            .background(Color.field, in: .rect(cornerRadius: 16))
             .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(edge, lineWidth: 1.5))
     }
 }
@@ -698,7 +698,7 @@ private struct Countdown: View {
         Label(String(format: "%d:%02d", left / 60, left % 60), systemImage: "clock")
             .font(.system(size: 15, weight: .semibold)).monospacedDigit().foregroundStyle(left < 300 ? Color.bad : .cream)
             .padding(.horizontal, 12).frame(height: 44)
-            .background(Color(hex: 0x14253F), in: .capsule).overlay(Capsule().strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
+            .background(Color.pill, in: .capsule).overlay(Capsule().strokeBorder(Color.edge, lineWidth: 1.5))
             .onAppear(perform: update)
             .onChange(of: end) { _, _ in update() }
             .onReceive(tick) { _ in
@@ -728,7 +728,7 @@ struct ExamScore: View {
             ScrollView {
                 VStack(spacing: 18) {
                     Moon(happy: result.right * 2 >= result.total, size: 110).padding(.top, 8)
-                    Text("Đúng \(result.right) trên \(result.total) câu").font(.title(32)).foregroundStyle(.white)
+                    Text("Đúng \(result.right) trên \(result.total) câu").font(.title(32)).foregroundStyle(Color.snow)
                     Text("Làm trong \(result.seconds / 60) phút \(result.seconds % 60) giây").font(.system(size: 15)).foregroundStyle(Color.mist)
                     HStack(spacing: 10) {
                         tile("Đúng", result.right, .good)

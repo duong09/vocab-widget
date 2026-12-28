@@ -102,7 +102,7 @@ struct ReadingView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(r.topic == "ai" ? "AI viết · \(r.level)" : "\(r.level) · \(categories.first { r.topic.hasPrefix($0.id) }?.name ?? "")")
                 .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.mist)
-            Text(r.title).font(.title(30)).foregroundStyle(.white)
+            Text(r.title).font(.title(30)).foregroundStyle(Color.snow)
             Text(r.titleVi).font(.system(size: 15)).foregroundStyle(Color.mist)
             ForEach(Array(page.layout.enumerated()), id: \.0) { i, words in
                 Text(marked(words, i)).font(.system(size: 19, design: .serif)).lineSpacing(7)
@@ -154,7 +154,7 @@ struct ReadingView: View {
 
     private func quiz(_ r: Reading) -> some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("Câu hỏi đọc hiểu").font(.title(26)).foregroundStyle(.white)
+            Text("Câu hỏi đọc hiểu").font(.title(26)).foregroundStyle(Color.snow)
             ForEach(Array(r.questions.enumerated()), id: \.0) { i, q in
                 VStack(alignment: .leading, spacing: 10) {
                     Text("\(i + 1). \(q.question)").font(.system(size: 17, weight: .bold)).fixedSize(horizontal: false, vertical: true)
@@ -186,8 +186,8 @@ struct ReadingView: View {
                 if bad { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.bad) }
             }
             .padding(.horizontal, 14).padding(.vertical, 12).frame(maxWidth: .infinity, minHeight: 50)
-            .background(good ? Color(hex: 0x1D3D30) : bad ? Color(hex: 0x47242B) : Color(hex: 0x112B4B), in: .rect(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(good ? Color.good : bad ? .bad : Color(hex: 0x2F4B70), lineWidth: 1.5))
+            .background(good ? Color.goodBack : bad ? Color.badBack : Color.field, in: .rect(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(good ? Color.good : bad ? .bad : Color.soft, lineWidth: 1.5))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -254,7 +254,7 @@ private struct WordSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .top) {
-                    Text(title).font(.title(30)).foregroundStyle(.white)
+                    Text(title).font(.title(30)).foregroundStyle(Color.snow)
                     Spacer()
                     Button { Voice.say(title) } label: {
                         Image(systemName: "speaker.wave.2.fill").font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)

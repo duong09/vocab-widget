@@ -76,7 +76,7 @@ struct VocabTestView: View {
     private var intro: some View {
         VStack(alignment: .leading, spacing: 20) {
             Spacer(minLength: 0)
-            Text("Bạn biết khoảng\nbao nhiêu từ?").font(.title(34)).foregroundStyle(.white)
+            Text("Bạn biết khoảng\nbao nhiêu từ?").font(.title(34)).foregroundStyle(Color.snow)
             VStack(alignment: .leading, spacing: 14) {
                 line("rectangle.stack", "Bạn xem \(words.count) từ, mất khoảng 3 phút.")
                 line("checkmark", "Chỉ chọn Biết khi bạn nói được nghĩa của từ.")
@@ -102,14 +102,14 @@ struct VocabTestView: View {
                 .accessibilityLabel("Từ \(at + 1) trên \(words.count)")
             Spacer()
             if at < words.count {
-                Text(words[at].text).font(.title(44)).foregroundStyle(.white)
+                Text(words[at].text).font(.title(44)).foregroundStyle(Color.snow)
                     .lineLimit(1).minimumScaleFactor(0.5).id(at).transition(.opacity)
             }
             Text("Bạn có biết nghĩa của từ này không?").font(.system(size: 16)).foregroundStyle(Color.mist)
             Spacer()
             HStack(spacing: 12) {
                 Button { answer(false) } label: { choice("Không biết", .chip, .cream) }
-                Button { answer(true) } label: { choice("Biết", .gold, .ink) }
+                Button { answer(true) } label: { choice("Biết", .glow, .ink) }
             }
             .buttonStyle(.plain)
             Button("Quay lại từ trước") { back() }
@@ -123,14 +123,14 @@ struct VocabTestView: View {
         Text(text).font(.system(size: 18, weight: .bold)).foregroundStyle(front)
             .frame(maxWidth: .infinity).frame(height: 64)
             .background(back, in: .rect(cornerRadius: 20))
-            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
+            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(Color.edge, lineWidth: 1.5))
             .contentShape(.rect)
     }
 
     private var unsure: some View {
         VStack(alignment: .leading, spacing: 20) {
             Spacer()
-            Text("Lần này chưa đo được").font(.title(32)).foregroundStyle(.white)
+            Text("Lần này chưa đo được").font(.title(32)).foregroundStyle(Color.snow)
             Text("Bạn đã chọn Biết cho \(fakes.count) từ không có thật, nên con số sẽ không đúng. Kết quả cũ, nếu có, vẫn được giữ.")
                 .font(.system(size: 17)).fixedSize(horizontal: false, vertical: true)
             Text(fakes.joined(separator: ", ")).font(.system(size: 15)).foregroundStyle(Color.mist)
@@ -146,7 +146,7 @@ struct VocabTestView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Bạn biết khoảng").font(.system(size: 16)).foregroundStyle(Color.mist)
-                        Text(v.text).font(.title(34)).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+                        Text(v.text).font(.title(34)).foregroundStyle(Color.snow).fixedSize(horizontal: false, vertical: true)
                         Text("Đây là ước lượng trong \(VocabScore.number(v.top)) từ thông dụng nhất, tính theo dạng gốc của từ. Mỗi lần đo có thể lệch vài trăm từ.")
                             .font(.system(size: 14)).foregroundStyle(Color.mist).fixedSize(horizontal: false, vertical: true)
                         if let e = v.earlier {
@@ -194,7 +194,7 @@ struct VocabTestView: View {
                 Text("\(b.known)%").font(.system(size: 14, weight: .semibold)).monospacedDigit()
             }
             GeometryReader { g in
-                Capsule().fill(Color(hex: 0x2A3F63))
+                Capsule().fill(Color.track)
                 Capsule().fill(Color.gold).frame(width: g.size.width * CGFloat(b.known) / 100)
             }
             .frame(height: 8)

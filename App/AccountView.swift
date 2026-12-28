@@ -42,7 +42,7 @@ struct AccountView: View {
     private func page(_ account: Account) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Tài khoản").font(.title(32)).foregroundStyle(.white)
+                Text("Tài khoản").font(.title(32)).foregroundStyle(Color.snow)
                 VStack(alignment: .leading, spacing: 8) {
                     Text(account.email).font(.system(size: 18, weight: .semibold))
                     Text(account.usesPassword ? "Đăng nhập bằng email" : "Đăng nhập bằng Google").font(.system(size: 14)).foregroundStyle(Color.mist)

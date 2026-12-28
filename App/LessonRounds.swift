@@ -53,7 +53,7 @@ struct TypeRound: View {
         .joined(separator: "    ")
     }
 
-    private var edge: Color { result == nil ? Color(hex: 0x46638D) : result == true ? .good : .bad }
+    private var edge: Color { result == nil ? Color.edge : result == true ? .good : .bad }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -61,7 +61,7 @@ struct TypeRound: View {
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(spacing: 8) {
-                        Text(card.vi).font(.system(size: 26, weight: .bold)).foregroundStyle(.white)
+                        Text(card.vi).font(.system(size: 26, weight: .bold)).foregroundStyle(Color.snow)
                         Text(card.en).font(.system(size: 16)).foregroundStyle(Color.mist)
                     }
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
@@ -71,7 +71,7 @@ struct TypeRound: View {
                         .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.asciiCapable)
                         .submitLabel(.done).focused($typing).disabled(result != nil).onSubmit(check)
                         .padding(.horizontal, 16).frame(minHeight: 60)
-                        .background(Color(hex: 0x112B4B), in: .rect(cornerRadius: 18))
+                        .background(Color.field, in: .rect(cornerRadius: 18))
                         .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(edge, lineWidth: 1.5))
                     if result == nil {
                         if hinted {

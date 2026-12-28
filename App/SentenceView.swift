@@ -17,7 +17,7 @@ struct SentenceView: View {
                 ScrollView {
                     VStack(spacing: 16) {
                         VStack(spacing: 6) {
-                            Text(card.text).font(.title(32)).foregroundStyle(.white)
+                            Text(card.text).font(.title(32)).foregroundStyle(Color.snow)
                             Text(card.en).font(.system(size: 17)).foregroundStyle(Color.gold)
                             Text(card.vi).font(.system(size: 15)).foregroundStyle(Color.mist)
                         }
@@ -97,7 +97,7 @@ struct SentenceView: View {
 
     private func sentence(_ name: String, _ s: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(name).font(.system(size: 12, weight: .bold)).tracking(1).foregroundStyle(Color(hex: 0xE0B568))
+            Text(name).font(.system(size: 12, weight: .bold)).tracking(1).foregroundStyle(Color.label)
             HStack(alignment: .top, spacing: 8) {
                 Text(s).font(.system(size: 17)).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)

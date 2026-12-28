@@ -68,6 +68,7 @@ final class Model: ObservableObject {
 @main
 struct VocabApp: App {
     @StateObject private var model = Model()
+    @AppStorage(Appearance.key, store: Appearance.store) private var appearance = Appearance.standard
     @Environment(\.scenePhase) private var phase
 
     init() {
@@ -78,7 +79,7 @@ struct VocabApp: App {
         WindowGroup {
             root
                 .environmentObject(model)
-                .preferredColorScheme(.dark)
+                .background { WindowStyle(appearance: appearance) }
                 .tint(.gold)
                 .onOpenURL { url in
                     guard !Cloud.shared.locked, url.host() == "card" else { return }
@@ -184,7 +185,7 @@ struct TabHeader<Extra: View>: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Text(title).font(.title(32)).foregroundStyle(.white)
+            Text(title).font(.title(32)).foregroundStyle(Color.snow)
             Spacer(minLength: 0)
             extra
             SettingsButton()
@@ -216,8 +217,8 @@ struct QuietButton: ButtonStyle {
         configuration.label
             .font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.cream)
             .padding(.horizontal, 16).frame(minHeight: 48)
-            .background(Color(hex: 0x14253F), in: .capsule)
-            .overlay(Capsule().strokeBorder(Color(hex: 0x46638D), lineWidth: 1.5))
+            .background(Color.pill, in: .capsule)
+            .overlay(Capsule().strokeBorder(Color.edge, lineWidth: 1.5))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
@@ -230,8 +231,8 @@ struct Chip: View {
         Text(text)
             .font(.system(size: 15, weight: .semibold)).foregroundStyle(on ? Color.ink : .cream)
             .padding(.horizontal, 14).frame(height: 44)
-            .background(on ? Color.gold : Color(hex: 0x14253F), in: .capsule)
-            .overlay(Capsule().strokeBorder(on ? Color(hex: 0xF9CB6D) : Color(hex: 0x46638D), lineWidth: 1.5))
+            .background(on ? Color.glow : Color.pill, in: .capsule)
+            .overlay(Capsule().strokeBorder(on ? Color.rim : .edge, lineWidth: 1.5))
     }
 }
 

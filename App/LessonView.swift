@@ -65,7 +65,7 @@ struct LessonView: View {
             if stage != .card, stage != .result {
                 HStack(spacing: 6) {
                     ForEach(0..<total, id: \.self) { i in
-                        Capsule().fill(i < cleared ? Color.gold : .white.opacity(0.14)).frame(height: 6)
+                        Capsule().fill(i < cleared ? Color.gold : Color.veil.opacity(0.14)).frame(height: 6)
                     }
                 }
                 .animation(.snappy, value: cleared)
@@ -124,12 +124,12 @@ struct LessonView: View {
     private var result: some View {
         VStack(spacing: 14) {
             Spacer()
-            Circle().fill(Color.gold)
-                .overlay(Circle().strokeBorder(Color(hex: 0xFFE3A3), lineWidth: 4))
+            Circle().fill(Color.glow)
+                .overlay(Circle().strokeBorder(Color.halo, lineWidth: 4))
                 .frame(width: 110, height: 110)
-                .shadow(color: .gold.opacity(0.8), radius: 50)
+                .shadow(color: .glow.opacity(0.8), radius: 50)
                 .padding(.bottom, 16)
-            Text("Đã thuộc").font(.title(36)).foregroundStyle(.white)
+            Text("Đã thuộc").font(.title(36)).foregroundStyle(Color.snow)
             Text(card.text).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
             Text("Sau 3 ngày, app sẽ hỏi lại xem bạn còn nhớ không.").font(.system(size: 16)).foregroundStyle(Color.mist)
                 .multilineTextAlignment(.center)
@@ -171,7 +171,7 @@ struct QuestionView: View {
     var body: some View {
         VStack(spacing: 14) {
             Text(question?.title ?? "").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.mist)
-            Text(question?.prompt ?? "").font(.title(form == "fill" ? 26 : 34)).foregroundStyle(.white)
+            Text(question?.prompt ?? "").font(.title(form == "fill" ? 26 : 34)).foregroundStyle(Color.snow)
                 .multilineTextAlignment(.center).padding(.bottom, 8)
             ForEach(question?.options ?? []) { o in
                 Button {
@@ -203,13 +203,13 @@ struct QuestionView: View {
     }
 
     private func fill(_ id: String) -> Color {
-        guard let picked else { return Color(hex: 0x17294A) }
-        return id == card.id ? Color(hex: 0x1D3D30) : id == picked ? Color(hex: 0x47242B) : Color(hex: 0x17294A)
+        guard let picked else { return Color.fold }
+        return id == card.id ? Color.goodBack : id == picked ? Color.badBack : Color.fold
     }
 
     private func border(_ id: String) -> Color {
-        guard let picked else { return Color(hex: 0x46638D) }
-        return id == card.id ? .good : id == picked ? .bad : Color(hex: 0x46638D)
+        guard let picked else { return Color.edge }
+        return id == card.id ? .good : id == picked ? .bad : Color.edge
     }
 }
 
@@ -298,8 +298,8 @@ struct SpeakView: View {
         ZStack {
             Button { listening ? stop() : listen() } label: {
                 Image(systemName: listening ? "stop.fill" : "mic.fill").font(.system(size: 30, weight: .semibold))
-                    .foregroundStyle(Color.ink).frame(width: 76, height: 76).background(Color.gold, in: .circle)
-                    .shadow(color: .gold.opacity(listening ? 0.8 : 0.3), radius: listening ? 28 : 12)
+                    .foregroundStyle(Color.ink).frame(width: 76, height: 76).background(Color.glow, in: .circle)
+                    .shadow(color: .glow.opacity(listening ? 0.8 : 0.3), radius: listening ? 28 : 12)
             }
             .disabled(grading)
             .accessibilityLabel(listening ? "Dừng" : passed ? "Đọc lại" : "Bấm để đọc")
@@ -405,7 +405,7 @@ struct PhraseMarks: View {
     private var marked: AttributedString {
         guard !words.isEmpty else {
             var plain = AttributedString(text)
-            plain.foregroundColor = .white
+            plain.foregroundColor = .snow
             return plain
         }
         var out = AttributedString()
@@ -489,8 +489,8 @@ struct MilestoneView: View {
                 Spacer()
                 HStack(spacing: 8) {
                     ForEach(0..<3) { i in
-                        Circle().fill(i < count ? Color.gold : Color(hex: 0x13294A))
-                            .overlay(Circle().strokeBorder(Color(hex: 0x7F90AC), lineWidth: 1.5)).frame(width: 18, height: 18)
+                        Circle().fill(i < count ? Color.gold : Color.lamp)
+                            .overlay(Circle().strokeBorder(Color.dim, lineWidth: 1.5)).frame(width: 18, height: 18)
                     }
                 }
                 .accessibilityElement().accessibilityLabel("Đúng \(count) trên 3 lần")
@@ -500,7 +500,7 @@ struct MilestoneView: View {
             .foregroundStyle(Color.cream)
             if finished {
                 Spacer()
-                Text(rankNames[min(card.rank, rankNames.count - 1)]).font(.title(34)).foregroundStyle(.white)
+                Text(rankNames[min(card.rank, rankNames.count - 1)]).font(.title(34)).foregroundStyle(Color.snow)
                 Text(card.text).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
                 Text(advanced ? "Đúng 3 lần liên tiếp nên cụm lên mốc mới." : "Hôm nay cụm này đã đủ 3 lần đúng.")
                     .foregroundStyle(Color.mist)

@@ -42,15 +42,15 @@ private struct ChoiceRow<Lead: View>: View {
             HStack(spacing: 12) {
                 lead.foregroundStyle(Color.gold)
                     .frame(width: 48, height: 36)
-                    .background(Color(hex: 0x10192A), in: .rect(cornerRadius: 12))
+                    .background(Color.nest, in: .rect(cornerRadius: 12))
                 Text(text).font(.system(size: 16, weight: .semibold)).multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
                 Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 22))
                     .foregroundStyle(on ? Color.gold : .mist)
             }
             .padding(.horizontal, 16).padding(.vertical, 8).frame(minHeight: 56)
-            .background(Color(hex: 0x182536), in: .rect(cornerRadius: 20))
-            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.gold : Color(hex: 0x3B4A60), lineWidth: 1.5))
+            .background(Color.tray, in: .rect(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.gold : Color.trayLine, lineWidth: 1.5))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -116,7 +116,7 @@ struct PathSetup: View {
                 .buttonStyle(.plain).accessibilityLabel(page > 0 ? "Quay lại" : "Thoát")
             }
             ForEach(0...Self.last, id: \.self) { i in
-                Capsule().fill(i <= page ? Color.gold : Color(hex: 0x2A3850)).frame(height: 6)
+                Capsule().fill(i <= page ? Color.gold : Color.step).frame(height: 6)
             }
         }
         .frame(minHeight: 44)
@@ -126,7 +126,7 @@ struct PathSetup: View {
 
     private func heading(_ title: String, _ note: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.title(28)).foregroundStyle(.white)
+            Text(title).font(.title(28)).foregroundStyle(Color.snow)
             Text(note).font(.system(size: 16)).foregroundStyle(Color.mist)
         }
         .fixedSize(horizontal: false, vertical: true).padding(.bottom, 12)
@@ -240,7 +240,7 @@ struct PathView: View {
             if let purpose = Purpose(rawValue: p.purpose) {
                 Label(purpose.name, systemImage: purpose.icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.gold)
             }
-            Text("Hôm nay \(p.daily) cụm mới").font(.title(32)).foregroundStyle(.white)
+            Text("Hôm nay \(p.daily) cụm mới").font(.title(32)).foregroundStyle(Color.snow)
             Text(p.due == 0 ? "Không có cụm nào đến hạn ôn." : "Và ôn \(p.due) cụm đến hạn.").font(.system(size: 16))
             Text(p.daily == p.planned ? p.reason : "Bạn đã tự đổi mục tiêu hôm nay. Từ mai app lại theo lộ trình.")
                 .font(.system(size: 16)).foregroundStyle(Color.mist)
@@ -248,7 +248,7 @@ struct PathView: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(24).frame(maxWidth: .infinity, alignment: .leading)
         .background { NightSky(stars: 0.5).clipShape(.rect(cornerRadius: 32)) }
-        .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color(hex: 0x3A5E94), lineWidth: 1.5))
+        .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color.frame, lineWidth: 1.5))
     }
 
     private func exam(_ p: PathPlan, _ days: Int) -> some View {

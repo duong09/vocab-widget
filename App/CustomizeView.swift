@@ -151,11 +151,11 @@ struct CustomizeView: View {
                 Text(name).font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.85).multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
                 Image(systemName: on.wrappedValue ? "checkmark.circle.fill" : "circle").font(.system(size: 20))
-                    .foregroundStyle(on.wrappedValue ? Color.gold : Color(hex: 0x7F90AC))
+                    .foregroundStyle(on.wrappedValue ? Color.gold : Color.dim)
             }
             .padding(.horizontal, 12).frame(minHeight: 54)
-            .background(on.wrappedValue ? Color.gold.opacity(0.14) : Color(hex: 0x14253F), in: .rect(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(on.wrappedValue ? Color.gold : Color(hex: 0x46638D), lineWidth: 1.5))
+            .background(on.wrappedValue ? Color.gold.opacity(0.14) : Color.pill, in: .rect(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(on.wrappedValue ? Color.gold : Color.edge, lineWidth: 1.5))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

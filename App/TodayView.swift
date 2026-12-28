@@ -94,7 +94,7 @@ struct TodayView: View {
                     .buttonStyle(.plain)
                 }
                 if !picking { list }
-                Text(footer).font(.system(size: 14)).foregroundStyle(Color(hex: 0xB4C0D2))
+                Text(footer).font(.system(size: 14)).foregroundStyle(Color.haze)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
             }
             .padding(20)
@@ -160,14 +160,14 @@ struct TodayView: View {
                 }
             }
             Text(picking ? "Bạn muốn học\nmấy cụm?" : "\(t.done) trên \(t.goal) cụm\nđã thuộc")
-                .font(.title(32)).foregroundStyle(.white)
+                .font(.title(32)).foregroundStyle(Color.snow)
             Spacer(minLength: 12)
             if picking { picker } else { lamps }
         }
         .padding(24)
         .frame(maxWidth: .infinity, minHeight: 232, alignment: .leading)
         .background { NightSky(stars: 0.5).clipShape(.rect(cornerRadius: 32)) }
-        .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color(hex: 0x3A5E94), lineWidth: 1.5))
+        .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color.frame, lineWidth: 1.5))
     }
 
     private var picker: some View {
@@ -177,9 +177,9 @@ struct TodayView: View {
                 Button { pick = n } label: {
                     Text("\(n)").font(.system(size: 24, weight: .bold)).foregroundStyle(on ? Color.ink : .cream)
                         .frame(maxWidth: .infinity).frame(height: 60)
-                        .background(on ? Color.gold : Color(hex: 0x14253F), in: .rect(cornerRadius: 20))
+                        .background(on ? Color.glow : Color.pill, in: .rect(cornerRadius: 20))
                         .overlay(
-                            RoundedRectangle(cornerRadius: 20).strokeBorder(Color(hex: on ? 0xF9CB6D : 0x46638D), lineWidth: 1.5))
+                            RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.rim : .edge, lineWidth: 1.5))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? .isSelected : [])
@@ -202,10 +202,10 @@ struct TodayView: View {
         return HStack(spacing: t.goal > 15 ? 2 : nil) {
             ForEach(0..<t.goal, id: \.self) { i in
                 let on = i < t.done
-                Circle().fill(on ? Color.gold : Color(hex: 0x13294A))
-                    .overlay(Circle().strokeBorder(Color(hex: on ? 0xFFE3A3 : 0x7F90AC), lineWidth: 2))
+                Circle().fill(on ? Color.glow : Color.lamp)
+                    .overlay(Circle().strokeBorder(on ? Color.halo : .dim, lineWidth: 2))
                     .frame(width: size, height: size)
-                    .shadow(color: on ? Color(hex: 0xF9CB6D).opacity(0.7) : .clear, radius: 12)
+                    .shadow(color: on ? Color.rim.opacity(0.7) : .clear, radius: 12)
                 if i < t.goal - 1 { Spacer(minLength: 0) }
             }
         }
@@ -217,7 +217,7 @@ struct TodayView: View {
         VStack(spacing: 0) {
             ForEach(t.new) { c in
                 NavigationLink(value: c) { CardRow(card: c) }.buttonStyle(.plain)
-                if c.id != t.new.last?.id { Divider().overlay(Color(hex: 0x23416A)) }
+                if c.id != t.new.last?.id { Divider().overlay(Color.rule) }
             }
         }
         .panel()
@@ -251,7 +251,7 @@ struct CardRow: View {
                 HStack(spacing: 4) {
                     // Sáu mốc: 3 ngày, 1 tuần, 1 tháng, 3 tháng, 6 tháng, 1 năm.
                     ForEach(1..<7) { i in
-                        Circle().fill(i < card.rank ? Color.gold : Color(hex: 0x2A3F63)).frame(width: 7, height: 7)
+                        Circle().fill(i < card.rank ? Color.gold : Color.track).frame(width: 7, height: 7)
                     }
                 }
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.gold)

@@ -56,7 +56,7 @@ struct BackupView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Sao lưu tiến độ").font(.title(32)).foregroundStyle(.white)
+                Text("Sao lưu tiến độ").font(.title(32)).foregroundStyle(Color.snow)
                 if !message.isEmpty {
                     Label(message, systemImage: good ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                         .font(.system(size: 16)).foregroundStyle(good ? Color.good : .gold)
