@@ -473,6 +473,7 @@ enum Shots {
         case "vocab-ask": VocabTestView(stage: .asking, at: 20)
         case "vocab-result": VocabTestView(stage: .result)
         case "library-core": LibraryView(category: "core")
+        case "kinh": GlassTrial()
         case "wide": WidthGallery(ids: ["v02", "v67", "t110", "m01"])
         case "wide-ask": WidthGallery(ids: ["v02", "v67", "t110", "m01"], kind: "ask")
         case "wide-plain": WidthGallery(ids: ["v02", "v67", "t110", "m01"], look: Look())
@@ -666,6 +667,44 @@ struct ReverseGallery: View {
 }
 
 /// Một cụm dài trên mọi khung, ở cỡ iPhone thường và cỡ iPhone nhỏ nhất, để kiểm chữ có bị cắt không.
+/// Thử các kiểu kính trên cùng một nền.
+struct GlassTrial: View {
+    private let shape = RoundedRectangle(cornerRadius: 28)
+    private let names = ["1 clear", "2 clear, trắng 8%", "3 clear, xanh 18%", "4 clear, xanh đậm 6%", "5 regular", "6 regular, trong 60%", "7 mờ 45%, không kính", "8 phủ trắng 22%", "9 clear, ép tối", "10 bản 0.20"]
+
+    var body: some View {
+        VStack(spacing: 8) {
+            ForEach(names.indices, id: \.self) { i in
+                pane(i, VStack(alignment: .leading, spacing: 2) {
+                    Text(names[i]).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.cream)
+                    Text("Thi IELTS, 15 phút mỗi ngày").font(.system(size: 14)).foregroundStyle(Color.mist)
+                }
+                .padding(12).frame(maxWidth: .infinity, alignment: .leading))
+            }
+        }
+        .padding(.horizontal, 20).frame(maxWidth: .infinity, maxHeight: .infinity).night(1)
+    }
+
+    @ViewBuilder private func pane(_ i: Int, _ v: some View) -> some View {
+        if #available(iOS 26.0, *) {
+            switch i {
+            case 0: v.glassEffect(.clear, in: shape)
+            case 1: v.glassEffect(.clear.tint(.white.opacity(0.08)), in: shape)
+            case 2: v.glassEffect(.clear.tint(Color(hex: 0x9DBEEA).opacity(0.18)), in: shape)
+            case 3: v.glassEffect(.clear.tint(Color(hex: 0x14213A).opacity(0.06)), in: shape)
+            case 4: v.glassEffect(.regular, in: shape)
+            case 5: v.background { Color.clear.glassEffect(.regular, in: shape).opacity(0.6) }
+            case 6: v.background { shape.fill(.ultraThinMaterial).opacity(0.45) }.pane(in: shape, fill: .clear)
+            case 7: v.pane(in: shape, strength: 0.22)
+            case 8: v.background { Color.clear.glassEffect(.clear, in: shape).environment(\.colorScheme, .dark) }.pane(in: shape, strength: 0.22)
+            default: v.glass(28)
+            }
+        } else {
+            v
+        }
+    }
+}
+
 struct FitGallery: View {
     let card: Card
 

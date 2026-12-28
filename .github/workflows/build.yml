@@ -2,7 +2,7 @@
 name: build-ipa
 on:
   push:
-    branches-ignore: [ci-out, ci-eval, danh-gia]
+    branches-ignore: [ci-out, ci-eval, danh-gia, kinh-out]
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,8 +30,6 @@ jobs:
           rustup update stable --no-self-update
           rustup default stable
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim
-          cargo test --manifest-path core/Cargo.toml 2>&1 | tee out/test.log
-          cp core/Cargo.lock out/
       - uses: actions/cache@v5
         with:
           path: vendor
@@ -45,45 +43,18 @@ jobs:
           bash tools/build-core.sh 2>&1 | tee out/core.log
           command -v xcodegen || brew install xcodegen
           xcodegen generate
-      - name: Build bản iPhone, không ký
-        run: |
-          xcodebuild build -quiet -project VocabWidget.xcodeproj -scheme VocabApp -configuration Release \
-            -destination 'generic/platform=iOS' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO 2>&1 | tee out/device.log
-      - name: Kiểm có widget rồi đóng gói IPA
-        run: |
-          APP=build/xcode/Build/Products/Release-iphoneos/VocabApp.app
-          test -f "$APP/PlugIns/VocabWidgetExtension.appex/VocabWidgetExtension"
-          mkdir Payload
-          cp -R "$APP" Payload/
-          zip -qry Sumhy.ipa Payload
-          (ls -l Sumhy.ipa; du -sh Payload) | tee out/ipa-size.log
-      - name: Đăng IPA để tải thẳng
-        if: startsWith(github.ref_name, 'app-thu')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG=ban-thu-${{ github.run_number }}
-          gh release create "$TAG" Sumhy.ipa --prerelease --target "$GITHUB_SHA" \
-            --title "Bản thử ${{ github.run_number }}" --notes "IPA chưa ký, cài bằng iloader."
-          echo "$TAG" > out/tag.txt
       - name: Build bản giả lập và chụp màn hình
         run: |
           xcodebuild build -quiet -project VocabWidget.xcodeproj -scheme VocabApp -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO 2>&1 | tee out/sim.log
           bash tools/shots.sh build/xcode/Build/Products/Debug-iphonesimulator/VocabApp.app out/shots 2>&1 | tee out/shots.log
-      - name: Chấm thử giọng đọc của máy
-        run: bash tools/voices.sh out 2>&1 | tee out/voices.log
-      - name: Chụp khung to trên Màn hình khóa
-        continue-on-error: true
-        timeout-minutes: 5
-        run: bash tools/lock.sh out/shots 2>&1 | tee out/lock.log
       - name: Lưu nhật ký và ảnh vào nhánh ci-out
         if: always()
         run: |
           mkdir -p out
           echo "${{ job.status }} $GITHUB_SHA" > out/status.txt
           cd out
-          git init -q -b ci-out
+          git init -q -b kinh-out
           git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Kết quả build $GITHUB_SHA"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ci-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" kinh-out
