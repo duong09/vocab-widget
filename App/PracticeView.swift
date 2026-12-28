@@ -159,38 +159,6 @@ struct QuizFrame: ViewModifier {
     }
 }
 
-/// Bầu trời của bài kiểm tra, dày sao ở giao diện tối. Sao vẽ bằng số giả ngẫu nhiên nên lần nào cũng như nhau.
-struct StarField: View {
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        ZStack {
-            LinearGradient(colors: [Color(dark: 0x030814, light: 0xD9E6F6), Color(dark: 0x04122A, light: 0xECF2FA), Color(dark: 0x071F40, light: 0xFCEFD9)], startPoint: .top, endPoint: .bottom)
-            RadialGradient(colors: [Color(dark: 0x123C70, light: 0xFFFFFF).opacity(0.55), .clear], center: UnitPoint(x: 0.25, y: 0.8), startRadius: 0, endRadius: 320)
-            RadialGradient(colors: [Color(dark: 0x2A2C6B, light: 0xFFE2BF).opacity(0.35), .clear], center: UnitPoint(x: 0.8, y: 0.25), startRadius: 0, endRadius: 260)
-            if scheme == .dark { stars }
-        }
-        .accessibilityHidden(true)
-    }
-
-    private var stars: some View {
-        Canvas { ctx, size in
-            var seed: UInt64 = 20_261_226
-            func random() -> CGFloat {
-                seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
-                return CGFloat(seed >> 40) / CGFloat(1 << 24)
-            }
-            for i in 0..<1100 {
-                let x = random() * size.width, y = random() * size.height
-                let bright = random()
-                let d: CGFloat = bright > 0.985 ? 2.2 : bright > 0.9 ? 1.4 : 0.8
-                let tint = i % 5 == 0 ? Color(hex: 0xAFC4FF) : i % 11 == 0 ? Color(hex: 0xFFE2BF) : .white
-                ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: d, height: d)), with: .color(tint.opacity(0.15 + 0.65 * bright * bright)))
-            }
-        }
-    }
-}
-
 struct QuizItem: Decodable {
     let form, title, prompt, hint, say, answer, why: String
     let options, pairs: [Choice]
@@ -279,7 +247,7 @@ struct QuizView: View {
         .padding(.horizontal, 12).padding(.vertical, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .foregroundStyle(Color.cream)
-        .background { StarField().ignoresSafeArea() }
+        .night()
         .onAppear(perform: speak)
         .onDisappear { Voice.stop() }
         .confirmationDialog("Thoát bài kiểm tra? Kết quả bài này sẽ không được lưu.", isPresented: $leaving, titleVisibility: .visible) {

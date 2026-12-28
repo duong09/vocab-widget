@@ -247,7 +247,7 @@ struct PathView: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(24).frame(maxWidth: .infinity, alignment: .leading)
-        .background { NightSky(stars: 0.5).clipShape(.rect(cornerRadius: 32)) }
+        .background(Color.frost.opacity(0.62), in: .rect(cornerRadius: 32))
         .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color.frame, lineWidth: 1.5))
     }
 

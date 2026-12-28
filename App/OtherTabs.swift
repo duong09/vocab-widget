@@ -132,7 +132,7 @@ struct WidgetTab: View {
                     label("Màn hình khóa, khung to")
                     HomeCard(entry: entry, compact: true, always: true)
                         .padding(12).frame(height: 160)
-                        .background { NightSky(stars: 0.35) }
+                        .background { BoardSky() }
                         .clipShape(.rect(cornerRadius: 24)).padding(.horizontal, -12)
                         .environment(\.colorScheme, .dark)
                     label("Màn hình chính, cỡ lớn")
@@ -656,7 +656,7 @@ struct ReverseGallery: View {
             HomeFrame(entry: e).frame(width: 364, height: 300)
             HomeFrame(entry: e, compact: true).frame(width: 364)
             HomeCard(entry: e, compact: true).padding(12).frame(width: 321, height: 148)
-                .background { NightSky(stars: 0.35) }.clipShape(.rect(cornerRadius: 24))
+                .background { BoardSky() }.clipShape(.rect(cornerRadius: 24))
             LockCard(entry: e).frame(width: 172, height: 76).foregroundStyle(.white).background(Color.black)
             LockCard(entry: e).frame(width: 157, height: 72).foregroundStyle(.white).background(Color.black)
         }
@@ -696,7 +696,7 @@ struct FitGallery: View {
 
     private func board(_ kind: String, _ w: CGFloat, _ h: CGFloat, always: Bool) -> some View {
         HomeCard(entry: entry(kind), compact: true, always: always).padding(12).frame(width: w, height: h)
-            .background { NightSky(stars: 0.35) }.clipShape(.rect(cornerRadius: 24))
+            .background { BoardSky() }.clipShape(.rect(cornerRadius: 24))
     }
 
     private func lock(_ kind: String, _ w: CGFloat, _ h: CGFloat) -> some View {
@@ -724,7 +724,7 @@ struct WidthGallery: View {
                     HomeCard(entry: Entry(home: look, lock: look, start: 0, kind: kind, card: c, four: four, two: Array(four.prefix(2)),
                                           correct: false, advanced: false, quizMode: kind != "full", count: 0, needed: 3), compact: true, always: true)
                         .padding(12).frame(width: 370, height: 160)
-                        .background { NightSky(stars: 0.35) }.clipShape(.rect(cornerRadius: 24))
+                        .background { BoardSky() }.clipShape(.rect(cornerRadius: 24))
                 }
             }
         }

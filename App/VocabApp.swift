@@ -242,8 +242,14 @@ extension View {
             .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.line, lineWidth: 1))
     }
 
-    func night() -> some View {
-        background { NightSky().ignoresSafeArea() }
+    /// Nền vũ trụ cả màn hình. Màn nhiều chữ để mờ, tab Hôm nay để rõ.
+    func night(_ strength: Double = 0.55) -> some View {
+        background { NightSky(full: true, strength: strength).ignoresSafeArea() }
+    }
+
+    /// Lót kính cho dòng chữ nhỏ nằm thẳng trên nền.
+    func frosted() -> some View {
+        padding(.horizontal, 12).padding(.vertical, 8).background(Color.frost.opacity(0.62), in: .rect(cornerRadius: 16))
     }
 }
 

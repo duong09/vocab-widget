@@ -50,7 +50,7 @@ struct VocabWidgetView: View {
         .themed()
         .widgetURL(moment.entry.flatMap { URL(string: "sumhy://card/\($0.card.id)") })
         .containerBackground(for: .widget) {
-            if family == .accessoryRectangular { Color.clear } else { NightSky(stars: 0.35).themed() }
+            if family == .accessoryRectangular { Color.clear } else { NightSky().themed() }
         }
     }
 }
@@ -84,7 +84,7 @@ struct LockBoard: Widget {
             let entry = shown(context)
             HomeCard(entry: entry, compact: true, always: true)
                 .padding(12).frame(height: 160)
-                .background { NightSky(stars: 0.35) }
+                .background { BoardSky() }
                 // Khung nằm trên Màn hình khóa, để tối cho khỏi chói và khớp chế độ luôn bật.
                 .environment(\.colorScheme, .dark)
                 .activityBackgroundTint(Color.deep)

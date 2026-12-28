@@ -46,7 +46,7 @@ struct AppearancePicker: View {
     }
 
     private func sky(_ scheme: ColorScheme) -> some View {
-        NightSky(stars: 0.8, hills: 0.3)
+        NightSky(strength: 1)
             .overlay(alignment: .top) {
                 Image(systemName: scheme == .dark ? "moon.stars.fill" : "sun.max.fill")
                     .font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold).padding(.top, 12)

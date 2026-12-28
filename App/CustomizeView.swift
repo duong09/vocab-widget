@@ -10,7 +10,7 @@ struct HomeFrame: View {
             .padding(compact ? 12 : 16)
             .frame(maxWidth: .infinity).frame(height: compact ? 170 : nil)
             .frame(minHeight: compact ? nil : 300, idealHeight: compact ? nil : 382)
-            .background { NightSky(stars: 0.35) }
+            .background { NightSky() }
             .clipShape(.rect(cornerRadius: 24))
             .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.gold, lineWidth: 1.5))
     }

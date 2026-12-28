@@ -28,7 +28,7 @@ struct TodayView: View {
                 content
             }
             .foregroundStyle(Color.cream)
-            .night()
+            .night(1)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Card.self) { CardView(card: $0) }
         }
@@ -64,7 +64,7 @@ struct TodayView: View {
                     }
                     .buttonStyle(GoldButton())
                     if t.goalChosen {
-                        Text("Cụm bạn đã thuộc hôm nay vẫn được giữ.").font(.system(size: 14)).foregroundStyle(Color.mist)
+                        Text("Cụm bạn đã thuộc hôm nay vẫn được giữ.").font(.system(size: 14)).foregroundStyle(Color.mist).frosted()
                     }
                 } else if let c = nextCard {
                     Button("Học cụm tiếp theo") { lesson = c }.buttonStyle(GoldButton())
@@ -95,7 +95,7 @@ struct TodayView: View {
                 }
                 if !picking { list }
                 Text(footer).font(.system(size: 14)).foregroundStyle(Color.haze)
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
+                    .frame(maxWidth: .infinity, alignment: .leading).frosted()
             }
             .padding(20)
         }
@@ -166,7 +166,7 @@ struct TodayView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, minHeight: 232, alignment: .leading)
-        .background { NightSky(stars: 0.5).clipShape(.rect(cornerRadius: 32)) }
+        .background(Color.frost.opacity(0.62), in: .rect(cornerRadius: 32))
         .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color.frame, lineWidth: 1.5))
     }
 

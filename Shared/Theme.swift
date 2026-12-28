@@ -20,8 +20,8 @@ extension Color {
     // Chữ và biểu tượng.
     static let snow = Color(dark: 0xFFFFFF, light: 0x14213A)
     static let cream = Color(dark: 0xF7F1E6, light: 0x1B2A44)
-    static let mist = Color(dark: 0xC3CEDF, light: 0x465670)
-    static let haze = Color(dark: 0xB4C0D2, light: 0x465670)
+    static let mist = Color(dark: 0xC3CEDF, light: 0x3F4E68)
+    static let haze = Color(dark: 0xB4C0D2, light: 0x3F4E68)
     static let dim = Color(dark: 0x7F90AC, light: 0x64748E)
     static let gold = Color(dark: 0xF5BA6E, light: 0x855000)
     static let label = Color(dark: 0xE0B568, light: 0x855000)
@@ -58,6 +58,8 @@ extension Color {
     static let step = Color(dark: 0x2A3850, light: 0xCFDBE9)
     static let rim = Color(dark: 0xF9CB6D, light: 0xB36F12)
     static let halo = Color(dark: 0xFFE3A3, light: 0xB36F12)
+    /// Lớp kính đặt chữ thẳng lên nền vũ trụ, luôn dùng kèm độ trong.
+    static let frost = Color(dark: 0x0A1430, light: 0xFFFFFF)
     /// Lớp phủ mỏng, luôn dùng kèm độ trong.
     static let veil = Color(dark: 0xFFFFFF, light: 0x14213A)
 }
@@ -130,26 +132,92 @@ struct Hills: Shape {
     }
 }
 
-/// Nền trời và đồi: đêm có sao ở giao diện tối, sớm mai ở giao diện sáng.
+/// Nền vũ trụ: thiên hà ở giao diện tối, bình minh nhìn từ quỹ đạo ở giao diện sáng. Ảnh do tools/sky.mjs vẽ.
 struct NightSky: View {
     @Environment(\.colorScheme) private var scheme
-    /// Widget nhiều chữ nên để sao mờ hơn.
-    var stars = 1.0
-    /// Độ cao của đồi so với màn hình đầy đủ.
-    var hills: CGFloat = 1
+    /// Ảnh cả màn hình chỉ có trong app. Widget và các thẻ dùng ảnh nhỏ.
+    var full = false
+    /// Độ rõ của ảnh trên nền màu. Chỗ nhiều chữ thì để mờ.
+    var strength = 0.5
 
     var body: some View {
+        LinearGradient(
+            colors: [Color(dark: 0x050A18, light: 0xDDE9F7), Color(dark: 0x081C34, light: 0xEFF4FA), Color(dark: 0x12305A, light: 0xFCEFD9)],
+            startPoint: .top, endPoint: .bottom)
+        .overlay(alignment: .bottom) {
+            Image(decorative: "\(full ? "sky" : "scene")-\(scheme == .dark ? "dark" : "light")")
+                .resizable().scaledToFill().opacity(strength)
+        }
+        .overlay { if full, scheme == .dark { Twinkles() } }
+        .clipped()
+    }
+}
+
+/// Vài ngôi sao sáng chớp chậm, lệch nhịp nhau. Đứng yên khi người dùng bật Giảm chuyển động.
+struct Twinkles: View {
+    private static let spots: [(x: CGFloat, y: CGFloat)] = [
+        (0.12, 0.05), (0.45, 0.035), (0.83, 0.075), (0.62, 0.13), (0.93, 0.29), (0.04, 0.39), (0.95, 0.55), (0.03, 0.62),
+        (0.5, 0.455), (0.97, 0.76), (0.3, 0.77), (0.7, 0.755), (0.22, 0.12), (0.97, 0.42), (0.55, 0.79), (0.02, 0.52),
+    ]
+
+    var body: some View {
+        GeometryReader { g in
+            ForEach(Self.spots.indices, id: \.self) { i in
+                Star(size: i.isMultiple(of: 3) ? 13 : 7, beat: 1.6 + Double(i * 5 % 7) * 0.35, wait: Double(i * 3 % 8) * 0.3)
+                    .position(x: g.size.width * Self.spots[i].x, y: g.size.height * Self.spots[i].y)
+            }
+        }
+        .allowsHitTesting(false).accessibilityHidden(true)
+    }
+
+    private struct Star: View {
+        @Environment(\.accessibilityReduceMotion) private var still
+        let size: CGFloat
+        let beat: Double
+        let wait: Double
+        @State private var dimmed = false
+
+        var body: some View {
+            Spark().fill(Color(hex: 0xFFFAEE)).frame(width: size, height: size)
+                .background {
+                    RadialGradient(colors: [Color(hex: 0xCFE0FF).opacity(0.3), .clear], center: .center, startRadius: 0, endRadius: size)
+                        .frame(width: size * 2, height: size * 2)
+                }
+                .opacity(still ? 0.7 : dimmed ? 0.3 : 1)
+                .animation(still ? nil : .easeInOut(duration: beat).delay(wait).repeatForever(autoreverses: true), value: dimmed)
+                .onAppear { dimmed = true }
+        }
+    }
+}
+
+/// Ngôi sao bốn cánh.
+struct Spark: Shape {
+    func path(in r: CGRect) -> Path {
+        let long = min(r.width, r.height) / 2
+        var p = Path()
+        for i in 0..<8 {
+            let turn = CGFloat(i) * .pi / 4
+            let reach = i.isMultiple(of: 2) ? long : long * 0.16
+            let tip = CGPoint(x: r.midX + cos(turn) * reach, y: r.midY + sin(turn) * reach)
+            if i == 0 { p.move(to: tip) } else { p.addLine(to: tip) }
+        }
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// Nền của khung to ở Màn hình khóa. iOS có thể không mở khung nếu ảnh nền lớn hơn khung, nên chỗ này vẽ bằng hình đơn giản.
+struct BoardSky: View {
+    var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [Color(dark: 0x06101C, light: 0xDDE9F7), Color(dark: 0x081C34, light: 0xEFF4FA), Color(dark: 0x12305A, light: 0xFCEFD9)],
-                startPoint: .top, endPoint: .bottom)
-            if scheme == .dark { sky }
-            Hills(height: 110 * hills, shift: 0.6).fill(Color(dark: 0x17375F, light: 0xD5E2F1).opacity(0.8))
-            Hills(height: 64 * hills, shift: 2.4).fill(Color(dark: 0x0E2747, light: 0xC9D9EC))
+            LinearGradient(colors: [Color(hex: 0x06101C), Color(hex: 0x081C34), Color(hex: 0x12305A)], startPoint: .top, endPoint: .bottom)
+            stars
+            Hills(height: 110, shift: 0.6).fill(Color(hex: 0x17375F).opacity(0.8))
+            Hills(height: 64, shift: 2.4).fill(Color(hex: 0x0E2747))
         }
     }
 
-    private var sky: some View {
+    private var stars: some View {
         Canvas { ctx, size in
             for i in 1..<46 {
                 let x = CGFloat((i * 137) % 389) / 389 * size.width
@@ -157,7 +225,7 @@ struct NightSky: View {
                 let d: CGFloat = i % 7 == 0 ? 2.4 : 1.4
                 ctx.fill(
                     Path(ellipseIn: CGRect(x: x, y: y, width: d, height: d)),
-                    with: .color(.white.opacity((i % 3 == 0 ? 0.6 : 0.3) * stars)))
+                    with: .color(.white.opacity((i % 3 == 0 ? 0.6 : 0.3) * 0.35)))
             }
         }
     }
