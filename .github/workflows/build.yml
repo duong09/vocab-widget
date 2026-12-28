@@ -57,11 +57,6 @@ jobs:
           cp -R "$APP" Payload/
           zip -qry Sumhy.ipa Payload
           (ls -l Sumhy.ipa; du -sh Payload) | tee out/ipa-size.log
-      - name: Build bản giả lập và chụp màn hình
-        run: |
-          xcodebuild build -quiet -project VocabWidget.xcodeproj -scheme VocabApp -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO 2>&1 | tee out/sim.log
-          bash tools/shots.sh build/xcode/Build/Products/Debug-iphonesimulator/VocabApp.app out/shots 2>&1 | tee out/shots.log
       - name: Đăng IPA để tải thẳng
         if: startsWith(github.ref_name, 'app-thu')
         env:
@@ -71,6 +66,11 @@ jobs:
           gh release create "$TAG" Sumhy.ipa --prerelease --target "$GITHUB_SHA" \
             --title "Bản thử ${{ github.run_number }}" --notes "IPA chưa ký, cài bằng iloader."
           echo "$TAG" > out/tag.txt
+      - name: Build bản giả lập và chụp màn hình
+        run: |
+          xcodebuild build -quiet -project VocabWidget.xcodeproj -scheme VocabApp -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO 2>&1 | tee out/sim.log
+          bash tools/shots.sh build/xcode/Build/Products/Debug-iphonesimulator/VocabApp.app out/shots 2>&1 | tee out/shots.log
       - name: Chấm thử giọng đọc của máy
         run: bash tools/voices.sh out 2>&1 | tee out/voices.log
       - name: Chụp khung to trên Màn hình khóa
