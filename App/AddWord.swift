@@ -388,7 +388,7 @@ struct KeyView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Khóa AI miễn phí").font(.title(32)).foregroundStyle(Color.snow)
-                Text("Dùng để viết nội dung cho từ bạn thêm, chấm câu bạn viết và soạn bài đọc theo cụm hôm nay. Phần còn lại của app chạy không cần khóa.")
+                Text("Dùng để viết nội dung cho từ bạn thêm, chấm câu bạn viết, soạn bài đọc theo cụm hôm nay và soạn hội thoại luyện nói. Phần còn lại của app chạy không cần khóa.")
                     .font(.system(size: 15)).foregroundStyle(Color.mist)
                 VStack(alignment: .leading, spacing: 12) {
                     step(1, "Bấm nút dưới đây, đăng nhập Google rồi đồng ý điều khoản nếu được hỏi.")

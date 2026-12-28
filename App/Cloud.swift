@@ -161,6 +161,7 @@ final class Cloud: ObservableObject {
         begin()
         do {
             if !merge {
+                if choice.foreign { TalkBook.clear() }
                 try await adopt(choice.remote)
             } else if let remote = choice.remote {
                 _ = try await Self.core("restore", remote.body)
@@ -186,6 +187,7 @@ final class Cloud: ObservableObject {
             guard await sync(force: true) else { return }
             do {
                 try await adopt(nil)
+                TalkBook.clear()
             } catch {
                 report(error)
                 return

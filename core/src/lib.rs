@@ -13,7 +13,9 @@ pub mod reading;
 pub mod say;
 pub mod speech;
 pub mod sync;
+pub mod talk;
 pub mod text;
+pub mod tips;
 pub mod vocab;
 
 use engine::{Clock, Entry, Kind, Look, State, LAST_CLASS, NEEDED};
@@ -301,9 +303,12 @@ fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
     json!({"id": id})
 }
 
-/// Mã âm cho giọng đọc trong app. Ưu tiên phiên âm đã lưu, rồi tới từ điển. Thiếu một chữ thì trả về rỗng và app dùng giọng của iPhone.
+/// Mã âm cho giọng đọc trong app. Ưu tiên phiên âm gửi kèm, rồi phiên âm đã lưu, rồi tới từ điển. Thiếu một chữ thì trả về rỗng và app dùng giọng của iPhone.
 fn speak(s: &State, req: &Value) -> Value {
     let text = req["text"].as_str().unwrap_or("").trim();
+    if let Some(ipa) = req["ipa"].as_str().filter(|i| !i.is_empty()) {
+        return json!({"codes": speech::codes(ipa, text)});
+    }
     let own = s.own.iter().filter_map(|o| phrases::get(&o.id));
     let saved = phrases::all().iter().chain(own).find_map(|p| {
         if p.text == text {
@@ -468,6 +473,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                     let list = vocab::words(s.seed, req["salt"].as_u64().unwrap_or(0));
                     json!({"words": list.iter().map(|(w, real)| json!({"text": w, "real": real})).collect::<Vec<_>>()})
                 }
+                "talks" => talk::list(),
+                "talk_try" => talk::check(req),
                 "exams" => s.exams_json(),
                 "exam" => s.exam_json(id),
                 "exam_result" => s.exam_result(id),
@@ -528,6 +535,19 @@ pub unsafe extern "C" fn vocab_call(input: *const c_char) -> *mut c_char {
     CString::new(out.to_string()).unwrap_or_default().into_raw()
 }
 
+fn graded(result: std::thread::Result<Option<Value>>) -> *mut c_char {
+    let fail = || json!({"ok": false, "score": 0, "words": [], "problem": "Không chấm được bản ghi này. Bạn thử lại nhé."});
+    let out = result.ok().flatten().unwrap_or_else(fail);
+    CString::new(out.to_string()).unwrap_or_default().into_raw()
+}
+
+/// # Safety
+/// `data` có ít nhất `rows * columns` số.
+unsafe fn table<'a>(data: *const f32, rows: isize, columns: isize) -> (&'a [f32], usize) {
+    let (rows, columns) = (rows.max(0) as usize, columns.max(0) as usize);
+    (unsafe { std::slice::from_raw_parts(data, rows * columns) }, columns)
+}
+
 /// # Safety
 /// `sentence` là câu ví dụ cần chấm, tính từ 1, còn 0 là chấm cụm. `id` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
 #[no_mangle]
@@ -540,14 +560,28 @@ pub unsafe extern "C" fn vocab_grade(
     hidden: *const f32,
     dim: isize,
 ) -> *mut c_char {
-    let fail = || json!({"ok": false, "score": 0, "words": [], "problem": "Không chấm được bản ghi này. Bạn thử lại nhé."});
     let id = unsafe { CStr::from_ptr(id) }.to_string_lossy();
-    let (frames, vocab, dim) = (frames.max(0) as usize, vocab.max(0) as usize, dim.max(0) as usize);
-    let logits = unsafe { std::slice::from_raw_parts(logits, frames * vocab) };
-    let hidden = unsafe { std::slice::from_raw_parts(hidden, frames * dim) };
-    let out = std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, sentence.max(0) as usize, logits, vocab, hidden, dim)));
-    let out = out.ok().flatten().unwrap_or_else(fail);
-    CString::new(out.to_string()).unwrap_or_default().into_raw()
+    let ((logits, vocab), (hidden, dim)) = unsafe { (table(logits, frames, vocab), table(hidden, frames, dim)) };
+    graded(std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, sentence.max(0) as usize, logits, vocab, hidden, dim))))
+}
+
+/// Chấm một câu không có trong kho, ví dụ câu của bài luyện nói. `ipa` lấy từ lệnh `talk_try`.
+///
+/// # Safety
+/// `text` và `ipa` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
+#[no_mangle]
+pub unsafe extern "C" fn vocab_grade_text(
+    text: *const c_char,
+    ipa: *const c_char,
+    logits: *const f32,
+    frames: isize,
+    vocab: isize,
+    hidden: *const f32,
+    dim: isize,
+) -> *mut c_char {
+    let (text, ipa) = unsafe { (CStr::from_ptr(text).to_string_lossy(), CStr::from_ptr(ipa).to_string_lossy()) };
+    let ((logits, vocab), (hidden, dim)) = unsafe { (table(logits, frames, vocab), table(hidden, frames, dim)) };
+    graded(std::panic::catch_unwind(|| Some(grade::grade_text(&text, &ipa, logits, vocab, hidden, dim))))
 }
 
 /// # Safety

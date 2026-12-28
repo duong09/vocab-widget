@@ -13,6 +13,9 @@ enum VoiceKind: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Giọng của người nói chuyện cùng, luôn khác giọng đọc mẫu.
+    static var partner: VoiceKind { chosen == .michael ? .heart : .michael }
+
     static var chosen: VoiceKind {
         get { UserDefaults.standard.string(forKey: "giong-doc").flatMap(VoiceKind.init) ?? .heart }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "giong-doc") }
@@ -33,14 +36,14 @@ actor Narrator {
         return f
     }()
 
-    /// Trả về nil khi không đọc được, ví dụ có chữ ngoài từ điển. Lúc đó app dùng giọng của iPhone.
-    func file(_ text: String, voice: VoiceKind, sounds: [Sound]) -> URL? {
+    /// `ipa` để trống thì lõi tự tra. Trả về nil khi không đọc được, ví dụ có chữ ngoài từ điển. Lúc đó app dùng giọng của iPhone.
+    func file(_ text: String, voice: VoiceKind, sounds: [Sound], ipa: String = "") -> URL? {
         guard voice != .iphone else { return nil }
-        let name = SHA256.hash(data: Data("1|\(voice.rawValue)|\(text)".utf8)).prefix(12).map { String(format: "%02x", $0) }.joined()
+        let name = SHA256.hash(data: Data("1|\(voice.rawValue)|\(text)\(ipa.isEmpty ? "" : "|" + ipa)".utf8)).prefix(12).map { String(format: "%02x", $0) }.joined()
         let url = Self.folder.appending(path: name + ".caf")
         if FileManager.default.fileExists(atPath: url.path) { return url }
         let args: [String: Any] = [
-            "text": text, "dict": Bundle.main.path(forResource: "cmudict", ofType: "txt") ?? "",
+            "text": text, "ipa": ipa, "dict": Bundle.main.path(forResource: "cmudict", ofType: "txt") ?? "",
             "sounds": sounds.map { ["word": $0.word, "phones": $0.phones] },
         ]
         guard let c: Codes = Core.call("speak", args), !c.codes.isEmpty, let audio = run(c.codes, voice.rawValue) else { return nil }

@@ -23,6 +23,8 @@ final class Tape: ObservableObject {
                 problem = "Hãy bật Micrô cho app trong Cài đặt của iPhone."
                 return
             }
+            // Người học có thể đã thoát trong lúc hỏi quyền.
+            guard self.done != nil else { return }
             do { try record() } catch { problem = "Không mở được micrô. Bạn thử lại nhé." }
         }
     }
@@ -101,22 +103,33 @@ actor Grader {
         session = phones_open(path)
     }
 
+    /// Hai đầu ra của model âm, mỗi khung một hàng.
+    private typealias Heard = (logits: UnsafePointer<Float>?, frames: Int, vocab: Int, hidden: UnsafePointer<Float>?, dim: Int)
+
     /// `sentence` là số thứ tự câu ví dụ, tính từ 1. Số 0 là chấm cụm.
     func grade(_ audio: [Float], id: String, sentence: Int = 0) -> Pronunciation? {
+        grade(audio) { vocab_grade(id, Int32(sentence), $0.logits, $0.frames, $0.vocab, $0.hidden, $0.dim) }
+    }
+
+    /// Chấm một câu không có trong kho, `ipa` do lõi trả về cùng bài luyện nói.
+    func grade(_ audio: [Float], text: String, ipa: String) -> Pronunciation? {
+        grade(audio) { vocab_grade_text(text, ipa, $0.logits, $0.frames, $0.vocab, $0.hidden, $0.dim) }
+    }
+
+    private func grade(_ audio: [Float], with score: (Heard) -> UnsafeMutablePointer<CChar>?) -> Pronunciation? {
         warm()
         guard let audio = Self.trim(audio) else {
             return Pronunciation(ok: false, score: 0, words: [], problem: "Không nghe rõ tiếng bạn. Hãy đọc to hơn, gần micrô hơn.")
         }
         var logits: UnsafeMutablePointer<Float>?, hidden: UnsafeMutablePointer<Float>?
         var frames = 0, vocab = 0, dim = 0
-        guard phones_run(session, audio, audio.count, &logits, &hidden, &frames, &vocab, &dim) == 1,
-              let raw = vocab_grade(id, Int32(sentence), logits, frames, vocab, hidden, dim)
-        else { return nil }
+        guard phones_run(session, audio, audio.count, &logits, &hidden, &frames, &vocab, &dim) == 1 else { return nil }
         defer {
             phones_free(logits)
             phones_free(hidden)
-            vocab_free(raw)
         }
+        guard let raw = score((UnsafePointer(logits), frames, vocab, UnsafePointer(hidden), dim)) else { return nil }
+        defer { vocab_free(raw) }
         return try? JSONDecoder().decode(Pronunciation.self, from: Data(String(cString: raw).utf8))
     }
 

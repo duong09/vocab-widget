@@ -40,7 +40,7 @@ for _ in $(seq 1 240); do
   sleep 5
 done
 # Chép phần đọc giọng trước, để khi thiếu cham.txt vẫn biết app chạy tới đâu.
-for f in giong-doc.txt toc-do.txt; do
+for f in giong-doc.txt toc-do.txt luyen-noi.txt; do
   if [ -f "$DIR/$f" ]; then cp "$DIR/$f" "$OUT/$f"; cat "$OUT/$f"; echo; else echo "không có $f"; fi
 done
 if [ ! -f "$DIR/cham.txt" ]; then

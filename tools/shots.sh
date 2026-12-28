@@ -118,6 +118,9 @@ shot 75-exam-result exam-result-toeic1
 shot 76-exam-review exam-review-toeic1-31
 shot 76-exam-review-words exam-reviewwords-ielts1-0
 shot 76-exam-review-tfng exam-review-ielts1-0
+shot 77-talk talk
+WAIT=6 shot 77-talk-run talk-run
+for s in nokey offline preview model listen hidden fix fix-skip reply end; do shot "77-talk-$s" "talk-$s"; done
 # Giao diện sáng: mỗi kiểu màn một ảnh, dùng dữ liệu đã có từ các ảnh trên.
 export THEME=light
 light() { shot "90-sang-$1" "$2" "${3:-none}"; }
@@ -150,3 +153,5 @@ light exam-run exam-run-toeic1-0
 light exam-map exam-map-toeic1-30
 light exam-review exam-review-toeic1-31
 light gallery-ask gallery quiz,next
+light talk talk
+for s in preview model fix reply end; do light "talk-$s" "talk-$s"; done

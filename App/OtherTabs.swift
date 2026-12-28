@@ -389,6 +389,7 @@ final class FakeAI: URLProtocol {
     override func startLoading() {
         Self.calls += 1
         let refused = Shots.name == "add-refused"
+        let talking = Shots.name == "talk-run"
         let status = refused ? 403 : Self.calls == 1 ? 400 : 200
         let entry = """
         {"valid": true, "text": "self-deprecating", "kind": "a", "vi": "hay tự chê mình cho vui", "en": "joking about your own faults",
@@ -399,12 +400,83 @@ final class FakeAI: URLProtocol {
          "sounds": [{"word": "deprecating", "phones": "D EH1 P R AH0 K EY2 T IH0 NG"}]}
         """
         let body: [String: Any] = status == 200
-            ? ["candidates": [["content": ["parts": [["text": "```json\n\(entry)\n```"]]]]]]
+            ? ["candidates": [["content": ["parts": [["text": "```json\n\(talking ? TalkShot.reply : entry)\n```"]]]]]]
             : ["error": ["code": status, "status": refused ? "PERMISSION_DENIED" : "INVALID_ARGUMENT", "message": "thử"]]
         guard let url = request.url, let r = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil) else { return }
         client?.urlProtocol(self, didReceive: r, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: (try? JSONSerialization.data(withJSONObject: body)) ?? Data())
         client?.urlProtocolDidFinishLoading(self)
+    }
+}
+
+/// Từng bước của phần luyện nói, đứng yên để chụp.
+struct TalkShot: View {
+    let name: String
+    @State private var talk: Talk?
+
+    static let reply = """
+    {"ok": true, "title": "Đi cà phê với bạn", "partner": "bạn", "sounds": [], "lines": [
+     {"me": false, "en": "Hey! Do you want to get a coffee?", "vi": "Này, đi uống cà phê không?"},
+     {"me": true, "en": "Sure! I know a nice place near here.", "vi": "Được chứ! Mình biết một quán hay gần đây."},
+     {"me": false, "en": "Great. What do you usually drink?", "vi": "Hay quá. Bạn hay uống gì?"},
+     {"me": true, "en": "I usually get an iced coffee with milk.", "vi": "Mình hay gọi cà phê sữa đá."},
+     {"me": false, "en": "Sounds good. Is it very sweet?", "vi": "Nghe ngon đấy. Có ngọt lắm không?"},
+     {"me": true, "en": "A little, so I ask for less sugar.", "vi": "Hơi hơi, nên mình xin ít đường."},
+     {"me": false, "en": "Nice. Should we go now?", "vi": "Hay đấy. Mình đi luôn nhé?"},
+     {"me": true, "en": "Yes, let's go. It's on me today!", "vi": "Ừ, đi thôi. Hôm nay mình trả!"}]}
+    """
+
+    private struct Sample: Decodable { let title, partner: String; let lines: [Talk.Line] }
+
+    var body: some View {
+        Group {
+            if name == "talk-offline" {
+                TalkHome(topic: "Rủ bạn đi cà phê sau giờ làm", problem: "Không kết nối được. Bạn kiểm tra mạng rồi thử lại nhé.")
+            } else if let talk {
+                if name == "talk-preview" || name == "talk-run" { TalkCover(talk: talk) } else { TalkView(run: posed(talk), still: true) {} }
+            } else {
+                Color.clear
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(Color.cream)
+        .talkSky()
+        .task {
+            // "talk-run" đi qua đúng đường soạn bài, với câu trả lời giả của AI.
+            if name == "talk-run" {
+                talk = try? await TalkWriter.write("đi cà phê")
+            } else if let s = try? JSONDecoder().decode(Sample.self, from: Data(Self.reply.utf8)) {
+                talk = Talk(id: "ai-mau", icon: "cup.and.saucer.fill", title: s.title, partner: s.partner, lines: s.lines)
+            }
+        }
+    }
+
+    private func posed(_ talk: Talk) -> TalkRun {
+        let run = TalkRun(talk)
+        let first = TalkRun.Result(id: 1, text: talk.lines[1].en, score: 91, tries: 1)
+        let second = TalkRun.Result(id: 3, text: talk.lines[3].en, score: 86, tries: 3)
+        switch name {
+        case "talk-model": run.pose(.model, at: 3, results: [first])
+        case "talk-listen": run.pose(.listening, at: 3, results: [first])
+        case "talk-hidden": run.pose(.model, at: 3, results: [first], hidden: true)
+        case "talk-fix": run.pose(.fix, at: 3, score: Self.weak(talk.lines[3].en), tries: 2, results: [first])
+        case "talk-fix-skip": run.pose(.fix, at: 3, score: Self.weak(talk.lines[3].en), tries: 3, results: [first])
+        case "talk-reply": run.pose(.partner, at: 4, results: [first, second])
+        default:
+            run.pose(.finished, at: 7, results: [first, second, .init(id: 5, text: talk.lines[5].en, score: nil, tries: 3), .init(id: 7, text: talk.lines[7].en, score: 88, tries: 1)])
+        }
+        return run
+    }
+
+    private static func weak(_ text: String) -> Pronunciation {
+        let words = text.split(separator: " ").map { w in
+            let n = w == "usually" ? 22 : w == "iced" ? 64 : 92
+            return Pronunciation.Word(text: String(w), score: n, missed: false, parts: [.init(text: String(w), score: n)], sounds: [])
+        }
+        return Pronunciation(ok: false, score: 68, words: words, problem: "", fixes: [
+            .init(word: "usually", ipa: "ʒ", score: 22, tip: "Rung cổ họng, môi hơi tròn, giữ hơi dài một chút."),
+            .init(word: "iced", ipa: "t", score: 64, tip: "Đừng bỏ âm cuối. Chạm lưỡi sau răng trên rồi bật nhẹ “t”."),
+        ])
     }
 }
 
@@ -479,7 +551,9 @@ enum Shots {
         case "wide-result": WidthGallery(ids: ["v02", "v67", "t110", "m01"], kind: "result")
         case "gallery": WidgetGallery()
         case "practice": Tabs(tab: 3)
-        case "exams": Tabs(tab: 3, exams: true)
+        case "exams": Tabs(tab: 3, part: 1)
+        case "talk", "talk-nokey": Tabs(tab: 3, part: 2)
+        case let t where t.hasPrefix("talk-"): TalkShot(name: t)
         case let e where e.hasPrefix("exam-"): ExamShot(name: e)
         case "quiz-pass": QuizView(level: 1, results: Array(repeating: true, count: 9) + [false])
         case "quiz-fail": QuizView(level: 1, results: [true, false, true, false, false, true, true, true, false, true])
@@ -508,6 +582,7 @@ enum Shots {
         var out = ""
         let clock = ContinuousClock()
         await readAll(dir)
+        await talkAll(dir)
         for f in files.sorted(by: { $0.path < $1.path }) {
             let name = f.deletingPathExtension().lastPathComponent
             guard let audio = Tape.samples(f) else { continue }
@@ -535,11 +610,7 @@ enum Shots {
                     continue
                 }
                 let took = start.duration(to: clock.now)
-                // Máy chấm nghe ở 16 kHz, giọng đọc ghi ở 24 kHz.
-                let audio = (0..<(high.count - 2) * 2 / 3).map { i -> Float in
-                    let k = i * 3 / 2
-                    return i % 2 == 0 ? (high[max(0, k - 1)] + 2 * high[k] + high[k + 1]) / 4 : (high[k] + high[k + 1]) / 2
-                }
+                let audio = lower(high)
                 let p = await Grader.shared.grade(audio, id: id, sentence: k == 0 ? 0 : c.exampleNo ?? 1)
                 out += "\(id)|\(k)|điểm \(p?.score ?? -1)|đọc \(Double(audio.count) / 16000) giây|mất \(took)|\(text)\n"
             }
@@ -547,6 +618,36 @@ enum Shots {
         let strange = await Narrator.shared.file("We zorbify it.", voice: .heart, sounds: [])
         out += "chữ lạ: \(strange == nil ? "dùng giọng iPhone" : "SAI")\n"
         try? out.write(to: dir.appending(path: "giong-doc.txt"), atomically: true, encoding: .utf8)
+    }
+
+    /// Máy chấm nghe ở 16 kHz, giọng đọc ghi ở 24 kHz.
+    private static func lower(_ high: [Float]) -> [Float] {
+        (0..<(high.count - 2) * 2 / 3).map { i in
+            let k = i * 3 / 2
+            return i % 2 == 0 ? (high[max(0, k - 1)] + 2 * high[k] + high[k + 1]) / 4 : (high[k] + high[k + 1]) / 2
+        }
+    }
+
+    /// Đọc câu của người học trong từng bài luyện nói rồi chấm: đúng câu thì phải đạt, chấm với câu khác thì không.
+    static func talkAll(_ dir: URL) async {
+        var out = ""
+        for talk in TalkBook.bundled {
+            let checked = await TalkBook.check(title: talk.title, lines: talk.lines)
+            if let e = checked.error { out += "\(talk.id)|LỖI|\(e)\n" }
+            let mine = checked.lines.filter(\.me)
+            for (l, other) in zip(mine.prefix(2), mine.dropFirst()) {
+                guard let url = await Narrator.shared.file(l.en, voice: .heart, sounds: [], ipa: l.ipa ?? ""), let high = Tape.samples(url) else {
+                    out += "\(talk.id)|không đọc được|\(l.en)\n"
+                    continue
+                }
+                let audio = lower(high)
+                let right = await Grader.shared.grade(audio, text: l.en, ipa: l.ipa ?? "")
+                let wrong = await Grader.shared.grade(audio, text: other.en, ipa: other.ipa ?? "")
+                let weak = (right?.fixes ?? []).map { "\($0.word) /\($0.ipa)/ \($0.score)" }.joined(separator: ", ")
+                out += "\(talk.id)|đúng \(right?.score ?? -1)|khác câu \(wrong?.score ?? -1)|\(l.en)|\(weak)\n"
+            }
+        }
+        try? out.write(to: dir.appending(path: "luyen-noi.txt"), atomically: true, encoding: .utf8)
     }
 
     /// Chuẩn bị dữ liệu mẫu trước khi chụp.
@@ -557,7 +658,7 @@ enum Shots {
             let light = args.firstIndex(of: "-theme").map { $0 + 1 < args.count && args[$0 + 1] == "light" } ?? false
             Appearance.store.set((light ? Appearance.light : .dark).rawValue, forKey: Appearance.key)
         }
-        if name == "add-run" || name == "add-refused" { URLProtocol.registerClass(FakeAI.self) }
+        if name == "talk-run" || name == "add-run" || name == "add-refused" { URLProtocol.registerClass(FakeAI.self) }
         let args = ProcessInfo.processInfo.arguments
         if let g = args.firstIndex(of: "-grade"), g + 1 < args.count { Task.detached { await gradeAll(args[g + 1]) } }
         let a = ProcessInfo.processInfo.arguments
