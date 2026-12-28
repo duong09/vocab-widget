@@ -93,10 +93,8 @@ struct Onboarding: View {
                             .foregroundStyle(on ? Color.gold : .mist)
                     }
                     .padding(.horizontal, 16).frame(height: 66)
-                    .background(Color.tray, in: .rect(cornerRadius: 18))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 18)
-                            .strokeBorder(on ? Color.gold : Color.trayLine, lineWidth: 1.5))
+                    .contentShape(.rect)
+                    .glass(in: RoundedRectangle(cornerRadius: 22), edge: on ? .gold : nil)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? .isSelected : [])

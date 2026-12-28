@@ -47,13 +47,13 @@ struct LibraryView: View {
                                 if c.id != shown.last?.id { Divider().overlay(Color.rule) }
                             }
                         }
-                        .panel()
+                        .pane(in: RoundedRectangle(cornerRadius: 28), strength: 0.5)
                     }
                 }
                 .padding(20)
             }
             .foregroundStyle(Color.cream)
-            .night()
+            .night(0.8)
             .navigationTitle("Kho cụm từ")
             .toolbarBackground(.hidden, for: .navigationBar)
             .searchable(text: $search, prompt: "Tìm cụm hoặc nghĩa")
@@ -189,8 +189,8 @@ struct WidgetTab: View {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 22)).foregroundStyle(on ? Color.gold : .mist)
             }
             .padding(16)
-            .background(Color.panel, in: .rect(cornerRadius: 20))
-            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.gold : .line, lineWidth: 1.5))
+            .contentShape(.rect)
+            .glass(in: RoundedRectangle(cornerRadius: 28), edge: on ? .gold : nil)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -372,7 +372,7 @@ struct SettingsView: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
-            .listRowBackground(Color.panel)
+            .listRowBackground(Color.frost.opacity(0.5))
         }
     }
 }

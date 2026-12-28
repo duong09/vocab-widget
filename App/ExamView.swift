@@ -99,8 +99,7 @@ struct Segments: View {
             }
         }
         .padding(4)
-        .background(Color.pill, in: .capsule)
-        .overlay(Capsule().strokeBorder(Color.edge, lineWidth: 1.5))
+        .glass(in: Capsule())
     }
 }
 
@@ -430,9 +429,8 @@ struct ExamRun: View {
             .modifier(Selectable(on: review))
             .frame(maxWidth: .infinity, alignment: .leading).padding(18)
         }
-        .background(Color.glass.opacity(0.75), in: .rect(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.edge, lineWidth: 1.5))
-        .clipShape(.rect(cornerRadius: 24))
+        .clipShape(.rect(cornerRadius: 28))
+        .glass(28, dense: true)
         .id("p\(at)")
     }
 
@@ -455,9 +453,8 @@ struct ExamRun: View {
             .onChange(of: target) { _, t in if let t { withAnimation { reader.scrollTo(t, anchor: .top) } } }
         }
         .frame(maxHeight: .infinity)
-        .background(Color.glass.opacity(0.62), in: .rect(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.veil.opacity(0.16), lineWidth: 1))
-        .clipShape(.rect(cornerRadius: 24))
+        .clipShape(.rect(cornerRadius: 28))
+        .glass(28, dense: true)
         .id("q\(at)")
     }
 
@@ -622,8 +619,7 @@ struct ExamRun: View {
     private func arrow(_ icon: String, _ name: String, _ on: Bool, _ act: @escaping () -> Void) -> some View {
         Button(action: act) {
             Image(systemName: icon).font(.system(size: 18, weight: .bold)).foregroundStyle(on ? Color.gold : Color.dust)
-                .frame(width: 52, height: 48).background(Color.pill, in: .capsule)
-                .overlay(Capsule().strokeBorder(on ? Color.edge : .track, lineWidth: 1.5))
+                .frame(width: 52, height: 48).contentShape(.capsule).pane(in: Capsule())
         }
         .buttonStyle(.plain).disabled(!on).accessibilityLabel(name)
     }
@@ -698,7 +694,7 @@ private struct Countdown: View {
         Label(String(format: "%d:%02d", left / 60, left % 60), systemImage: "clock")
             .font(.system(size: 15, weight: .semibold)).monospacedDigit().foregroundStyle(left < 300 ? Color.bad : .cream)
             .padding(.horizontal, 12).frame(height: 44)
-            .background(Color.pill, in: .capsule).overlay(Capsule().strokeBorder(Color.edge, lineWidth: 1.5))
+            .pane(in: Capsule())
             .onAppear(perform: update)
             .onChange(of: end) { _, _ in update() }
             .onReceive(tick) { _ in

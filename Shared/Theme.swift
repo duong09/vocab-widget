@@ -20,11 +20,11 @@ extension Color {
     // Chữ và biểu tượng.
     static let snow = Color(dark: 0xFFFFFF, light: 0x14213A)
     static let cream = Color(dark: 0xF7F1E6, light: 0x1B2A44)
-    static let mist = Color(dark: 0xC3CEDF, light: 0x3F4E68)
-    static let haze = Color(dark: 0xB4C0D2, light: 0x3F4E68)
+    static let mist = Color(dark: 0xCDD7E6, light: 0x35435C)
+    static let haze = Color(dark: 0xC3CEDF, light: 0x35435C)
     static let dim = Color(dark: 0x7F90AC, light: 0x64748E)
-    static let gold = Color(dark: 0xF5BA6E, light: 0x855000)
-    static let label = Color(dark: 0xE0B568, light: 0x855000)
+    static let gold = Color(dark: 0xF5BA6E, light: 0x7A4900)
+    static let label = Color(dark: 0xE0B568, light: 0x7A4900)
     static let good = Color(dark: 0x8FDCA4, light: 0x1B6B3A)
     static let bad = Color(dark: 0xF79AA0, light: 0xA82F38)
     /// Chữ đặt trên mảng tô bằng `gold`, `good` hoặc `bad`.
@@ -32,12 +32,8 @@ extension Color {
 
     // Nền của thẻ, nút và ô.
     static let panel = Color(dark: 0x11263F, light: 0xFFFFFF)
-    static let sheet = Color(dark: 0x0C1E3A, light: 0xFFFFFF)
-    static let glass = Color(dark: 0x0B2542, light: 0xFFFFFF)
-    static let pill = Color(dark: 0x14253F, light: 0xFFFFFF)
-    static let tray = Color(dark: 0x182536, light: 0xFFFFFF)
-    static let field = Color(dark: 0x112B4B, light: 0xF3F7FC)
-    static let fold = Color(dark: 0x17294A, light: 0xF3F7FC)
+    static let field = Color(dark: 0x112B4B, light: 0xF3F7FC).opacity(0.62)
+    static let fold = Color(dark: 0x17294A, light: 0xF3F7FC).opacity(0.62)
     static let chip = Color(dark: 0x1A2F50, light: 0xE4ECF6)
     static let nest = Color(dark: 0x10192A, light: 0xE4ECF6)
     static let lamp = Color(dark: 0x13294A, light: 0xE4ECF6)
@@ -52,7 +48,6 @@ extension Color {
     static let rule = Color(dark: 0x23416A, light: 0xDCE5F0)
     static let frame = Color(dark: 0x3A5E94, light: 0xA9BDD8)
     static let edge = Color(dark: 0x46638D, light: 0x71839E)
-    static let trayLine = Color(dark: 0x3B4A60, light: 0xA9BDD8)
     static let dust = Color(dark: 0x5A749C, light: 0x71839E)
     static let track = Color(dark: 0x2A3F63, light: 0xCFDBE9)
     static let step = Color(dark: 0x2A3850, light: 0xCFDBE9)

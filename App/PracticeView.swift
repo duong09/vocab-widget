@@ -31,7 +31,7 @@ struct PracticeView: View {
             if exams { ExamList() } else { map }
         }
         .foregroundStyle(Color.cream)
-        .night()
+        .night(0.8)
         .onAppear(perform: load)
         .onReceive(model.$today) { _ in load() }
         .fullScreenCover(item: $playing, onDismiss: load) { QuizView(level: $0.id, last: levels.count) }
@@ -85,8 +85,9 @@ struct PracticeView: View {
                     }
                     .frame(width: size, height: size)
                     .shadow(color: on ? Color.glow.opacity(0.7) : .clear, radius: 18)
-                    Text("Cấp \(l.n) · \(l.level)").font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(l.open ? Color.cream : Color(dark: 0x9FB0C8, light: 0x4A5A74))
+                    Text("Cấp \(l.n) · \(l.level)").font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                        .foregroundStyle(l.open ? Color.cream : .mist)
+                        .padding(.horizontal, 10).padding(.vertical, 4).pane(in: Capsule())
                 }
                 .frame(width: 110, height: step).contentShape(.rect)
             }
@@ -154,8 +155,7 @@ struct QuizFrame: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.horizontal, 18).padding(.vertical, 20)
-            .background(Color.glass.opacity(0.62), in: .rect(cornerRadius: 30))
-            .overlay(RoundedRectangle(cornerRadius: 30).strokeBorder(Color.veil.opacity(0.16), lineWidth: 1))
+            .glass(30, dense: true)
     }
 }
 

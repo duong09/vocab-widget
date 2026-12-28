@@ -49,8 +49,7 @@ private struct ChoiceRow<Lead: View>: View {
                     .foregroundStyle(on ? Color.gold : .mist)
             }
             .padding(.horizontal, 16).padding(.vertical, 8).frame(minHeight: 56)
-            .background(Color.tray, in: .rect(cornerRadius: 20))
-            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.gold : Color.trayLine, lineWidth: 1.5))
+            .glass(in: RoundedRectangle(cornerRadius: 22), edge: on ? .gold : nil)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -101,7 +100,7 @@ struct PathSetup: View {
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .foregroundStyle(Color.cream)
-        .night()
+        .night(0.8)
         .onAppear(perform: fill)
         .sheet(isPresented: $restoring) { NavigationStack { BackupView() } }
     }
@@ -230,7 +229,7 @@ struct PathView: View {
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .foregroundStyle(Color.cream)
-        .night()
+        .night(0.8)
         .fullScreenCover(isPresented: $editing, onDismiss: model.reload) { PathSetup() }
         .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView() }
     }
@@ -247,8 +246,7 @@ struct PathView: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(24).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.frost.opacity(0.62), in: .rect(cornerRadius: 32))
-        .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color.frame, lineWidth: 1.5))
+        .glass()
     }
 
     private func exam(_ p: PathPlan, _ days: Int) -> some View {

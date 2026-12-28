@@ -217,8 +217,7 @@ struct QuietButton: ButtonStyle {
         configuration.label
             .font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.cream)
             .padding(.horizontal, 16).frame(minHeight: 48)
-            .background(Color.pill, in: .capsule)
-            .overlay(Capsule().strokeBorder(Color.edge, lineWidth: 1.5))
+            .pane(in: Capsule())
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
@@ -231,16 +230,13 @@ struct Chip: View {
         Text(text)
             .font(.system(size: 15, weight: .semibold)).foregroundStyle(on ? Color.ink : .cream)
             .padding(.horizontal, 14).frame(height: 44)
-            .background(on ? Color.glow : Color.pill, in: .capsule)
-            .overlay(Capsule().strokeBorder(on ? Color.rim : .edge, lineWidth: 1.5))
+            .pane(in: Capsule(), fill: on ? .glow : nil, edge: on ? .rim : nil)
     }
 }
 
 extension View {
-    func panel() -> some View {
-        background(Color.panel, in: .rect(cornerRadius: 24))
-            .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.line, lineWidth: 1))
-    }
+    /// Thẻ kính của app. `dense` cho thẻ nhiều chữ.
+    func panel(dense: Bool = false) -> some View { glass(28, dense: dense) }
 
     /// Nền vũ trụ cả màn hình. Màn nhiều chữ để mờ, tab Hôm nay để rõ.
     func night(_ strength: Double = 0.55) -> some View {
@@ -249,7 +245,7 @@ extension View {
 
     /// Lót kính cho dòng chữ nhỏ nằm thẳng trên nền.
     func frosted() -> some View {
-        padding(.horizontal, 12).padding(.vertical, 8).background(Color.frost.opacity(0.62), in: .rect(cornerRadius: 16))
+        padding(.horizontal, 12).padding(.vertical, 8).pane(in: RoundedRectangle(cornerRadius: 16), strength: 0.5)
     }
 }
 

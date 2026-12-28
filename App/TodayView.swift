@@ -166,8 +166,7 @@ struct TodayView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, minHeight: 232, alignment: .leading)
-        .background(Color.frost.opacity(0.62), in: .rect(cornerRadius: 32))
-        .overlay(RoundedRectangle(cornerRadius: 32).strokeBorder(Color.frame, lineWidth: 1.5))
+        .glass()
     }
 
     private var picker: some View {
@@ -177,9 +176,8 @@ struct TodayView: View {
                 Button { pick = n } label: {
                     Text("\(n)").font(.system(size: 24, weight: .bold)).foregroundStyle(on ? Color.ink : .cream)
                         .frame(maxWidth: .infinity).frame(height: 60)
-                        .background(on ? Color.glow : Color.pill, in: .rect(cornerRadius: 20))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 20).strokeBorder(on ? Color.rim : .edge, lineWidth: 1.5))
+                        .contentShape(.rect)
+                        .pane(in: RoundedRectangle(cornerRadius: 20), fill: on ? .glow : nil, edge: on ? .rim : nil)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? .isSelected : [])
@@ -220,7 +218,7 @@ struct TodayView: View {
                 if c.id != t.new.last?.id { Divider().overlay(Color.rule) }
             }
         }
-        .panel()
+        .panel(dense: true)
     }
 
     private func row(_ name: String, _ value: String, _ color: Color) -> some View {

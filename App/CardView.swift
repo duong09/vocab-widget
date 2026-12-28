@@ -127,8 +127,7 @@ struct CardBody: View {
         .font(.system(size: 17))
         .padding(24)
         .frame(maxWidth: .infinity)
-        .background(Color.sheet.opacity(0.92), in: .rect(cornerRadius: 34))
-        .overlay(RoundedRectangle(cornerRadius: 34).strokeBorder(Color.frame, lineWidth: 1.5))
+        .glass(34, dense: true)
     }
 
     private func section(_ name: String, @ViewBuilder content: () -> some View) -> some View {

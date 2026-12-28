@@ -154,8 +154,7 @@ struct CustomizeView: View {
                     .foregroundStyle(on.wrappedValue ? Color.gold : Color.dim)
             }
             .padding(.horizontal, 12).frame(minHeight: 54)
-            .background(on.wrappedValue ? Color.gold.opacity(0.14) : Color.pill, in: .rect(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(on.wrappedValue ? Color.gold : Color.edge, lineWidth: 1.5))
+            .pane(in: RoundedRectangle(cornerRadius: 16), fill: on.wrappedValue ? Color.gold.opacity(0.14) : nil, edge: on.wrappedValue ? .gold : nil)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
