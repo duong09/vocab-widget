@@ -25,23 +25,42 @@ private struct GlassPane<S: InsettableShape>: ViewModifier {
     let tint, edge: Color?
     let dense: Bool
 
-    /// Nền sáng cần lớp phủ mỏng hơn nền tối.
     private var veil: Color {
         if let tint { return tint }
-        let strength = dense ? 0.46 : 0.24
-        return .frost.opacity(scheme == .dark ? strength : strength - 0.04)
+        return .frost.opacity(scheme == .dark ? (dense ? 0.46 : 0.24) : (dense ? 0.4 : 0.16))
     }
 
     func body(content: Content) -> some View {
         lens(content).overlay { GlassEdge(shape: shape, edge: edge).allowsHitTesting(false) }
     }
 
+    /// Kính của iOS tự làm sáng phần nằm dưới, nên trên nền sáng nó thành gần trắng đục. Nền sáng vì vậy dùng kính tự vẽ.
     @ViewBuilder private func lens(_ content: Content) -> some View {
-        if #available(iOS 26.0, *) {
+        if scheme == .light {
+            content.background { LightGlass(shape: shape, veil: veil) }
+        } else if #available(iOS 26.0, *) {
             content.glassEffect(.clear.tint(veil), in: shape)
         } else {
             content.background(veil, in: shape).background(.ultraThinMaterial, in: shape)
         }
+    }
+}
+
+/// Kính trong cho nền sáng: làm mờ nhẹ phía sau, mép trong hắt sáng và bóng đổ chỉ nằm ngoài khung.
+private struct LightGlass<S: InsettableShape>: View {
+    let shape: S
+    let veil: Color
+
+    var body: some View {
+        ZStack {
+            shape.fill(.white).shadow(color: Color(hex: 0x1E3C78).opacity(0.28), radius: 10, y: 6).mask {
+                Rectangle().padding(-40).overlay { shape.blendMode(.destinationOut) }.compositingGroup()
+            }
+            shape.fill(.ultraThinMaterial).opacity(0.35)
+            shape.fill(veil)
+            shape.strokeBorder(.white.opacity(0.85), lineWidth: 6).blur(radius: 5).clipShape(shape)
+        }
+        .allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 
