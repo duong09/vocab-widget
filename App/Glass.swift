@@ -31,17 +31,18 @@ private struct GlassPane<S: InsettableShape>: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        lens(content).overlay { GlassEdge(shape: shape, edge: edge).allowsHitTesting(false) }
+        // Kính nằm ở lớp nền, để đổi giao diện sáng tối không dựng lại nội dung bên trong.
+        content.background { lens }.overlay { GlassEdge(shape: shape, edge: edge).allowsHitTesting(false) }
     }
 
     /// Kính của iOS tự làm sáng phần nằm dưới, nên trên nền sáng nó thành gần trắng đục. Nền sáng vì vậy dùng kính tự vẽ.
-    @ViewBuilder private func lens(_ content: Content) -> some View {
+    @ViewBuilder private var lens: some View {
         if scheme == .light {
-            content.background { LightGlass(shape: shape, veil: veil) }
+            LightGlass(shape: shape, veil: veil)
         } else if #available(iOS 26.0, *) {
-            content.glassEffect(.clear.tint(veil), in: shape)
+            Color.clear.glassEffect(.clear.tint(veil), in: shape)
         } else {
-            content.background(veil, in: shape).background(.ultraThinMaterial, in: shape)
+            shape.fill(.ultraThinMaterial).overlay { shape.fill(veil) }
         }
     }
 }
