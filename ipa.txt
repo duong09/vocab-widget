@@ -1,0 +1,1684 @@
+v01|/mit ə ˈdɛdlaɪn/
+v02|/pʊt ɔf/
+v03|/meɪk ə dɪˈsɪʒən/
+v04|/teɪk pɑrt ɪn/
+v05|/ˈkæri aʊt/
+v06|/reɪz əˈwɛrnəs/
+v07|/hæv ən ˈɪmpækt ɑn/
+v08|/sɑlv ə ˈprɑbləm/
+v09|/lʊk ˈfɔrwɚd tu/
+v10|/ɡɪv ʌp/
+v11|/prəˈtɛkt ðə ɪnˈvaɪrənmənt/
+v12|/pleɪ ə roʊl ɪn/
+v13|/ɡeɪn ɪkˈspɪriəns/
+v14|/kʌm ʌp wɪð/
+v15|/ritʃ ən əˈɡrimənt/
+v16|/seɪv taɪm/
+v17|/faɪnd aʊt/
+v18|/du riˈsɝtʃ/
+v19|/teɪk ədˈvæntɪdʒ ʌv/
+v20|/dil wɪð/
+v21|/kip ɪn tʌtʃ/
+v22|/meɪk ˈprɑɡrɛs/
+v23|/tɝn daʊn/
+v24|/əˈtʃiv ə ɡoʊl/
+v25|/peɪ əˈtɛnʃən tu/
+v26|/sɛt ʌp/
+v27|/kɑz ˈdæmədʒ tu/
+v28|/lid ə ˈhɛlθi laɪf/
+v29|/kʌt daʊn ɑn/
+v30|/teɪk riˌspɑnsəˈbɪləti fɔr/
+v31|/spɛnd taɪm wɪð/
+v32|/ɡɛt əˈlɔŋ wɪð/
+v33|/reɪz ˈmʌni fɔr/
+v34|/feɪs ə ˈtʃæləndʒ/
+v35|/brɪŋ ʌp/
+v36|/teɪk ə breɪk/
+v37|/mit ðə nidz ʌv/
+v38|/teɪk kɛr ʌv/
+v39|/ɑn ðə ˈʌðɚ hænd/
+v40|/hæv ˈæksɛs tu/
+v41|/drɔ ə kənˈkluʒən/
+v42|/rʌn aʊt ʌv/
+v43|/meɪk frɛndz wɪð/
+v44|/ɪkˈsprɛs ən əˈpɪnjən/
+v45|/pɔɪnt aʊt/
+v46|/rɪˈdus pəˈluʃən/
+v47|/əˈtɛnd ə klæs/
+v48|/ɪn ðə lɔŋ rʌn/
+v49|/prəˈvaɪd səˈpɔrt fɔr/
+v50|/ɡɛt rɪd ʌv/
+v51|/straɪk ə ˈbæləns/
+v52|/poʊz ə θrɛt tu/
+v53|/kip ʌp wɪð/
+v54|/teɪk ˈɪntu əˈkaʊnt/
+v55|/əˈplaɪ fɚ ə dʒɑb/
+v56|/ə pis əv keɪk/
+v57|/ˈbrɔdən jɚ hɚˈaɪzənz/
+v58|/lʊk ˈæftɚ/
+v59|/ɝn ə ˈlɪvɪŋ/
+v60|/brɪdʒ ðə ɡæp/
+v61|/rɪˈzʌlt ɪn/
+v62|/juz ˈpʌblɪk ˈtrænspɔrt/
+v63|/pʊt ˈprɛʃɚ ɑn/
+v64|/breɪk daʊn/
+v65|/əˈdæpt tə tʃeɪndʒ/
+v66|/wʌns ɪn ə waɪl/
+v67|/lɝn ə ˈlɛsən frʌm/
+v68|/teɪk ˈoʊvɚ/
+v69|/ɛnˈhæns ðə ˈkwɑləti ʌv/
+v70|/æsk fɚ ədˈvaɪs/
+v71|/saɪn ʌp fɔr/
+v72|/ʃɛd laɪt ɑn/
+v73|/ˈʌndɚ ðə ˈwɛðɚ/
+v74|/bi əˈwɛr ʌv/
+v75|/meɪk ə ˌkɑntrəˈbjuʃən tu/
+d01|/pʊt ɑn jɚ ʃuz/
+d02|/brʌʃ jɚ tiθ/
+d03|/wɑʃ jɚ hændz/
+d04|/weɪk ʌp/
+d05|/ˈhɝi ʌp/
+d06|/ɡɛt drɛst/
+d07|/zɪp ʌp jɚ ˈdʒækət/
+d08|/ˈfɪnɪʃ jɚ mɪlk/
+d09|/pæk jɚ skul bæɡ/
+d10|/koʊm jɚ hɛr/
+d11|/hæv ə ɡʊd deɪ/
+d12|/fil ˈhʌŋɡri/
+d13|/ɡoʊ tə ðə ˈbæθrum/
+d14|/pʊt əˈweɪ/
+d15|/sɛt ðə ˈteɪbəl/
+p01|/teɪk tɝnz/
+p02|/roʊl ðə daɪs/
+p03|/pleɪ ˌaʊtˈsaɪd/
+p04|/meɪk ʌp ə ˈstɔri/
+p05|/ʃɛr jɚ tɔɪz/
+p06|/tɝn ðə peɪdʒ/
+p07|/ɡɛs wʌt ˈhæpənz/
+p08|/priˈtɛnd tə bi/
+p09|/rid ə ˈstɔri/
+p10|/haɪd ənd sik/
+p11|/lʊk fɔr/
+p12|/klin ʌp jɚ tɔɪz/
+p13|/saʊnd aʊt ə wɝd/
+p14|/bɪld ə ˈtaʊɚ/
+p15|/wʌn mɔr taɪm/
+r01|/ɡʊd dʒɑb/
+r02|/bi praʊd ʌv/
+r03|/kip ˈtraɪɪŋ/
+r04|/du ɪt baɪ jɚˈsɛlf/
+r05|/bi kaɪnd tu/
+r06|/traɪ əˈɡɛn/
+r07|/seɪ θæŋk ju/
+r08|/ɡɪv mi ə hʌɡ/
+r09|/meɪk ə mɪˈsteɪk/
+r10|/wɝk hɑrd ɑn/
+r11|/hæv ə ɡreɪt aɪˈdiə/
+r12|/ɡɛt ˈbɛtɚ æt/
+r13|/tʃɪr ʌp/
+r14|/haɪ faɪv/
+r15|/spɛnd taɪm təˈɡɛðɚ/
+g01|/bi ˈkɛrfəl/
+g02|/kɑm daʊn/
+g03|/hoʊld maɪ hænd/
+g04|/juz jɚ ˈɪnsaɪd vɔɪs/
+g05|/faɪv mɔr ˈmɪnəts/
+g06|/seɪ ˈsɑri/
+g07|/weɪt fɚ jɚ tɝn/
+g08|/steɪ seɪf/
+g09|/ˈlɪsən tu/
+g10|/tɝn ɔf ðə ˌtiˈvi/
+g11|/jus jɚ wɝdz/
+g12|/lʊk boʊθ weɪz/
+g13|/steɪ kloʊs tu/
+g14|/pʊt ɪt bæk/
+g15|/tɛl ðə truθ/
+b01|/taɪm fɚ bɛd/
+b02|/swit drimz/
+b03|/tʌk ju ɪn/
+b04|/pʊt ɑn jɚ pəˈdʒɑməz/
+b05|/kloʊz jɚ aɪz/
+b06|/tɝn ɔf ðə laɪt/
+b07|/slip taɪt/
+b08|/wʌn læst ˈstɔri/
+b09|/teɪk ə bæθ/
+b10|/laɪ daʊn/
+b11|/steɪ wɪð mi/
+b12|/fɔl əˈslip/
+b13|/hæv ə bæd drim/
+b14|/ɡoʊ bæk tə slip/
+b15|/ɡʊd naɪt kɪs/
+x001|/du ə ˈpɑrtˈtaɪm dʒɑb/
+x002|/hæv ə ɡʊd kəˈmænd ʌv/
+x003|/ɡɛt ə prəˈmoʊʃən/
+x004|/steɪ ɪn ʃeɪp/
+x005|/hæv ə ˈbælənst ˈdaɪət/
+x006|/ɡoʊ ɑn ə trɪp/
+x007|/teɪk ə ˈfoʊˌtoʊ/
+x008|/meɪk ə ˈlɪvɪŋ frʌm/
+x009|/mɪs ən ˌɑpɚˈtunəti/
+x010|/breɪk ə ˈhæbət/
+x011|/du ˌvɑlənˈtɪr wɝk/
+x012|/hæv ə sɛns əv ˈhjumɚ/
+x013|/ɡɛt ɡʊd ɡreɪdz/
+x014|/teɪk noʊts/
+x015|/ɡɛt stʌk ɪn ˈtræfɪk/
+x016|/θroʊ əˈweɪ ˈrʌbɪʃ/
+x017|/plænt triz/
+x018|/meɪk ən ˈɛfɚt/
+x019|/drɑp aʊt ʌv/
+x020|/hænd ɪn/
+x021|/lʊk ʌp/
+x022|/fɪl ɪn/
+x023|/ʃoʊ ʌp/
+x024|/ɡɛt ˈoʊvɚ/
+x025|/rʌn ˈɪntu/
+x026|/muv aʊt/
+x027|/seɪv ʌp/
+x028|/kætʃ ʌp ɑn/
+x029|/laɪv ʌp tu/
+x030|/du əˈweɪ wɪð/
+x031|/kʌt ɔf/
+x032|/rɪˈlaɪ ɑn/
+x033|/stænd fɔr/
+x034|/brɪŋ əˈbaʊt/
+x035|/əˈkaʊnt fɔr/
+x036|/ɡɛt əˈkrɔs/
+x037|/wɛr aʊt/
+x038|/ˈsɛtəl daʊn/
+x039|/mit nu ˈpipəl/
+x040|/dɪˈvɛləp ə skɪl/
+x041|/hæv ə ˈtɛndənsi tu/
+x042|/teɪk fɚ ˈɡræntəd/
+x043|/ˈsʌfɚ frəm strɛs/
+x044|/bust ðə ɪˈkɑnəmi/
+x045|/kriˈeɪt dʒɑbz/
+x046|/ˈtækəl ə ˈprɑbləm/
+x047|/ˌdʒɛnɚˈeɪʃən ɡæp/
+x048|/rʌʃ ˈaʊɚ/
+x049|/ˈpʌblɪk fəˈsɪlətiz/
+x050|/kɑst əv ˈlɪvɪŋ/
+x051|/ˈnætʃɚəl ˈrisɔrsɪz/
+x052|/riˈnuəbəl ˈɛnɚdʒi/
+x053|/ˈdɪstəns ˈlɝnɪŋ/
+x054|/pɪr ˈprɛʃɚ/
+x055|/dʒɑb ˌsætəsˈfækʃən/
+x056|/wɝk ˈʌndɚ ˈprɛʃɚ/
+x057|/ɪn tɝmz ʌv/
+x058|/æz ə rɪˈzʌlt/
+x059|/ɪn əˈdɪʃən tu/
+x060|/tə sʌm ɪkˈstɛnt/
+x061|/ɪn ðə weɪk ʌv/
+x062|/ə waɪd reɪndʒ ʌv/
+x063|/pʊt ˈfɔrwɚd ə prəˈpoʊzəl/
+x064|/teɪk priˈkɔʃənz/
+x065|/hæv ə proʊˈfaʊnd ɪˈfɛkt ɑn/
+x066|/bi æt ɑdz wɪð/
+x067|/ðə læst strɔ/
+x068|/ɑn klaʊd naɪn/
+x069|/hɪt ðə bʊks/
+x070|/kɑst ən ɑrm ənd ə lɛɡ/
+x071|/wʌns ɪn ə blu mun/
+x072|/si aɪ tə aɪ/
+x073|/bɝn ðə ˈmɪdˌnaɪt ɔɪl/
+x074|/ə ˈblɛsɪŋ ɪn dɪsˈɡaɪz/
+i001|/ˈkɑrbən ˈfʊtˌprɪnt/
+i002|/ˈfɑsəl ˈfjuəlz/
+i003|/ɛnˈdeɪndʒɚd ˈspiʃiz/
+i004|/ˈɡloʊbəl ˈwɔrmɪŋ/
+i005|/weɪst dɪˈspoʊzəl/
+i006|/ˈmɪtəˌɡeɪt ðə ɪˈfɛkts ʌv/
+i007|/dɪˈplit/
+i008|/ˈtræfɪk kənˈdʒɛstʃən/
+i009|/ˈɝbən sprɔl/
+i010|/əˈfɔrdəbəl ˈhaʊzɪŋ/
+i011|/tjuˈɪʃən fiz/
+i012|/ˌækəˈdɛmɪk pɚˈfɔrməns/
+i013|/roʊt ˈlɝnɪŋ/
+i014|/ˈkrɪtɪkəl ˈθɪŋkɪŋ/
+i015|/ˌɛkstrəkɚˈɪkjəlɚ ækˈtɪvətiz/
+i016|/ˌɑrtəˈfɪʃəl ˌɪnˈtɛlədʒəns/
+i017|/ˈkʌtɪŋˌɛdʒ tɛkˈnɑlədʒi/
+i018|/ˈdɪdʒətəl dɪˈvaɪd/
+i019|/ˈsɛdənˌtɛri ˈlaɪfˌstaɪl/
+i020|/laɪf ɪkˈspɛktənsi/
+i021|/ˈmɛntəl hɛlθ/
+i022|/ˌdɛtrəˈmɛntəl/
+i023|/əˈliviˌeɪt/
+i024|/ˈkʌltʃɚəl aɪˈdɛntɪˌti/
+i025|/əˈsɪməˌleɪt/
+i026|/ˈstɛriəˌtaɪp/
+i027|/ˈeɪdʒɪŋ ˌpɑpjəˈleɪʃən/
+i028|/kraɪm reɪt/
+i029|/ˌrihəˈbɪləˌteɪt/
+i030|/lɔ ɛnˈfɔrsmənt/
+i031|/ˈdʒɛndɚ ɪˈkwɑləti/
+i032|/bjʊˈrɑkrəsi/
+i033|/ɪɡˈzɝt ˈɪnfluəns ɑn/
+i034|/kənˈsumɚˌɪzəm/
+i035|/dɪˈspoʊzəbəl ˈɪnˌkʌm/
+i036|/ˈplʌmət/
+i037|/sɔr/
+i038|/ritʃ ə pik/
+i039|/ɪn kəmˈpɛrəsən wɪð/
+i040|/ə kəmˈpɛlɪŋ ˈɑrɡjəmənt/
+i041|/ðɛr ɪz noʊ daʊt ðæt/
+i042|/ɪɡˈzæsɚˌbeɪt/
+i043|/ˈʌndɚˌmaɪn/
+i044|/ə ˌkɑntrəˈvɝʃəl dɪˈsɪʒən/
+i045|/ˌɪndɪˈspɛnsəbəl/
+i046|/ˈædvəˌkeɪt/
+i047|/ˈhɪndɚ/
+i048|/ə ˌdʌbəlˈɛdʒd sɔrd/
+i049|/ə ˈvɪʃəs ˈsɝkəl/
+i050|/teɪk ə toʊl ɑn/
+i051|/ə ˈprɛsɪŋ ˈɪʃu/
+i052|/ˈtʊrəst əˈtrækʃən/
+i053|/ɔf ðə ˈbitən træk/
+i054|/ˈnukliɚ ˈfæməli/
+i055|/ɪkˈstɛndəd ˈfæməli/
+i056|/ˈsɛnsɚˌʃɪp lɔz/
+i057|/mæs ˈmidiə/
+i058|/ˈbaɪəst/
+i059|/mɪskənˈsɛpʃən/
+i060|/kʌt daʊn triz/
+i061|/lɔs əv ˌbaɪoʊdaɪˈvɝsəti/
+i062|/ə səˈvɪr draʊt/
+i063|/ˈnætʃɚəl ˈhæbəˌtæt/
+i064|/ɪnˌvaɪrənˈmɛntəli ˈfrɛndli/
+i065|/ˈɡrinˌhaʊs ɡæs ɪˈmɪʃənz/
+i066|/səˈsteɪnəbəl dɪˈvɛləpmənt/
+i067|/ɛkˈstrim ˈwɛðɚ/
+i068|/ˈræpəd ˌɝbənəˈzeɪʃən/
+i069|/ˌɪnˈvɛst ɪn ˌɪnfrəˈstrʌktʃɚ/
+i070|/ˈloʊkəl ˈrɛzɪdənts/
+i071|/kəˈmjut tə wɝk/
+i072|/ˈdɛnsli ˈpɑpjəˌleɪtɪd/
+i073|/ɡrin ˈspeɪsəz/
+i074|/ðə skul kɚˈɪkjələm/
+i075|/wɪn ə ˈskɑlɚˌʃɪp/
+i076|/ˈlɪtɚəsi reɪt/
+i077|/ˈhaɪɚ ˌɛdʒəˈkeɪʃən/
+i078|/pɚˈsu ə kɚˈɪr ɪn/
+i079|/əˈkwaɪɚ ˈnɑlədʒ/
+i080|/kəmˈpʌlsɚi ˌɛdʒəˈkeɪʃən/
+i081|/ˌhænˈzɔn ɪkˈspɪriəns/
+i082|/ˈɪnəˌveɪtɪv aɪˈdiəz/
+i083|/ˌtɛknəˈlɑdʒɪkəl ədˈvænsəz/
+i084|/ə ˈmeɪdʒɚ ˈbreɪkˌθru/
+i085|/ˌɪnˈveɪʒən əv ˈpraɪvəsi/
+i086|/bi əˈdɪktɪd tu/
+i087|/ˈfeɪstuˈfeɪs kəˌmjunəˈkeɪʃən/
+i088|/ˈtʃaɪldˌhʊd oʊˈbisəti/
+i089|/prɪˈvɛnt dɪˈziz/
+i090|/ˈfɪzɪkəl ˌwɛlˈbiɪŋ/
+i091|/bi səˈsɛptəbəl tu/
+i092|/hɛlθ kɛr ˈsɪstəm/
+i093|/ˈkʌltʃɚəl ˈhɛrətədʒ/
+i094|/ˈkʌltʃɚəl dɪˈvɝsɪti/
+i095|/prəˈzɝv trəˈdɪʃənz/
+i096|/ˈlæŋɡwədʒ ˈbæriɚ/
+i097|/ˈkʌltʃɚ ʃɑk/
+i098|/ˈsoʊʃəl ˌɪnɪˈkwɑləti/
+i099|/laɪv bɪˈloʊ ðə ˈpɑvɚti laɪn/
+i100|/ˌʌnɪmˈplɔɪmənt reɪt/
+i101|/ˈsoʊʃəl ˈwɛlˌfɛr/
+i102|/kəˈmɪt ə kraɪm/
+i103|/ækt æz ə dɪˈtɝrənt/
+i104|/strɪkt lɔz/
+i105|/ˈloʊkəl əˈθɔrətiz/
+i106|/ˈæləˌkeɪt fʌndz tu/
+i107|/ˈɪmpləˌmɛnt ə ˈpɑləsi/
+i108|/ˈɛnɚdʒi kənˈsʌmpʃən/
+i109|/ˌɛkəˈnɑmɪk ɡroʊθ/
+i110|/ə ˈstɛdi ˈɪnˌkris/
+i111|/ə ʃɑrp dɪˈklaɪn/
+i112|/raɪz drəˈmætɪkli/
+i113|/ˈlɛvəl ɔf/
+i114|/rɪˈmeɪn ˈsteɪbəl/
+i115|/ðə væst məˈdʒɔrəti ʌv/
+i116|/ə smɔl prəˈpɔrʃən ʌv/
+i117|/ə səɡˈnɪfɪkənt ˈdɪfɚəns/
+i118|/ɪn ˈkɑntræst tu/
+i119|/ˌaʊtˈweɪ ðə rɪsks/
+i120|/frəm maɪ pɚˈspɛktɪv/
+i121|/bi ˈwaɪdli bɪˈlivd/
+i122|/ə kənˈtrɪbjutɪŋ ˈfæktɚ/
+i123|/ən ˌɪˈnɛvətəbəl ˈkɑnsəkwəns/
+i124|/pleɪ ə ˈpɪvətəl roʊl ɪn/
+i125|/ə ˈhitəd dəˈbeɪt/
+i126|/əˈdrɛs ən ˈɪʃu/
+i127|/reɪz ðə bɑr/
+i128|/ə stɑrk ˈkɑntræst/
+i129|/spɑrk ə dəˈbeɪt/
+i130|/leɪ ðə faʊnˈdeɪʃən fɔr/
+i131|/æt ən əˈlɑrmɪŋ reɪt/
+i132|/ˈfɑstɚ ˌkrieɪˈtɪvəti/
+i133|/ˈikoʊˈfrɛndli ˈtʊˌrɪzəm/
+i134|/ə rɪˈmoʊt ˈɛriə/
+i135|/ˈbrɛθˌteɪkɪŋ ˈsinɚi/
+i136|/ˈtʃaɪldˌhʊd ˈmɛmɚiz/
+i137|/ə strɪkt ˈʌpˌbrɪŋɪŋ/
+i138|/ˈwɝkˌlaɪf ˈbæləns/
+i139|/feɪk nuz/
+t001|/dʒɑb ˈoʊpənɪŋ/
+t002|/dʒɑb ˈɪntɚˌvju/
+t003|/ˈhjumən ˈrisɔrsɪz/
+t004|/frɪndʒ ˈbɛnəfɪts/
+t005|/ˈænjuəl liv/
+t006|/proʊˈbeɪʃən ˈpɪriəd/
+t007|/leɪ ɔf/
+t008|/əˈtɛnd ə ˈmitɪŋ/
+t009|/kɔl ɔf ə ˈmitɪŋ/
+t010|/ˈkɑnfɚəns kɔl/
+t011|/ˈbɪznəs trɪp/
+t012|/ˈbɔrdɪŋ pæs/
+t013|/ˈkæriˌɑn ˈlʌɡədʒ/
+t014|/kəˈnɛktɪŋ flaɪt/
+t015|/meɪk ə ˌrɛzɚˈveɪʃən/
+t016|/tʃɛk ɪn/
+t017|/tʃɛk aʊt/
+t018|/ˈkʌstəmɚ ˈsɝvəs/
+t019|/aʊt əv stɑk/
+t020|/pleɪs ən ˈɔrdɚ/
+t021|/əˈsɛmbli laɪn/
+t022|/ˈkwɑləti kənˈtroʊl/
+t023|/ˈseɪfti ˌrɛɡjəˈleɪʃənz/
+t024|/tɝmz ənd kənˈdɪʃənz/
+t025|/ˈkwɔrtɚli riˈpɔrt/
+t026|/ˈænjuəl ˈmitɪŋ/
+t027|/bæŋk əˈkaʊnt/
+t028|/ˈɪntrəst reɪt/
+t029|/ˈtrævəl ɪkˈspɛnsəz/
+t030|/du deɪt/
+t031|/ˈmɑrkətɪŋ kæmˈpeɪn/
+t032|/ˈtɑrɡət ˈmɑrkət/
+t033|/ˈɔfɪs səˈplaɪz/
+t034|/əˈhɛd əv ˈskɛdʒʊl/
+t035|/bɪˈhaɪnd ˈskɛdʒʊl/
+t036|/ɪn tʃɑrdʒ ʌv/
+t037|/bi ˈɛlədʒəbəl fɔr/
+t038|/ɑn bɪˈhæf ʌv/
+t039|/bi riˈspɑnsəbəl fɔr/
+t040|/meɪk ən əˈpɔɪntmənt/
+t041|/əˈwɔrd ˈsɛrəˌmoʊni/
+t042|/sɛnd ən ˈɪnvɔɪs/
+t043|/kip ðə rɪˈsit/
+t044|/ɡɛt ə fʊl ˈriˌfʌnd/
+t045|/ˈʌndɚ ˈwɔrənti/
+t046|/ˈɔfɚ ə dɪˈskaʊnt/
+t047|/ˈoʊvɚ ˈbʌdʒɪt/
+t048|/ɑn ðə əˈdʒɛndə/
+t049|/ˈfʊlˌtaɪm ɛmˈplɔɪi/
+t050|/ˈmʌnθli ˈsælɚi/
+t051|/səbˈmɪt ə ˈrɛzəˌmeɪ/
+t052|/ə ˈkwɑləˌfaɪd ˈkændədeɪt/
+t053|/rəˈkrut nu stæf/
+t054|/ˈɔθɚˌaɪzd ˌpɝsəˈnɛl ˈoʊnli/
+t055|/mit ðə rɪˈkwaɪrmənts/
+t056|/hænd ɪn jɚ ˌrɛzəɡˈneɪʃən/
+t057|/ˈɝli riˈtaɪɚmənt/
+t058|/wɝk ˈoʊvɚˌtaɪm/
+t059|/ˌɑnðəˈdʒɑb ˈtreɪnɪŋ/
+t060|/pɚˈfɔrməns ˌriˈvju/
+t061|/ˈdɛləˌɡeɪt tæsks tu/
+t062|/ˈtrævəl aɪˈtɪnɚˌɛri/
+t063|/dɪˈpɑrtʃɚ taɪm/
+t064|/ə ˈraʊndˌtrɪp ˈtɪkət/
+t065|/ˈfæsən jɚ sit bɛlt/
+t066|/ˈbæɡədʒ kleɪm/
+t067|/fri əv tʃɑrdʒ/
+t068|/hoʊld ə ˈbæŋkwət/
+t069|/ˈkeɪtɚɪŋ ˈsɝvəs/
+t070|/ə ˈrɛɡjəlɚ ˈkʌstəmɚ/
+t071|/faɪl ə kəmˈpleɪnt/
+t072|/ɡɪv ˈfidˌbæk ɑn/
+t073|/fri dɪˈlɪvɚi/
+t074|/træk ə ˈʃɪpmənt/
+t075|/teɪk ˈɪnvənˌtɔri/
+t076|/ə rɪˈlaɪəbəl səˈplaɪɚ/
+t077|/æt ə ˈhoʊlˌseɪl praɪs/
+t078|/ə dɪˈfɛktɪv ˈprɑdəkt/
+t079|/ˈɔfɪs ɪˈkwɪpmənt/
+t080|/ruˈtin ˈmeɪntənəns/
+t081|/ˈseɪfti ˌɪnˈspɛkʃən/
+t082|/saɪn ə ˈkɑnˌtrækt/
+t083|/nəˈɡoʊʃiˌeɪt ə dil/
+t084|/kəmˈplaɪ wɪð/
+t085|/ˈvælɪd ənˈtɪl/
+t086|/ˌɛkspɚˈeɪʃən deɪt/
+t087|/rɪˈnu ə səbˈskrɪpʃən/
+t088|/ˈænjuəl ˈrɛvəˌnu/
+t089|/meɪk ə ˈprɑfət/
+t090|/kʌt kɑsts/
+t091|/rɪˈtɝn ɑn ˌɪnˈvɛstmənt/
+t092|/mɝdʒ wɪð/
+t093|/ɪkˈspænd ˈɪntu nu ˈmɑrkəts/
+t094|/ˈkʌmpəˌni ˈhɛdˌkwɔrtɚz/
+t095|/teɪk aʊt ə loʊn/
+t096|/peɪ ə dəˈpɑzɪt/
+t097|/ˈprɑˌsɛs ə trænˈzækʃən/
+t098|/bi ˌriɪmˈbɝst fɔr/
+t099|/kənˈdʌkt ən ˈɔdɪt/
+t100|/ən ˈoʊvɚˈdu ˈpeɪmənt/
+t101|/pleɪs ən ˌædvɚˈtaɪzmənt/
+t102|/lɔntʃ ə nu ˈprɑdəkt/
+t103|/fɪl aʊt ə ˌkwɛstʃəˈnɛr/
+t104|/ɪn haɪ dɪˈmænd/
+t105|/ɡeɪn ə kəmˈpɛtətɪv ɛdʒ/
+t106|/ˌɪmˈpruv ɪˈfɪʃənsi/
+t107|/əˈtætʃ ə faɪl/
+t108|/kənˈfɝm ə ˈbʊkɪŋ/
+t109|/ənˈtɪl ˈfɝðɚ ˈnoʊtəs/
+t110|/æt jɚ ˈɝliəst kənˈvinjəns/
+t111|/æz ʌv/
+t112|/ˈpraɪɚ tu/
+t113|/ɪn əˈkɔrdəns wɪð/
+t114|/kloʊzd fɚ ˌrɛnəˈveɪʃən/
+t115|/saɪn ə lis/
+t116|/fɪl ə prəˈskrɪpʃən/
+t117|/æt ʃɔrt ˈnoʊtəs/
+t118|/pʊt ɪn ə rɪˈkwɛst/
+t119|/ˈfɑloʊ ʌp ɑn/
+t120|/drɔ ʌp/
+t121|/ɡoʊ ˈoʊvɚ/
+t122|/fɪl ɪn fɔr/
+t123|/feɪz aʊt/
+h001|/juˈbɪkwɪtəs/
+h002|/ɪˈfɛmɚəl/
+h003|/məˈtɪkjələs/
+h004|/rɪˈzɪljənt/
+h005|/æmˈbɪɡjuəs/
+h006|/əbˈsikwiəs/
+h007|/præɡˈmætɪk/
+h008|/ɡrəˈɡɛriəs/
+h009|/ˈɛləkwənt/
+h010|/ˈtæsɪˌtɝn/
+h011|/ˈfruɡəl/
+h012|/ˈkændəd/
+h013|/fæˈstɪdiəs/
+h014|/ˈɑrdʒuəs/
+h015|/ˈtidiəs/
+h016|/ˈlukrətɪv/
+h017|/ˈplɔzəbəl/
+h018|/ˈfizəbəl/
+h019|/rɪˈdʌndənt/
+h020|/ˈtændʒəbəl/
+h021|/skɛrs/
+h022|/ˈvɑlətəl/
+h023|/pɚˈnɪʃəs/
+h024|/ˌɪˈnɑkjuəs/
+h025|/ˌɪnˈsɪˌdiəs/
+h026|/proʊˈlɪfɪk/
+h027|/proʊˈfaʊnd/
+h028|/ˈtrɪviəl/
+h029|/ˈvɪvəd ˈmɛmɚiz/
+h030|/ˌɛsəˈtɛrɪk/
+h031|/koʊˈhɪrənt/
+h032|/kənˈsaɪs/
+h033|/vɚˈboʊs/
+h034|/ˈɑrbəˌtrɛri/
+h035|/ˈædəmənt/
+h036|/ˈɑbstənət/
+h037|/ˌnaɪˈiv/
+h038|/ˈskɛptəkəl/
+h039|/ˈzɛləs/
+h040|/ˌæpəˈθɛtɪk/
+h041|/mæɡˈnænəməs/
+h042|/bəˈnɛvələnt/
+h043|/ˈruθləs/
+h044|/ˌpɑrsəˈmoʊniəs/
+h045|/ˈæfluənt/
+h046|/ˈdɛstəˌtut/
+h047|/ləˈθɑrdʒɪk/
+h048|/ɪɡˈzubɚənt/
+h049|/ˈmɛlənˌkɑli/
+h050|/nɔˈstældʒɪk/
+h051|/ˈɑmənəs/
+h052|/ˈɪmənənt/
+h053|/ˌɪnədˈvɝtənt/
+h054|/spɑnˈteɪniəs/
+h055|/ˈrɪɡɚəs/
+h056|/ˈstrɪndʒənt/
+h057|/ˈliniənt/
+h058|/ˌsupɚˈfɪʃəl/
+h059|/ˈɪntrəkət/
+h060|/ˈkɑnvəˌlutəd/
+h061|/kənˈspɪkjuəs/
+h062|/ˌsɝəpˈtɪʃəs/
+h063|/əˈθɛntɪk/
+h064|/ˌhaɪpəˈθɛtəkəl/
+h065|/ənˈprɛsɪˌdɛntɪd/
+h066|/əˌnækrəˈnɪstɪk/
+h067|/ˈvɝsətəl/
+h068|/ˌɪndɪˈfætɪɡəbəl/
+h069|/kwɪkˈsɑtɪk/
+h070|/ləˈkɑnɪk/
+h071|/prəˈkræstəˌneɪt/
+h072|/ˈskrutəˌnaɪz/
+h073|/ɛmˈbɑrk ɑn/
+h074|/ɪˈlɪsɪt/
+h075|/ˈfæbrəˌkeɪt/
+h076|/kənˈdoʊn/
+h077|/dɪˈtɝ/
+h078|/dɪˈmɪnɪʃ/
+h079|/ˈæmpləˌfaɪ/
+h080|/ˈfæðəm/
+h081|/ˈrɛkənˌsaɪl/
+h082|/rɪˈlɪŋkwɪʃ/
+h083|/æbˈskɑnd/
+h084|/koʊˈɝs/
+h085|/ˈpleɪkeɪt/
+h086|/kɚˈɑbɚˌeɪt/
+h087|/rɪˈfjut/
+h088|/dɪˈnaʊns/
+h089|/ɪkˈstoʊl/
+h090|/ˈflɝɪʃ/
+h091|/ˈdwɪndəl/
+h092|/ˈlɪŋɡɚ/
+h093|/ˈskwɑndɚ/
+h094|/θraɪv/
+h095|/ˈvæsəˌleɪt/
+h096|/ˈɪnstəˌɡeɪt/
+h097|/ɛnˈvɪzɪdʒ/
+h098|/ˌɪnˈfɝ/
+h099|/ɪˈvoʊk/
+h100|/pɚˈpɛtʃəˌweɪt/
+h101|/əˈmiljɚˌeɪt/
+h102|/ˈɑbfəˌskeɪt/
+h103|/ədˈhɪr tu/
+h104|/ˌsupɚˈsid/
+h105|/dɪˈlɛmə/
+h106|/ˈpɛrəˌdɑks/
+h107|/ˈɛmpəθi/
+h108|/ˌɪnˈtɛɡrəti/
+h109|/ˌpɝsəˈvɪrəns/
+h110|/ɔˈtɑnəmi/
+h111|/ˈhaɪɚˌɑrki/
+h112|/dɪˈskrɛpənsi/
+h113|/əˈnɑməli/
+h114|/ˈkætələst/
+h115|/ˌkɑnəˈteɪʃən/
+h116|/rɪˈzɛntmənt/
+h117|/kəmˈpleɪsənsi/
+h118|/ˈhjubrəs/
+h119|/juˈfɔriə/
+h120|/ˌsɛrənˈdɪpɪti/
+h121|/æmˈbɪvələns/
+h122|/ɪˈpɪfəni/
+h123|/ˈnuɑns/
+h124|/ˌɪdioʊˈsɪnkrəˌsi/
+h125|/feɪs ˈprɛdʒədɪs/
+h126|/ˈsɑləˌtud/
+h127|/ˈtɝˌmɔɪl/
+h128|/ˈθrɛˌʃoʊld/
+h129|/ˈskrutəni/
+h130|/ˌpænəˈsiə/
+h131|/ˌdʒʌkstəpəˈzɪʃən/
+h132|/daɪˈkɑtəmi/
+h133|/prəˈpoʊnənt/
+h134|/ˈædvɚˌsɛri/
+h135|/ˈrɛtɚɪk/
+h136|/prəˈpɛnsɪti/
+h137|/rɪˈmɔrs/
+h138|/ɔˈdæsəti/
+h139|/kəˈnʌndrəm/
+h140|/ðə tɪp əv ðə ˈaɪsbɚɡ/
+h141|/baɪt ðə ˈbʊlət/
+h142|/ɡɛt aʊt əv hænd/
+h143|/ɡoʊ ðə ˈɛkstrə maɪl/
+h144|/sɪt ɑn ðə fɛns/
+h145|/pleɪ ˈdɛvəlz ˈædvəkət/
+h146|/ə ˈpɪrɪk ˈvɪktɚi/
+h147|/ə ˈfɔrˈɡɔn kənˈkluʒən/
+h148|/ə mut pɔɪnt/
+h149|/kæst daʊt ɑn/
+h150|/kʌm tə tɝmz wɪð/
+h151|/bɛr ðə brʌnt ʌv/
+h152|/stɛm frʌm/
+h153|/ɛr ɑn ðə saɪd əv ˈkɑʃən/
+h154|/ə ˈskeɪðɪŋ ˌriˈvju/
+h155|/bɛɡ ðə ˈkwɛstʃən/
+h156|/ɪˈpɪstrəfi/
+h157|/θroʊ ɪn ðə ˈtaʊəl/
+h158|/kʌt ˈkɔrnɚz/
+h159|/dʒʌmp ɑn ðə ˈbændˌwæɡən/
+h160|/bɑrk ʌp ðə rɔŋ tri/
+h161|/æd ˈɪnˌsʌlt tə ˈɪndʒɚi/
+h162|/ðə ˈɛləfənt ɪn ðə rum/
+h163|/lɛt ðə kæt aʊt əv ðə bæɡ/
+h164|/ə drɑp ɪn ðə ˈoʊʃən/
+h165|/kip æt ɑrmz lɛŋkθ/
+h166|/tɝn ə blaɪnd aɪ tu/
+h167|/bi ɑn ðə seɪm peɪdʒ/
+h168|/pʊl strɪŋz/
+h169|/əˈɡɛnst ɔl ɑdz/
+h170|/ə fɑr kraɪ frʌm/
+h171|/ɪn ðə nɪk əv taɪm/
+h172|/rid bɪˈtwin ðə laɪnz/
+h173|/baɪ ðə skɪn əv jɚ tiθ/
+h174|/liv noʊ stoʊn ənˈtɝnd/
+h175|/ə wʊlf ɪn ʃips ˈkloʊðɪŋ/
+h176|/rɛst ɑn jɚ ˈlɔrəlz/
+h177|/ə stɔrm ɪn ə ˈtiˌkʌp/
+h178|/ˈoʊpən ə kæn əv wɝmz/
+h179|/ðə krʌks əv ðə ˈmætɚ/
+h180|/peɪ lɪp ˈsɝvəs tu/
+h181|/bi æt ə lɔs fɚ wɝdz/
+h182|/ə stip ˈlɝnɪŋ kɝv/
+h183|/dʒʌmp tə kənˈkluʒənz/
+h184|/ə ˈvɛstɪd ˈɪntrəst ɪn/
+h185|/ə ˈdɔntɪŋ tæsk/
+h186|/ˈdipli ˌɪnˈɡreɪnd/
+h187|/ə ˈɡlɛrɪŋ mɪˈsteɪk/
+h188|/ə ˈtɛntətɪv əˈɡrimənt/
+h189|/rik ˈhævək ɑn/
+h190|/rip ðə ˈbɛnəfɪts ʌv/
+h191|/ˈhɑrbɚ ə ɡrʌdʒ/
+h192|/ə ˈbleɪtənt laɪ/
+h193|/ən ənˈweɪvɚɪŋ kəˈmɪtmənt/
+h194|/skænt rɪˈɡɑrd fɔr/
+h195|/ˌɪnˈseɪʃəbəl ˌkjʊriˈɑsəti/
+h196|/wɪð ə ɡreɪn əv sɔlt/
+h197|/sɛt ə ˈprɛsɪdənt/
+h198|/ˈɛksɚˌsaɪz rɪˈstreɪnt/
+h199|/ə ˈtæsɪt ˌʌndɚˈstændɪŋ/
+h200|/bi frɔt wɪð ˈdeɪndʒɚ/
+h201|/ə saɪn kwɑ nɑn ʌv/
+h202|/ə sɪnˈtɪlə əv ˈɛvədəns/
+h203|/ˈaɪɚn aʊt/
+h204|/ɡlɔs ˈoʊvɚ/
+h205|/bɔɪl daʊn tu/
+h206|/fɛnd ɔf/
+h207|/wɔrd ɔf/
+h208|/brʌʃ ʌp ɑn/
+h209|/mʌl ˈoʊvɚ/
+h210|/ˈsɪŋɡəl aʊt/
+h211|/teɪk tə tæsk/
+c01|/flaɪ ə kaɪt/
+c02|/raɪd ə baɪk/
+c03|/fid ðə dʌks/
+c04|/bɪld ə ˈsnoʊˌmæn/
+c05|/klaɪm ə tri/
+c06|/bloʊ aʊt ðə ˈkændəlz/
+c07|/ə ˈbɝθˌdeɪ ˈpɑrti/
+c08|/ə skul bʌs/
+c09|/drɔ ə ˈpɪktʃɚ/
+c10|/kʌt aʊt/
+c11|/ə pɛr əv ˈsɪzɚz/
+c12|/kaʊnt tə tɛn/
+c13|/ə waɪld ˈænəməl/
+c14|/leɪ ən ɛɡ/
+c15|/hætʃ aʊt əv ən ɛɡ/
+c16|/wæɡ ɪts teɪl/
+c17|/tɝn ˈɪntu ə ˈbʌtɚˌflaɪ/
+c18|/ɡroʊ ˈvɛdʒtəbəlz/
+c19|/pɪk ˈæpəlz/
+c20|/ə slaɪs əv brɛd/
+c21|/hæv ˈbrɛkfəst/
+c22|/hæv ə sɔr θroʊt/
+c23|/kætʃ ə koʊld/
+c24|/ə ˈwɑbəli tuθ/
+c25|/ðə tuθ ˈfɛri/
+c26|/dʒʌmp ˈoʊvɚ ðə ˈpʌdəl/
+c27|/splæʃ ɪn ðə ˈwɔtɚ/
+c28|/bɪld ə ˈsændˌkæsəl/
+c29|/wʌns əˈpɑn ə taɪm/
+c30|/lɪv ˈhæpəli ˈɛvɚ ˈæftɚ/
+c31|/faɪnd ðə ˈtrɛʒɚ/
+c32|/meɪk ə wɪʃ/
+c33|/ɡɛt lɔst/
+c34|/swɪm əˈkrɔs ðə ˈrɪvɚ/
+c35|/tɛl ə dʒoʊk/
+c36|/pleɪ ə trɪk ɑn/
+c37|/bi əˈfreɪd əv ðə dɑrk/
+c38|/ɡoʊ daʊn ðə slaɪd/
+c39|/pʊʃ ðə swɪŋ/
+c40|/du ə ˈpʌzəl/
+c41|/drɛs ʌp æz/
+c42|/laɪn ʌp/
+c43|/reɪz jɚ hænd/
+c44|/lænd ɑn ðə mun/
+e01|/ˈfɔrmətɪv əˈsɛsmənt/
+e02|/ˈsʌmətɪv əˈsɛsmənt/
+e03|/ˈlɝnɪŋ ˈaʊtˌkʌmz/
+e04|/ˈpraɪɚ ˈnɑlədʒ/
+e05|/ˈskæfəldɪŋ/
+e06|/ɡroʊθ ˈmaɪndˌsɛt/
+e07|/rɪˈtrivəl ˈpræktəs/
+e08|/speɪst ˌrɛpəˈtɪʃən/
+e09|/koʊˈɑpɚˌeɪtɪv ˈlɝnɪŋ/
+e10|/ˈprɑdʒɛktbeɪst ˈlɝnɪŋ/
+e11|/ˌɪnˈklusɪv ˌɛdʒəˈkeɪʃən/
+e12|/ˈspɛʃəl ˌɛdʒəˈkeɪʃənəl nidz/
+e13|/ˈɝli ˈtʃaɪldˌhʊd ˌɛdʒəˈkeɪʃən/
+e14|/ˈlaɪˈflɔŋ ˈlɝnɪŋ/
+e15|/voʊˈkeɪʃənəl ˈtreɪnɪŋ/
+e16|/ə ɡæp jɪr/
+e17|/ɛnˈroʊl ɪn ə kɔrs/
+e18|/fɔl bɪˈhaɪnd/
+e19|/kræm fɚ ən ɪɡˈzæm/
+e20|/ˈriˈteɪk ə tɛst/
+e21|/klæs pɑrˌtɪsəˈpeɪʃən/
+e22|/ˈklæsˌrum ˈmænədʒmənt/
+e23|/ə ˈdrɑˌpaʊt reɪt/
+e24|/ˈpleɪdʒɚˌɪzəm/
+e25|/pɪr ˌriˈvju/
+e26|/ə ˈlɪtɚətʃɚ ˌriˈvju/
+e27|/səbˈmɪt ə ˌdɪsɚˈteɪʃən/
+e28|/ˈstudəntˈsɛntɚd/
+e29|/lɝn baɪ ˈduɪŋ/
+e30|/lɝn baɪ hɑrt/
+e31|/kənˈstrʌktɪv ˈfidˌbæk/
+e32|/ən əˈtʃivmənt ɡæp/
+e33|/ˈstændɚˌdaɪzd tɛst/
+e34|/ðə ˈhɪdən kɚˈɪkjələm/
+e35|/ˈblɛndɪd ˈlɝnɪŋ/
+e36|/ˈdɪdʒətəl ˈlɪtɚəsi/
+e37|/ə ˈmɛnˌtɔr/
+m01|/ə ˈrændəˌmaɪzd kənˈtroʊld ˈtraɪəl/
+m02|/ðə pləˈsiboʊ ɪˈfɛkt/
+m03|/ə kənˈtroʊl ɡrup/
+m04|/ə ˈdʌbəlblaɪnd ˈstʌdi/
+m05|/ə ˈsæmpəl saɪz/
+m06|/stəˈtɪstɪkəli səɡˈnɪfɪkənt/
+m07|/ə ˈkɑnfədəns ˈɪntɚvəl/
+m08|/ə rɪsk ˈfæktɚ/
+m09|/ædˈvɝs ɪˈfɛkts/
+m10|/saɪd ɪˈfɛkts/
+m11|/ə ˈkrɑnɪk dɪˈziz/
+m12|/əˈkjut peɪn/
+m13|/ən ˌʌndɚˈlaɪɪŋ kənˈdɪʃən/
+m14|/bi ˌdaɪəɡˈnoʊst wɪð/
+m15|/ˈɝli dɪˈtɛkʃən/
+m16|/ðə ˌɪˈmjun ˈsɪstəm/
+m17|/ˌæntibaɪˈɑtɪk rɪˈzɪstəns/
+m18|/ən ˌɪŋkjuˈbeɪʃən ˈpɪriəd/
+m19|/ən ˈaʊtˌbreɪk ʌv/
+m20|/hɝd ˌɪˈmjunəti/
+m21|/ə ˌsɪstəˈmætɪk ˌriˈvju/
+m22|/ə ˈmitəəˈnæləsəs/
+m23|/ə ˈkoʊhɔrt ˈstʌdi/
+m24|/ˌɪnˈfɔrmd kənˈsɛnt/
+m25|/ˌɪnˈkluʒən kraɪˈtɪriə/
+m26|/ə ˈpraɪˌmɛri ˈaʊtˌkʌm/
+m27|/bi əˈsoʊsiˌeɪtɪd wɪð/
+m28|/ðə ˈprɛvələns ʌv/
+m29|/ðə ˈɪnsədəns ʌv/
+m30|/ðə mɔrˈtæləti reɪt/
+m31|/ðə ˈɑnˌsɛt əv ˈsɪmptəmz/
+m32|/ə ˈbaɪɑpsi/
+m33|/bɪˈnaɪn/
+m34|/məˈlɪɡnənt/
+m35|/məˈtæstəsɪs/
+m36|/ˌɪnfləˈmeɪʃən/
+m37|/ə ˈbaɪoʊˌmɑrkɚ/
+m38|/ˌkoʊmɔrˈbɪdəti/
+m39|/prɑɡˈnoʊsəs/
+m40|/ɪn riˈmɪʃən/
+m41|/ə riˈlæps/
+m42|/ə ˌkɑntrəˌɪndɪˈkeɪʃən/
+m43|/ˈdoʊsədʒ/
+m44|/blʌd ˈprɛʃɚ/
+m45|/ə hɑrt əˈtæk/
+m46|/ˈɪnsələn rɪˈzɪstəns/
+m47|/ˈkɑɡnɪtɪv dɪˈklaɪn/
+m48|/ə dʒəˈnɛtɪk mjuˈteɪʃən/
+m49|/ˌʌndɚˈɡoʊ ˈsɝdʒɚi/
+m50|/ˌɪnˈtɛnsɪv kɛr/
+m51|/ˈfɝðɚ riˈsɝtʃ ɪz ˈnidəd/
+m52|/ˈfaɪndɪŋz səˈdʒɛst ðæt/
+m53|/ðə ˈkwɑləti əv laɪf/
+n01|/məˈʃin ˈlɝnɪŋ/
+n02|/ə lɑrdʒ ˈlæŋɡwədʒ ˈmɑdəl/
+n03|/ˈdʒɛnɚətɪv ˌeɪˈaɪ/
+n04|/ˈtreɪnɪŋ ˈdeɪtə/
+n05|/ə ˈnʊrəl ˈnɛˌtwɝk/
+n06|/həˈlusəneɪt/
+n07|/ən ˌeɪˈaɪ ˈeɪdʒənt/
+n08|/raɪt ə prɑmpt/
+n09|/faɪntun/
+n10|/ˈfeɪʃəl ˌrɛkəɡˈnɪʃən/
+n11|/klaʊd kəmˈpjutɪŋ/
+n12|/ðə ˈɪntɚˌnɛt əv θɪŋz/
+n13|/bɪɡ ˈdeɪtə/
+n14|/ˈoʊpən sɔrs/
+n15|/ə sɪˈkjʊrəti britʃ/
+n16|/tuˈfæktɚ ɔˌθɛntəˈkeɪʃən/
+n17|/ə ˈfɪʃɪŋ iˈmeɪl/
+n18|/ɛndtəɛnd ɛnˈkrɪpʃən/
+n19|/ˈmælˌwɛr/
+n20|/bæk ʌp jɚ faɪlz/
+n21|/ə ˈsɔfˌtwɛr ˈʌpˌdeɪt/
+n22|/fɪks ə bʌɡ/
+n23|/ə ˈjuzɚ ˈɪntɚˌfeɪs/
+n24|/ˈjuzɚˈfrɛndli/
+n25|/ən ˈælɡɚˌɪðəm/
+n26|/ə ˈfɪltɚ ˈbʌbəl/
+n27|/ɡoʊ ˈvaɪrəl/
+n28|/skrin taɪm/
+n29|/ə ˈdɪdʒətəl ˈfʊtˌprɪnt/
+n30|/ˈwɛrəbəl dɪˈvaɪsəz/
+n31|/ˈvɝtʃuəl ˌriˈæləˌti/
+n32|/ɑɡˈmɛntɪd ˌriˈæləˌti/
+n33|/ə sɛlfˈdraɪvɪŋ kɑr/
+n34|/ən ɪˈlɛktrɪk ˈvihɪkəl/
+n35|/ˈɔtəˌmeɪt ə ˈprɑˌsɛs/
+n36|/ə ˈdeɪtə ˈsɛntɚ/
+n37|/ˈbændwɪdθ/
+n38|/kəmˈpætəbəl wɪð/
+n39|/ən ˈɝli əˈdɑptɚ/
+n40|/ə tɛk ˈstɑrˌtʌp/
+n41|/ˈkwɑntəm kəmˈpjutɪŋ/
+n42|/ə ˈtʃætˌbɑt/
+y01|/ðə ˌʌnˈkɑnʃəs maɪnd/
+y02|/ðə kəˈlɛktɪv ˌʌnˈkɑnʃəs/
+y03|/ən ˈɑrkɪˌtaɪp/
+y04|/ðə ˈʃæˌdoʊ sɛlf/
+y05|/ə pɚˈsoʊnə/
+y06|/ˌɪndəˌvɪdʒuˈeɪʃən/
+y07|/sɪŋkrəˈnɪsɪti/
+y08|/ə dɪˈfɛns ˈmɛkəˌnɪzəm/
+y09|/riˈprɛs ə ˈmɛmɚi/
+y10|/bi ɪn dɪˈnaɪəl/
+y11|/prəˈdʒɛkt jɚ ˈfilɪŋz ˈɑntu/
+y12|/fri əˌsoʊsiˈeɪʃən/
+y13|/trænsˈfɝəns/
+y14|/ə ˈfrudiən slɪp/
+y15|/ˌsaɪkoʊəˈnæləsəs/
+y16|/ˈtʃaɪldˌhʊd ˈtrɔmə/
+y17|/ˈkɑɡnɪtɪv ˈdɪsənəns/
+y18|/ˌkɑnfɚˈmeɪʃən ˈbaɪəs/
+y19|/ə sɛlffʊlˈfɪlɪŋ ˈprɑfəsi/
+y20|/lɝnd ˈhɛlpləsnəs/
+y21|/ðə ˈbaɪˌstændɚ ɪˈfɛkt/
+y22|/ðə ˈheɪloʊ ɪˈfɛkt/
+y23|/ˌɪmˈpɔstɚ ˈsɪnˌdroʊm/
+y24|/ə ˈkoʊpɪŋ ˈmɛkəˌnɪzəm/
+y25|/ˈrɛɡjəˌleɪt jɚ ɪˈmoʊʃənz/
+y26|/ˈbɑtəl ʌp jɚ ˈfilɪŋz/
+y27|/ˈoʊpən ʌp tu/
+y28|/sɛt ˈbaʊndɚiz/
+y29|/ən əˈtætʃmənt staɪl/
+y30|/ˌsɛpɚˈeɪʃən æŋˈzaɪəti/
+y31|/loʊ sɛlfəˈstim/
+y32|/bɝn aʊt/
+y33|/ə ˈpænɪk əˈtæk/
+y34|/ˈsoʊʃəl æŋˈzaɪəti/
+y35|/ˌoʊvɚˈθɪŋk θɪŋz/
+y36|/ˌɪnˈtrusɪv θɔts/
+y37|/ˌrumɪˈneɪʃən/
+y38|/lɛt ɡoʊ əv ðə pæst/
+y39|/ɪˈmoʊʃənəl ˈbæɡədʒ/
+y40|/ə ˈpipəl ˈplizɚ/
+y41|/ˈɡæslaɪt jɚ ˈpɑrtnɚ/
+y42|/dɪˈleɪd ˌɡrætəfəˈkeɪʃən/
+y43|/fɪr əv ˈmɪsɪŋ aʊt/
+y44|/ðə sʌŋk kɑst ˈfæləsi/
+y45|/ˌɪnˈtrɪnsɪk ˌmoʊtəˈveɪʃən/
+y46|/ə ˌpɝsəˈnælɪti treɪt/
+y47|/ˌkɑnʃiˈɛnʃəsnəs/
+y48|/əˈɡriəbəlnəs/
+y49|/nʊˈrɑtəˌsɪzəm/
+y50|/ˈɔrdɚ ənd ˈkeɪɑs/
+y51|/ə ˈkɑmpətɪns ˈhaɪɚˌɑrki/
+y52|/sɝtʃ fɚ ˈminɪŋ/
+y53|/feɪs jɚ fɪrz/
+y54|/ˈkɑɡnɪtɪv bɪˈheɪvjɚəl ˈθɛrəpi/
+y55|/ˌsaɪkəˈlɑdʒɪkəl ˈseɪfti/
+k01|/hoʊld ən ɪˈlɛkʃən/
+k02|/kæst ə voʊt/
+k03|/rʌn fɚ ˈɔfɪs/
+k04|/ˈvoʊtɚ ˈtɝˌnaʊt/
+k05|/ə ˈlændˌslaɪd ˈvɪktɚi/
+k06|/ə ˌkoʊəˈlɪʃən ˈɡʌvɚmənt/
+k07|/ðə ˌɑpəˈzɪʃən ˈpɑrti/
+k08|/ˌsɛpɚˈeɪʃən əv ˈpaʊɚz/
+k09|/tʃɛks ənd ˈbælənsəz/
+k10|/ðə rul əv lɔ/
+k11|/pæs ə bɪl/
+k12|/ˈviˌtoʊ ə bɪl/
+k13|/əˈmɛnd ðə ˌkɑnstəˈtuʃən/
+k14|/ˈpʌblɪk əˈpɪnjən/
+k15|/ən əˈpɪnjən poʊl/
+k16|/ˈfɔrən ˈpɑləsi/
+k17|/ˌdɪpləˈmætɪk riˈleɪʃənz/
+k18|/ˌɪmˈpoʊz ˈsæŋkʃənz ɑn/
+k19|/ə pis ˈtriti/
+k20|/ə ˈsisˈfaɪɚ/
+k21|/ˈnæʃənəl sɪˈkjʊrəti/
+k22|/ˈhjumən raɪts/
+k23|/ˈfridəm əv spitʃ/
+k24|/ˈsɪvəl səˈsaɪəti/
+k25|/ə ˈɡræsˈruts ˈmuvmənt/
+k26|/hoʊld ə ˌrɛfɚˈɛndəm/
+k27|/pəˈlɪtəkəl ˌpoʊlɚəˈzeɪʃən/
+k28|/əˈkrɔs ðə pəˈlɪtəkəl ˈspɛktrəm/
+k29|/ritʃ ə ˈkɑmprəˌmaɪz/
+k30|/bi hɛld əˈkaʊntəbəl fɔr/
+k31|/faɪt kɚˈʌpʃən/
+k32|/trænˈspɛrənsi/
+k33|/teɪk ˈɔfɪs/
+k34|/stɛp daʊn/
+k35|/reɪz ˈtæksəz/
+k36|/ˈpʌblɪk ˈspɛndɪŋ/
+k37|/ə treɪd əˈɡrimənt/
+k38|/sik əˈsaɪləm/
+l01|/kætʃ ʌp ˈoʊvɚ ˈkɑfi/
+l02|/ɡræb ə baɪt/
+l03|/splɪt ðə bɪl/
+l04|/ɪts ɑn mi/
+l05|/ɡɪv mi ə raɪd/
+l06|/drɑp mi ɔf/
+l07|/pɪk mi ʌp/
+l08|/bi ˈrʌnɪŋ leɪt/
+l09|/meɪk ɪt tu/
+l10|/teɪk ə reɪn tʃɛk/
+l11|/hæŋ aʊt wɪð/
+l12|/bʌmp ˈɪntu/
+l13|/lɔŋ taɪm noʊ si/
+l14|/haʊz ɪt ˈɡoʊɪŋ/
+l15|/meɪk jɚˈsɛlf æt hoʊm/
+l16|/ɡɪv mi ə ˈsɛkənd/
+l17|/ðæt meɪks sɛns/
+l18|/ɪt dɪˈpɛndz ɑn/
+l19|/aɪm nɑt ɪn ðə mud/
+l20|/ɡɛt ɑn maɪ nɝvz/
+l21|/noʊ bɪɡ dil/
+l22|/kip mi ˈpoʊstɪd/
+l23|/slip ɑn ɪt/
+l24|/hæv ə lɑt ɑn jɚ pleɪt/
+l25|/luz træk əv taɪm/
+l26|/rʌn ˈɛrəndz/
+l27|/du ðə ˈdɪʃəz/
+l28|/teɪk aʊt ðə træʃ/
+l29|/bi ɪn ə ˈhɝi/
+l30|/æsk fɚ dɚˈɛkʃənz/
+l31|/ɡoʊ streɪt əˈhɛd/
+l32|/traɪ ɑn/
+l33|/bi soʊld aʊt/
+l34|/bi wɝθ ðə ˈmʌni/
+l35|/it aʊt/
+l36|/ˈɔrdɚ ˈteɪˌkaʊt/
+l37|/bi əˈlɝdʒɪk tu/
+l38|/fil ˈdɪzi/
+l39|/ɡɛt sʌm rɛst/
+l40|/ˈsɑri tə hir ðæt/
+l41|/du mi ə ˈfeɪvɚ/
+l42|/doʊnt ˈmɛnʃən ɪt/
+l43|/baɪ ðə weɪ/
+l44|/tə bi ˈɑnəst/
+l45|/tʃeɪndʒ ðə səbˈdʒɛkt/
+l46|/teɪk ɪt ˈizi/
+w01|/tʌtʃ beɪs wɪð/
+w02|/ɡɪv ju ə ˈhɛdˌzʌp/
+w03|/lɛnd ə hænd/
+w04|/hænd ˈoʊvɚ tu/
+w05|/bi taɪd ʌp/
+w06|/ɡɛt bæk tə ju/
+w07|/kɪk ɔf ə ˈmitɪŋ/
+w08|/teɪk ðə ˈmɪnəts/
+w09|/ˈsɝkəl bæk tu/
+w10|/teɪk ɪt ˈɔˌflaɪn/
+w11|/ræp ʌp/
+w12|/ən ˈækʃən ˈaɪtəm/
+w13|/klæʃ wɪð əˈnʌðɚ ˈmitɪŋ/
+w14|/pleɪ ɪt baɪ ir/
+w15|/ɡɪv ə ˈstætəs ˈʌpˌdeɪt/
+w16|/bi ɑn træk tu/
+w17|/hɪt ə ˈroʊdˌblɑk/
+w18|/bi stʌk ɑn/
+w19|/ðə rut kɑz/
+w20|/brɪŋ mi ʌp tə spid/
+w21|/ðə ki ˈteɪkəˌweɪ/
+w22|/nid jɚ əˈpruvəl/
+w23|/reɪz ə kənˈsɝn/
+w24|/ə pəˈtɛnʃəl rɪsk/
+w25|/ə ˈwɝstˈkeɪs sɪˈnɛrioʊ/
+w26|/ə ˈwɝkɚˈaʊnd/
+w27|/ˈtɛknɪkəl dɛt/
+w28|/ə ˈsɪŋɡəl pɔɪnt əv ˈfeɪljɚ/
+w29|/ə kənˈtɪndʒənsi plæn/
+w30|/roʊl bæk ə riˈlis/
+w31|/ˈmɪtəˌɡeɪt ə rɪsk/
+w32|/ækˈsɛptəns kraɪˈtɪriə/
+w33|/ðə ˌdɛfəˈnɪʃən əv dʌn/
+w34|/saɪn ɔf ɑn/
+w35|/ˈjuzɚ ækˈsɛptəns ˈtɛstɪŋ/
+w36|/ən ɛdʒ keɪs/
+w37|/dʒʌst tə kənˈfɝm/
+w38|/ˈklɛrəˌfaɪ ə rɪˈkwaɪrmənt/
+w39|/wɔk mi θru/
+w40|/ə ˈbɪznəs rul/
+w41|/ə ˈjuzɚ ˈstɔri/
+w42|/ə jus keɪs/
+w43|/wʌt du ju min baɪ/
+w44|/meɪk ən əˈsʌmpʃən/
+w45|/prəˈpoʊz ə tʃeɪndʒ/
+w46|/ə ˈtreɪˌdɔf/
+w47|/weɪ ðə proʊz ənd kɑnz/
+w48|/bi ˈoʊpən tə səˈdʒɛstʃənz/
+w49|/frəm ə ˈtɛknɪkəl ˈstændˌpɔɪnt/
+w50|/pʊʃ bæk ɑn/
+w51|/aʊt əv skoʊp/
+w52|/skoʊp krip/
+w53|/ə taɪt ˈdɛdlaɪn/
+w54|/praɪˈɔrəˌtaɪz ðə ˈbæˌklɑɡ/
+w55|/ə ˈtɛknɪkəl kənˈstreɪnt/
+w56|/ə mʌsthæv ˈfitʃɚ/
+w57|/ˈæləˌkeɪt ˈrisɔrsɪz/
+w58|/ˈmænədʒ ˌɛkspɛkˈteɪʃənz/
+w59|/ə rʌf ˈɛstəmət/
+w60|/ə dɪˈpɛndənsi ɑn/
+q01|/haʊ wɑz jɚ deɪ/
+q02|/neɪm jɚ ˈfilɪŋz/
+q03|/teɪk ə dip brɛθ/
+q04|/ɪts oʊˈkeɪ tə kraɪ/
+q05|/lɛt mi hɛlp ju/
+q06|/wʌt wʊd ju laɪk tu/
+q07|/sɑlv ɪt təˈɡɛðɚ/
+q08|/meɪk ɪt ʌp tu/
+q09|/bi ˈpeɪʃənt wɪð/
+q10|/ˈbɛdˌtaɪm ruˈtin/
+q11|/θroʊ ə ˈtæntrəm/
+q12|/sɛt ə ɡʊd ɪɡˈzæmpəl/
+o001|/sɚˈvaɪv ɑn ə smɔl ˈɪnˌkʌm/
+o002|/ˌɪɡˈnɔr ə ˈwɔrnɪŋ/
+o003|/kænt əˈfɔrd tu/
+o004|/ədˈmɪt ə mɪˈsteɪk/
+o005|/bi ˌriˈpleɪst wɪð/
+o006|/fil ɛnˈkɝɪdʒd tu/
+o007|/dɪˈfaɪn ðə ˈprɑbləm/
+o008|/ɪkˈstɛnd ðə ˈdɛdlaɪn/
+o009|/ˈhaɪli ˌrɛkəˈmɛnd/
+o010|/əˈnaʊns ə plæn/
+o011|/dɪˈlɪvɚ ə spitʃ/
+o012|/rɪˈvil ðə truθ/
+o013|/wɔrn ˈpipəl əˈbaʊt/
+o014|/ˈsætəsˌfaɪ ə nid/
+o015|/ɛnˈʃʊr ðə ˈseɪfti ʌv/
+o016|/ˈstrʌɡəl tu/
+o017|/ˈkɛrfəli səˈlɛkt/
+o018|/rəˈfjuz tə ækˈsɛpt/
+o019|/ɪˈmɝdʒ frʌm/
+o020|/əˈdɑpt ə nu əˈproʊtʃ/
+o021|/kəmˈbaɪn wɝk wɪð ˈplɛʒɚ/
+o022|/ˈdɛmənˌstreɪt haʊ tu/
+o023|/əˈpriʃiˌeɪt jɚ hɛlp/
+o024|/prəˈmoʊt ˈhɛlθi ˈitɪŋ/
+o025|/əˈtrækt ˈvɪzɪtɚz/
+o026|/ɛnˈɡeɪdʒ ɪn ˌkɑnvɚˈseɪʃən/
+o027|/dɪˈleɪ ə dɪˈsɪʒən/
+o028|/kənˈklud ðæt/
+o029|/bi kənˈvɪnst ðæt/
+o030|/ˈvɛri frəm ˈpɝsən tə ˈpɝsən/
+o031|/prəˈsid wɪð/
+o032|/kænt rɪˈkɔl/
+o033|/ˈstrɔŋli əˈpoʊz/
+o034|/ˈdʒɛnɚˌeɪt ɪˌlɛkˈtrɪsəti/
+o035|/dɪˈnaɪ ðə ˈrumɚ/
+o036|/bi ˈloʊˌkeɪtəd ɪn/
+o037|/riˈmaɪnd mi tu/
+o038|/ɪˈskeɪp frʌm/
+o039|/səˈspɛkt ðæt/
+o040|/kəmˈpleɪn əˈbaʊt/
+o041|/əˈsɛs ðə ˈdæmədʒ/
+o042|/ɪkˈsplɔr ðə ˈɛriə/
+o043|/ˈθrɛtən tu/
+o044|/ˌɪnˈvɛstəˌɡeɪt ə kraɪm/
+o045|/ˈkɑnsənˌtreɪt ɑn/
+o046|/ˌɪnˈsɪst ɑn/
+o047|/prɪˈdɪkt ðə ˈfjutʃɚ/
+o048|/əˈpruv ʌv/
+o049|/səkˈsid ɪn/
+o050|/ˈsɛləˌbreɪt ə ˈbɝθˌdeɪ/
+o051|/bi tə bleɪm fɔr/
+o052|/rɪˈkʌvɚ frʌm/
+o053|/dɪˈklɛr wɔr ɑn/
+o054|/rɪˈtaɪr frəm wɝk/
+o055|/ˈænəˌlaɪz ðə ˈdeɪtə/
+o056|/ˈkæptʃɚ ðə əˈtɛnʃən ʌv/
+o057|/ˌdɪsəˈpɪr wɪˈθaʊt ə treɪs/
+o058|/kəmˈpit wɪð/
+o059|/rɪˈdʒɛkt ən ˈɔfɚ/
+o060|/ˈstrɔŋli ædˈvaɪz əˈɡɛnst/
+o061|/bi əˈkjuzd ʌv/
+o062|/bi ɪkˈspoʊzd tu/
+o063|/riˈzɑlv ə ˈkɑnflɪkt/
+o064|/fil ðə ɝdʒ tu/
+o065|/bi əˈpɔɪntɪd æz/
+o066|/ˈɪləˌstreɪt ə pɔɪnt/
+o067|/ˌɪmˈplaɪ ðæt/
+o068|/bi əˈkʌmpənid baɪ/
+o069|/ˈɛmfəˌsaɪz ðə ˌɪmˈpɔrtəns ʌv/
+o070|/dɪˈzɝv ə rɛst/
+o071|/kəˈlæps ˈʌndɚ ðə weɪt/
+o072|/ˈbɑˌroʊ ˈmʌni frʌm/
+o073|/dɪˈstɪŋɡwɪʃ bɪˈtwin/
+o074|/koʊp wɪð/
+o075|/ɪnˈkaʊntɚ ə ˈprɑbləm/
+o076|/ˈɑkjəˌpaɪ ə sit/
+o077|/əˈbændən ə plæn/
+o078|/dɚˈaɪv frʌm/
+o079|/ˈʌndɚˌteɪk ə ˈprɑdʒɛkt/
+o080|/ɪˈlɪməˌneɪt ðə nid fɔr/
+o081|/bi ˈizəli pɚˈsweɪdɪd/
+o082|/bi ˌɪnˈspaɪɚd baɪ/
+o083|/bi pɚˈsivd æz/
+o084|/ˈdʒʌstəˌfaɪ ðə kɑst/
+o085|/wɪðˈdrɔ ˈmʌni/
+o086|/ˌɪnˈtɝprət ðə rɪˈzʌlts/
+o087|/kənˈsʌlt ə ˈdɑktɚ/
+o088|/ˈoʊvɚˌkʌm ə fɪr/
+o089|/səˈsteɪn ən ˈɪndʒɚi/
+o090|/əˈtrɪbjut səkˈsɛs tu/
+o091|/əˈpɑləˌdʒaɪz fɔr/
+o092|/ænˈtɪsəˌpeɪt ə ˈprɑbləm/
+o093|/ˈkɑnstəˌtut ə θrɛt/
+o094|/rɪˈzɪst ðə tɛmˈteɪʃən/
+o095|/pəˈzɛs ðə skɪlz/
+o096|/əˈkɑmplɪʃ ə tæsk/
+o097|/ˈɡʌvɚn ə ˈkʌntri/
+o098|/ˈmɑdəˌfaɪ ðə dɪˈzaɪn/
+o099|/ɪkˈsid ðə ˈlɪmət/
+o100|/ɪˈvɑlv ˈoʊvɚ taɪm/
+o101|/ˈstrɛŋθən ðə bɑnd/
+o102|/nəˈɡlɛkt jɚ hɛlθ/
+o103|/ˈstɪmjəˌleɪt ˈɪntrəst ɪn/
+o104|/doʊnt ˈhɛzəˌteɪt tu/
+o105|/ˈsʌmɚˌaɪz ðə meɪn pɔɪnts/
+o106|/ə ˈvæljəbəl ˈrisɔrs/
+o107|/ɑn ə ˈrɛɡjəlɚ ˈbeɪsəs/
+o108|/spɔrts fəˈsɪlətiz/
+o109|/ə vɚˈaɪəti ʌv/
+o110|/hæv ˈdɪfəkəlti ɪn/
+o111|/ə ˈpɑzətɪv ˈætəˌtud/
+o112|/ən ɔlˈtɝnətɪv tu/
+o113|/ə haɪ pɚˈsɛntədʒ ʌv/
+o114|/ˈoʊvɚ ðə pæst dɛˈkeɪd/
+o115|/bi əv ɡreɪt ˌɪmˈpɔrtəns/
+o116|/ˈfɑloʊ ðə prəˈsidʒɚ/
+o117|/ə ˈkɑnflɪkt bɪˈtwin/
+o118|/ˈʌndɚ ðə ˈsɝkəmˌstænsəz/
+o119|/rum fɚ ˌɪmˈpruvmənt/
+o120|/ə strɔŋ dɪˈzaɪɚ tu/
+o121|/ˈæftɚ ˈkɛrfəl kənˌsɪdɚˈeɪʃən/
+o122|/ɑn ə ˈspɛʃəl əˈkeɪʒən/
+o123|/æt fʊl kəˈpæsəti/
+o124|/mit ˌɛkspɛkˈteɪʃənz/
+o125|/meɪk ə ɡʊd ˌɪmˈprɛʃən/
+o126|/hæv noʊ ˌɪnˈtɛntʃən ʌv/
+o127|/hæv ə ɡʊd ˌrɛpjəˈteɪʃən/
+o128|/teɪk ðə ˌɪˈnɪʃətɪv/
+o129|/dʒɑb ˈprɑspɛkts/
+o130|/feɪs ˈkrɪtɪˌsɪzəm/
+o131|/ɪn ðə raɪt ˈsikwəns/
+o132|/pʊt ˈɛmfəsəs ɑn/
+o133|/hæv ən ˌɑbləˈɡeɪʃən tu/
+o134|/ˈpʌblɪk pɚˈsɛpʃən ʌv/
+o135|/pleɪs riˈstrɪkʃənz ɑn/
+o136|/ɡeɪn ˌɪndɪˈpɛndəns/
+o137|/ɪkˈspoʊʒɚ tə ˈsʌnˌlaɪt/
+o138|/əv ɡreɪt səɡˈnɪfɪkəns/
+o139|/ən ˌɪnˈsɛntɪv tu/
+o140|/hæv ðə ˈprɪvlədʒ ʌv/
+o141|/ɡeɪn ˈɪnˌsaɪt ˈɪntu/
+o142|/æsk fɚ pɚˈmɪʃən/
+o143|/rəˈsiv ˌkɑmpənˈseɪʃən/
+o144|/ɪn ˈpɑrtnɚˌʃɪp wɪð/
+o145|/ɪn ɔl ˌprɑbəˈbɪləˌti/
+o146|/æt ə ˈrizənəbəl praɪs/
+o147|/fɚ ˈɑbviəs ˈrizənz/
+o148|/bi fəˈmɪljɚ wɪð/
+o149|/bi ˈkeɪpəbəl ʌv/
+o150|/bi ˈɡreɪtfəl fɔr/
+o151|/pleɪ ə ˈkruʃəl pɑrt ɪn/
+o152|/səˈfɪʃənt ˈɛvədəns/
+o153|/bi ˈsɛnsətɪv tu/
+o154|/ə ˈpɝmənənt dʒɑb/
+o155|/ə ˈtɛmpɚˌɛri səˈluʃən/
+o156|/ə rɪˈmɑrkəbəl əˈtʃivmənt/
+o157|/fil ˈkɑnfədənt əˈbaʊt/
+o158|/ˈædəkwət ˌprɛpɚˈeɪʃən/
+o159|/bi ˌbɛnəˈfɪʃəl tu/
+o160|/fɚ noʊ əˈpɛrənt ˈrizən/
+o161|/ə dɪˈstɪŋkt ədˈvæntɪdʒ/
+o162|/ˈɡrædʒuəli ˌɪmˈpruv/
+o163|/əˈprɑksəmətli hæf ʌv/
+z001|/əbˈteɪn pɚˈmɪʃən/
+z002|/ðə ˌdɪstrəˈbjuʃən əv wɛlθ/
+z003|/ˈɛvɚi ˈæˌspɛkt ʌv/
+z004|/ə daɪˈnæmɪk ɪˈkɑnəmi/
+z005|/ˈpʌblɪʃ ðə ˈfaɪndɪŋz/
+z006|/hæv ðə əˈθɔrəti tu/
+z007|/ə ˌkɔrəˈleɪʃən bɪˈtwin/
+z008|/ˌʌndɚˈɡoʊ ə ˌtrænsfɚˈmeɪʃən/
+z009|/stəˈtɪstɪkəl ˈɛvədəns/
+z010|/ˌɪnˈkris ɪn ɪnˈtɛnsəti/
+z011|/meɪk ə ˌdaɪəɡˈnoʊsəs/
+z012|/fɚ ðə dʊˈreɪʃən ʌv/
+z013|/ə ˌsɪməˈlɛrəti bɪˈtwin/
+z014|/ɡɪv ɪkˈsplɪsət ˌɪnˈstrʌkʃənz/
+z015|/ðə ˌɪntəˈɡreɪʃən ʌv/
+z016|/pleɪ ə ˈdɑmənənt roʊl/
+z017|/koʊˈɔrdəˌneɪt ˈɛfɚts/
+z018|/bi aɪˈdɛntɪkəl tu/
+z019|/ˈdʒɛnɚəˌlaɪz əˈbaʊt/
+z020|/ðə trænˈsmɪʃən əv dɪˈziz/
+z021|/ə ˈkɑmən əˈkɝəns/
+z022|/meɪk ə ˈræʃənəl dɪˈsɪʒən/
+z023|/meɪk ə kəmˈpɛrəsən/
+z024|/ən ˌædəpˈteɪʃən ʌv/
+z025|/ˌoʊvɚˈlæp wɪð/
+z026|/ˌɪntɚˈækt wɪð/
+z027|/ˈkwɑntɪˌteɪtɪv ˈdeɪtə/
+z028|/bi ˈklæsəˌfaɪd æz/
+z029|/ə rɪˈlaɪəbəl ˈɪndəˌkeɪtɚ ʌv/
+z030|/ə ˈfrækʃən əv ðə kɑst/
+z031|/juˈtɪləti bɪlz/
+z032|/ˈkɑmpləmənt itʃ ˈʌðɚ/
+z033|/riˈsɝtʃ ˌmɛθəˈdɑlədʒi/
+z034|/ə daɪˈvɝs ɡrup ʌv/
+z035|/rɪˈdus ðə ˈlaɪkliˌhʊd ʌv/
+z036|/bi ˈkɑmpɚəbəl tu/
+z037|/ˈhæpən ˌsaɪməlˈteɪniəsli/
+z038|/ˌɪˈnɪʃiˌeɪt ə ˌkɑnvɚˈseɪʃən/
+z039|/ˈkɑntrɛri tə ˈpɑpjəlɚ bɪˈlif/
+z040|/reɪz ˈɛθɪkəl ˈkwɛstʃənz/
+z041|/bi suˈpɪriɚ tu/
+z042|/ˈridɪŋ ˌkɑmpriˈhɛnʃən/
+z043|/ən ˌɪmˈplɪsət əˈɡrimənt/
+z044|/ɡɪv ən ˈoʊvɚˌvju ʌv/
+z045|/ˈwaɪldˌlaɪf ˌkɑnsɚˈveɪʃən/
+z046|/ˌdɪfɚˈɛnʃiˌeɪt bɪˈtwin/
+z047|/prɪˈlɪməˌnɛri rɪˈzʌlts/
+z048|/ə ˈprɑmənənt ˈfɪɡjɚ ɪn/
+z049|/ˌɪnˈdɪdʒənəs ˈpipəl/
+z050|/ˈjutəˌlaɪz ˈrisɔrsɪz/
+z051|/ˈmɪnəˌmaɪz ðə rɪsk ʌv/
+z052|/ˌriɪnˈfɔrs ðə aɪˈdiə ðæt/
+z053|/ˈsɪmjələt ril kənˈdɪʃənz/
+z054|/ɪkˈsplɔɪt ˈwɝkɚz/
+z055|/ritʃ ə kənˈsɛnsəs/
+z056|/ˈsɪmpləˌfaɪ ðə ˈprɑˌsɛs/
+z057|/ə ˌkɑntrəˈdɪkʃən ɪn tɝmz/
+z058|/ə ˈstreɪtˈfɔrwɚd ˈænsɚ/
+z059|/ˈreɪʃəl dɪˌskrɪməˈneɪʃən/
+z060|/ɪˈlæbəˌreɪt ɑn/
+z061|/ðə ˌæləˈkeɪʃən əv fʌndz/
+z062|/meɪk ə ˈkɑnʃəs ˈɛfɚt tu/
+z063|/aʊt əv nəˈsɛsəti/
+z064|/ə səbˈdʒɛktɪv əˈpɪnjən/
+z065|/əˈkjumjəˌleɪt wɛlθ/
+z066|/ʃoʊ ˈtɑlɚəns təˈwɔrd/
+z067|/kɑz ˈkɑntrəˌvɝsi/
+z068|/æt ə ˌdɪsədˈvæntɪdʒ/
+z069|/səˈfɪstəˌkeɪtɪd ɪˈkwɪpmənt/
+z070|/ə ˈhaɪli ˌɪnfluˈɛnʃəl bʊk/
+z071|/bi rɪˈzɪstənt tə tʃeɪndʒ/
+z072|/ə ˈsʌtəl ˈdɪfɚəns/
+z073|/ˌɪˈnɛvətəbli lɛd tu/
+z074|/ˈɛriə əv ˌɛkspɚˈtiz/
+z075|/ˈɔfɚ ˌflɛksəˈbɪləti/
+z076|/bi ˌɪˈrɛləvənt tu/
+z077|/ˌfʌndəˈmɛntəli ˈdɪfɚənt/
+z078|/ə ˈkɑmpətɪnt ˈmænədʒɚ/
+z079|/ə veɪɡ aɪˈdiə/
+z080|/luz ˌkrɛdəˈbɪlɪti/
+u001|/ˈfɝtəl sɔɪl/
+u002|/ˈprɑbləmz ɚˈaɪz/
+u003|/əˈpil tə ə waɪd ˈɑdiəns/
+u004|/ən əˈbʌndəns ʌv/
+u005|/ɪf ˈsɪmptəmz pɚˈsɪst/
+u006|/ðə soʊl ˈpɝpəs ʌv/
+u007|/ˌɪˈmɛns ˈprɛʃɚ/
+u008|/wɛˈræz ˈʌðɚz/
+u009|/ˈtrɪɡɚ ə riˈækʃən/
+u010|/ˌɪntrəˈdus nu ˌlɛdʒəˈsleɪʃən/
+u011|/ˈtɛknɪkəl ˈdʒɑrɡən/
+u012|/ðə ɪnˈhɪrənt rɪsk ʌv/
+u013|/ə səkˈsɪŋkt ˈsʌmɚi/
+u014|/kənˈtæməˌneɪt ˈdrɪŋkɪŋ ˈwɔtɚ/
+u015|/bɪˈniθ ðə ˈsɝfəs/
+u016|/ən ˌɪnˈdʒinjəs səˈluʃən/
+u017|/ðə ˈbækˌboʊn ʌv/
+u018|/ɪn spaɪt ʌv/
+u019|/wɝk əˈlɔŋˈsaɪd/
+u020|/ˈðɛrˈbaɪ rəˈdusɪŋ/
+u021|/prəˈtɛkt ðɛr ˈɔfˌsprɪŋ/
+u022|/ðə bʌlk ʌv/
+u023|/kʌm tə ən əˈbrʌpt ɛnd/
+u024|/baɪ ʃɪr koʊˈɪnsɪdəns/
+u025|/əˈbɑlɪʃ ðə dɛθ ˈpɛnəlti/
+u026|/ðə ˈædˌvɛnt ʌv/
+u027|/ɑn ən ənˈpɛrəˌlɛld skeɪl/
+u028|/ˈtʃæləndʒ ðə ˈnoʊʃən ðæt/
+u029|/ɪt ɪz noʊ ɪɡˌzædʒɚˈeɪʃən tə seɪ/
+u030|/rɪˈteɪn ˌɪnfɚˈmeɪʃən/
+u031|/frəm ðə ˈaʊtˌsɛt/
+u032|/dɪˈvaɪz ə ˈmɛθəd/
+u033|/ˌflʌktʃuˈeɪʃənz ɪn ˈtɛmprətʃɚ/
+u034|/ən ˌɪmˈpɛdəmənt tə ˈprɑɡrɛs/
+u035|/ˈmaʊntənəs tɚˈeɪn/
+u036|/fʊlˈfɪl ə drim/
+u037|/ˈwaɪdˈsprɛd səˈpɔrt/
+u038|/sɔɪl ɪˈroʊʒən/
+u039|/klɪr əˈweɪ ðə dəˈbri/
+u040|/ɪn ðə rɛlm ʌv/
+u041|/ə waɪd ɚˈeɪ ʌv/
+u042|/ɡræsp ðə ˈkɑnsɛpt/
+u043|/ˌɛkəˈnɑmɪk prɑˈspɛrəti/
+u044|/tə maɪ dɪˈsmeɪ/
+u045|/ˈkæptɪˌveɪt ðə ˈɑdiəns/
+u046|/bɪld rɪˈzɪliəns/
+u047|/ðə ˈhɑlˌmɑrk ʌv/
+u048|/ə hoʊˈlɪstɪk əˈproʊtʃ/
+u049|/ˌɪrɪˈvɝsəbəl ˈdæmədʒ/
+u050|/ˈoʊvɚˌkʌm ˈɑbstəkəlz/
+u051|/ə səkˈsɛsfəl ˌɑntrəprəˈnɝ/
+u052|/ə priˈrɛkwəzət fɔr/
+u053|/faɪnd ˈsɑləs ɪn/
+u054|/ðə ɪˈpɪtəmi ʌv/
+u055|/ə ɡɪft ˈvaʊtʃɚ/
+u056|/rɪˈdim ə ˈkuˌpɔn/
+u057|/poʊstˈpoʊn ðə ˈmitɪŋ/
+u058|/riˈskɛdʒul ən əˈpɔɪntmənt/
+u059|/ˌɪnˈkwaɪr əˈbaʊt/
+u060|/ðə ˈvɛnju fɚ ðə ɪˈvɛnt/
+u061|/əˈkɑməˌdeɪt ʌp tu/
+u062|/sɛnd baɪ ˈkɝiɚ/
+u063|/ˈlaɪbrɛˌri ˈpeɪtrənz/
+u064|/oʊˈmɪt ə dɪˈteɪl/
+u065|/prəˈfɪʃənsi ɪn ˈɪŋɡlɪʃ/
+u066|/ə ˈlidɪŋ ˈriˌteɪlɚ/
+u067|/ˌɪnˈkɝ ə fi/
+u068|/ˈmændəˌtɔri ˈtreɪnɪŋ/
+u069|/ɪˈkwɪpmənt mælˈfʌŋkʃən/
+u070|/ˌriˈpleɪs ˈaʊtˌdeɪtɪd ˈsɔfˌtwɛr/
+u071|/ə strit ˈvɛndɚ/
+u072|/ˈmɪnəˌmaɪz dɪsˈrʌpʃən tu/
+u073|/ˈpruˌfrid ðə riˈpɔrt/
+u074|/ə pɚˈfɔrməns əˈpreɪzəl/
+u075|/ən ˌɛkəˈnɑmɪk ˈdaʊnˌtɝn/
+u076|/ˈstrimˌlaɪn ˌɑpɚˈeɪʃənz/
+u077|/ˈloʊkəl əˈmɛnətiz/
+u078|/weɪv ðə fi/
+u079|/fɚ θri kənˈsɛkjətɪv jɪrz/
+u080|/ə ˈmeɪdʒɚ ˈdrɔˌbæk/
+u081|/ˈɛkspɪˌdaɪt ðə ˈprɑˌsɛs/
+u082|/əˈvɔɪd ˈleɪˌɔfs/
+u083|/ə kənˈsaɪnmənt əv ɡʊdz/
+u084|/bɪˈɡɪn tə dɪˈtɪriɚˌeɪt/
+u085|/əˈdʒeɪsənt tə ðə ˈlɑbi/
+u086|/stɔr ɡʊdz ɪn ə ˈwɛrˌhaʊs/
+u087|/pliz faɪnd ɛnˈkloʊzd/
+u088|/ˌriˈloʊkeɪt tə ə nu ˈɔfɪs/
+j001|/ˈɪntɚˌvju ən ˈæplɪkənt/
+j002|/ˈhaɪɚ əˈdɪʃənəl stæf/
+j003|/əˈplaɪ fɚ ðə pəˈzɪʃən/
+j004|/səbˈmɪt ən ˌæpləˈkeɪʃən/
+j005|/əpˈdeɪt jɚ ˈrɛzəˌmeɪ/
+j006|/ə ˈlɛtɚ əv ˈrɛfɚəns/
+j007|/mit ðə ˌkwɑləfəˈkeɪʃənz/
+j008|/ə seɪlz ˌrɛprəˈzɛntətɪv/
+j009|/riˈpɔrt tə ə ˈsupɚˌvaɪzɚ/
+j010|/ə ˈfɔrmɚ ˈkɑliɡ/
+j011|/ə ˈsʌmɚ ˈɪntɚn/
+j012|/nu ɛmˈplɔɪi ˌɔriɛnˈteɪʃən/
+j013|/wɝk ðə naɪt ʃɪft/
+j014|/əˈsaɪn ə tæsk tu/
+j015|/kəmˈplit ən əˈsaɪnmənt/
+j016|/ˈoʊvɚˌsi ˈdeɪli ˌɑpɚˈeɪʃənz/
+j017|/ə seɪlz əˈsoʊsiət/
+j018|/ˈhaɪɚ ə kənˈsʌltənt/
+j019|/ə ˈsinjɚ ɪɡˈzɛkjətɪv/
+j020|/ˈlidɚˌʃɪp skɪlz/
+j021|/ðə ˈpeɪˌroʊl dɪˈpɑrtmənt/
+j022|/ə ˌjɪrˈɛnd ˈboʊnəs/
+j023|/bust ˌproʊdəkˈtɪvəti/
+j024|/bʊk ə ˈkɑnfɚəns rum/
+j025|/ˈkɑnfɚəns əˈtɛnˈdiz/
+j026|/ˈwɝkˌʃɑp pɑrˈtɪsəpənts/
+j027|/pɑrˈtɪsəˌpeɪt ɪn ə ˈsɝˌveɪ/
+j028|/ɡɪv ə ˌprɛzənˈteɪʃən/
+j029|/lid ə ˈwɝkˌʃɑp/
+j030|/saɪn ʌp fɚ ə ˈsɛməˌnɑr/
+j031|/ə ˈtreɪnɪŋ ˈsɛʃən/
+j032|/ɚˈeɪndʒ ə ˈmitɪŋ/
+j033|/meɪk ˈtrævəl ɚˈeɪndʒmənts/
+j034|/bi ˈskɛdʒʊld tu/
+j035|/rɪˈvaɪz ðə dræft/
+j036|/ə rʌf dræft/
+j037|/ˈfaɪnəˌlaɪz ðə dɪˈteɪlz/
+j038|/saɪn ðə ˈdɑkjəmənts/
+j039|/kəmˈplit ðə ˈpeɪpɚˌwɝk/
+j040|/ˈnoʊtəˌfaɪ stæf ʌv/
+j041|/sɛnd ə riˈmaɪndɚ/
+j042|/rɪˈspɑnd tə ən iˈmeɪl/
+j043|/meɪk ən əˈnaʊnsmənt/
+j044|/ðə ˈplænɪŋ kəˈmɪti/
+j045|/ðə bɔrd əv dɚˈɛktɚz/
+j046|/ˈoʊpən ə nu bræntʃ/
+j047|/ðə seɪlz dɪˈvɪʒən/
+j048|/ə tɑp praɪˈɔrəti/
+j049|/ɪn ədˈvæns/
+j050|/rɪˈkwɛst ˌriɪmˈbɝsmənt/
+j051|/ðə əˈkaʊntɪŋ dɪˈpɑrtmənt/
+j052|/ðə ˈsɛkənd ˈkwɔrtɚ/
+j053|/kənˈsʌlt ən əˈkaʊntənt/
+j054|/əˈtrækt ˌɪnˈvɛstɚz/
+j055|/sɪˈkjʊr ə ˈkɑnˌtrækt/
+j056|/ə bæŋk ˈsteɪtmənt/
+j057|/əˈnaʊns ə ˈmɝdʒɚ/
+j058|/tʃɑrdʒ ən ˈɛkstrə fi/
+j059|/ə plænd ɪkˈspænʃən/
+j060|/ə ˈlɔŋˈtɝm ˈklaɪənt/
+j061|/kənˈsumɚ dɪˈmænd/
+j062|/pruf əv ˈpɝtʃəs/
+j063|/ə ˌkɑmpləˈmɛntɚi ˈbrɛkfəst/
+j064|/dɪˈspleɪ ˈmɝtʃənˌdaɪz/
+j065|/ə ˈriˌteɪl stɔr/
+j066|/ə prəˈmoʊʃənəl ˈɔfɚ/
+j067|/ˈædvɚˌtaɪz ɑn ˈsoʊʃəl ˈmidiə/
+j068|/ə ˈtrævəl broʊˈʃʊr/
+j069|/braʊz ðə ˈkætəlɔɡ/
+j070|/kənˈdʌkt ə ˈsɝˌveɪ/
+j071|/ə ˈmɑrkətɪŋ ˈstrætədʒi/
+j072|/ə ˈmeɪdʒɚ kəmˈpɛtətɚ/
+j073|/ə ˈwɛlˈnoʊn brænd/
+j074|/ðə ˈleɪtəst trɛnd/
+j075|/bi ˈsætəsˌfaɪd wɪð/
+j076|/ə ˈmɛmbɚˌʃɪp kɑrd/
+j077|/ɪkˈspaɪr/
+j078|/əˈtɛnd ə treɪd ʃoʊ/
+j079|/sɛt ʌp ə buθ/
+j080|/ə ˈprɑdəkt ˌdɛmənˈstreɪʃən/
+j081|/ə ˈʃɪpɪŋ dɪˈleɪ/
+j082|/dɪˈlɪvɚ ə ˈpækədʒ/
+j083|/fri ˈʃɪpɪŋ/
+j084|/ʃɪp ən ˈɔrdɚ/
+j085|/ˈplæstɪk ˈpækɪdʒɪŋ/
+j086|/ə kɑr ˌmænjəˈfæktʃɚɚ/
+j087|/ə ˌmænjəˈfæktʃɚɪŋ plænt/
+j088|/ˌɪnˈkris prəˈdʌkʃən/
+j089|/ˈhɛvi məˈʃinɚi/
+j090|/ˈkɪtʃən əˈplaɪənsəz/
+j091|/əˈsɛmbəl ˈfɝnɪtʃɚ/
+j092|/ˌɪnˈstɔl ˈsɔfˌtwɛr/
+j093|/ən ˌɪnstəˈleɪʃən fi/
+j094|/meɪnˈteɪn haɪ ˈstændɚdz/
+j095|/rɪˈpɛr ðə ˈdæmədʒ/
+j096|/ə rɪˈpleɪsmənt pɑrt/
+j097|/sɛnd ə tɛkˈnɪʃən/
+j098|/ˌɪnˈspɛkt ðə ˈfæktɚi/
+j099|/ə ˈseɪfti ˌɪnˈspɛktɚ/
+j100|/ˈɑpɚˌeɪt ə məˈʃin/
+j101|/dɪˈstrɪbjut ˈflaɪɚz/
+j102|/loʊd ə trʌk/
+j103|/stæk/
+j104|/ˈstɔrədʒ speɪs/
+j105|/əpˈɡreɪd ðə ˈsɪstəm/
+j106|/ˈrɛnəˌveɪt ðə ˈbɪldɪŋ/
+j107|/ˈʌndɚ kənˈstrʌkʃən/
+j108|/ə ˈbɪldɪŋ ˈkɑnˌtræktɚ/
+j109|/ə ˈstɔrədʒ fəˈsɪlɪti/
+j110|/kəˈmɝʃəl ˈprɑpɚti/
+j111|/ə nu ˈtɛnənt/
+j112|/ə ˌrɛzɪˈdɛnʃəl ˈɛriə/
+j113|/ən əˈpɑrtmənt ˈkɑmplɛks/
+j114|/ə ˈveɪkənt ˈjunət/
+j115|/ə ˈpɑrkɪŋ ˈpɝˌmɪt/
+j116|/ðə ˈɔfɪs ˈleɪˌaʊt/
+j117|/ðə meɪn ˈɛntrəns/
+j118|/ˈwɔˌkweɪ/
+j119|/ən aɪl sit/
+j120|/ˈpætiˌoʊ/
+j121|/ə kənˈstrʌkʃən kru/
+j122|/ə ˈfæbrɪk ˈsæmpəl/
+j123|/ə hɪˈstɔrɪk ˈbɪldɪŋ/
+j124|/ə ˈkwaɪət ˈneɪbɚˌhʊd/
+j125|/ðə ˈsɪti ˈkaʊnsəl/
+j126|/rɪˈzɝv ə ˈteɪbəl/
+j127|/ə ˌkɑnfɚˈmeɪʃən ˈnʌmbɚ/
+j128|/ˈkænsəl ən ˈɔrdɚ/
+j129|/dɪˈpɑrt frʌm/
+j130|/bɔrd ə treɪn/
+j131|/ən ˈɛrˌpɔrt ˈʃʌtəl/
+j132|/ˈpʌblɪk ˌtrænspɚˈteɪʃən/
+j133|/ə ˈpɑpjəlɚ ˌdɛstəˈneɪʃən/
+j134|/sɝv ˈbɛvrɪdʒɪz/
+j135|/frɛʃ ˌɪnˈɡridiənts/
+j136|/ə ˈwɛlkəm rɪˈsɛpʃən/
+j137|/ˈsɛləˌbreɪt ən ˌænəˈvɝsɚi/
+j138|/ə laɪv pɚˈfɔrməns/
+j139|/ækˈsɛpt ən ˌɪnvɪˈteɪʃən/
+j140|/ðə ɪˈvɛnt ˈɔrɡəˌnaɪzɚ/
+j141|/hoʊst ən ɪˈvɛnt/
+j142|/ən ˈʌpˌkʌmɪŋ ɪˈvɛnt/
+j143|/ə ˌrɛdʒɪˈstreɪʃən fɔrm/
+j144|/ə mjuˈziəm ɪɡˈzɪbɪt/
+j145|/ən ɑrt ˌɛksəˈbɪʃən/
+j146|/meɪk ə doʊˈneɪʃən/
+j147|/ə ˈmʌnθli ˈnuzˌlɛtɚ/
+j148|/trit ə ˈpeɪʃənt/
+j149|/ˈfɑrməsi/
+j150|/hɛlθ ˌɪnˈʃʊrəns/
+j151|/kɑz ˌɪnkənˈvinjəns/
+j152|/bi riˈkwaɪɚd tu/
+j153|/bi ɪkˈspɛktəd tu/
+j154|/bi səˈpoʊzd tu/
+j155|/kənˈsɪdɚ ˈtʃeɪndʒɪŋ/
+j156|/dəˈtɝmən ðə kɑz/
+j157|/ɪˈvæljuˌeɪt ðə rɪˈzʌlts/
+j158|/aɪˈdɛntəˌfaɪ ðə ˈprɑbləm/
+j159|/rɪˈzʌlts ˈɪndəˌkeɪt ðæt/
+j160|/ˈhændəl kəmˈpleɪnts/
+j161|/əˈdʒʌst ðə ˈsɛtɪŋz/
+j162|/ˌɪnˈfɔrm ˈkʌstəmɚz ʌv/
+j163|/əˈsɪst ˈkʌstəmɚz wɪð/
+j164|/rɪˈdus kɑsts/
+j165|/sik ədˈvaɪs frʌm/
+j166|/ˈfitʃɚ ˈloʊkəl ˈɑrtɪsts/
+j167|/ˈhaɪˌlaɪt ðə ˈbɛnəfɪts/
+j168|/ˈʃoʊˌkeɪs nu ˈprɑdəkts/
+j169|/ˈspɛʃəˌlaɪz ɪn/
+j170|/ˈmɑnətɚ ˈprɑɡrɛs/
+j171|/dɚˈɛkt ˈkwɛstʃənz tu/
+j172|/riˈlis ə ˈsteɪtmənt/
+j173|/bi trænsˈfɝd tu/
+j174|/əˈfɛkt seɪlz/
+j175|/pɪk ʌp ən ˈɔrdɚ/
+j176|/stɑp baɪ/
+j177|/teɪk ɔf jɚ koʊt/
+j178|/æt noʊ əˈdɪʃənəl kɑst/
+j179|/bi əˈveɪləbəl fɔr/
+j180|/bi kənˈsɝnd əˈbaʊt/
+j181|/ə kənˈvinjənt loʊˈkeɪʃən/
+j182|/ɪˈfɛktɪv ˌɪˈmiˌdiətli/
+j183|/ɪkˈstɛnsɪv ɪkˈspɪriəns/
+j184|/ˌɪmˈpruv sɪɡˈnɪfɪkəntli/
+j185|/ˌaʊtˈstændɪŋ ˈsɝvəs/
+j186|/ɪkˈsɛpʃənəl ˈkwɑləti/
+j187|/ən ˌɪmˈprɛsɪv rɪˈzʌlt/
+j188|/bi ˌɪmˈprɛst wɪð/
+j189|/əˈproʊpriət fɚ ˈtʃɪldrən/
+j190|/ən ɛˈsɛnʃəl pɑrt ʌv/
+j191|/ðə ˌɪˈnɪʃəl kɑst/
+j192|/ɪɡˈzɪstɪŋ ˈkʌstəmɚz/
+j193|/ˈpriviəs ɪkˈspɪriəns/
+j194|/ˈkɝənt ɛmˈplɔɪiz/
+j195|/ə ˈkɔrpɚət ɪˈvɛnt/
+j196|/ə ˈridʒənəl ˈmænədʒɚ/
+j197|/bi ˈiɡɚ tu/
+j198|/ə ˈtʃæləndʒɪŋ ˈprɑdʒɛkt/
+j199|/ə ˈdʒɛnɚəs doʊˈneɪʃən/
+j200|/rɪˈnu ˌɔtəˈmætɪkli/
+j201|/rɪˈspɑnd ˈprɑmptli/
+j202|/stɑrt ˌɪˈmiˌdiətli/
+j203|/ˈfrikwəntli æskt ˈkwɛstʃənz/
+j204|/ˈkɝəntli ˌʌnəˈveɪləbəl/
+j205|/ənˈfɔrtʃənətli/
+j206|/ə ˈtɛknɪkəl ˈɪʃu/
+j207|/ə rɪˈtɝn ˈpɑləsi/
+j208|/ˈseɪfti ˈɡaɪdˌlaɪnz/
+j209|/ə ˈkʌstəmɚ ˌɪnˈkwaɪˌri/
+j210|/tʃɛk əˌveɪləˈbɪləti/
+j211|/ə waɪd səˈlɛkʃən ʌv/
+j212|/ə kəˈmɪtmənt tu/
+j213|/əˈpɑn kəmˈpliʃən ʌv/
+j214|/ə dɪˈteɪld əˈnæləsəs/
+j215|/fɚ kəˈmɝʃəl jus/
+a001|/pʊt ˈfɔrwɚd ə ˈθɪri/
+a002|/ə ˈmeɪdʒɚ dɪˈskʌvɚi/
+a003|/du ən ɪkˈspɛrəmənt/
+a004|/ən ˈækjɚət priˈdɪkʃən/
+a005|/ʃɛr ˌkɛrəktɚˈɪstɪks wɪð/
+a006|/ə ki kəmˈpoʊnənt ʌv/
+a007|/ə ˈkɑmplɛks ˈprɑˌsɛs/
+a008|/dʒəˈnɛtɪk dɪˈvɝsɪti/
+a009|/dɚˈɛkt ˌɑbzɚˈveɪʃən/
+a010|/ðə ˌɪnˈvɛnʃən ʌv/
+a011|/ə trəˈdɪʃənəl tɛkˈnik/
+a012|/ə ˈrændəm ˈsæmpəl/
+a013|/mit ðə kraɪˈtɪriə/
+a014|/feɪs ɪkˈstɪŋkʃən/
+a015|/ˈklaɪmət tʃeɪndʒ/
+a016|/ɪnˌvaɪrənˈmɛntəl ˈdæmədʒ/
+a017|/ikəˈlɑdʒɪkəl ˈbæləns/
+a018|/ə tʃæns əv sɚˈvaɪvəl/
+a019|/ðə dɪˈstrʌkʃən ʌv/
+a020|/ˈmɑdɚn ˈæɡrɪˌkʌltʃɚ/
+a021|/ə riˈsaɪkəlɪŋ ˈproʊˌɡræm/
+a022|/ðə ɝθs ˈætməsˌfɪr/
+a023|/ə ˈtrɑpɪkəl ˈraɪnˌfɔrəst/
+a024|/ɪnˌvaɪrənˈmɛntəl prəˈtɛkʃən/
+a025|/ˈhɑrmfəl ɪˈfɛkts/
+a026|/ə ˌmʌltiˈkʌltʃɚəl səˈsaɪəti/
+a027|/ə sɛns əv kəˈmjunəti/
+a028|/ˈɡʌvɚmənt ˈfʌndɪŋ/
+a029|/ðə ˈlɔŋˈtɝm ˌʌnɛmˈplɔɪd/
+a030|/ə skɪld ˈwɝkˌfɔrs/
+a031|/ðə ˌɪnˈdʌstriəl ˌrɛvəˈluʃən/
+a032|/ən ˈɝli ˈsɛtəlmənt/
+a033|/ən ˈeɪntʃənt ˌsɪvəlɪˈzeɪʃən/
+a034|/ˈhjumən bɪˈheɪvjɚ/
+a035|/ðə əˈbɪləˌti tu/
+a036|/əˈtɛnd ə ˈlɛktʃɚ/
+a037|/ə ˈwikli tuˈtɔriəl/
+a038|/hænd ɪn ən əˈsaɪnmənt/
+a039|/ˈstudənt əˌkɑməˈdeɪʃən/
+a040|/ˌɪndəˈvɪdʒəwəl ˈdɪfɚənsɪz/
+a041|/ˈmɛdəkəl ˈtritmənt/
+a042|/ˈlɔŋˈtɝm ˈmɛmɚi/
+a043|/ˈlɛʒɚ ækˈtɪvətiz/
+a044|/ɑn ˈævɚɪdʒ/
+a045|/raɪz ˈstɛdəli/
+a046|/ˈrɛlətɪvli loʊ/
+a047|/bi ˈlɑrdʒli du tu/
+a048|/dɪˈspaɪt ðə fækt ðæt/
+a049|/ˌhaʊˈɛvɚ/
+a050|/ˈðɛrˌfɔr/
+a051|/mɔˈroʊvɚ/
+a052|/ˈbɛnəfɪt frʌm/
+a053|/ə kənˈsɪdɚəbəl əˈmaʊnt ʌv/
+a054|/hæv ðə pəˈtɛnʃəl tu/
