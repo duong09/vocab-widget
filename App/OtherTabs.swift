@@ -415,7 +415,7 @@ struct TalkShot: View {
     @State private var talk: Talk?
 
     static let reply = """
-    {"ok": true, "title": "Đi cà phê với bạn", "partner": "bạn", "sounds": [], "lines": [
+    {"ok": true, "title": "Đi cà phê với bạn", "partner": "bạn thân", "sounds": [], "lines": [
      {"me": false, "en": "Hey! Do you want to get a coffee?", "vi": "Này, đi uống cà phê không?"},
      {"me": true, "en": "Sure! I know a nice place near here.", "vi": "Được chứ! Mình biết một quán hay gần đây."},
      {"me": false, "en": "Great. What do you usually drink?", "vi": "Hay quá. Bạn hay uống gì?"},

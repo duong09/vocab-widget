@@ -81,7 +81,7 @@
   {"me": false, "en": "Take this medicine and get some rest.", "vi": "Bạn uống thuốc này và nghỉ ngơi nhé."},
   {"me": true, "en": "How many times a day should I take it?", "vi": "Một ngày tôi uống mấy lần ạ?"}
  ]},
- {"id": "phone", "icon": "phone.fill", "title": "Gọi điện hẹn gặp", "partner": "bạn", "lines": [
+ {"id": "phone", "icon": "phone.fill", "title": "Gọi điện hẹn gặp", "partner": "bạn thân", "lines": [
   {"me": false, "en": "Hello? Who is this?", "vi": "A lô? Ai đấy ạ?"},
   {"me": true, "en": "Hi, it's Minh. Are you busy now?", "vi": "Chào, Minh đây. Bạn đang bận không?"},
   {"me": false, "en": "Not really. What's up?", "vi": "Không hẳn. Có chuyện gì thế?"},
@@ -171,7 +171,7 @@
   {"me": false, "en": "Okay. I made a new friend today.", "vi": "Vâng. Hôm nay con có bạn mới."},
   {"me": true, "en": "That's wonderful. What's your friend's name?", "vi": "Tuyệt quá. Bạn con tên là gì?"}
  ]},
- {"id": "birthday", "icon": "gift.fill", "title": "Rủ đi sinh nhật", "partner": "bạn", "lines": [
+ {"id": "birthday", "icon": "gift.fill", "title": "Rủ đi sinh nhật", "partner": "bạn thân", "lines": [
   {"me": false, "en": "What are you doing on Saturday?", "vi": "Thứ Bảy bạn làm gì?"},
   {"me": true, "en": "Nothing special. Why do you ask?", "vi": "Không có gì đặc biệt. Sao bạn hỏi vậy?"},
   {"me": false, "en": "It's my birthday. Can you come?", "vi": "Sinh nhật tôi. Bạn đến được không?"},
@@ -181,7 +181,7 @@
   {"me": false, "en": "You're so sweet. It starts at six.", "vi": "Bạn dễ thương quá. Sáu giờ bắt đầu nhé."},
   {"me": true, "en": "Great. I can't wait to see everyone.", "vi": "Hay quá. Tôi mong gặp mọi người lắm."}
  ]},
- {"id": "sorry", "icon": "clock.fill", "title": "Xin lỗi vì đến muộn", "partner": "bạn", "lines": [
+ {"id": "sorry", "icon": "clock.fill", "title": "Xin lỗi vì đến muộn", "partner": "bạn thân", "lines": [
   {"me": false, "en": "Hey, where are you?", "vi": "Này, bạn đang ở đâu đấy?"},
   {"me": true, "en": "I'm so sorry. I missed the bus.", "vi": "Tôi xin lỗi nhiều. Tôi lỡ xe buýt."},
   {"me": false, "en": "That's okay. When will you get here?", "vi": "Không sao. Khi nào bạn tới?"},
@@ -191,7 +191,7 @@
   {"me": false, "en": "Got it. Be careful on the way.", "vi": "Rồi nhé. Đi đường cẩn thận."},
   {"me": true, "en": "Thanks for waiting. Dinner is on me.", "vi": "Cảm ơn bạn đã đợi. Bữa tối để tôi trả."}
  ]},
- {"id": "study", "icon": "book.fill", "title": "Rủ nhau học tiếng Anh", "partner": "bạn", "lines": [
+ {"id": "study", "icon": "book.fill", "title": "Rủ nhau học tiếng Anh", "partner": "bạn thân", "lines": [
   {"me": false, "en": "Your English is getting better.", "vi": "Tiếng Anh của bạn tiến bộ rồi đấy."},
   {"me": true, "en": "Thank you. I practice every day.", "vi": "Cảm ơn bạn. Ngày nào tôi cũng tập."},
   {"me": false, "en": "How do you practice?", "vi": "Bạn tập thế nào?"},

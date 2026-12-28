@@ -155,13 +155,14 @@ pub fn grade(p: &Phrase, sentence: usize, logits: &[f32], vocab: usize, hidden: 
 }
 
 /// Những từ cần sửa, nặng nhất trước, mỗi từ một âm yếu nhất kèm cách sửa.
+/// Bỏ qua từ chỉ có một âm như "I" và "a": người bản xứ đọc lướt nên máy hay chấm thấp dù đọc đúng.
 fn fixes(text: &str, words: &[Vec<(&'static str, usize)>], points: &[Vec<i64>]) -> Vec<Value> {
     let mut found: Vec<(i64, Value)> = text
         .split(' ')
         .zip(words.iter().zip(points))
         .filter_map(|(word, (sounds, points))| {
             let (at, score) = points.iter().copied().enumerate().min_by_key(|(_, n)| *n)?;
-            if score >= PASS_SCORE {
+            if score >= PASS_SCORE || sounds.len() == 1 {
                 return None;
             }
             let ipa = sounds[at].0;

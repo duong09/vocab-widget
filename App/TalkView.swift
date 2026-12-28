@@ -186,7 +186,7 @@ struct TalkCover: View {
             ScrollView {
                 VStack(spacing: 16) {
                     Text(talk.title).font(.title(32)).foregroundStyle(Color.snow).multilineTextAlignment(.center)
-                    Text("Bạn nói chuyện với \(talk.partner). \(talk.mine) câu của bạn.").font(.system(size: 16)).foregroundStyle(Color.mist)
+                    Text("\(talkPartner) đóng vai \(talk.partner). Bạn có \(talk.mine) câu.").font(.system(size: 16)).foregroundStyle(Color.mist)
                         .multilineTextAlignment(.center)
                     VStack(spacing: 0) {
                         ForEach(Array(talk.lines.enumerated()), id: \.offset) { i, l in
@@ -206,17 +206,17 @@ struct TalkCover: View {
                     }
                     .padding(.horizontal, 20).padding(.vertical, 6).glass(dense: true).opacity(busy ? 0.5 : 1)
                     if !problem.isEmpty { Text(problem).font(.system(size: 15)).foregroundStyle(Color.bad).frosted() }
-                    if talk.made, AI.ready {
-                        HStack(spacing: 12) {
-                            Button { again(easier: false) } label: { Label("Soạn lại", systemImage: "arrow.clockwise").frame(maxWidth: .infinity) }
-                            Button { again(easier: true) } label: { Label("Dễ hơn", systemImage: "tortoise.fill").frame(maxWidth: .infinity) }
-                        }
-                        .buttonStyle(QuietButton()).disabled(busy)
-                    }
                 }
                 .padding(.bottom, 8)
             }
             .scrollIndicators(.hidden)
+            if talk.made, AI.ready {
+                HStack(spacing: 12) {
+                    Button { again(easier: false) } label: { Label("Soạn lại", systemImage: "arrow.clockwise").frame(maxWidth: .infinity) }
+                    Button { again(easier: true) } label: { Label("Dễ hơn", systemImage: "tortoise.fill").frame(maxWidth: .infinity) }
+                }
+                .buttonStyle(QuietButton()).disabled(busy)
+            }
             Button(action: start) {
                 if busy { ProgressView().tint(Color.ink) } else { Text("Bắt đầu nói") }
             }
@@ -452,7 +452,7 @@ struct TalkView: View {
                     .overlay(Circle().strokeBorder(waiting ? Color.edge : .clear, lineWidth: 2))
                     .shadow(color: .glow.opacity(run.step == .listening ? 0.9 : 0.25), radius: run.step == .listening ? 26 : 10)
             }
-            .buttonStyle(.plain).disabled(waiting).accessibilityLabel(prompt)
+            .buttonStyle(.plain).allowsHitTesting(!waiting).accessibilityLabel(prompt)
             HStack(spacing: 12) {
                 Text(prompt).font(.system(size: 16, weight: .semibold)).frosted()
                 if run.canSkip { Button("Để sau") { run.skip() }.buttonStyle(QuietButton()) }
@@ -512,7 +512,8 @@ struct TalkView: View {
         switch run.step {
         case .listening: run.stop()
         case .paused: run.resume()
-        default: run.listen()
+        case .fix: run.listen()
+        default: break
         }
     }
 

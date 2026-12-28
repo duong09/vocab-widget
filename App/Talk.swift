@@ -127,7 +127,7 @@ enum TalkWriter {
         Fields:
         - ok: false if the topic has no meaning or is not suitable for a language lesson. Then leave the other fields empty.
         - title: a short Vietnamese title, at most 30 characters.
-        - partner: who the partner is, in Vietnamese, one to four words, lower case, for example "người bán".
+        - partner: who the partner is, in Vietnamese, one to four words, lower case, for example "người bán" or "bạn thân". Never just "bạn".
         - lines: exactly 8 lines. The partner speaks first, then they take turns, one line each. me is true for the learner's lines.
           en: natural everyday spoken English with contractions, CEFR \(easier ? "A1, 3 to 6 words for the learner's lines" : "A2, 4 to 10 words for the learner's lines"), at most 14 words for the partner. Very common words only. Each reply must clearly answer the line before it.
           vi: how an ordinary Vietnamese person would say it, not word for word.
