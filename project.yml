@@ -43,7 +43,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSMicrophoneUsageDescription: App nghe bạn đọc cụm từ để kiểm tra phát âm.
+        NSMicrophoneUsageDescription: App nghe bạn đọc cụm từ và nói theo hội thoại để kiểm tra phát âm.
         NSSupportsLiveActivities: true
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [vn.sumhy.board]

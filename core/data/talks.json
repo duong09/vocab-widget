@@ -1,0 +1,204 @@
+[
+ {"id": "order", "icon": "cup.and.saucer.fill", "title": "Gọi đồ uống ở quán", "partner": "người bán", "lines": [
+  {"me": false, "en": "Hi there. What can I get you?", "vi": "Chào bạn. Bạn dùng gì?"},
+  {"me": true, "en": "Hi. Can I have an iced coffee, please?", "vi": "Chào anh. Cho tôi một cà phê đá nhé."},
+  {"me": false, "en": "Sure. What size would you like?", "vi": "Được ạ. Bạn muốn cỡ nào?"},
+  {"me": true, "en": "A small one, please. Not too sweet.", "vi": "Cỡ nhỏ thôi. Đừng ngọt quá nhé."},
+  {"me": false, "en": "Okay. Is it for here or to go?", "vi": "Vâng. Bạn uống ở đây hay mang đi?"},
+  {"me": true, "en": "To go, please. I'm in a hurry.", "vi": "Mang đi nhé. Tôi đang vội."},
+  {"me": false, "en": "No problem. Can I have your name?", "vi": "Không sao. Cho tôi xin tên bạn?"},
+  {"me": true, "en": "It's Lan. Can I pay by card?", "vi": "Tôi là Lan. Tôi trả bằng thẻ được không?"}
+ ]},
+ {"id": "firstday", "icon": "briefcase.fill", "title": "Ngày đầu đi làm", "partner": "đồng nghiệp mới", "lines": [
+  {"me": false, "en": "Hi, you must be new here.", "vi": "Chào, chắc bạn là người mới."},
+  {"me": true, "en": "Yes, today is my first day.", "vi": "Vâng, hôm nay là ngày đầu của tôi."},
+  {"me": false, "en": "Welcome! What team are you on?", "vi": "Chào mừng bạn! Bạn ở nhóm nào?"},
+  {"me": true, "en": "I'm on the sales team.", "vi": "Tôi ở nhóm bán hàng."},
+  {"me": false, "en": "Great. Have you met everyone yet?", "vi": "Hay quá. Bạn gặp mọi người chưa?"},
+  {"me": true, "en": "Not yet. I only know my boss.", "vi": "Chưa. Tôi mới biết sếp thôi."},
+  {"me": false, "en": "Come with me. I'll show you around.", "vi": "Đi với tôi. Tôi dẫn bạn đi một vòng."},
+  {"me": true, "en": "Thank you. That's very kind of you.", "vi": "Cảm ơn bạn. Bạn tốt quá."},
+  {"me": false, "en": "Do you want to have lunch together later?", "vi": "Lát nữa mình ăn trưa chung không?"},
+  {"me": true, "en": "I'd love to. What time do you eat?", "vi": "Tôi thích lắm. Mấy giờ bạn ăn?"}
+ ]},
+ {"id": "weather", "icon": "cloud.rain.fill", "title": "Nói chuyện thời tiết", "partner": "hàng xóm", "lines": [
+  {"me": false, "en": "Wow, it's really hot today.", "vi": "Trời, hôm nay nóng thật."},
+  {"me": true, "en": "Yes, it is. I don't want to go out.", "vi": "Ừ, nóng thật. Tôi chẳng muốn ra ngoài."},
+  {"me": false, "en": "I think it will rain this afternoon.", "vi": "Tôi nghĩ chiều nay sẽ mưa."},
+  {"me": true, "en": "I hope so. We need some rain.", "vi": "Mong là vậy. Mình đang cần mưa."},
+  {"me": false, "en": "Do you have an umbrella with you?", "vi": "Bạn có mang ô theo không?"},
+  {"me": true, "en": "No, I left it at home.", "vi": "Không, tôi để quên ở nhà."},
+  {"me": false, "en": "You can borrow mine if you want.", "vi": "Bạn mượn của tôi cũng được."},
+  {"me": true, "en": "Thanks a lot. I'll bring it back tomorrow.", "vi": "Cảm ơn nhiều nhé. Mai tôi mang trả."}
+ ]},
+ {"id": "directions", "icon": "map.fill", "title": "Hỏi đường", "partner": "người đi đường", "lines": [
+  {"me": false, "en": "Hello. Do you need any help?", "vi": "Chào bạn. Bạn cần giúp gì không?"},
+  {"me": true, "en": "Yes, please. I'm looking for the train station.", "vi": "Vâng. Tôi đang tìm ga tàu."},
+  {"me": false, "en": "It's not far. Go straight and turn left.", "vi": "Không xa đâu. Đi thẳng rồi rẽ trái."},
+  {"me": true, "en": "Should I turn left at the bank?", "vi": "Tôi rẽ trái ở chỗ ngân hàng phải không?"},
+  {"me": false, "en": "Yes, that's right. Then walk for two minutes.", "vi": "Đúng rồi. Rồi đi bộ thêm hai phút."},
+  {"me": true, "en": "Great. Is it a big building?", "vi": "Hay quá. Nó là tòa nhà lớn à?"},
+  {"me": false, "en": "Yes, you can't miss it.", "vi": "Ừ, bạn sẽ thấy ngay thôi."},
+  {"me": true, "en": "Thank you so much for your help.", "vi": "Cảm ơn bạn đã giúp nhiều nhé."}
+ ]},
+ {"id": "weekend", "icon": "sun.max.fill", "title": "Kể chuyện cuối tuần", "partner": "đồng nghiệp", "lines": [
+  {"me": false, "en": "Hey, how was your weekend?", "vi": "Này, cuối tuần của bạn thế nào?"},
+  {"me": true, "en": "It was good. I stayed home and cooked.", "vi": "Vui lắm. Tôi ở nhà nấu ăn."},
+  {"me": false, "en": "Nice. What did you make?", "vi": "Hay đấy. Bạn nấu món gì?"},
+  {"me": true, "en": "I made chicken soup for my family.", "vi": "Tôi nấu súp gà cho cả nhà."},
+  {"me": false, "en": "That sounds delicious. Did they like it?", "vi": "Nghe ngon quá. Mọi người có thích không?"},
+  {"me": true, "en": "Yes, they did. My son ate three bowls.", "vi": "Có chứ. Con trai tôi ăn ba bát."},
+  {"me": false, "en": "Wow. You must be a good cook.", "vi": "Chà. Chắc bạn nấu ăn giỏi lắm."},
+  {"me": true, "en": "Not really, but I'm learning.", "vi": "Cũng không hẳn, nhưng tôi đang học."}
+ ]},
+ {"id": "market", "icon": "cart.fill", "title": "Đi chợ mua trái cây", "partner": "người bán", "lines": [
+  {"me": false, "en": "Good morning. What are you looking for?", "vi": "Chào buổi sáng. Bạn tìm mua gì?"},
+  {"me": true, "en": "Good morning. How much are the oranges?", "vi": "Chào chị. Cam giá bao nhiêu vậy?"},
+  {"me": false, "en": "They're two dollars for a bag.", "vi": "Hai đô một túi."},
+  {"me": true, "en": "Are they sweet?", "vi": "Cam có ngọt không?"},
+  {"me": false, "en": "Yes, very sweet. Try one.", "vi": "Ngọt lắm. Bạn ăn thử đi."},
+  {"me": true, "en": "It's really good. I'll take two bags.", "vi": "Ngon thật. Tôi lấy hai túi."},
+  {"me": false, "en": "Here you are. Anything else?", "vi": "Của bạn đây. Còn gì nữa không?"},
+  {"me": true, "en": "No, that's all. Thank you.", "vi": "Không, vậy thôi. Cảm ơn chị."}
+ ]},
+ {"id": "restaurant", "icon": "fork.knife", "title": "Gọi món ở nhà hàng", "partner": "người phục vụ", "lines": [
+  {"me": false, "en": "Good evening. Are you ready to order?", "vi": "Chào buổi tối. Quý khách gọi món chưa ạ?"},
+  {"me": true, "en": "Yes. I'd like the fried rice, please.", "vi": "Rồi. Cho tôi món cơm chiên."},
+  {"me": false, "en": "Would you like something to drink?", "vi": "Quý khách muốn uống gì không?"},
+  {"me": true, "en": "Just water, please.", "vi": "Cho tôi nước lọc thôi."},
+  {"me": false, "en": "Is there anything you can't eat?", "vi": "Có món gì quý khách không ăn được không?"},
+  {"me": true, "en": "Yes, I can't eat peanuts.", "vi": "Có, tôi không ăn được đậu phộng."},
+  {"me": false, "en": "Okay, I'll tell the kitchen.", "vi": "Vâng, tôi sẽ báo với bếp."},
+  {"me": true, "en": "Thank you. Could we also have some napkins?", "vi": "Cảm ơn. Cho chúng tôi thêm khăn giấy nhé?"}
+ ]},
+ {"id": "doctor", "icon": "stethoscope", "title": "Đi khám bệnh", "partner": "bác sĩ", "lines": [
+  {"me": false, "en": "Hello. What seems to be the problem?", "vi": "Chào bạn. Bạn thấy trong người thế nào?"},
+  {"me": true, "en": "I have a bad headache and a cough.", "vi": "Tôi đau đầu nặng và bị ho."},
+  {"me": false, "en": "How long have you felt like this?", "vi": "Bạn bị như vậy bao lâu rồi?"},
+  {"me": true, "en": "Since Monday. I can't sleep well.", "vi": "Từ thứ Hai. Tôi ngủ không ngon."},
+  {"me": false, "en": "Do you have a fever?", "vi": "Bạn có sốt không?"},
+  {"me": true, "en": "I had one last night.", "vi": "Tối qua tôi có sốt."},
+  {"me": false, "en": "Take this medicine and get some rest.", "vi": "Bạn uống thuốc này và nghỉ ngơi nhé."},
+  {"me": true, "en": "How many times a day should I take it?", "vi": "Một ngày tôi uống mấy lần ạ?"}
+ ]},
+ {"id": "phone", "icon": "phone.fill", "title": "Gọi điện hẹn gặp", "partner": "bạn", "lines": [
+  {"me": false, "en": "Hello? Who is this?", "vi": "A lô? Ai đấy ạ?"},
+  {"me": true, "en": "Hi, it's Minh. Are you busy now?", "vi": "Chào, Minh đây. Bạn đang bận không?"},
+  {"me": false, "en": "Not really. What's up?", "vi": "Không hẳn. Có chuyện gì thế?"},
+  {"me": true, "en": "Do you want to see a movie tonight?", "vi": "Tối nay đi xem phim không?"},
+  {"me": false, "en": "Sure. What time does it start?", "vi": "Được chứ. Mấy giờ phim chiếu?"},
+  {"me": true, "en": "It starts at seven. Let's meet at six.", "vi": "Bảy giờ chiếu. Mình gặp nhau lúc sáu giờ nhé."},
+  {"me": false, "en": "Okay. Where should we meet?", "vi": "Được. Mình gặp ở đâu?"},
+  {"me": true, "en": "In front of the theater. Don't be late!", "vi": "Trước cửa rạp nhé. Đừng đến muộn!"}
+ ]},
+ {"id": "hotel", "icon": "bed.double.fill", "title": "Nhận phòng khách sạn", "partner": "lễ tân", "lines": [
+  {"me": false, "en": "Welcome. Do you have a reservation?", "vi": "Xin chào. Quý khách có đặt phòng trước không?"},
+  {"me": true, "en": "Yes, I booked a room for two nights.", "vi": "Có, tôi đặt một phòng hai đêm."},
+  {"me": false, "en": "May I see your passport, please?", "vi": "Cho tôi xem hộ chiếu của quý khách nhé?"},
+  {"me": true, "en": "Of course. Here you are.", "vi": "Vâng. Của tôi đây."},
+  {"me": false, "en": "Thank you. Your room is on the third floor.", "vi": "Cảm ơn. Phòng của quý khách ở tầng ba."},
+  {"me": true, "en": "Great. What time is breakfast?", "vi": "Hay quá. Mấy giờ có bữa sáng?"},
+  {"me": false, "en": "It's from six to ten.", "vi": "Từ sáu giờ đến mười giờ ạ."},
+  {"me": true, "en": "Perfect. Is the Wi-Fi free?", "vi": "Tuyệt. Wifi có miễn phí không?"}
+ ]},
+ {"id": "airport", "icon": "airplane", "title": "Làm thủ tục ở sân bay", "partner": "nhân viên", "lines": [
+  {"me": false, "en": "Good morning. Where are you flying today?", "vi": "Chào buổi sáng. Hôm nay bạn bay đi đâu?"},
+  {"me": true, "en": "I'm flying to Singapore.", "vi": "Tôi bay đi Singapore."},
+  {"me": false, "en": "How many bags would you like to check in?", "vi": "Bạn muốn gửi mấy hành lý?"},
+  {"me": true, "en": "Just one. This one is my hand luggage.", "vi": "Một thôi. Cái này là hành lý xách tay."},
+  {"me": false, "en": "Would you like a window seat?", "vi": "Bạn muốn ngồi cạnh cửa sổ không?"},
+  {"me": true, "en": "Yes, please. I like to look outside.", "vi": "Vâng. Tôi thích nhìn ra ngoài."},
+  {"me": false, "en": "Here is your ticket. Your gate is twelve.", "vi": "Vé của bạn đây. Cửa số mười hai."},
+  {"me": true, "en": "Thanks. What time do we board?", "vi": "Cảm ơn. Mấy giờ thì lên máy bay?"}
+ ]},
+ {"id": "clothes", "icon": "tshirt.fill", "title": "Mua quần áo", "partner": "người bán", "lines": [
+  {"me": false, "en": "Hi. Can I help you find something?", "vi": "Chào bạn. Bạn cần tìm gì không?"},
+  {"me": true, "en": "Yes. I'm looking for a blue shirt.", "vi": "Có. Tôi đang tìm áo sơ mi xanh."},
+  {"me": false, "en": "We have some over here. What size are you?", "vi": "Bên này có mấy cái. Bạn mặc cỡ nào?"},
+  {"me": true, "en": "I think I'm a medium.", "vi": "Tôi nghĩ là cỡ vừa."},
+  {"me": false, "en": "Here you go. Do you want to try it on?", "vi": "Đây ạ. Bạn muốn mặc thử không?"},
+  {"me": true, "en": "Yes, please. Where is the fitting room?", "vi": "Có. Phòng thử đồ ở đâu ạ?"},
+  {"me": false, "en": "It's at the back, on the right.", "vi": "Ở phía sau, bên phải."},
+  {"me": true, "en": "Thank you. It fits me very well.", "vi": "Cảm ơn. Áo này tôi mặc rất vừa."}
+ ]},
+ {"id": "family", "icon": "person.3.fill", "title": "Kể về gia đình", "partner": "bạn mới", "lines": [
+  {"me": false, "en": "Do you have a big family?", "vi": "Gia đình bạn có đông không?"},
+  {"me": true, "en": "Not really. There are four of us.", "vi": "Không hẳn. Nhà tôi có bốn người."},
+  {"me": false, "en": "Do you have any brothers or sisters?", "vi": "Bạn có anh chị em không?"},
+  {"me": true, "en": "I have one younger sister.", "vi": "Tôi có một em gái."},
+  {"me": false, "en": "What does she do?", "vi": "Em ấy làm gì?"},
+  {"me": true, "en": "She's a student. She loves music.", "vi": "Em ấy là sinh viên. Em rất thích nhạc."},
+  {"me": false, "en": "Do you live with your parents?", "vi": "Bạn sống cùng bố mẹ à?"},
+  {"me": true, "en": "Yes, I do. My mom cooks every day.", "vi": "Ừ. Ngày nào mẹ tôi cũng nấu ăn."}
+ ]},
+ {"id": "hobby", "icon": "gamecontroller.fill", "title": "Nói về sở thích", "partner": "bạn mới", "lines": [
+  {"me": false, "en": "What do you do in your free time?", "vi": "Lúc rảnh bạn hay làm gì?"},
+  {"me": true, "en": "I usually listen to music and read books.", "vi": "Tôi hay nghe nhạc và đọc sách."},
+  {"me": false, "en": "Cool. What kind of music do you like?", "vi": "Hay đấy. Bạn thích loại nhạc nào?"},
+  {"me": true, "en": "I like slow songs. They help me relax.", "vi": "Tôi thích nhạc chậm. Nó giúp tôi thư giãn."},
+  {"me": false, "en": "Do you play any sports?", "vi": "Bạn có chơi thể thao không?"},
+  {"me": true, "en": "Yes, I play badminton on Sundays.", "vi": "Có, chủ nhật tôi chơi cầu lông."},
+  {"me": false, "en": "Can I join you sometime?", "vi": "Hôm nào cho tôi chơi cùng được không?"},
+  {"me": true, "en": "Of course. The more, the better.", "vi": "Tất nhiên rồi. Càng đông càng vui."}
+ ]},
+ {"id": "meeting", "icon": "person.2.wave.2.fill", "title": "Phát biểu trong cuộc họp", "partner": "sếp", "lines": [
+  {"me": false, "en": "How is the project going?", "vi": "Dự án đang thế nào rồi?"},
+  {"me": true, "en": "That's a great question. Let me think for a second.", "vi": "Câu hỏi hay đấy ạ. Cho tôi nghĩ một chút."},
+  {"me": false, "en": "Sure, take your time.", "vi": "Được, cứ từ từ."},
+  {"me": true, "en": "We finished the first part last week.", "vi": "Tuần trước chúng tôi đã xong phần đầu."},
+  {"me": false, "en": "Good. Is there any problem?", "vi": "Tốt. Có vấn đề gì không?"},
+  {"me": true, "en": "Yes, we need more time for testing.", "vi": "Có, chúng tôi cần thêm thời gian để kiểm tra."},
+  {"me": false, "en": "How much more time do you need?", "vi": "Các bạn cần thêm bao lâu?"},
+  {"me": true, "en": "About one week. I'll send you a new plan.", "vi": "Khoảng một tuần. Tôi sẽ gửi kế hoạch mới."}
+ ]},
+ {"id": "taxi", "icon": "car.fill", "title": "Đi taxi", "partner": "tài xế", "lines": [
+  {"me": false, "en": "Hello. Where would you like to go?", "vi": "Chào bạn. Bạn muốn đi đâu?"},
+  {"me": true, "en": "To the city center, please.", "vi": "Cho tôi đến trung tâm thành phố."},
+  {"me": false, "en": "Okay. Are you here on vacation?", "vi": "Vâng. Bạn đến đây nghỉ mát à?"},
+  {"me": true, "en": "No, I'm here for work.", "vi": "Không, tôi đến đây làm việc."},
+  {"me": false, "en": "I see. There's a lot of traffic today.", "vi": "Ra vậy. Hôm nay đường đông lắm."},
+  {"me": true, "en": "How long will it take?", "vi": "Mất bao lâu thì tới?"},
+  {"me": false, "en": "About thirty minutes.", "vi": "Khoảng ba mươi phút."},
+  {"me": true, "en": "That's fine. Please drop me off at the corner.", "vi": "Được. Cho tôi xuống ở góc đường nhé."}
+ ]},
+ {"id": "kid", "icon": "figure.and.child.holdinghands", "title": "Đón con tan học", "partner": "con", "lines": [
+  {"me": false, "en": "Mom, I'm so hungry!", "vi": "Mẹ ơi, con đói quá!"},
+  {"me": true, "en": "Let's go home and eat dinner.", "vi": "Mình về nhà ăn tối nhé."},
+  {"me": false, "en": "What are we having?", "vi": "Hôm nay mình ăn gì ạ?"},
+  {"me": true, "en": "We're having rice and fish.", "vi": "Mình ăn cơm với cá."},
+  {"me": false, "en": "Can I play before dinner?", "vi": "Con chơi trước khi ăn được không?"},
+  {"me": true, "en": "Yes, but wash your hands first.", "vi": "Được, nhưng con rửa tay trước đã."},
+  {"me": false, "en": "Okay. I made a new friend today.", "vi": "Vâng. Hôm nay con có bạn mới."},
+  {"me": true, "en": "That's wonderful. What's your friend's name?", "vi": "Tuyệt quá. Bạn con tên là gì?"}
+ ]},
+ {"id": "birthday", "icon": "gift.fill", "title": "Rủ đi sinh nhật", "partner": "bạn", "lines": [
+  {"me": false, "en": "What are you doing on Saturday?", "vi": "Thứ Bảy bạn làm gì?"},
+  {"me": true, "en": "Nothing special. Why do you ask?", "vi": "Không có gì đặc biệt. Sao bạn hỏi vậy?"},
+  {"me": false, "en": "It's my birthday. Can you come?", "vi": "Sinh nhật tôi. Bạn đến được không?"},
+  {"me": true, "en": "Of course! What should I bring?", "vi": "Tất nhiên rồi! Tôi nên mang gì?"},
+  {"me": false, "en": "Just bring yourself.", "vi": "Bạn cứ đến là được."},
+  {"me": true, "en": "I'll bring a cake anyway.", "vi": "Tôi vẫn sẽ mang một cái bánh."},
+  {"me": false, "en": "You're so sweet. It starts at six.", "vi": "Bạn dễ thương quá. Sáu giờ bắt đầu nhé."},
+  {"me": true, "en": "Great. I can't wait to see everyone.", "vi": "Hay quá. Tôi mong gặp mọi người lắm."}
+ ]},
+ {"id": "sorry", "icon": "clock.fill", "title": "Xin lỗi vì đến muộn", "partner": "bạn", "lines": [
+  {"me": false, "en": "Hey, where are you?", "vi": "Này, bạn đang ở đâu đấy?"},
+  {"me": true, "en": "I'm so sorry. I missed the bus.", "vi": "Tôi xin lỗi nhiều. Tôi lỡ xe buýt."},
+  {"me": false, "en": "That's okay. When will you get here?", "vi": "Không sao. Khi nào bạn tới?"},
+  {"me": true, "en": "I'll be there in ten minutes.", "vi": "Mười phút nữa tôi tới."},
+  {"me": false, "en": "Should I order food for you?", "vi": "Tôi gọi món trước cho bạn nhé?"},
+  {"me": true, "en": "Yes, please. I'll have the same as you.", "vi": "Ừ, nhờ bạn. Tôi ăn giống bạn."},
+  {"me": false, "en": "Got it. Be careful on the way.", "vi": "Rồi nhé. Đi đường cẩn thận."},
+  {"me": true, "en": "Thanks for waiting. Dinner is on me.", "vi": "Cảm ơn bạn đã đợi. Bữa tối để tôi trả."}
+ ]},
+ {"id": "study", "icon": "book.fill", "title": "Rủ nhau học tiếng Anh", "partner": "bạn", "lines": [
+  {"me": false, "en": "Your English is getting better.", "vi": "Tiếng Anh của bạn tiến bộ rồi đấy."},
+  {"me": true, "en": "Thank you. I practice every day.", "vi": "Cảm ơn bạn. Ngày nào tôi cũng tập."},
+  {"me": false, "en": "How do you practice?", "vi": "Bạn tập thế nào?"},
+  {"me": true, "en": "I listen first, then I repeat.", "vi": "Tôi nghe trước, rồi nhắc lại."},
+  {"me": false, "en": "Is it hard to speak?", "vi": "Nói có khó không?"},
+  {"me": true, "en": "It was hard at first, but now it's fun.", "vi": "Lúc đầu khó, nhưng giờ thì vui."},
+  {"me": false, "en": "I want to try it too.", "vi": "Tôi cũng muốn thử."},
+  {"me": true, "en": "Let's practice together tonight.", "vi": "Tối nay mình cùng tập nhé."}
+ ]}
+]

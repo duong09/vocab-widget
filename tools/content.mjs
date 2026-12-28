@@ -2,6 +2,7 @@
 //   node tools/content.mjs check          kiểm trường, độ dài, trùng lặp
 //   node tools/content.mjs ipa <out.txt>  sinh IPA của cụm (cần gói cmu-pronouncing-dictionary)
 //   node tools/content.mjs cau <out.txt>  sinh IPA của câu ví dụ, mỗi chữ trong câu một mục, để chấm phát âm cả câu
+//   node tools/content.mjs noi            kiểm mọi chữ trong bài luyện nói đều có trong từ điển phát âm
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const rows = readFileSync(new URL('../core/data/phrases.txt', import.meta.url), 'utf8')
@@ -219,7 +220,21 @@ async function sentences(out) {
   }
 }
 
-if (process.argv[2] === 'ipa') await ipa(process.argv[3]);
+/** Thiếu một chữ thì app không chấm được cả câu đó. */
+async function talks() {
+  const { dictionary } = await import('cmu-pronouncing-dictionary');
+  const all = JSON.parse(readFileSync(new URL('../core/data/talks.json', import.meta.url), 'utf8'));
+  const words = all.flatMap((t) => t.lines.flatMap((l) => l.en.toLowerCase().split(' ').map((w) => w.replace(/^[^a-z]+|[^a-z]+$/g, ''))));
+  const missing = [...new Set(words)].filter((w) => !dictionary[w] && !w.split('-').every((x) => dictionary[x]));
+  if (missing.length) {
+    console.error('Bài luyện nói có chữ ngoài từ điển:', missing.join(', '));
+    process.exit(1);
+  }
+  console.log(`${all.length} bài luyện nói`);
+}
+
+if (process.argv[2] === 'noi') await talks();
+else if (process.argv[2] === 'ipa') await ipa(process.argv[3]);
 else if (process.argv[2] === 'cau') await sentences(process.argv[3]);
 else if (process.argv[2] === 'dict') {
   // Từ điển phát âm cho từ người học tự thêm. Mỗi dòng: "hello HH AH0 L OW1".

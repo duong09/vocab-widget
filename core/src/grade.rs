@@ -2,13 +2,15 @@
 //! Thang điểm học từ speechocean762, nơi năm chuyên gia chấm từng âm. Xem `eval/`.
 
 use crate::gop::{Frames, FEATURES, PHONES};
-use crate::{letters, phrases::Phrase};
+use crate::{letters, phrases::Phrase, tips};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::sync::OnceLock;
 
 /// Điểm tối thiểu để đạt.
 pub const PASS_SCORE: i64 = 80;
+/// Chỉ ra nhiều hơn chừng này một lượt thì người học không nhớ hết.
+const MOST_FIXES: usize = 3;
 
 /// Âm trong phiên âm của app, theo thứ tự tìm: ký hiệu hai chữ đứng trước.
 const IPA: [(&str, &str); 41] = [
@@ -149,6 +151,30 @@ pub fn grade(p: &Phrase, sentence: usize, logits: &[f32], vocab: usize, hidden: 
         0 => (p.text, p.ipa),
         n => (p.sample(n - 1).en, p.sample(n - 1).ipa),
     };
+    grade_text(text, ipa, logits, vocab, hidden, dim)
+}
+
+/// Những từ cần sửa, nặng nhất trước, mỗi từ một âm yếu nhất kèm cách sửa.
+fn fixes(text: &str, words: &[Vec<(&'static str, usize)>], points: &[Vec<i64>]) -> Vec<Value> {
+    let mut found: Vec<(i64, Value)> = text
+        .split(' ')
+        .zip(words.iter().zip(points))
+        .filter_map(|(word, (sounds, points))| {
+            let (at, score) = points.iter().copied().enumerate().min_by_key(|(_, n)| *n)?;
+            if score >= PASS_SCORE {
+                return None;
+            }
+            let ipa = sounds[at].0;
+            let word = word.trim_matches(|c: char| !c.is_alphanumeric());
+            Some((score, json!({"word": word, "ipa": ipa, "score": score, "tip": tips::tip(ipa, at + 1 == sounds.len())})))
+        })
+        .collect();
+    found.sort_by_key(|(score, _)| *score);
+    found.into_iter().take(MOST_FIXES).map(|(_, v)| v).collect()
+}
+
+/// Chấm một câu bất kỳ có sẵn phiên âm. Số chữ của `text` và `ipa` phải bằng nhau.
+pub fn grade_text(text: &str, ipa: &str, logits: &[f32], vocab: usize, hidden: &[f32], dim: usize) -> Value {
     if ipa.is_empty() {
         return json!({"ok": false, "score": 0, "words": [], "problem": "Phần này chưa có phiên âm nên app không chấm được."});
     }
@@ -176,6 +202,7 @@ pub fn grade(p: &Phrase, sentence: usize, logits: &[f32], vocab: usize, hidden: 
     let mean = |m: &[f32]| m.iter().sum::<f32>() / m.len().max(1) as f32;
     let mut at = 0;
     let mut lowest = f32::MAX;
+    let mut points_by_word: Vec<Vec<i64>> = Vec::new();
     let shown: Vec<Value> = text
         .split(' ')
         .zip(&words)
@@ -185,6 +212,7 @@ pub fn grade(p: &Phrase, sentence: usize, logits: &[f32], vocab: usize, hidden: 
             lowest = lowest.min(mean(m));
             let list: Vec<(String, i64)> =
                 sounds.iter().zip(m).map(|(sound, m)| (sound.0.to_string(), points(&s.phone_points, *m))).collect();
+            points_by_word.push(list.iter().map(|x| x.1).collect());
             json!({
                 "text": text, "missed": false, "score": points(&s.phone_points, mean(m)),
                 "parts": letters::parts(text, &list),
@@ -197,7 +225,7 @@ pub fn grade(p: &Phrase, sentence: usize, logits: &[f32], vocab: usize, hidden: 
     let low = mean(&sorted[..(sorted.len() / 4).max(1)]);
     let raw = s.phrase[0] * mean(&marks) + s.phrase[1] * low + s.phrase[2] * lowest + s.phrase[3];
     let total = points(&s.phrase_points, raw);
-    json!({"ok": total >= PASS_SCORE, "score": total, "raw": raw, "words": shown, "problem": ""})
+    json!({"ok": total >= PASS_SCORE, "score": total, "raw": raw, "words": shown, "fixes": fixes(text, &words, &points_by_word), "problem": ""})
 }
 
 #[cfg(test)]
@@ -268,6 +296,19 @@ mod tests {
         assert_eq!(r["words"].as_array().unwrap().len(), a.sample(0).en.split(' ').count());
         let other = grade(b, 1, &l, 392, &h, 1024);
         assert!(other["raw"].is_null() || r["raw"].as_f64() > other["raw"].as_f64(), "{r} {other}");
+    }
+
+    #[test]
+    fn a_free_sentence_names_the_words_to_fix() {
+        let said = "aɪ ˈjuʒəli drɪŋk ti";
+        let (l, h) = fake("aɪ ˈjuʒəli drɪŋk koʊld");
+        let good = grade_text("I usually drink tea.", said, &fake(said).0, 392, &fake(said).1, 1024);
+        let bad = grade_text("I usually drink tea.", said, &l, 392, &h, 1024);
+        assert_eq!(good["words"].as_array().unwrap().len(), 4);
+        assert!(good["raw"].as_f64() > bad["raw"].as_f64());
+        let fixes = bad["fixes"].as_array().unwrap();
+        assert!((1..=MOST_FIXES).contains(&fixes.len()), "{fixes:?}");
+        assert!(fixes.iter().any(|f| f["word"] == "tea" && !f["tip"].as_str().unwrap().is_empty()), "{fixes:?}");
     }
 
     #[test]

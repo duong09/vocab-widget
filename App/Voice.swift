@@ -22,12 +22,39 @@ enum Voice {
         Task {
             let url = await file(text)
             guard mine == turn else { return }
-            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
-            try? AVAudioSession.sharedInstance().setActive(true)
+            listenLoud()
             if let url, play(url, slow: slow) { return }
             // Không ghi được ra file thì đọc thẳng.
             synth.speak(utterance(text, slow: slow))
         }
+    }
+
+    /// Đọc và đợi tới khi đọc xong. Trả về false khi bị dừng giữa chừng.
+    static func finish(_ text: String, ipa: String, voice: VoiceKind, slow: Bool = false) async -> Bool {
+        stop()
+        let mine = turn
+        let url = await file(text, ipa: ipa, voice: voice)
+        guard mine == turn, !Task.isCancelled else { return false }
+        listenLoud()
+        if let url, play(url, slow: slow) {
+            while mine == turn, !Task.isCancelled, player?.isPlaying == true { try? await Task.sleep(for: .milliseconds(50)) }
+        } else {
+            synth.speak(utterance(text, slow: slow))
+            repeat { try? await Task.sleep(for: .milliseconds(100)) } while mine == turn && !Task.isCancelled && synth.isSpeaking
+        }
+        return mine == turn && !Task.isCancelled
+    }
+
+    /// Phát bản ghi của người học.
+    static func replay(_ url: URL) {
+        stop()
+        listenLoud()
+        _ = play(url, slow: false)
+    }
+
+    private static func listenLoud() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
+        try? AVAudioSession.sharedInstance().setActive(true)
     }
 
     static func stop() {
@@ -38,9 +65,9 @@ enum Voice {
     }
 
     /// Đọc sẵn ra file để bấm là nghe ngay.
-    static func prepare(_ text: String) async {
+    static func prepare(_ text: String, ipa: String = "", voice: VoiceKind = .chosen) async {
         // Lần đọc đầu sau khi mở app có thể quá 4 giây, nên thử thêm một lần.
-        if await file(text) == nil { _ = await file(text) }
+        if await file(text, ipa: ipa, voice: voice) == nil { _ = await file(text, ipa: ipa, voice: voice) }
     }
 
     private static func play(_ url: URL, slow: Bool) -> Bool {
@@ -51,8 +78,8 @@ enum Voice {
         return p.play()
     }
 
-    private static func file(_ text: String) async -> URL? {
-        if let url = await Narrator.shared.file(text, voice: .chosen, sounds: sounds) { return url }
+    private static func file(_ text: String, ipa: String = "", voice: VoiceKind = .chosen) async -> URL? {
+        if let url = await Narrator.shared.file(text, voice: voice, sounds: sounds, ipa: ipa) { return url }
         // Mã giọng nằm trong khóa, nên vừa tải giọng mới thì câu cũ được đọc lại bằng giọng đó.
         let key = "\(best?.identifier ?? "")|\(text)"
         if let url = ready[key], FileManager.default.fileExists(atPath: url.path) { return url }

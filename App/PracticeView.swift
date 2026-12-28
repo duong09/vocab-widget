@@ -13,8 +13,8 @@ struct PracticeView: View {
     @State private var levels: [Level] = []
     @State private var picked = 1
     @State private var playing: Playing?
-    /// Đang xem phần luyện đề Reading.
-    @State var exams = false
+    /// Phần đang xem: từ vựng, luyện đề Reading hay luyện nói.
+    @State var part = 0
 
     private struct Playing: Identifiable { let id: Int }
     private struct Reply: Decodable { let levels: [Level] }
@@ -25,10 +25,14 @@ struct PracticeView: View {
     var body: some View {
         VStack(spacing: 0) {
             TabHeader(title: "Luyện tập") {
-                Text(exams ? "Reading" : "\(levels.filter(\.done).count) trên \(levels.count) cấp").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.mist)
+                Text(["\(levels.filter(\.done).count) trên \(levels.count) cấp", "Reading", ""][part]).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.mist)
             }
-            Segments(names: ["Từ vựng", "Luyện đề"], at: Binding { exams ? 1 : 0 } set: { exams = $0 == 1 }).padding(.horizontal, 20).padding(.bottom, 8)
-            if exams { ExamList() } else { map }
+            Segments(names: ["Từ vựng", "Luyện đề", "Luyện nói"], at: $part).padding(.horizontal, 20).padding(.bottom, 8)
+            switch part {
+            case 1: ExamList()
+            case 2: TalkHome()
+            default: map
+            }
         }
         .foregroundStyle(Color.cream)
         .night(0.8)

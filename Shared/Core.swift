@@ -195,6 +195,9 @@ struct Pronunciation: Decodable {
     let score: Int
     let words: [Word]
     let problem: String
+    /// Những từ cần sửa, nặng nhất trước, kèm cách sửa.
+    struct Fix: Decodable, Hashable { let word, ipa: String; let score: Int; let tip: String }
+    var fixes: [Fix]?
     /// Điểm trước khi đổi sang thang 100, chỉ để kiểm tra.
     var raw: Double?
 }

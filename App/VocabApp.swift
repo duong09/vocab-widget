@@ -148,14 +148,15 @@ struct Tabs: View {
     @EnvironmentObject private var model: Model
     @State var tab = 0
     var repick = false
-    var exams = false
+    /// Phần mở sẵn trong thẻ Luyện tập.
+    var part = 0
 
     var body: some View {
         TabView(selection: $tab) {
             TodayView(repick: repick).tabItem { Label("Hôm nay", systemImage: "sun.horizon.fill") }.tag(0)
             LibraryView().tabItem { Label("Kho cụm từ", systemImage: "books.vertical.fill") }.tag(1)
             WidgetTab().tabItem { Label("Widget", systemImage: "square.grid.2x2.fill") }.tag(2)
-            PracticeView(exams: exams).tabItem { Label("Luyện tập", systemImage: "moon.stars.fill") }.tag(3)
+            PracticeView(part: part).tabItem { Label("Luyện tập", systemImage: "moon.stars.fill") }.tag(3)
         }
         .sheet(isPresented: $model.settings, onDismiss: model.settingsClosed) { SettingsView() }
         .sheet(item: $model.opened) { CardSheet(card: $0) }

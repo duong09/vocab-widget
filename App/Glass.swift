@@ -68,14 +68,3 @@ private struct GlassEdge<S: InsettableShape>: View {
             startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 }
-
-/// Nút phụ bằng kính, cùng cỡ với `QuietButton`.
-struct ClearButton: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.cream)
-            .padding(.horizontal, 16).frame(minHeight: 48).contentShape(.capsule)
-            .glass(in: Capsule())
-            .opacity(configuration.isPressed ? 0.7 : 1)
-    }
-}

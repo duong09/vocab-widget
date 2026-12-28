@@ -119,6 +119,12 @@ impl Sounds {
         Sounds(found)
     }
 
+    /// Đổi cách đọc của vài chữ, bất kể từ điển ghi gì.
+    pub fn prefer(mut self, usual: &[(&str, &str)]) -> Self {
+        self.0.extend(usual.iter().map(|(w, ipa)| (w.to_string(), ipa.to_string())));
+        self
+    }
+
     /// IPA của cả cụm hay cả câu, mỗi chữ một mục. Thiếu một chữ thì để trống, vì chấm phát âm cần đủ.
     pub fn ipa(&self, text: &str) -> String {
         let words: Vec<String> = text.split_whitespace().map(clean).collect();
