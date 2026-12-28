@@ -670,37 +670,50 @@ struct ReverseGallery: View {
 /// Thử các kiểu kính trên cùng một nền.
 struct GlassTrial: View {
     private let shape = RoundedRectangle(cornerRadius: 28)
-    private let names = ["1 clear", "2 clear, trắng 8%", "3 clear, xanh 18%", "4 clear, xanh đậm 6%", "5 regular", "6 regular, trong 60%", "7 mờ 45%, không kính", "8 phủ trắng 22%", "9 clear, ép tối", "10 bản 0.20"]
+    private let names = ["A mờ 35, trắng 16", "B trắng 20, không mờ", "C clear 40%", "D clear 25%, trắng 12", "E clear chỉ ở mép", "A", "B", "C", "D", "E"]
 
     var body: some View {
         VStack(spacing: 8) {
             ForEach(names.indices, id: \.self) { i in
-                pane(i, VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(names[i]).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.cream)
                     Text("Thi IELTS, 15 phút mỗi ngày").font(.system(size: 14)).foregroundStyle(Color.mist)
                 }
-                .padding(12).frame(maxWidth: .infinity, alignment: .leading))
+                .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                .background { back(i % 5) }
+                .overlay { shape.strokeBorder(.white.opacity(0.9), lineWidth: 1.5) }
+                .overlay { shape.strokeBorder(Color.frame, lineWidth: 0.75) }
             }
         }
         .padding(.horizontal, 20).frame(maxWidth: .infinity, maxHeight: .infinity).night(1)
     }
 
-    @ViewBuilder private func pane(_ i: Int, _ v: some View) -> some View {
+    private var glow: some View {
+        shape.strokeBorder(.white.opacity(0.85), lineWidth: 6).blur(radius: 5).clipShape(shape)
+    }
+
+    @ViewBuilder private func back(_ i: Int) -> some View {
         if #available(iOS 26.0, *) {
-            switch i {
-            case 0: v.glassEffect(.clear, in: shape)
-            case 1: v.glassEffect(.clear.tint(.white.opacity(0.08)), in: shape)
-            case 2: v.glassEffect(.clear.tint(Color(hex: 0x9DBEEA).opacity(0.18)), in: shape)
-            case 3: v.glassEffect(.clear.tint(Color(hex: 0x14213A).opacity(0.06)), in: shape)
-            case 4: v.glassEffect(.regular, in: shape)
-            case 5: v.background { Color.clear.glassEffect(.regular, in: shape).opacity(0.6) }
-            case 6: v.background { shape.fill(.ultraThinMaterial).opacity(0.45) }.pane(in: shape, fill: .clear)
-            case 7: v.pane(in: shape, strength: 0.22)
-            case 8: v.background { Color.clear.glassEffect(.clear, in: shape).environment(\.colorScheme, .dark) }.pane(in: shape, strength: 0.22)
-            default: v.glass(28)
+            ZStack {
+                shape.fill(.white).shadow(color: Color(hex: 0x1E3C78).opacity(0.3), radius: 10, y: 6)
+                    .mask { Rectangle().padding(-40).overlay { shape.blendMode(.destinationOut) }.compositingGroup() }
+                switch i {
+                case 0:
+                    shape.fill(.ultraThinMaterial).opacity(0.35)
+                    shape.fill(.white.opacity(0.16))
+                case 1:
+                    shape.fill(.white.opacity(0.2))
+                case 2:
+                    Color.clear.glassEffect(.clear, in: shape).opacity(0.4)
+                case 3:
+                    Color.clear.glassEffect(.clear, in: shape).opacity(0.25)
+                    shape.fill(.white.opacity(0.12))
+                default:
+                    Color.clear.glassEffect(.clear, in: shape).mask { shape.strokeBorder(lineWidth: 16).blur(radius: 4) }
+                    shape.fill(.white.opacity(0.14))
+                }
+                glow
             }
-        } else {
-            v
         }
     }
 }

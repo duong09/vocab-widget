@@ -18,5 +18,3 @@ shot() { # tên ảnh, màn hình, chuẩn bị
   xcrun simctl io "$UDID" screenshot "$OUT/$1.png" >/dev/null 2>&1
 }
 WAIT=8 THEME=light shot kinh-sang kinh
-WAIT=5 shot kinh-toi kinh
-WAIT=5 THEME=light shot hom-nay-sang today goal
