@@ -39,7 +39,7 @@ v36|vstep,life|c|B1|take a break|nghỉ giải lao|to stop working for a short t
 v37|vstep,toeic|c|B2|meet the needs of|đáp ứng nhu cầu|to give people what they need|The new bus route was designed to meet the needs of older people.|Tuyến xe buýt mới được thiết kế để đáp ứng nhu cầu của người lớn tuổi.
 v38|vstep,life|p|B1|take care of|chăm sóc|to give someone the help and attention they need|She left her job to take care of her sick mother.|Cô ấy nghỉ việc để chăm sóc mẹ ốm.
 v39|vstep|i|B2|on the other hand|mặt khác|used to give a second, different side|City life is exciting. On the other hand, it is noisy and expensive.|Sống ở thành phố rất vui. Mặt khác, nó ồn ào và tốn kém.
-v40|vstep,ielts|c|B2|have access to|được tiếp cận|to be able to get or use something|Children in mountain villages do not always have access to the internet.|Trẻ em vùng núi không phải lúc nào cũng được tiếp cận internet.
+v40|vstep,ielts,toeic|c|B2|have access to|được tiếp cận|to be able to get or use something|Children in mountain villages do not always have access to the internet.|Trẻ em vùng núi không phải lúc nào cũng được tiếp cận internet.
 v41|vstep,ielts|c|B2|draw a conclusion|rút ra kết luận|to decide what is true after looking at facts|We cannot draw a conclusion from the answers of only five people.|Ta không thể rút ra kết luận từ câu trả lời của chỉ năm người.
 v42|vstep,life|p|B2|run out of|dùng hết|to use all of something so none is left|We ran out of petrol in the middle of the countryside.|Chúng tôi hết sạch xăng giữa vùng quê.
 v43|vstep,life|c|B1|make friends with|kết bạn với|to start to know and like someone|On her first day at school, she made friends with the girl next to her.|Ngày đầu đi học, cô bé kết bạn với bạn ngồi cạnh.
@@ -68,12 +68,12 @@ v65|vstep,ielts|c|B2|adapt to change|thích nghi thay đổi|to learn to live or
 v66|vstep,life|i|B2|once in a while|thỉnh thoảng|sometimes, but not often|I cook at home most days, but once in a while we eat out.|Tôi nấu ở nhà gần như mỗi ngày, nhưng thỉnh thoảng cả nhà ăn ngoài.
 v67|vstep,edu|c|B1|learn a lesson from|rút kinh nghiệm từ|to become wiser because of something that happened|He lost all his files and learned a lesson from it: always keep a copy.|Anh ấy mất hết tệp và rút kinh nghiệm từ đó: luôn giữ một bản sao.
 v68|vstep,work,toeic|p|B2|take over|tiếp quản|to start to control or manage something|When her father retired, she took over the family restaurant.|Khi cha nghỉ hưu, cô ấy tiếp quản nhà hàng của gia đình.
-v69|vstep,ielts|c|B2|enhance the quality of|nâng chất lượng|to make something better|More parks and trees would enhance the quality of life in the city.|Thêm công viên và cây xanh sẽ nâng chất lượng sống ở thành phố.
+v69|vstep,ielts,toeic|c|B2|enhance the quality of|nâng chất lượng|to make something better|More parks and trees would enhance the quality of life in the city.|Thêm công viên và cây xanh sẽ nâng chất lượng sống ở thành phố.
 v70|vstep,life|c|B1|ask for advice|xin lời khuyên|to want someone to tell you what to do|If you cannot choose a subject, ask your teacher for advice.|Nếu không chọn được môn học, hãy xin lời khuyên của thầy cô.
 v71|vstep,toeic|p|B1|sign up for|đăng ký|to put your name on a list to join something|I signed up for a swimming course that starts next month.|Tôi đăng ký một khóa học bơi bắt đầu vào tháng sau.
 v72|vstep,ielts|c|C1|shed light on|làm sáng tỏ|to make something easier to understand|The study sheds new light on why teenagers go to bed so late.|Nghiên cứu làm sáng tỏ thêm vì sao thanh thiếu niên đi ngủ muộn.
 v73|vstep,life,med|i|B2|under the weather|không khỏe|a little sick|She was feeling under the weather, so she stayed home and rested.|Cô ấy thấy không khỏe nên ở nhà nghỉ ngơi.
-v74|vstep|c|B2|be aware of|nhận thức được|to know about a fact or a danger|Many internet users are not aware of the risks of sharing their address.|Nhiều người dùng mạng không nhận thức được rủi ro khi chia sẻ địa chỉ.
+v74|vstep,toeic|c|B2|be aware of|nhận thức được|to know about a fact or a danger|Many internet users are not aware of the risks of sharing their address.|Nhiều người dùng mạng không nhận thức được rủi ro khi chia sẻ địa chỉ.
 v75|vstep|c|B2|make a contribution to|đóng góp cho|to give money, work or ideas that help|Volunteers made a great contribution to the success of the festival.|Tình nguyện viên đóng góp rất lớn cho thành công của lễ hội.
 d01|kid_daily|p|A2|put on your shoes|mang giày vào|to cover your feet with shoes|Put on your shoes, please. We are going to the park.|Con mang giày vào nhé. Mình sắp ra công viên.
 d02|kid_daily,young|c|A2|brush your teeth|đánh răng|to clean your teeth with a brush|Brush your teeth before bed so they stay strong.|Con đánh răng trước khi ngủ để răng chắc khỏe nhé.
@@ -158,16 +158,16 @@ x005|vstep,med|c|B2|have a balanced diet|ăn uống cân bằng|to eat the right
 x006|vstep,life|c|B1|go on a trip|đi du lịch|to travel somewhere and come back|Our class went on a trip to Ha Long Bay at the end of the year.|Lớp tôi đi du lịch vịnh Hạ Long vào cuối năm.
 x007|vstep,life|c|B1|take a photo|chụp ảnh|to make a picture with a camera or phone|We asked a stranger to take a photo of us in front of the temple.|Chúng tôi nhờ một người lạ chụp ảnh giúp trước ngôi đền.
 x008|vstep|c|B1|make a living from|sống bằng nghề|to get the money you live on by doing something|Many families in the village make a living from growing coffee.|Nhiều gia đình trong làng sống bằng nghề trồng cà phê.
-x009|vstep|c|B1|miss an opportunity|bỏ lỡ cơ hội|to not use a chance to do something|She was ill on the day of the interview and missed a great opportunity.|Cô ấy ốm đúng ngày phỏng vấn nên bỏ lỡ một cơ hội tốt.
+x009|vstep,toeic|c|B1|miss an opportunity|bỏ lỡ cơ hội|to not use a chance to do something|She was ill on the day of the interview and missed a great opportunity.|Cô ấy ốm đúng ngày phỏng vấn nên bỏ lỡ một cơ hội tốt.
 x010|vstep,psy|c|B1|break a habit|bỏ thói quen|to stop doing something you do again and again|It took him months to break the habit of checking his phone in bed.|Anh ấy mất nhiều tháng để bỏ thói quen xem điện thoại trên giường.
-x011|vstep|c|B1|do volunteer work|làm tình nguyện|to help people without being paid|During the summer, students do volunteer work in mountain villages.|Mùa hè, sinh viên làm tình nguyện ở các bản vùng núi.
+x011|vstep,toeic|c|B1|do volunteer work|làm tình nguyện|to help people without being paid|During the summer, students do volunteer work in mountain villages.|Mùa hè, sinh viên làm tình nguyện ở các bản vùng núi.
 x012|vstep,life|c|B1|have a sense of humor|có khiếu hài hước|to be able to laugh and make others laugh|Our teacher has a great sense of humor, so her lessons are never boring.|Cô giáo có khiếu hài hước nên giờ học không bao giờ chán.
 x013|vstep,edu|c|B1|get good grades|đạt điểm cao|to get high marks at school|He got good grades in math but had trouble with history.|Cậu ấy đạt điểm cao môn toán nhưng gặp khó với môn sử.
 x014|vstep,edu|c|B1|take notes|ghi chép|to write down the main points you hear or read|I take notes during the lecture so that I can review them later.|Tôi ghi chép trong giờ giảng để sau này xem lại.
 x015|vstep,life|c|B1|get stuck in traffic|bị kẹt xe|to be in a car or bus that cannot move|We got stuck in traffic for an hour and missed the start of the film.|Chúng tôi bị kẹt xe một tiếng nên lỡ đoạn đầu phim.
 x016|vstep|c|B1|throw away rubbish|vứt rác|to put things you do not need in a bin|After the picnic, please throw away your rubbish before you leave.|Sau buổi dã ngoại, hãy vứt rác trước khi ra về.
 x017|vstep|c|B1|plant trees|trồng cây|to put young trees in the ground to grow|Each family planted trees along the road to give shade.|Mỗi gia đình trồng cây dọc con đường để có bóng mát.
-x018|vstep|c|B1|make an effort|nỗ lực|to try hard to do something|He made an effort to learn the name of every student in his class.|Thầy nỗ lực nhớ tên từng học sinh trong lớp.
+x018|vstep,toeic|c|B1|make an effort|nỗ lực|to try hard to do something|He made an effort to learn the name of every student in his class.|Thầy nỗ lực nhớ tên từng học sinh trong lớp.
 x019|vstep,edu|p|B1|drop out of|bỏ học giữa chừng|to leave school or a course before the end|He dropped out of college because he could not pay the fees.|Anh ấy bỏ học đại học giữa chừng vì không đủ tiền học phí.
 x020|vstep,edu,toeic|p|B1|hand in|nộp bài|to give finished work to a teacher or boss|Students who hand in their essays late will lose marks.|Sinh viên nộp bài luận muộn sẽ bị trừ điểm.
 x021|vstep|p|B1|look up|tra cứu|to find information in a book or online|When I see a new word, I look it up in a dictionary.|Khi gặp từ mới, tôi tra cứu trong từ điển.
@@ -233,7 +233,7 @@ i006|ielts|c|C1|mitigate the effects of|giảm nhẹ tác động|to make the ba
 i007|ielts|v|C1|deplete|làm cạn kiệt|to use so much of something that little is left|Farms have depleted the underground water, so many wells are now dry.|Nông trại làm cạn kiệt nước ngầm nên nhiều giếng nay đã khô.
 i008|ielts,vstep|c|B2|traffic congestion|ùn tắc giao thông|when too many vehicles make traffic slow|The city built a new bridge to reduce traffic congestion in the center.|Thành phố xây cầu mới để giảm ùn tắc giao thông ở trung tâm.
 i009|ielts|c|C1|urban sprawl|đô thị lan rộng|the uncontrolled spread of a city into the country|Because of urban sprawl, farms near the city have become housing estates.|Vì đô thị lan rộng, nông trại gần thành phố đã thành khu nhà ở.
-i010|ielts,vstep|c|B2|affordable housing|nhà ở giá phải chăng|homes that people with normal pay can buy or rent|Young workers leave the capital because there is not enough affordable housing.|Người lao động trẻ rời thủ đô vì thiếu nhà ở giá phải chăng.
+i010|ielts,vstep,toeic|c|B2|affordable housing|nhà ở giá phải chăng|homes that people with normal pay can buy or rent|Young workers leave the capital because there is not enough affordable housing.|Người lao động trẻ rời thủ đô vì thiếu nhà ở giá phải chăng.
 i011|ielts,edu,vstep|c|B2|tuition fees|học phí|the money you pay to study at a school|She works at weekends to pay her tuition fees.|Cô ấy đi làm cuối tuần để đóng học phí.
 i012|ielts,edu|c|B2|academic performance|kết quả học tập|how well a student does at school|Students who skip breakfast often show weaker academic performance.|Học sinh bỏ bữa sáng thường có kết quả học tập kém hơn.
 i013|ielts,edu|c|C1|rote learning|học vẹt|learning by repeating, without really understanding|Rote learning may help you pass a test, but you soon forget the facts.|Học vẹt có thể giúp bạn qua bài kiểm tra, nhưng bạn sẽ sớm quên.
@@ -293,7 +293,7 @@ i066|ielts,vstep|c|C1|sustainable development|phát triển bền vững|growth 
 i067|ielts|c|B2|extreme weather|thời tiết cực đoan|unusual and dangerous storms, heat or cold|Extreme weather, such as heat waves and floods, is becoming more common.|Thời tiết cực đoan như nắng nóng và lũ lụt ngày càng phổ biến.
 i068|ielts|c|B2|rapid urbanization|đô thị hóa nhanh|when cities grow very fast|Rapid urbanization has left many cities without enough schools and hospitals.|Đô thị hóa nhanh khiến nhiều thành phố thiếu trường học và bệnh viện.
 i069|ielts,toeic|c|B2|invest in infrastructure|đầu tư hạ tầng|to spend money on roads, power, water and so on|The government plans to invest in infrastructure, starting with new railways.|Chính phủ dự định đầu tư hạ tầng, bắt đầu với đường sắt mới.
-i070|ielts,vstep|c|B2|local residents|người dân địa phương|the people who live in an area|Local residents complained that the new bar was too noisy at night.|Người dân địa phương phàn nàn quán bar mới quá ồn vào ban đêm.
+i070|ielts,vstep,toeic|c|B2|local residents|người dân địa phương|the people who live in an area|Local residents complained that the new bar was too noisy at night.|Người dân địa phương phàn nàn quán bar mới quá ồn vào ban đêm.
 i071|ielts,vstep|c|B2|commute to work|đi làm hằng ngày|to travel regularly between home and your job|She commutes to work by train, which takes 40 minutes each way.|Cô ấy đi làm hằng ngày bằng tàu, mỗi lượt mất 40 phút.
 i072|ielts|c|B2|densely populated|đông dân cư|with many people living close together|Hong Kong is so densely populated that most families live in tall buildings.|Hồng Kông đông dân cư đến mức hầu hết gia đình sống ở nhà cao tầng.
 i073|ielts,vstep|c|B2|green spaces|không gian xanh|parks and other areas with grass and trees in a city|Green spaces give people in the city a place to relax and breathe clean air.|Không gian xanh cho người thành phố nơi thư giãn và hít thở không khí sạch.
@@ -301,11 +301,11 @@ i074|ielts,edu|c|B2|the school curriculum|chương trình dạy học|all the su
 i075|ielts,edu,vstep|c|B2|win a scholarship|giành học bổng|to be given money for your studies because you do well|She won a scholarship to study medicine in Australia.|Cô ấy giành học bổng ngành y ở Úc.
 i076|ielts,edu,vstep|c|B2|literacy rate|tỉ lệ biết chữ|the part of a population that can read and write|The literacy rate rose quickly after primary school became free.|Tỉ lệ biết chữ tăng nhanh sau khi tiểu học được miễn phí.
 i077|ielts,edu,vstep|c|B2|higher education|giáo dục đại học|study at a university or college|Many parents save money for years to pay for their children's higher education.|Nhiều cha mẹ để dành nhiều năm để trả tiền học đại học cho con.
-i078|ielts,vstep|c|B2|pursue a career in|theo nghề|to work toward success in one kind of job|He left the bank to pursue a career in music.|Anh ấy rời ngân hàng để theo nghề âm nhạc.
+i078|ielts,vstep,toeic|c|B2|pursue a career in|theo nghề|to work toward success in one kind of job|He left the bank to pursue a career in music.|Anh ấy rời ngân hàng để theo nghề âm nhạc.
 i079|ielts,edu,toeic|c|B2|acquire knowledge|tiếp thu kiến thức|to learn facts and ideas|Young children acquire knowledge by playing and asking questions.|Trẻ nhỏ tiếp thu kiến thức qua vui chơi và đặt câu hỏi.
 i080|ielts,edu|c|B2|compulsory education|giáo dục bắt buộc|the years of school that every child must attend|In many countries, compulsory education ends when a child is sixteen.|Ở nhiều nước, giáo dục bắt buộc kết thúc khi trẻ 16 tuổi.
 i081|ielts,edu|c|B2|hands-on experience|trải nghiệm thực tế|skill you get by doing something, not reading about it|Student nurses get hands-on experience by working in real hospitals.|Sinh viên điều dưỡng có trải nghiệm thực tế khi làm ở bệnh viện thật.
-i082|ielts,tech|c|B2|innovative ideas|ý tưởng đột phá|new and clever ways of doing things|The company gives a prize to workers with innovative ideas for saving energy.|Công ty thưởng cho nhân viên có ý tưởng đột phá để tiết kiệm năng lượng.
+i082|ielts,tech,toeic|c|B2|innovative ideas|ý tưởng đột phá|new and clever ways of doing things|The company gives a prize to workers with innovative ideas for saving energy.|Công ty thưởng cho nhân viên có ý tưởng đột phá để tiết kiệm năng lượng.
 i083|ielts,tech|c|B2|technological advances|tiến bộ công nghệ|new discoveries that improve machines and tools|Thanks to technological advances, doctors can now operate through a tiny cut.|Nhờ tiến bộ công nghệ, bác sĩ nay có thể mổ qua một vết cắt nhỏ.
 i084|ielts,tech|c|B2|a major breakthrough|đột phá lớn|a very important new discovery|The discovery of penicillin was a major breakthrough that saved millions of lives.|Việc tìm ra penicillin là đột phá lớn đã cứu hàng triệu người.
 i085|ielts,tech|c|B2|invasion of privacy|xâm phạm đời tư|when someone looks into your private life secretly|Reading your child's messages in secret is an invasion of privacy.|Lén đọc tin nhắn của con là xâm phạm đời tư.
@@ -330,7 +330,7 @@ i103|ielts|c|C2|act as a deterrent|có tác dụng răn đe|to stop people from 
 i104|ielts,pol|c|B2|strict laws|luật nghiêm|laws that must be obeyed and have hard punishments|Singapore stays clean because it has strict laws against littering.|Singapore sạch sẽ nhờ có luật nghiêm cấm xả rác.
 i105|ielts,pol|c|B2|local authorities|chính quyền sở tại|the people who govern a town or area|Local authorities closed the beach because the water was not safe.|Chính quyền sở tại đóng cửa bãi biển vì nước không an toàn.
 i106|ielts,pol|c|B2|allocate funds to|cấp kinh phí cho|to decide to use money for a certain purpose|The government should allocate more funds to schools in poor areas.|Chính phủ nên cấp thêm kinh phí cho trường ở vùng nghèo.
-i107|ielts,pol|c|B2|implement a policy|thực thi chính sách|to start using an official plan or rule|The company implemented a new policy that lets staff work from home on Fridays.|Công ty thực thi chính sách mới cho nhân viên làm ở nhà vào thứ Sáu.
+i107|ielts,pol,toeic|c|B2|implement a policy|thực thi chính sách|to start using an official plan or rule|The company implemented a new policy that lets staff work from home on Fridays.|Công ty thực thi chính sách mới cho nhân viên làm ở nhà vào thứ Sáu.
 i108|ielts|c|B2|energy consumption|mức tiêu thụ năng lượng|the amount of power that is used|Turning off unused lights cut the school's energy consumption by 10 percent.|Tắt đèn không dùng giúp giảm 10% mức tiêu thụ năng lượng của trường.
 i109|ielts,toeic|c|B2|economic growth|tăng trưởng kinh tế|when a country produces and earns more|Strong economic growth has created thousands of jobs in the region.|Tăng trưởng kinh tế mạnh đã tạo hàng nghìn việc làm trong vùng.
 i110|ielts,toeic|c|B2|a steady increase|mức tăng đều|a rise that continues at about the same speed|The graph shows a steady increase in tourists, from 2 million to 5 million in ten years.|Biểu đồ cho thấy lượng khách có mức tăng đều, từ 2 lên 5 triệu trong mười năm.
@@ -340,7 +340,7 @@ i113|ielts|c|B2|level off|chững lại|to stop rising or falling and stay the s
 i114|ielts|c|B2|remain stable|giữ ổn định|to stay at the same level|The birth rate remained stable at about 2 percent during the 1990s.|Tỉ lệ sinh giữ ổn định ở mức khoảng 2% trong thập niên 1990.
 i115|ielts,vstep|c|B2|the vast majority of|đại đa số|almost all of a group|The vast majority of students own a phone; only two in our class do not.|Đại đa số học sinh có điện thoại; lớp tôi chỉ hai bạn không có.
 i116|ielts|c|B2|a small proportion of|một phần nhỏ|a small part of the whole|Only a small proportion of plastic, about 9 percent, is recycled.|Chỉ một phần nhỏ nhựa, khoảng 9%, được tái chế.
-i117|ielts|c|B2|a significant difference|khác biệt đáng kể|a difference that is large enough to matter|There is a significant difference between the pay of managers and workers.|Có khác biệt đáng kể giữa lương quản lý và công nhân.
+i117|ielts,toeic|c|B2|a significant difference|khác biệt đáng kể|a difference that is large enough to matter|There is a significant difference between the pay of managers and workers.|Có khác biệt đáng kể giữa lương quản lý và công nhân.
 i118|ielts|c|B2|in contrast to|trái ngược với|used to show that two things are very different|In contrast to the quiet north, the south of the island is full of hotels.|Trái ngược với phía bắc yên tĩnh, phía nam đảo đầy khách sạn.
 i119|ielts|c|B2|outweigh the risks|lợi nhiều hơn hại|to be greater or more important than the dangers|For most patients, the benefits of the drug outweigh the risks.|Với hầu hết bệnh nhân, lợi ích của thuốc lớn hơn rủi ro.
 i120|ielts|c|B2|from my perspective|theo tôi thấy|used to say how you see something|From my perspective as a teacher, smaller classes are worth the cost.|Theo tôi thấy, với tư cách giáo viên, lớp ít học sinh đáng đồng tiền.
@@ -349,7 +349,7 @@ i122|ielts|c|B2|a contributing factor|yếu tố góp phần|one of several reas
 i123|ielts|c|C1|an inevitable consequence|hệ quả tất yếu|a result that cannot be avoided|Job losses are an inevitable consequence of closing the coal mine.|Mất việc làm là hệ quả tất yếu của việc đóng cửa mỏ than.
 i124|ielts|c|C1|play a pivotal role in|đóng vai then chốt|to be extremely important in something|Vaccines played a pivotal role in ending the disease.|Vắc-xin đóng vai then chốt trong việc chấm dứt căn bệnh.
 i125|ielts,pol|c|C1|a heated debate|tranh luận nảy lửa|a discussion in which people feel strongly or angry|There was a heated debate about whether phones should be banned in class.|Có tranh luận nảy lửa về việc có nên cấm điện thoại trong lớp.
-i126|ielts|c|C1|address an issue|xử lý vấn đề|to start to deal with a problem|The mayor promised to address the issue of dirty water within a year.|Thị trưởng hứa xử lý vấn đề nước bẩn trong vòng một năm.
+i126|ielts,toeic|c|C1|address an issue|xử lý vấn đề|to start to deal with a problem|The mayor promised to address the issue of dirty water within a year.|Thị trưởng hứa xử lý vấn đề nước bẩn trong vòng một năm.
 i127|ielts|c|C1|raise the bar|nâng tiêu chuẩn|to set a higher standard for others to reach|Her excellent speech raised the bar for everyone who spoke after her.|Bài nói xuất sắc của cô ấy nâng tiêu chuẩn cho những người nói sau.
 i128|ielts|c|C1|a stark contrast|tương phản rõ rệt|a very clear difference between two things|The rich center is in stark contrast to the poor streets around it.|Khu trung tâm giàu có tương phản rõ rệt với những con phố nghèo xung quanh.
 i129|ielts|c|C1|spark a debate|châm ngòi tranh luận|to make people start to argue about something|The high price of the painting sparked a debate about what art is.|Giá quá cao của bức tranh châm ngòi tranh luận về nghệ thuật là gì.
@@ -860,11 +860,11 @@ n26|tech,psy|c|C1|a filter bubble|bong bóng thông tin|seeing online only what 
 n27|tech|i|B2|go viral|lan truyền chóng mặt|to spread very quickly on the internet|Her video of a dancing cat went viral and got a million views in a day.|Video mèo nhảy của cô ấy lan truyền chóng mặt, đạt một triệu lượt xem trong một ngày.
 n28|tech,kid_rules|c|B1|screen time|thời gian dùng màn hình|hours spent looking at phones, computers or TV|The family agreed on one hour of screen time a day after homework.|Cả nhà thống nhất mỗi ngày một giờ dùng màn hình sau khi làm bài tập.
 n29|tech|c|B2|a digital footprint|dấu vết số|the information you leave behind online|Think before you post, because your digital footprint lasts for years.|Nghĩ kỹ trước khi đăng, vì dấu vết số của bạn tồn tại nhiều năm.
-n30|tech,med|c|B2|wearable devices|thiết bị đeo|small computers that you wear, such as a watch|Wearable devices can count your steps and measure your heart rate.|Thiết bị đeo có thể đếm bước chân và đo nhịp tim của bạn.
+n30|tech,med,toeic|c|B2|wearable devices|thiết bị đeo|small computers that you wear, such as a watch|Wearable devices can count your steps and measure your heart rate.|Thiết bị đeo có thể đếm bước chân và đo nhịp tim của bạn.
 n31|tech,ielts|c|B2|virtual reality|thực tế ảo|a computer-made world that feels real|Medical students use virtual reality to practice surgery safely.|Sinh viên y dùng thực tế ảo để tập phẫu thuật an toàn.
 n32|tech|c|C1|augmented reality|thực tế tăng cường|computer images added to the real world on a screen|With augmented reality, you can see how a sofa looks in your own room.|Với thực tế tăng cường, bạn xem được ghế sofa trông ra sao trong phòng mình.
 n33|tech,ielts|c|B2|a self-driving car|xe tự lái|a vehicle that can travel without a human driver|A self-driving car stopped by itself when a child ran into the road.|Một chiếc xe tự lái tự dừng khi có đứa trẻ chạy ra đường.
-n34|tech,ielts|c|B1|an electric vehicle|xe điện|a car or bike that runs on a battery|An electric vehicle is quiet and cheap to run, but charging takes time.|Xe điện êm và rẻ khi chạy, nhưng sạc mất thời gian.
+n34|tech,ielts,toeic|c|B1|an electric vehicle|xe điện|a car or bike that runs on a battery|An electric vehicle is quiet and cheap to run, but charging takes time.|Xe điện êm và rẻ khi chạy, nhưng sạc mất thời gian.
 n35|tech,work|c|C1|automate a process|tự động hóa quy trình|to let machines do a job without people|They automated a process that used to take three clerks a whole day.|Họ tự động hóa một quy trình từng khiến ba nhân viên mất cả ngày.
 n36|tech|c|B2|a data center|trung tâm dữ liệu|a building full of computers that store information|A data center uses a lot of electricity to keep its machines cool.|Một trung tâm dữ liệu dùng rất nhiều điện để làm mát máy.
 n37|tech|n|C1|bandwidth|băng thông|how much data can be sent in a certain time|Video calls need more bandwidth than ordinary phone calls.|Gọi video cần nhiều băng thông hơn gọi điện thường.
@@ -1033,9 +1033,9 @@ w18|work|c|B1|be stuck on|bị kẹt ở|to be unable to go on because of a prob
 w19|work,tech|c|B2|the root cause|nguyên nhân gốc rễ|the real reason why a problem happened|Restarting the server helped, but we still need to find the root cause.|Khởi động lại máy chủ có đỡ, nhưng vẫn phải tìm nguyên nhân gốc rễ.
 w20|work|i|C1|bring me up to speed|báo tình hình cho tôi|to give me all the latest information|Can you bring me up to speed on what the client asked for?|Bạn cập nhật tình hình cho tôi về yêu cầu của khách được không?
 w21|work|c|B2|the key takeaway|điểm chính cần nhớ|the most important thing to remember|The key takeaway is that users leave when the page loads slowly.|Điểm chính cần nhớ là người dùng bỏ đi khi trang tải chậm.
-w22|work|c|B1|need your approval|cần anh chị phê duyệt|to have to get a yes from you first|We need your approval by Tuesday in order to order the new laptops.|Chúng tôi cần anh phê duyệt trước thứ Ba để đặt máy tính mới.
+w22|work,toeic|c|B1|need your approval|cần anh chị phê duyệt|to have to get a yes from you first|We need your approval by Tuesday in order to order the new laptops.|Chúng tôi cần anh phê duyệt trước thứ Ba để đặt máy tính mới.
 w23|work|c|B2|raise a concern|nêu lo ngại|to say that something worries you|I would like to raise a concern about the launch date.|Tôi muốn nêu lo ngại về ngày ra mắt.
-w24|work|c|B2|a potential risk|rủi ro tiềm ẩn|something bad that might happen|One potential risk is that the old system cannot handle so many users.|Một rủi ro tiềm ẩn là hệ thống cũ không chịu nổi nhiều người dùng như vậy.
+w24|work,toeic|c|B2|a potential risk|rủi ro tiềm ẩn|something bad that might happen|One potential risk is that the old system cannot handle so many users.|Một rủi ro tiềm ẩn là hệ thống cũ không chịu nổi nhiều người dùng như vậy.
 w25|work|c|C1|a worst-case scenario|tình huống xấu nhất|the most serious thing that could happen|In a worst-case scenario, we lose one hour of data and restore the rest.|Trong tình huống xấu nhất, ta mất một giờ dữ liệu và khôi phục phần còn lại.
 w26|work,tech|n|C1|a workaround|giải pháp tạm|a way to avoid a problem without fixing it|As a workaround, users can export the file and open it on a computer.|Giải pháp tạm là người dùng xuất tệp ra rồi mở trên máy tính.
 w27|work,tech|c|C1|technical debt|nợ kỹ thuật|future work caused by choosing a quick solution now|If we skip the tests again, we add to our technical debt.|Nếu lại bỏ qua kiểm thử, ta làm tăng nợ kỹ thuật.
@@ -1056,7 +1056,7 @@ w41|work,tech|c|B2|a user story|câu chuyện người dùng|a short note on wha
 w42|work,tech|c|B2|a use case|tình huống sử dụng|a description of how someone uses a system|The main use case is a driver who checks the map with one hand.|Tình huống sử dụng chính là tài xế xem bản đồ bằng một tay.
 w43|work,life|i|A2|what do you mean by|ý bạn là gì khi nói|a way to ask someone to explain a word|What do you mean by "fast"? One second, or less than that?|Ý bạn là gì khi nói "nhanh"? Một giây, hay ít hơn thế?
 w44|work,ielts,toeic|c|B2|make an assumption|đưa ra giả định|to accept something as true without proof|We made an assumption that every user has an email, and it was wrong.|Chúng tôi đã giả định ai cũng có email, và điều đó sai.
-w45|work|c|B2|propose a change|đề xuất thay đổi|to suggest doing something in a different way|I would like to propose a change to the login page to reduce errors.|Tôi muốn đề xuất thay đổi trang đăng nhập để giảm lỗi.
+w45|work,toeic|c|B2|propose a change|đề xuất thay đổi|to suggest doing something in a different way|I would like to propose a change to the login page to reduce errors.|Tôi muốn đề xuất thay đổi trang đăng nhập để giảm lỗi.
 w46|work|n|C1|a trade-off|sự đánh đổi|giving up one good thing to get another|There is a trade-off between speed and safety in this design.|Thiết kế này có sự đánh đổi giữa tốc độ và an toàn.
 w47|work,vstep,ielts|c|B2|weigh the pros and cons|cân nhắc lợi hại|to compare good and bad points before deciding|Let's weigh the pros and cons of both tools before we pay for one.|Ta hãy cân nhắc lợi hại của cả hai công cụ trước khi trả tiền.
 w48|work|c|B2|be open to suggestions|sẵn sàng nghe góp ý|to be willing to hear other people's ideas|This is only a first draft, so I am open to suggestions.|Đây mới là bản nháp đầu nên tôi sẵn sàng nghe góp ý.
@@ -1070,7 +1070,7 @@ w55|work,tech|c|C1|a technical constraint|ràng buộc kỹ thuật|a limit caus
 w56|work,tech|c|B2|a must-have feature|tính năng bắt buộc|something a product cannot do without|Is dark mode a must-have feature, or can it wait until next year?|Chế độ tối là tính năng bắt buộc, hay để sang năm cũng được?
 w57|work|c|C1|allocate resources|phân bổ nguồn lực|to decide where people, time and money will go|If we allocate resources to the mobile app, the website will wait.|Nếu ta phân bổ nguồn lực cho app di động, trang web sẽ phải chờ.
 w58|work|c|C1|manage expectations|quản lý kỳ vọng|to make sure people do not expect too much|To manage expectations, tell the client now that the first version is simple.|Để quản lý kỳ vọng, hãy nói ngay với khách rằng bản đầu tiên đơn giản.
-w59|work|c|B2|a rough estimate|ước tính sơ bộ|a guess at the time or cost, not exact|My rough estimate is three weeks, but I will know more after the test.|Ước tính sơ bộ của tôi là ba tuần, nhưng thử xong tôi sẽ biết rõ hơn.
+w59|work,toeic|c|B2|a rough estimate|ước tính sơ bộ|a guess at the time or cost, not exact|My rough estimate is three weeks, but I will know more after the test.|Ước tính sơ bộ của tôi là ba tuần, nhưng thử xong tôi sẽ biết rõ hơn.
 w60|work,tech|c|C1|a dependency on|sự phụ thuộc vào|a need for something else to be finished first|We have a dependency on the bank, which must open the test system first.|Chúng ta phụ thuộc vào ngân hàng, họ phải mở hệ thống thử trước.
 q01|kid_daily|s|A1|how was your day|hôm nay của con thế nào|a question to ask someone about today|How was your day at school? Tell me one thing that made you laugh.|Hôm nay ở trường của con thế nào? Kể mẹ nghe một chuyện làm con cười đi.
 q02|kid_rules,psy|c|B1|name your feelings|gọi tên cảm xúc|to say in words what you feel|Let's name your feelings first. Are you sad, or are you angry?|Mình gọi tên cảm xúc trước nhé. Con đang buồn hay đang giận?
@@ -1084,31 +1084,31 @@ q09|kid_rules|c|B1|be patient with|kiên nhẫn với|to stay calm when someone 
 q10|kid_bed|c|B1|bedtime routine|nếp sinh hoạt trước ngủ|the same steps every night before sleep|Our bedtime routine is a bath, two books and a song.|Nếp sinh hoạt trước ngủ của nhà mình là tắm, hai cuốn sách và một bài hát.
 q11|kid_rules,psy|i|B2|throw a tantrum|ăn vạ|to shout and cry because you cannot have something|He threw a tantrum in the store because I would not buy the robot.|Bé ăn vạ trong cửa hàng vì tôi không mua con rô-bốt.
 q12|kid_praise,edu|c|B1|set a good example|làm gương tốt|to behave in a way that others should copy|Parents set a good example when they put away their own phones at dinner.|Cha mẹ làm gương tốt khi tự cất điện thoại lúc ăn tối.
-o001|core|c|B1|survive on a small income|sống nhờ thu nhập ít ỏi|to manage to live with little money|Many students survive on a small income and cheap noodles.|Nhiều sinh viên sống nhờ thu nhập ít ỏi và mì rẻ tiền.
+o001|core,ielts|c|B1|survive on a small income|sống nhờ thu nhập ít ỏi|to manage to live with little money|Many students survive on a small income and cheap noodles.|Nhiều sinh viên sống nhờ thu nhập ít ỏi và mì rẻ tiền.
 o002|core|c|B1|ignore a warning|phớt lờ lời cảnh báo|to pay no attention to a sign of danger|The driver ignored a warning about ice on the bridge.|Tài xế phớt lờ lời cảnh báo về băng trên cầu.
 o003|core|c|B1|can't afford to|không đủ tiền để|to not have enough money for something|We can't afford to eat out every weekend.|Chúng tôi không đủ tiền để cuối tuần nào cũng ăn ngoài.
 o004|core|c|B1|admit a mistake|thừa nhận lỗi|to agree that you did something wrong|A good boss can admit a mistake in front of the team.|Sếp tốt có thể thừa nhận lỗi trước cả đội.
-o005|core|c|B1|be replaced with|được thay bằng|to be changed for something else|Sugar can be replaced with fresh fruit in this cake.|Trong bánh này có thể thay đường bằng trái cây tươi.
-o006|core|c|B1|feel encouraged to|thấy có động lực để|to become more willing to try something|After her kind words, I felt encouraged to enter the contest.|Sau lời động viên của cô, tôi thấy có động lực dự thi.
+o005|core,toeic|c|B1|be replaced with|được thay bằng|to be changed for something else|Sugar can be replaced with fresh fruit in this cake.|Trong bánh này có thể thay đường bằng trái cây tươi.
+o006|core,toeic|c|B1|feel encouraged to|thấy có động lực để|to become more willing to try something|After her kind words, I felt encouraged to enter the contest.|Sau lời động viên của cô, tôi thấy có động lực dự thi.
 o007|core|c|B2|define the problem|xác định rõ vấn đề|to say exactly what is wrong|Before you look for answers, define the problem clearly.|Trước khi tìm câu trả lời, hãy xác định rõ vấn đề.
-o008|core|c|B2|extend the deadline|gia hạn thời hạn|to allow more time for finishing work|The teacher extended the deadline because many students were ill.|Giáo viên gia hạn vì nhiều học sinh bị ốm.
-o009|core|c|B1|highly recommend|rất khuyên dùng|to say strongly that something is good|I highly recommend this small restaurant near the river.|Tôi rất khuyên bạn thử quán nhỏ gần bờ sông này.
+o008|core,toeic|c|B2|extend the deadline|gia hạn thời hạn|to allow more time for finishing work|The teacher extended the deadline because many students were ill.|Giáo viên gia hạn vì nhiều học sinh bị ốm.
+o009|core,toeic|c|B1|highly recommend|rất khuyên dùng|to say strongly that something is good|I highly recommend this small restaurant near the river.|Tôi rất khuyên bạn thử quán nhỏ gần bờ sông này.
 o010|core|c|B1|announce a plan|công bố kế hoạch|to tell the public what will be done|The mayor announced a plan to plant ten thousand trees.|Thị trưởng công bố kế hoạch trồng mười nghìn cây.
 o011|core|c|B1|deliver a speech|đọc bài phát biểu|to give a formal talk to a group|She delivered a speech at her best friend's wedding.|Cô ấy phát biểu trong đám cưới của bạn thân.
 o012|core,vstep|c|B2|reveal the truth|tiết lộ sự thật|to show facts that were hidden|An old letter revealed the truth about her father.|Một lá thư cũ tiết lộ sự thật về bố cô ấy.
 o013|core|c|B1|warn people about|cảnh báo mọi người về|to tell others of a possible danger|The signs warn people about strong waves on this beach.|Biển báo cảnh báo mọi người về sóng lớn ở bãi này.
 o014|core|c|B2|satisfy a need|đáp ứng một nhu cầu|to give people what is wanted|The new bus line satisfies a need in the poorer areas.|Tuyến xe buýt mới đáp ứng một nhu cầu ở vùng nghèo.
-o015|core,vstep|c|B2|ensure the safety of|đảm bảo an toàn cho|to make certain that no one is hurt|Helmets ensure the safety of workers on the building site.|Mũ bảo hộ đảm bảo an toàn cho công nhân ở công trường.
+o015|core,vstep,toeic|c|B2|ensure the safety of|đảm bảo an toàn cho|to make certain that no one is hurt|Helmets ensure the safety of workers on the building site.|Mũ bảo hộ đảm bảo an toàn cho công nhân ở công trường.
 o016|core|c|B1|struggle to|chật vật để|to find something very hard to do|Many families struggle to pay their electricity bills.|Nhiều gia đình chật vật trả tiền điện.
 o017|core|c|B1|carefully select|chọn lọc kỹ|to choose with a lot of thought|The chef carefully selects fish at the market each morning.|Mỗi sáng đầu bếp chọn lọc kỹ cá ở chợ.
 o018|core|c|B1|refuse to accept|từ chối chấp nhận|to say no to an offer or a fact|He refused to accept money for helping his neighbor.|Anh ấy từ chối nhận tiền khi giúp hàng xóm.
 o019|core|c|B2|emerge from|nổi lên từ, bước ra từ|to come out of a place or a hard time|A small cat emerged from under the bed.|Một chú mèo nhỏ chui ra từ gầm giường.
-o020|core|c|B2|adopt a new approach|áp dụng cách làm mới|to begin to use a different way|The school adopted a new approach to teaching math.|Trường áp dụng cách mới để dạy toán.
+o020|core,ielts|c|B2|adopt a new approach|áp dụng cách làm mới|to begin to use a different way|The school adopted a new approach to teaching math.|Trường áp dụng cách mới để dạy toán.
 o021|core|c|B1|combine work with pleasure|kết hợp việc và vui chơi|to do your job and enjoy yourself too|On this trip, I can combine work with pleasure.|Trong chuyến này tôi có thể kết hợp việc và vui chơi.
-o022|core|c|B2|demonstrate how to|hướng dẫn cách làm|to show people the way to do something|The nurse demonstrated how to clean the wound.|Y tá hướng dẫn cách rửa vết thương.
-o023|core|c|B1|appreciate your help|biết ơn sự giúp đỡ|to be thankful for what someone did|I really appreciate your help with my application.|Tôi thật sự biết ơn bạn đã giúp làm đơn.
-o024|core|c|B2|promote healthy eating|cổ vũ ăn uống lành mạnh|to help people choose good food|The project promotes healthy eating in primary schools.|Dự án cổ vũ ăn uống lành mạnh ở trường tiểu học.
-o025|core|c|B1|attract visitors|thu hút khách|to make people want to come|The flower festival attracts visitors from many countries.|Lễ hội hoa thu hút khách từ nhiều nước.
+o022|core,toeic|c|B2|demonstrate how to|hướng dẫn cách làm|to show people the way to do something|The nurse demonstrated how to clean the wound.|Y tá hướng dẫn cách rửa vết thương.
+o023|core,toeic|c|B1|appreciate your help|biết ơn sự giúp đỡ|to be thankful for what someone did|I really appreciate your help with my application.|Tôi thật sự biết ơn bạn đã giúp làm đơn.
+o024|core,toeic|c|B2|promote healthy eating|cổ vũ ăn uống lành mạnh|to help people choose good food|The project promotes healthy eating in primary schools.|Dự án cổ vũ ăn uống lành mạnh ở trường tiểu học.
+o025|core,toeic|c|B1|attract visitors|thu hút khách|to make people want to come|The flower festival attracts visitors from many countries.|Lễ hội hoa thu hút khách từ nhiều nước.
 o026|core|c|B2|engage in conversation|bắt chuyện, trò chuyện|to start and keep talking with someone|He likes to engage in conversation with taxi drivers.|Anh ấy thích trò chuyện với tài xế taxi.
 o027|core|c|B1|delay a decision|trì hoãn quyết định|to choose at a later time|We delayed a decision until we had more information.|Chúng tôi trì hoãn quyết định đến khi có thêm thông tin.
 o028|core|c|B2|conclude that|kết luận rằng|to decide after thinking about the facts|The police concluded that the fire was an accident.|Cảnh sát kết luận rằng vụ cháy là tai nạn.
@@ -1120,7 +1120,7 @@ o033|core|c|B2|strongly oppose|phản đối mạnh mẽ|to disagree completely 
 o034|core|c|B2|generate electricity|tạo ra điện|to produce power for lights and machines|The wind turbines generate electricity for the whole village.|Tua-bin gió tạo ra điện cho cả làng.
 o035|core|c|B2|deny the rumor|bác bỏ tin đồn|to say that a story is not true|The singer denied the rumor about her wedding.|Ca sĩ bác bỏ tin đồn về đám cưới của mình.
 o036|core|c|B2|be located in|nằm ở, tọa lạc tại|to be in a particular place|The office is located in the center of the city.|Văn phòng nằm ở trung tâm thành phố.
-o037|core|c|B1|remind me to|nhắc tôi làm gì|to help me not to forget something|Please remind me to call the bank this afternoon.|Nhắc tôi gọi ngân hàng chiều nay nhé.
+o037|core,toeic|c|B1|remind me to|nhắc tôi làm gì|to help me not to forget something|Please remind me to call the bank this afternoon.|Nhắc tôi gọi ngân hàng chiều nay nhé.
 o038|core|c|B1|escape from|trốn thoát khỏi|to get away from a place or danger|Two monkeys escaped from the zoo last night.|Đêm qua hai con khỉ trốn khỏi vườn thú.
 o039|core|c|B2|suspect that|nghi ngờ rằng|to think that something is probably true|I suspect that he has not read the report.|Tôi nghi là anh ấy chưa đọc báo cáo.
 o040|core|c|B1|complain about|phàn nàn về|to say that you are not happy with something|The guests complained about the noise from the street.|Khách phàn nàn về tiếng ồn ngoài phố.
@@ -1131,13 +1131,13 @@ o044|core|c|B2|investigate a crime|điều tra vụ phạm tội|to try to find 
 o045|core|c|B1|concentrate on|tập trung vào|to give all your attention to one thing|I can't concentrate on my book with the TV on.|Bật ti vi thì tôi không tập trung đọc sách được.
 o046|core|c|B2|insist on|khăng khăng đòi|to say firmly that something must happen|My uncle insisted on paying for our dinner.|Chú tôi khăng khăng trả tiền bữa tối.
 o047|core|c|B2|predict the future|đoán trước tương lai|to say what is going to happen|No one can predict the future of this small company.|Không ai đoán được tương lai của công ty nhỏ này.
-o048|core|c|B2|approve of|tán thành|to think that something is good or right|Her parents don't approve of her new job.|Bố mẹ không tán thành công việc mới của cô ấy.
+o048|core,toeic|c|B2|approve of|tán thành|to think that something is good or right|Her parents don't approve of her new job.|Bố mẹ không tán thành công việc mới của cô ấy.
 o049|core|c|B1|succeed in|thành công trong việc|to manage to do what you wanted|After three tries, he succeeded in opening the box.|Sau ba lần thử, anh ấy mở được chiếc hộp.
 o050|core|c|A2|celebrate a birthday|mừng sinh nhật|to do something fun on a special day|We celebrated a birthday on the train with a tiny cake.|Chúng tôi mừng sinh nhật trên tàu với cái bánh nhỏ xíu.
 o051|core|c|B1|be to blame for|là người có lỗi trong|to be the one who caused something bad|Nobody is to blame for the accident.|Không ai có lỗi trong vụ tai nạn.
 o052|core|c|B1|recover from|hồi phục sau|to get well again after an illness or shock|It took me two weeks to recover from the flu.|Tôi mất hai tuần để hồi phục sau cúm.
 o053|core|c|B2|declare war on|tuyên chiến với|to say officially that you will fight|The king declared war on his own brother.|Nhà vua tuyên chiến với chính em mình.
-o054|core|c|B1|retire from work|nghỉ hưu|to stop your job because of age|My grandfather retired from work and started painting.|Ông tôi nghỉ hưu và bắt đầu vẽ tranh.
+o054|core,toeic|c|B1|retire from work|nghỉ hưu|to stop your job because of age|My grandfather retired from work and started painting.|Ông tôi nghỉ hưu và bắt đầu vẽ tranh.
 o055|core|c|B2|analyze the data|phân tích dữ liệu|to study facts and numbers carefully|It takes a computer one minute to analyze the data.|Máy tính mất một phút để phân tích dữ liệu.
 o056|core|c|B2|capture the attention of|thu hút sự chú ý của|to make people look or listen|Her red dress captured the attention of everyone in the room.|Chiếc váy đỏ thu hút sự chú ý của cả phòng.
 o057|core|c|B1|disappear without a trace|biến mất không dấu vết|to go away and leave no sign|My favorite pen disappeared without a trace.|Cây bút yêu thích của tôi biến mất không dấu vết.
@@ -1146,7 +1146,7 @@ o059|core|c|B2|reject an offer|từ chối lời đề nghị|to say no to somet
 o060|core|c|B1|strongly advise against|khuyên đừng làm gì|to say that something is a bad idea|Doctors strongly advise against smoking near babies.|Bác sĩ khuyên đừng hút thuốc gần em bé.
 o061|core|c|B2|be accused of|bị buộc tội|to be said to have done something wrong|The cook was accused of stealing food.|Đầu bếp bị buộc tội ăn cắp thức ăn.
 o062|core|c|B2|be exposed to|tiếp xúc với|to be in contact with something|Children who are exposed to music early often enjoy it later.|Trẻ được tiếp xúc với âm nhạc sớm thường thích nhạc về sau.
-o063|core|c|B2|resolve a conflict|giải quyết xung đột|to end a serious disagreement|A quiet talk can resolve a conflict between neighbors.|Một cuộc nói chuyện nhẹ nhàng có thể giải quyết xung đột hàng xóm.
+o063|core,toeic|c|B2|resolve a conflict|giải quyết xung đột|to end a serious disagreement|A quiet talk can resolve a conflict between neighbors.|Một cuộc nói chuyện nhẹ nhàng có thể giải quyết xung đột hàng xóm.
 o064|core,toeic,vstep|c|B2|feel the urge to|thấy thôi thúc muốn|to suddenly want to do something very much|I felt the urge to laugh during the serious speech.|Tôi thấy buồn cười không nhịn được giữa bài nói nghiêm túc.
 o065|core|c|B2|be appointed as|được bổ nhiệm làm|to be chosen officially for a job|She was appointed as head of the hospital at forty.|Bà được bổ nhiệm làm giám đốc bệnh viện năm bốn mươi tuổi.
 o066|core|c|B2|illustrate a point|minh họa một ý|to make an idea clear with an example|The teacher used an apple to illustrate a point about gravity.|Giáo viên dùng quả táo để minh họa ý về trọng lực.
@@ -1174,15 +1174,15 @@ o087|core|c|B2|consult a doctor|hỏi ý kiến bác sĩ|to ask a medical expert
 o088|core|c|B2|overcome a fear|vượt qua nỗi sợ|to beat something that scares you|Small steps helped him overcome a fear of dogs.|Những bước nhỏ giúp anh ấy vượt qua nỗi sợ chó.
 o089|core|c|C1|sustain an injury|bị thương|to be hurt, often in an accident|The driver sustained an injury to his left leg.|Tài xế bị thương ở chân trái.
 o090|core|c|C1|attribute success to|cho rằng thành công nhờ|to say why something went well|She attributes her success to hard work and good friends.|Cô ấy cho rằng thành công nhờ chăm chỉ và bạn tốt.
-o091|core|c|B1|apologize for|xin lỗi vì|to say sorry about something you did|I must apologize for my late reply.|Tôi phải xin lỗi vì trả lời muộn.
-o092|core|c|C1|anticipate a problem|lường trước vấn đề|to expect a difficulty before it comes|Good planners anticipate a problem before it grows.|Người lập kế hoạch giỏi lường trước vấn đề khi nó chưa lớn.
+o091|core,toeic|c|B1|apologize for|xin lỗi vì|to say sorry about something you did|I must apologize for my late reply.|Tôi phải xin lỗi vì trả lời muộn.
+o092|core,toeic|c|C1|anticipate a problem|lường trước vấn đề|to expect a difficulty before it comes|Good planners anticipate a problem before it grows.|Người lập kế hoạch giỏi lường trước vấn đề khi nó chưa lớn.
 o093|core|c|C1|constitute a threat|là một mối đe dọa|to be something dangerous to others|The old wall constitutes a threat to people walking below.|Bức tường cũ là mối đe dọa cho người đi bên dưới.
 o094|core|c|B2|resist the temptation|cưỡng lại cám dỗ|to stop yourself from doing something fun|I couldn't resist the temptation to open the gift early.|Tôi không cưỡng lại được cám dỗ mở quà sớm.
 o095|core|c|B2|possess the skills|có những kỹ năng|to have the abilities that are needed|Few people possess the skills to repair these clocks.|Ít người có kỹ năng sửa loại đồng hồ này.
 o096|core,ielts|c|B2|accomplish a task|hoàn thành nhiệm vụ|to finish a job successfully|It feels good to accomplish a task before breakfast.|Hoàn thành một việc trước bữa sáng thật dễ chịu.
 o097|core|c|B2|govern a country|cai quản một đất nước|to lead and control a nation|It is harder to govern a country than to win an election.|Cai quản một đất nước khó hơn thắng cử.
 o098|core|c|B2|modify the design|chỉnh sửa thiết kế|to change a plan of something slightly|They modified the design to make the chair lighter.|Họ chỉnh sửa thiết kế để ghế nhẹ hơn.
-o099|core|c|B2|exceed the limit|vượt quá giới hạn|to go past the highest number allowed|He paid a fine because he exceeded the limit by ten miles.|Anh ấy nộp phạt vì chạy quá giới hạn mười dặm.
+o099|core,toeic|c|B2|exceed the limit|vượt quá giới hạn|to go past the highest number allowed|He paid a fine because he exceeded the limit by ten miles.|Anh ấy nộp phạt vì chạy quá giới hạn mười dặm.
 o100|core|c|B2|evolve over time|tiến hóa theo thời gian|to change slowly for many years|Languages evolve over time, and old words disappear.|Ngôn ngữ tiến hóa theo thời gian, và từ cũ biến mất.
 o101|core|c|B2|strengthen the bond|thắt chặt sự gắn bó|to make a relationship closer|Family meals strengthen the bond between parents and children.|Bữa cơm gia đình thắt chặt sự gắn bó cha mẹ và con cái.
 o102|core,ielts|c|B2|neglect your health|bỏ bê sức khỏe|to not take care of your body|Don't neglect your health just because you are busy.|Đừng bỏ bê sức khỏe chỉ vì bạn bận.
@@ -1192,26 +1192,26 @@ o105|core|c|B2|summarize the main points|tóm tắt các ý chính|to give only 
 o106|core|c|B1|a valuable resource|nguồn lực quý giá|something very useful that helps people|The village library is a valuable resource for children.|Thư viện làng là nguồn lực quý giá cho trẻ em.
 o107|core|c|B2|on a regular basis|một cách đều đặn|often, with the same time in between|You should back up your photos on a regular basis.|Bạn nên sao lưu ảnh một cách đều đặn.
 o108|core|c|B2|sports facilities|cơ sở thể thao|places and equipment for exercise|The university has excellent sports facilities for students.|Trường đại học có cơ sở thể thao tuyệt vời cho sinh viên.
-o109|core|c|B1|a variety of|nhiều loại|many different kinds of something|The market sells a variety of fresh herbs.|Chợ bán nhiều loại rau thơm tươi.
+o109|core,toeic|c|B1|a variety of|nhiều loại|many different kinds of something|The market sells a variety of fresh herbs.|Chợ bán nhiều loại rau thơm tươi.
 o110|core|c|B1|have difficulty in|gặp khó khăn khi|to find something hard to do|Many old people have difficulty in climbing stairs.|Nhiều người già gặp khó khăn khi leo cầu thang.
-o111|core|c|B1|a positive attitude|thái độ tích cực|a hopeful way of thinking|A positive attitude helped her through the long illness.|Thái độ tích cực giúp cô ấy qua cơn bệnh dài.
-o112|core|c|B2|an alternative to|lựa chọn thay thế cho|something you can use in place of another|Trains are a good alternative to short flights.|Tàu hỏa là lựa chọn thay thế tốt cho chuyến bay ngắn.
+o111|core,ielts|c|B1|a positive attitude|thái độ tích cực|a hopeful way of thinking|A positive attitude helped her through the long illness.|Thái độ tích cực giúp cô ấy qua cơn bệnh dài.
+o112|core,ielts|c|B2|an alternative to|lựa chọn thay thế cho|something you can use in place of another|Trains are a good alternative to short flights.|Tàu hỏa là lựa chọn thay thế tốt cho chuyến bay ngắn.
 o113|core|c|B2|a high percentage of|tỉ lệ cao|a large part of a group|A high percentage of our customers live nearby.|Một tỉ lệ cao khách của chúng tôi sống gần đây.
-o114|core|c|B2|over the past decade|trong thập kỷ qua|during the last ten years|Rents have doubled over the past decade.|Tiền thuê nhà đã tăng gấp đôi trong thập kỷ qua.
+o114|core,toeic|c|B2|over the past decade|trong thập kỷ qua|during the last ten years|Rents have doubled over the past decade.|Tiền thuê nhà đã tăng gấp đôi trong thập kỷ qua.
 o115|core|c|B1|be of great importance|có tầm quan trọng lớn|to matter very much|Clean hands are of great importance in a hospital.|Tay sạch có tầm quan trọng lớn trong bệnh viện.
-o116|core,ielts,vstep|c|B2|follow the procedure|làm theo quy trình|to do things in the correct order|Follow the procedure exactly, or the alarm will ring.|Làm đúng quy trình, nếu không chuông sẽ kêu.
+o116|core,ielts,vstep,toeic|c|B2|follow the procedure|làm theo quy trình|to do things in the correct order|Follow the procedure exactly, or the alarm will ring.|Làm đúng quy trình, nếu không chuông sẽ kêu.
 o117|core|c|B2|a conflict between|xung đột giữa|a serious disagreement of two sides|There is a conflict between his work and his family life.|Có xung đột giữa công việc và gia đình anh ấy.
 o118|core|c|B2|under the circumstances|trong hoàn cảnh này|because of the present situation|Under the circumstances, we had to cancel the wedding.|Trong hoàn cảnh này, chúng tôi buộc phải hủy đám cưới.
 o119|core|c|B1|room for improvement|còn chỗ để cải thiện|the chance to become better|Your essay is good, but there is room for improvement.|Bài luận của bạn tốt, nhưng còn chỗ để cải thiện.
 o120|core|c|B2|a strong desire to|khao khát mãnh liệt|a powerful feeling of wanting something|She felt a strong desire to see her village again.|Cô ấy khao khát mãnh liệt được thấy lại ngôi làng.
 o121|core|c|B2|after careful consideration|sau khi cân nhắc kỹ|when you have thought about it well|After careful consideration, we chose the smaller house.|Sau khi cân nhắc kỹ, chúng tôi chọn ngôi nhà nhỏ hơn.
 o122|core|c|B2|on a special occasion|vào dịp đặc biệt|at an important time or event|I wear this watch only on a special occasion.|Tôi chỉ đeo đồng hồ này vào dịp đặc biệt.
-o123|core|c|B2|at full capacity|hết công suất|with as many people or as much work as possible|The hospital has been at full capacity since Monday.|Bệnh viện đã kín chỗ từ thứ Hai.
+o123|core,toeic|c|B2|at full capacity|hết công suất|with as many people or as much work as possible|The hospital has been at full capacity since Monday.|Bệnh viện đã kín chỗ từ thứ Hai.
 o124|core|c|B2|meet expectations|đáp ứng kỳ vọng|to be as good as people hoped|The hotel was clean, but the food did not meet expectations.|Khách sạn sạch, nhưng đồ ăn không như kỳ vọng.
 o125|core|c|B1|make a good impression|tạo ấn tượng tốt|to make people like or respect you|Wear a clean shirt to make a good impression.|Hãy mặc áo sạch để tạo ấn tượng tốt.
 o126|core|c|B2|have no intention of|không hề có ý định|to not plan to do something at all|I have no intention of selling my grandmother's house.|Tôi không hề có ý định bán nhà của bà.
-o127|core|c|B2|have a good reputation|có tiếng tốt|to be known by many as good|The school has a good reputation for languages.|Trường có tiếng tốt về dạy ngoại ngữ.
-o128|core,vstep|c|B2|take the initiative|chủ động|to act first without being told|She took the initiative and called the client herself.|Cô ấy chủ động tự gọi cho khách hàng.
+o127|core,toeic|c|B2|have a good reputation|có tiếng tốt|to be known by many as good|The school has a good reputation for languages.|Trường có tiếng tốt về dạy ngoại ngữ.
+o128|core,vstep,toeic|c|B2|take the initiative|chủ động|to act first without being told|She took the initiative and called the client herself.|Cô ấy chủ động tự gọi cho khách hàng.
 o129|core|c|C1|job prospects|triển vọng việc làm|the chances of finding good work|Learning to code improved her job prospects.|Học lập trình cải thiện triển vọng việc làm của cô ấy.
 o130|core|c|B2|face criticism|hứng chịu chỉ trích|to hear people say you did badly|The minister faced criticism for his late answer.|Bộ trưởng hứng chỉ trích vì trả lời muộn.
 o131|core|c|B2|in the right sequence|theo đúng thứ tự|one after another in the correct order|Press the three buttons in the right sequence.|Bấm ba nút theo đúng thứ tự.
@@ -1224,10 +1224,10 @@ o137|core|c|B2|exposure to sunlight|tiếp xúc với ánh nắng|being in the l
 o138|core|c|C1|of great significance|có ý nghĩa to lớn|very important or full of meaning|The discovery was of great significance for medicine.|Khám phá này có ý nghĩa to lớn với y học.
 o139|core,ielts|c|B2|an incentive to|động lực để|something that makes people want to act|Free parking is an incentive to shop here.|Đỗ xe miễn phí là động lực để mua sắm ở đây.
 o140|core|c|C1|have the privilege of|có vinh dự được|to feel honored to do something|I have the privilege of working with such kind people.|Tôi có vinh dự được làm việc với những người tử tế như vậy.
-o141|core|c|C1|gain insight into|hiểu sâu hơn về|to understand something more deeply|Diaries help us gain insight into life a century ago.|Nhật ký giúp ta hiểu sâu hơn về đời sống một thế kỷ trước.
+o141|core,toeic|c|C1|gain insight into|hiểu sâu hơn về|to understand something more deeply|Diaries help us gain insight into life a century ago.|Nhật ký giúp ta hiểu sâu hơn về đời sống một thế kỷ trước.
 o142|core|c|B1|ask for permission|xin phép|to request to be allowed to do something|Always ask for permission before you take a photo of someone.|Luôn xin phép trước khi chụp ảnh ai đó.
 o143|core|c|B2|receive compensation|nhận bồi thường|to get money for a loss or injury|Passengers received compensation for the canceled flight.|Hành khách nhận bồi thường vì chuyến bay bị hủy.
-o144|core|c|B2|in partnership with|hợp tác cùng|working together with another group|The school runs the course in partnership with a hospital.|Trường mở khóa học hợp tác cùng một bệnh viện.
+o144|core,toeic|c|B2|in partnership with|hợp tác cùng|working together with another group|The school runs the course in partnership with a hospital.|Trường mở khóa học hợp tác cùng một bệnh viện.
 o145|core|c|B2|in all probability|rất có khả năng|very likely|In all probability, the train will be late again.|Rất có khả năng tàu lại trễ.
 o146|core|c|B2|at a reasonable price|với giá phải chăng|costing a fair amount of money|You can find good shoes at a reasonable price here.|Ở đây bạn có thể tìm giày tốt với giá phải chăng.
 o147|core|c|B1|for obvious reasons|vì lý do hiển nhiên|because of facts everyone can see|For obvious reasons, smoking is not allowed near the gas tank.|Vì lý do hiển nhiên, cấm hút thuốc gần bình ga.
@@ -1235,23 +1235,23 @@ o148|core|c|B1|be familiar with|quen thuộc với|to know something well|Are yo
 o149|core|c|B2|be capable of|có khả năng|to have the ability to do something|This tiny robot is capable of lifting ten kilos.|Con robot nhỏ xíu này có khả năng nâng mười ký.
 o150|core|c|B1|be grateful for|biết ơn vì|to feel thankful about something|We are grateful for all the letters you sent.|Chúng tôi biết ơn vì mọi lá thư bạn gửi.
 o151|core,ielts,vstep|c|B2|play a crucial part in|đóng vai trò cốt yếu|to be extremely important for a result|Bees play a crucial part in growing our food.|Ong đóng vai trò cốt yếu trong việc trồng thực phẩm.
-o152|core|c|B2|sufficient evidence|đủ bằng chứng|enough facts to prove something|There was not sufficient evidence to arrest him.|Không có đủ bằng chứng để bắt anh ta.
+o152|core,ielts|c|B2|sufficient evidence|đủ bằng chứng|enough facts to prove something|There was not sufficient evidence to arrest him.|Không có đủ bằng chứng để bắt anh ta.
 o153|core|c|B2|be sensitive to|nhạy cảm với|to be easily affected by something|My teeth are sensitive to cold drinks.|Răng tôi nhạy cảm với đồ uống lạnh.
 o154|core|c|B2|a permanent job|việc làm lâu dài|work with no fixed end date|After two short contracts, she finally got a permanent job.|Sau hai hợp đồng ngắn, cuối cùng cô ấy có việc làm lâu dài.
-o155|core|c|B1|a temporary solution|giải pháp tạm thời|an answer that works for a short time|Tape is only a temporary solution for a broken pipe.|Băng dính chỉ là giải pháp tạm thời cho ống vỡ.
+o155|core,toeic|c|B1|a temporary solution|giải pháp tạm thời|an answer that works for a short time|Tape is only a temporary solution for a broken pipe.|Băng dính chỉ là giải pháp tạm thời cho ống vỡ.
 o156|core|c|B2|a remarkable achievement|thành tựu đáng nể|a very surprising and good result|Climbing the mountain at seventy is a remarkable achievement.|Leo ngọn núi ở tuổi bảy mươi là thành tựu đáng nể.
 o157|core|c|B1|feel confident about|thấy tự tin về|to be sure that you will do well|I feel confident about the test after so much practice.|Tôi thấy tự tin về bài thi sau khi luyện nhiều.
 o158|core,ielts|c|C1|adequate preparation|sự chuẩn bị đầy đủ|enough work done before an event|Without adequate preparation, the climb is dangerous.|Không chuẩn bị đầy đủ thì chuyến leo núi nguy hiểm.
 o159|core|c|B2|be beneficial to|có lợi cho|to be good for someone or something|A short nap can be beneficial to your memory.|Một giấc ngủ ngắn có thể có lợi cho trí nhớ.
 o160|core|c|C1|for no apparent reason|không rõ vì lý do gì|without a cause that anyone can see|The dog started to bark for no apparent reason.|Con chó bắt đầu sủa không rõ vì lý do gì.
 o161|core|c|C1|a distinct advantage|lợi thế rõ rệt|something that clearly helps you win|Tall players have a distinct advantage in this sport.|Người chơi cao có lợi thế rõ rệt ở môn này.
-o162|core|c|B1|gradually improve|dần dần cải thiện|to get better little by little|His reading gradually improved over the winter.|Khả năng đọc của cậu ấy dần dần cải thiện qua mùa đông.
-o163|core|c|B2|approximately half of|khoảng một nửa|about fifty percent of something|Approximately half of the seats were empty.|Khoảng một nửa số ghế bỏ trống.
-z001|acad|c|B2|obtain permission|xin được phép|to get official approval for something|You must obtain permission before you film in the museum.|Bạn phải xin được phép trước khi quay phim trong bảo tàng.
+o162|core,ielts|c|B1|gradually improve|dần dần cải thiện|to get better little by little|His reading gradually improved over the winter.|Khả năng đọc của cậu ấy dần dần cải thiện qua mùa đông.
+o163|core,ielts|c|B2|approximately half of|khoảng một nửa|about fifty percent of something|Approximately half of the seats were empty.|Khoảng một nửa số ghế bỏ trống.
+z001|acad,toeic|c|B2|obtain permission|xin được phép|to get official approval for something|You must obtain permission before you film in the museum.|Bạn phải xin được phép trước khi quay phim trong bảo tàng.
 z002|acad,ielts|c|C1|the distribution of wealth|sự phân bố của cải|how money is shared among people|The distribution of wealth in the country is very unequal.|Sự phân bố của cải trong nước rất không đồng đều.
 z003|acad|c|B2|every aspect of|mọi khía cạnh của|all the different parts of something|Phones have changed every aspect of our lives.|Điện thoại đã thay đổi mọi khía cạnh cuộc sống.
 z004|acad|c|C1|a dynamic economy|nền kinh tế năng động|a system of trade that changes and grows fast|The small island has built a dynamic economy.|Hòn đảo nhỏ đã xây dựng một nền kinh tế năng động.
-z005|acad|c|B2|publish the findings|công bố kết quả|to print the results of a study|The team will publish the findings in a medical journal.|Nhóm sẽ công bố kết quả trên tạp chí y khoa.
+z005|acad,ielts|c|B2|publish the findings|công bố kết quả|to print the results of a study|The team will publish the findings in a medical journal.|Nhóm sẽ công bố kết quả trên tạp chí y khoa.
 z006|acad|c|B2|have the authority to|có thẩm quyền|to have the official power to act|Only the judge has the authority to free him.|Chỉ thẩm phán mới có thẩm quyền thả anh ta.
 z007|acad|c|C1|a correlation between|mối tương quan giữa|a link in which two things change together|There is a correlation between sleep and test scores.|Có mối tương quan giữa giấc ngủ và điểm thi.
 z008|acad,vstep|c|C1|undergo a transformation|trải qua sự biến đổi|to change completely|The old factory will undergo a transformation into a museum.|Nhà máy cũ sẽ được biến đổi thành bảo tàng.
@@ -1260,7 +1260,7 @@ z010|acad|c|C1|increase in intensity|tăng cường độ|to become stronger|The
 z011|acad|c|C1|make a diagnosis|đưa ra chẩn đoán|to say what illness someone has|The doctor needs a blood test to make a diagnosis.|Bác sĩ cần xét nghiệm máu để đưa ra chẩn đoán.
 z012|acad|c|C1|for the duration of|trong suốt thời gian|during the whole length of something|Phones must stay off for the duration of the exam.|Điện thoại phải tắt trong suốt thời gian thi.
 z013|acad|c|B2|a similarity between|điểm giống nhau giữa|a way in which two things are alike|There is a clear similarity between the two paintings.|Có điểm giống nhau rõ rệt giữa hai bức tranh.
-z014|acad|c|C1|give explicit instructions|chỉ dẫn rõ ràng|to say exactly what must be done|The pilot gave explicit instructions to the crew.|Phi công chỉ dẫn rõ ràng cho phi hành đoàn.
+z014|acad,toeic|c|C1|give explicit instructions|chỉ dẫn rõ ràng|to say exactly what must be done|The pilot gave explicit instructions to the crew.|Phi công chỉ dẫn rõ ràng cho phi hành đoàn.
 z015|acad|c|C1|the integration of|sự tích hợp, hòa nhập của|the joining of parts into one whole|The integration of new students takes time and care.|Sự hòa nhập của học sinh mới cần thời gian và quan tâm.
 z016|acad|c|C1|play a dominant role|giữ vai trò chi phối|to be the strongest or most important|Rice plays a dominant role in the farming of this region.|Lúa giữ vai trò chi phối trong nông nghiệp vùng này.
 z017|acad|c|C1|coordinate efforts|phối hợp nỗ lực|to work together in an organized way|Hospitals coordinated efforts to help the flood victims.|Các bệnh viện phối hợp giúp nạn nhân lũ lụt.
@@ -1291,7 +1291,7 @@ z041|acad|c|C1|be superior to|vượt trội hơn|to be better than something el
 z042|acad,toeic,vstep|c|B2|reading comprehension|khả năng đọc hiểu|the ability to understand written text|Knowing more words improves your reading comprehension.|Biết nhiều từ hơn cải thiện khả năng đọc hiểu.
 z043|acad|c|C1|an implicit agreement|thỏa thuận ngầm|an understanding that is not spoken|There was an implicit agreement never to discuss money.|Có một thỏa thuận ngầm là không bao giờ bàn chuyện tiền.
 z044|acad|c|B2|give an overview of|trình bày tổng quan về|to describe the main parts of something|The first chapter gives an overview of the whole period.|Chương đầu trình bày tổng quan cả thời kỳ.
-z045|acad|c|C1|wildlife conservation|bảo tồn động vật hoang dã|the protection of wild animals|The park spends millions on wildlife conservation.|Công viên chi hàng triệu cho bảo tồn động vật hoang dã.
+z045|acad,ielts|c|C1|wildlife conservation|bảo tồn động vật hoang dã|the protection of wild animals|The park spends millions on wildlife conservation.|Công viên chi hàng triệu cho bảo tồn động vật hoang dã.
 z046|acad|c|C1|differentiate between|phân định, tách bạch giữa|to see or show a difference|Can you differentiate between a rat and a mouse?|Bạn phân biệt được chuột cống và chuột nhắt không?
 z047|acad|c|C1|preliminary results|kết quả sơ bộ|early facts that may change later|Preliminary results show that the medicine is safe.|Kết quả sơ bộ cho thấy thuốc an toàn.
 z048|acad,vstep|c|C1|a prominent figure in|nhân vật nổi bật trong|an important, well-known person|She became a prominent figure in modern music.|Cô ấy trở thành nhân vật nổi bật trong âm nhạc hiện đại.
@@ -1315,12 +1315,12 @@ z065|acad|c|C1|accumulate wealth|tích lũy của cải|to get more and more mon
 z066|acad|c|C1|show tolerance toward|khoan dung với|to accept people who are different|The town shows tolerance toward people of every religion.|Thị trấn khoan dung với người thuộc mọi tôn giáo.
 z067|acad,vstep|c|C1|cause controversy|gây tranh cãi|to make many people argue|The painting caused controversy when it was first shown.|Bức tranh gây tranh cãi khi mới trưng bày.
 z068|acad|c|B2|at a disadvantage|ở thế bất lợi|in a weaker position than others|Without a car, you are at a disadvantage in this area.|Không có xe hơi, bạn ở thế bất lợi trong vùng này.
-z069|acad|c|C1|sophisticated equipment|thiết bị tinh vi|advanced machines or tools|The hospital has sophisticated equipment for heart surgery.|Bệnh viện có thiết bị tinh vi để mổ tim.
+z069|acad,ielts|c|C1|sophisticated equipment|thiết bị tinh vi|advanced machines or tools|The hospital has sophisticated equipment for heart surgery.|Bệnh viện có thiết bị tinh vi để mổ tim.
 z070|acad|c|C1|a highly influential book|sách có ảnh hưởng lớn|a text that changed how people think|He wrote a highly influential book about raising children.|Ông viết cuốn sách rất có ảnh hưởng về nuôi dạy con.
 z071|acad|c|C1|be resistant to change|ngại thay đổi|to not want things to be different|Large companies are often resistant to change.|Công ty lớn thường ngại thay đổi.
 z072|acad|c|C1|a subtle difference|khác biệt tinh tế|a small change that is hard to notice|There is a subtle difference between these two shades of blue.|Có khác biệt tinh tế giữa hai sắc xanh này.
 z073|acad|c|C1|inevitably lead to|tất yếu dẫn đến|to cause something that cannot be stopped|Lack of sleep will inevitably lead to mistakes.|Thiếu ngủ tất yếu dẫn đến sai sót.
-z074|acad|c|C1|area of expertise|lĩnh vực chuyên môn|the subject that you know best|Old maps and globes are her area of expertise.|Bản đồ cổ chính là lĩnh vực chuyên môn của cô ấy.
+z074|acad,toeic|c|C1|area of expertise|lĩnh vực chuyên môn|the subject that you know best|Old maps and globes are her area of expertise.|Bản đồ cổ chính là lĩnh vực chuyên môn của cô ấy.
 z075|acad|c|B2|offer flexibility|cho sự linh hoạt|to make it possible to choose or change|Online classes offer flexibility for working parents.|Lớp trực tuyến cho phụ huynh đi làm sự linh hoạt.
 z076|acad|c|C1|be irrelevant to|không liên quan đến|to have nothing to do with something|Your age is irrelevant to this job.|Tuổi của bạn không hề liên quan đến công việc này.
 z077|acad|c|C1|fundamentally different|khác nhau về căn bản|not the same in the most important ways|The two brothers have fundamentally different ideas about money.|Hai anh em có quan niệm về tiền khác nhau về căn bản.
@@ -1363,7 +1363,7 @@ u033|ielts|c|C1|fluctuations in temperature|sự dao động nhiệt độ|repea
 u034|ielts|c|C2|an impediment to progress|trở ngại cho sự tiến bộ|something that slows improvement|Bad roads are a serious impediment to progress in the region.|Đường xấu là trở ngại lớn cho sự phát triển của vùng.
 u035|vstep|c|C1|mountainous terrain|địa hình đồi núi|land that is high and full of hills|Building a railway across mountainous terrain is expensive.|Xây đường sắt qua địa hình đồi núi rất tốn kém.
 u036|vstep|c|B2|fulfill a dream|thực hiện một ước mơ|to do what you always wanted to do|At sixty, she fulfilled a dream and opened a bakery.|Ở tuổi sáu mươi, bà thực hiện ước mơ mở tiệm bánh.
-u037|vstep|c|C1|widespread support|sự ủng hộ rộng rãi|help or agreement from many people|The plan to close the street won widespread support.|Kế hoạch cấm xe trên phố được ủng hộ rộng rãi.
+u037|vstep,ielts|c|C1|widespread support|sự ủng hộ rộng rãi|help or agreement from many people|The plan to close the street won widespread support.|Kế hoạch cấm xe trên phố được ủng hộ rộng rãi.
 u038|vstep|c|C1|soil erosion|sự xói mòn đất|the loss of ground through wind or rain|Trees on the hill help to prevent soil erosion.|Cây trên đồi giúp ngăn xói mòn đất.
 u039|vstep|c|C1|clear away the debris|dọn đống đổ nát|to remove broken pieces from a place|Workers cleared away the debris after the storm.|Công nhân dọn đống đổ nát sau cơn bão.
 u040|vstep|c|C2|in the realm of|trong lĩnh vực|within an area of activity or ideas|She is a leading name in the realm of children's books.|Cô ấy là tên tuổi hàng đầu trong lĩnh vực sách thiếu nhi.
@@ -1415,3 +1415,272 @@ u085|toeic|c|C1|adjacent to the lobby|ngay cạnh sảnh|next to the entrance ha
 u086|toeic|c|B2|store goods in a warehouse|trữ hàng trong kho|to keep products in a large building|We store goods in a warehouse outside the city.|Chúng tôi trữ hàng trong một nhà kho ngoài thành phố.
 u087|toeic|c|C1|please find enclosed|xin gửi kèm theo|look inside this letter for a paper|Please find enclosed a copy of your new contract.|Xin gửi kèm theo một bản hợp đồng mới của ông bà.
 u088|toeic|c|C1|relocate to a new office|chuyển sang văn phòng mới|to move a business to another place|Our team will relocate to a new office in the spring.|Nhóm chúng tôi sẽ chuyển sang văn phòng mới vào mùa xuân.
+j001|toeic|c|B2|interview an applicant|phỏng vấn người xin việc|to ask questions to a person who wants a job|We will interview an applicant for the sales job at two o'clock.|Hai giờ chúng tôi sẽ phỏng vấn một người xin việc cho vị trí bán hàng.
+j002|toeic|c|B1|hire additional staff|tuyển thêm nhân viên|to give jobs to more people|The hotel hires additional staff every summer.|Hè nào khách sạn cũng tuyển thêm nhân viên.
+j003|toeic|c|B1|apply for the position|ứng tuyển vị trí này|to ask formally to be given a certain job|You need two years of experience to apply for the position.|Bạn cần hai năm kinh nghiệm để ứng tuyển vị trí này.
+j004|toeic|c|B1|submit an application|nộp đơn đăng ký|to send in a form asking for a job or a place|Please submit an application online by Friday.|Vui lòng nộp đơn đăng ký trên mạng trước thứ Sáu.
+j005|toeic|c|B2|update your resume|cập nhật sơ yếu lý lịch|to add new facts to the list of jobs you have had|Update your resume before you look for a new job.|Hãy cập nhật sơ yếu lý lịch trước khi tìm việc mới.
+j006|toeic|c|B2|a letter of reference|thư giới thiệu|a letter that says why you are good for a job|My old boss wrote a letter of reference for me.|Sếp cũ đã viết thư giới thiệu cho tôi.
+j007|toeic|c|B2|meet the qualifications|đủ điều kiện chuyên môn|to have the skills and training a job asks for|Only two people meet the qualifications for this job.|Chỉ có hai người đủ điều kiện chuyên môn cho công việc này.
+j008|toeic|c|B2|a sales representative|nhân viên kinh doanh|a person whose job is to sell for a company|A sales representative will visit your office on Monday.|Một nhân viên kinh doanh sẽ đến văn phòng bạn vào thứ Hai.
+j009|toeic|c|B2|report to a supervisor|làm dưới quyền giám sát|to have someone who checks and directs your work|New workers report to a supervisor on the second floor.|Nhân viên mới làm dưới quyền giám sát ở tầng hai.
+j010|toeic|c|B1|a former colleague|đồng nghiệp cũ|a person you used to work with|I met a former colleague at the airport yesterday.|Hôm qua tôi gặp một đồng nghiệp cũ ở sân bay.
+j011|toeic|c|B2|a summer intern|thực tập sinh mùa hè|a student who works at a company in the summer|A summer intern is helping us with the website.|Một thực tập sinh mùa hè đang giúp chúng tôi làm trang web.
+j012|toeic|c|B2|new employee orientation|buổi đón nhân viên mới|a first meeting that teaches new workers the basics|New employee orientation starts at nine in Room 5.|Buổi đón nhân viên mới bắt đầu lúc chín giờ ở phòng 5.
+j013|toeic|c|B1|work the night shift|làm ca đêm|to do your job during the night hours|Nurses work the night shift twice a week.|Các y tá làm ca đêm hai lần mỗi tuần.
+j014|toeic|c|B2|assign a task to|giao một việc cho|to give a person a piece of work to do|The manager assigned a task to each new worker.|Quản lý giao việc cho từng nhân viên mới.
+j015|toeic|c|B2|complete an assignment|làm xong việc được giao|to finish work that someone gave you|He always completes an assignment before the due date.|Anh ấy luôn làm xong việc được giao trước hạn.
+j016|toeic|c|C1|oversee daily operations|giám sát việc hằng ngày|to watch and manage the normal work of a business|Ms. Park oversees daily operations at the plant.|Cô Park giám sát việc hằng ngày ở nhà máy.
+j017|toeic|c|B2|a sales associate|nhân viên cửa hàng|a person who helps customers in a store|A sales associate helped me find the right size.|Một nhân viên cửa hàng giúp tôi tìm đúng cỡ.
+j018|toeic|c|B2|hire a consultant|thuê chuyên gia tư vấn|to pay an expert to give advice|The company hired a consultant to cut its costs.|Công ty thuê chuyên gia tư vấn để giảm chi phí.
+j019|toeic|c|B2|a senior executive|lãnh đạo cấp cao|a person with a very high job in a company|A senior executive will speak at the dinner.|Một lãnh đạo cấp cao sẽ phát biểu tại bữa tối.
+j020|toeic|c|B2|leadership skills|kỹ năng lãnh đạo|the ability to guide a group of people well|This course helps managers build leadership skills.|Khóa học này giúp các quản lý rèn kỹ năng lãnh đạo.
+j021|toeic|c|C1|the payroll department|bộ phận tính lương|the office that works out and pays wages|Call the payroll department if your pay is wrong.|Hãy gọi bộ phận tính lương nếu tiền lương của bạn bị sai.
+j022|toeic|c|B2|a year-end bonus|thưởng cuối năm|extra money paid to workers in December|Everyone on the team got a year-end bonus.|Mọi người trong nhóm đều nhận thưởng cuối năm.
+j023|toeic|c|B2|boost productivity|tăng năng suất|to help people get more work done|Short breaks can boost productivity.|Những lần nghỉ ngắn có thể tăng năng suất.
+j024|toeic|c|B1|book a conference room|đặt phòng họp|to ask to have a meeting room kept for you|Please book a conference room for ten people.|Vui lòng đặt phòng họp cho mười người.
+j025|toeic|c|B2|conference attendees|người dự hội nghị|the people who go to a large meeting|All conference attendees will get a free bag.|Tất cả người dự hội nghị sẽ nhận một chiếc túi miễn phí.
+j026|toeic|c|B2|workshop participants|học viên hội thảo|the people who join a practical class|Workshop participants should bring a laptop.|Học viên hội thảo nên mang theo máy tính xách tay.
+j027|toeic|c|B1|participate in a survey|tham gia khảo sát|to answer questions for a study|Customers who participate in a survey get a small gift.|Khách tham gia khảo sát sẽ nhận một món quà nhỏ.
+j028|toeic|c|B1|give a presentation|thuyết trình|to speak to a group about a subject|I have to give a presentation to the board tomorrow.|Ngày mai tôi phải thuyết trình trước hội đồng.
+j029|toeic|c|B1|lead a workshop|dẫn dắt lớp thực hành|to teach a short practical class|Dr. Lee will lead a workshop on public speaking.|Tiến sĩ Lee sẽ dẫn dắt lớp thực hành về nói trước đám đông.
+j030|toeic|c|B2|sign up for a seminar|ghi tên dự chuyên đề|to put your name on the list for a class or talk|You can sign up for a seminar on our website.|Bạn có thể ghi tên dự chuyên đề trên trang web của chúng tôi.
+j031|toeic|c|B1|a training session|buổi đào tạo|a meeting where people learn a skill for work|There is a training session on fire safety this afternoon.|Chiều nay có buổi đào tạo về an toàn cháy nổ.
+j032|toeic|c|B1|arrange a meeting|sắp xếp cuộc họp|to plan a time and place for people to talk|Can you arrange a meeting with the new client?|Bạn sắp xếp cuộc họp với khách hàng mới được không?
+j033|toeic|c|B1|make travel arrangements|thu xếp chuyến đi|to book the transport and hotels for a trip|I still have to make travel arrangements for the sales team.|Tôi vẫn phải thu xếp chuyến đi cho đội bán hàng.
+j034|toeic|c|B1|be scheduled to|theo lịch thì sẽ|to be planned to happen at a certain time|The store is scheduled to open on May 1.|Theo lịch thì cửa hàng sẽ mở vào ngày 1 tháng 5.
+j035|toeic|c|B2|revise the draft|chỉnh sửa bản nháp|to change an early piece of writing to improve it|Please revise the draft and send it back to me.|Vui lòng chỉnh sửa bản nháp rồi gửi lại cho tôi.
+j036|toeic|c|B2|a rough draft|bản viết sơ bộ|a first piece of writing that is not finished|This is only a rough draft, so ignore the small mistakes.|Đây chỉ là bản viết sơ bộ, nên hãy bỏ qua các lỗi nhỏ.
+j037|toeic|c|B2|finalize the details|chốt các chi tiết|to decide the last small points of a plan|We will finalize the details of the event on Monday.|Thứ Hai chúng tôi sẽ chốt các chi tiết của sự kiện.
+j038|toeic|c|B1|sign the documents|ký giấy tờ|to write your name on official papers|You must sign the documents before you get the keys.|Bạn phải ký giấy tờ trước khi nhận chìa khóa.
+j039|toeic|c|B2|complete the paperwork|hoàn tất thủ tục giấy tờ|to fill in all the forms that are needed|It took an hour to complete the paperwork for the loan.|Mất một giờ để hoàn tất thủ tục giấy tờ cho khoản vay.
+j040|toeic|c|B2|notify staff of|báo cho nhân viên về|to tell workers officially about something|The manager notified staff of the new hours by email.|Quản lý báo cho nhân viên về giờ làm mới qua thư điện tử.
+j041|toeic|c|B2|send a reminder|gửi lời nhắc|to write to people so they do not forget|I will send a reminder the day before the meeting.|Tôi sẽ gửi lời nhắc một ngày trước cuộc họp.
+j042|toeic|c|B1|respond to an email|trả lời thư điện tử|to write back to a message|She always responds to an email within a day.|Cô ấy luôn trả lời thư điện tử trong vòng một ngày.
+j043|toeic|c|B1|make an announcement|đưa ra thông báo|to tell many people some news in public|The director will make an announcement at noon.|Giám đốc sẽ đưa ra thông báo vào buổi trưa.
+j044|toeic|c|B2|the planning committee|ban lập kế hoạch|a small group chosen to prepare an event or project|The planning committee meets every Thursday.|Ban lập kế hoạch họp vào thứ Năm hằng tuần.
+j045|toeic|c|B2|the board of directors|hội đồng quản trị|the group of people who control a company|The board of directors approved the new budget.|Hội đồng quản trị đã phê duyệt ngân sách mới.
+j046|toeic|c|B1|open a new branch|mở chi nhánh mới|to start another office or shop of the same company|The bank will open a new branch near the station.|Ngân hàng sẽ mở chi nhánh mới gần nhà ga.
+j047|toeic|c|B2|the sales division|khối bán hàng|the part of a company that sells its products|The sales division had its best year ever.|Khối bán hàng có năm tốt nhất từ trước đến nay.
+j048|toeic|c|B2|a top priority|ưu tiên hàng đầu|the thing that is more important than all others|Safety is a top priority at this factory.|An toàn là ưu tiên hàng đầu ở nhà máy này.
+j049|toeic|c|B1|in advance|từ trước|before a certain time or event|Tickets are cheaper if you buy them in advance.|Vé rẻ hơn nếu bạn mua từ trước.
+j050|toeic|c|C1|request reimbursement|xin hoàn lại chi phí|to ask for money back that you spent for work|Keep your bills so you can request reimbursement later.|Hãy giữ hóa đơn để sau này xin hoàn lại chi phí.
+j051|toeic|c|B2|the accounting department|phòng kế toán|the office that keeps the money records|Send all bills to the accounting department.|Hãy gửi mọi hóa đơn cho phòng kế toán.
+j052|toeic|c|B1|the second quarter|quý hai|the months of April, May and June|Sales went up in the second quarter.|Doanh số tăng trong quý hai.
+j053|toeic|c|B1|consult an accountant|hỏi ý kiến kế toán|to ask a money expert for advice|You should consult an accountant before you start a business.|Bạn nên hỏi ý kiến kế toán trước khi mở công ty.
+j054|toeic|c|B2|attract investors|thu hút nhà đầu tư|to make people want to put money in a business|The small company needs a clear plan to attract investors.|Công ty nhỏ này cần kế hoạch rõ ràng để thu hút nhà đầu tư.
+j055|toeic|c|B2|secure a contract|giành được hợp đồng|to succeed in getting a business deal|We secured a contract with a large hotel group.|Chúng tôi giành được hợp đồng với một tập đoàn khách sạn lớn.
+j056|toeic|c|B2|a bank statement|sao kê ngân hàng|a list of the money going in and out of your account|Check your bank statement at the end of each month.|Hãy xem sao kê ngân hàng vào cuối mỗi tháng.
+j057|toeic|c|C1|announce a merger|công bố việc sáp nhập|to say publicly that two companies will become one|The two airlines announced a merger on Friday.|Hôm thứ Sáu hai hãng bay công bố việc sáp nhập.
+j058|toeic|c|B1|charge an extra fee|thu thêm phí|to ask for more money than the normal price|The airline charges an extra fee for heavy bags.|Hãng bay thu thêm phí với hành lý nặng.
+j059|toeic|c|B2|a planned expansion|kế hoạch mở rộng|growth that a business intends to have|The company borrowed money for a planned expansion.|Công ty vay tiền cho kế hoạch mở rộng.
+j060|toeic|c|B1|a long-term client|khách hàng lâu năm|a person or company you have served for years|We gave a discount to a long-term client.|Chúng tôi giảm giá cho một khách hàng lâu năm.
+j061|toeic|c|B2|consumer demand|sức mua của người dùng|how much people want to buy something|Consumer demand for electric bikes is growing.|Sức mua của người dùng với xe đạp điện đang tăng.
+j062|toeic|c|B1|proof of purchase|bằng chứng mua hàng|a paper that shows you bought something|You need proof of purchase to return the shoes.|Bạn cần bằng chứng mua hàng để trả lại đôi giày.
+j063|toeic|c|B2|a complimentary breakfast|bữa sáng miễn phí|a morning meal you do not have to pay for|Every guest gets a complimentary breakfast.|Mỗi vị khách đều có bữa sáng miễn phí.
+j064|toeic|c|B2|display merchandise|trưng bày hàng hóa|to put goods where shoppers can see them|The shop displays merchandise near the front door.|Cửa hàng trưng bày hàng hóa gần cửa ra vào.
+j065|toeic|c|B2|a retail store|cửa hàng bán lẻ|a shop that sells goods to the public|She manages a retail store in the city center.|Cô ấy quản lý một cửa hàng bán lẻ ở trung tâm thành phố.
+j066|toeic|c|B2|a promotional offer|ưu đãi khuyến mãi|a special low price used to get more buyers|This promotional offer ends on Sunday night.|Ưu đãi khuyến mãi này kết thúc vào tối Chủ nhật.
+j067|toeic|c|B1|advertise on social media|quảng cáo trên mạng|to tell people about a product on apps and sites|Small shops often advertise on social media.|Các cửa hàng nhỏ thường quảng cáo trên mạng.
+j068|toeic|c|B2|a travel brochure|tờ giới thiệu du lịch|a thin book with pictures of trips and hotels|I picked up a travel brochure at the station.|Tôi lấy một tờ giới thiệu du lịch ở nhà ga.
+j069|toeic|c|B1|browse the catalog|xem danh mục hàng|to look through a list of things for sale|You can browse the catalog on our website.|Bạn có thể xem danh mục hàng trên trang web của chúng tôi.
+j070|toeic|c|B1|conduct a survey|làm khảo sát|to ask many people questions to learn something|We conduct a survey of our customers every year.|Năm nào chúng tôi cũng làm khảo sát khách hàng.
+j071|toeic|c|B2|a marketing strategy|chiến lược tiếp thị|a long plan for selling a product|Our marketing strategy is aimed at young parents.|Chiến lược tiếp thị của chúng tôi nhắm vào cha mẹ trẻ.
+j072|toeic|c|B2|a major competitor|đối thủ lớn|a big company that sells the same kind of thing|A major competitor cut its prices last week.|Tuần trước một đối thủ lớn đã giảm giá.
+j073|toeic|c|B1|a well-known brand|thương hiệu nổi tiếng|a product name that many people recognize|People will pay more for a well-known brand.|Người ta sẵn sàng trả nhiều hơn cho một thương hiệu nổi tiếng.
+j074|toeic|c|B2|the latest trend|xu hướng mới nhất|the newest thing that is becoming popular|Working from a cafe is the latest trend.|Làm việc ở quán cà phê là xu hướng mới nhất.
+j075|toeic|c|B1|be satisfied with|hài lòng với|to be happy because something is good enough|Most guests are satisfied with the service.|Phần lớn khách hài lòng với dịch vụ.
+j076|toeic|c|B1|a membership card|thẻ hội viên|a card that shows you belong to a club|Show your membership card to get ten percent off.|Đưa thẻ hội viên ra để được giảm mười phần trăm.
+j077|toeic|v|B2|expire|hết hạn|to end and no longer be usable|My passport expires in March, so I need a new one.|Hộ chiếu của tôi hết hạn vào tháng Ba, nên tôi cần làm mới.
+j078|toeic|c|B2|attend a trade show|dự hội chợ thương mại|to go to an event where companies show products|Our team will attend a trade show in Seoul.|Nhóm chúng tôi sẽ dự hội chợ thương mại ở Seoul.
+j079|toeic|c|B2|set up a booth|dựng gian hàng|to prepare a small stand at a fair or event|We arrived early to set up a booth near the door.|Chúng tôi đến sớm để dựng gian hàng gần cửa.
+j080|toeic|c|B2|a product demonstration|buổi dùng thử sản phẩm|an event that shows how a product works|The product demonstration lasted about twenty minutes.|Buổi dùng thử sản phẩm kéo dài khoảng hai mươi phút.
+j081|toeic|c|B1|a shipping delay|việc giao hàng chậm|a time when goods arrive later than planned|The storm caused a shipping delay of three days.|Cơn bão gây ra việc giao hàng chậm ba ngày.
+j082|toeic|c|B1|deliver a package|giao kiện hàng|to take a box to someone's home or office|The driver delivered a package to the wrong house.|Tài xế giao kiện hàng nhầm nhà.
+j083|toeic|c|B1|free shipping|miễn phí vận chuyển|sending goods at no cost to the buyer|You get free shipping on orders over fifty dollars.|Bạn được miễn phí vận chuyển với đơn trên năm mươi đô la.
+j084|toeic|c|B1|ship an order|gửi hàng cho khách|to send goods that someone has bought|We ship every order within two days.|Chúng tôi gửi hàng cho khách trong vòng hai ngày.
+j085|toeic|c|B2|plastic packaging|bao bì nhựa|the plastic that goods are wrapped in|The company wants to use less plastic packaging.|Công ty muốn dùng ít bao bì nhựa hơn.
+j086|toeic|c|B2|a car manufacturer|hãng sản xuất xe hơi|a company that makes cars in large numbers|A German car manufacturer will build a plant here.|Một hãng sản xuất xe hơi của Đức sẽ xây nhà máy ở đây.
+j087|toeic|c|B2|a manufacturing plant|nhà máy sản xuất|a large building where goods are made|The manufacturing plant runs day and night.|Nhà máy sản xuất chạy cả ngày lẫn đêm.
+j088|toeic|c|B1|increase production|tăng sản lượng|to make more goods than before|The factory will increase production before the holidays.|Nhà máy sẽ tăng sản lượng trước kỳ nghỉ lễ.
+j089|toeic|c|B2|heavy machinery|máy móc hạng nặng|large machines used for building or farming|Only trained workers may use heavy machinery.|Chỉ công nhân được đào tạo mới được dùng máy móc hạng nặng.
+j090|toeic|c|B2|kitchen appliances|đồ điện nhà bếp|machines such as an oven or a fridge|The apartment comes with new kitchen appliances.|Căn hộ có sẵn đồ điện nhà bếp mới.
+j091|toeic|c|B2|assemble furniture|lắp ráp đồ nội thất|to put the parts of a desk or bed together|It took me two hours to assemble the furniture.|Tôi mất hai giờ để lắp ráp đồ nội thất.
+j092|toeic|c|B1|install software|cài phần mềm|to put a program on a computer|Do not install software from sites you do not know.|Đừng cài phần mềm từ những trang bạn không biết.
+j093|toeic|c|B2|an installation fee|phí lắp đặt|money you pay to have something fitted|There is no installation fee if you order today.|Nếu bạn đặt hôm nay thì không mất phí lắp đặt.
+j094|toeic|c|B2|maintain high standards|giữ tiêu chuẩn cao|to keep the quality of something very good|The kitchen staff maintain high standards of cleanliness.|Nhân viên bếp giữ tiêu chuẩn cao về vệ sinh.
+j095|toeic|c|B1|repair the damage|sửa chỗ hư hỏng|to fix something that is broken or hurt|It will cost a lot to repair the damage to the roof.|Sửa chỗ hư hỏng trên mái nhà sẽ tốn nhiều tiền.
+j096|toeic|c|B2|a replacement part|linh kiện thay thế|a new piece used instead of a broken one|We ordered a replacement part for the printer.|Chúng tôi đã đặt linh kiện thay thế cho máy in.
+j097|toeic|c|B2|send a technician|cử kỹ thuật viên đến|to have a trained person come and fix a machine|We will send a technician to look at your heater.|Chúng tôi sẽ cử kỹ thuật viên đến xem máy sưởi của bạn.
+j098|toeic|c|B2|inspect the factory|kiểm tra nhà máy|to look carefully at a plant for problems|Two officials will inspect the factory tomorrow.|Ngày mai hai cán bộ sẽ kiểm tra nhà máy.
+j099|toeic|c|B2|a safety inspector|thanh tra an toàn|a person who checks that a place is not dangerous|A safety inspector visits the building every year.|Thanh tra an toàn đến tòa nhà mỗi năm một lần.
+j100|toeic|c|B1|operate a machine|vận hành máy|to use and control a piece of equipment|You must wear gloves when you operate this machine.|Bạn phải đeo găng tay khi vận hành máy này.
+j101|toeic|c|B2|distribute flyers|phát tờ rơi|to give out small paper notices to people|Two students are distributing flyers outside the station.|Hai sinh viên đang phát tờ rơi trước nhà ga.
+j102|toeic|c|B2|load a truck|chất hàng lên xe tải|to put goods into a large vehicle|Some men are loading a truck behind the store.|Mấy người đàn ông đang chất hàng lên xe tải phía sau cửa hàng.
+j103|toeic|v|B2|stack|xếp chồng lên nhau|to put things one on top of another|Please stack the chairs against the wall.|Vui lòng xếp chồng ghế lên nhau sát tường.
+j104|toeic|c|B2|storage space|chỗ chứa đồ|room for keeping things you are not using|Our new office has very little storage space.|Văn phòng mới của chúng tôi có rất ít chỗ chứa đồ.
+j105|toeic|c|B2|upgrade the system|nâng cấp hệ thống|to make a computer network newer and better|We will upgrade the system over the weekend.|Cuối tuần này chúng tôi sẽ nâng cấp hệ thống.
+j106|toeic|c|B2|renovate the building|cải tạo tòa nhà|to repair an old place and make it look new|The city plans to renovate the building next year.|Thành phố dự định cải tạo tòa nhà vào năm sau.
+j107|toeic|c|B1|under construction|đang được xây|being built and not finished yet|A new bridge is under construction near the port.|Một cây cầu mới đang được xây gần cảng.
+j108|toeic|c|B2|a building contractor|nhà thầu xây dựng|a person or company paid to build something|We asked a building contractor to check the plan.|Chúng tôi nhờ một nhà thầu xây dựng xem bản thiết kế.
+j109|toeic|c|B2|a storage facility|cơ sở lưu kho|a building made for keeping goods|The company built a storage facility near the harbor.|Công ty xây một cơ sở lưu kho gần bến cảng.
+j110|toeic|c|B1|commercial property|bất động sản thương mại|buildings used for business|Prices of commercial property fell this year.|Năm nay giá bất động sản thương mại giảm.
+j111|toeic|c|B2|a new tenant|người thuê mới|a person who has just started to rent a place|A new tenant is moving into the third floor.|Một người thuê mới đang chuyển vào tầng ba.
+j112|toeic|c|B2|a residential area|khu dân cư|a part of town where people live|You must drive slowly in a residential area.|Bạn phải lái chậm trong khu dân cư.
+j113|toeic|c|B2|an apartment complex|khu chung cư|a group of buildings with many homes|She lives in an apartment complex with a pool.|Cô ấy sống trong một khu chung cư có hồ bơi.
+j114|toeic|c|B2|a vacant unit|căn hộ còn trống|a home in a building that no one lives in now|There is only one vacant unit on the top floor.|Chỉ còn một căn hộ còn trống ở tầng trên cùng.
+j115|toeic|c|B2|a parking permit|giấy phép đỗ xe|a paper that lets you leave your car somewhere|You need a parking permit to leave your car here.|Bạn cần giấy phép đỗ xe để để xe ở đây.
+j116|toeic|c|B2|the office layout|cách bố trí văn phòng|how desks and rooms are placed at work|The new office layout gives everyone more light.|Cách bố trí văn phòng mới giúp ai cũng có nhiều ánh sáng hơn.
+j117|toeic|c|B1|the main entrance|lối vào chính|the most important door of a building|Please meet me at the main entrance at eight.|Hãy gặp tôi ở lối vào chính lúc tám giờ.
+j118|toeic|n|B2|walkway|lối đi bộ|a path for people on foot|A man is sweeping leaves off the walkway.|Một người đàn ông đang quét lá trên lối đi bộ.
+j119|toeic|c|B2|an aisle seat|ghế sát lối đi|a place to sit next to the path on a plane|I asked for an aisle seat because I have long legs.|Tôi xin ghế sát lối đi vì chân tôi dài.
+j120|toeic|n|B2|patio|sân hiên|a flat area outside a house for sitting or eating|We had dinner on the patio because it was warm.|Chúng tôi ăn tối ở sân hiên vì trời ấm.
+j121|toeic|c|B2|a construction crew|đội thợ xây|a group of people who build together|A construction crew is working on the roof.|Một đội thợ xây đang làm việc trên mái nhà.
+j122|toeic|c|B2|a fabric sample|mẫu vải|a small piece of cloth to show what it is like|The designer sent us a fabric sample for the curtains.|Nhà thiết kế gửi cho chúng tôi một mẫu vải làm rèm.
+j123|toeic|c|B1|a historic building|tòa nhà lịch sử|an old and important house or hall|The museum is in a historic building by the river.|Bảo tàng nằm trong một tòa nhà lịch sử bên sông.
+j124|toeic|c|B1|a quiet neighborhood|khu phố yên tĩnh|a part of town with little noise|They bought a house in a quiet neighborhood.|Họ mua nhà ở một khu phố yên tĩnh.
+j125|toeic|c|B1|the city council|hội đồng thành phố|the group of people chosen to run a city|The city council voted for a new park.|Hội đồng thành phố bỏ phiếu xây một công viên mới.
+j126|toeic|c|B1|reserve a table|giữ bàn trước|to ask a restaurant to keep a place for you|I would like to reserve a table for six.|Tôi muốn giữ bàn trước cho sáu người.
+j127|toeic|c|B2|a confirmation number|mã xác nhận|a code that proves your booking is real|Write down your confirmation number before you hang up.|Hãy ghi lại mã xác nhận trước khi gác máy.
+j128|toeic|c|B1|cancel an order|hủy đơn hàng|to say you no longer want what you asked to buy|You can cancel an order within 24 hours.|Bạn có thể hủy đơn hàng trong vòng 24 giờ.
+j129|toeic|c|B1|depart from|khởi hành từ|to leave a place at the start of a trip|The bus to Boston departs from Gate 5.|Xe buýt đi Boston khởi hành từ cửa số 5.
+j130|toeic|c|B1|board a train|lên tàu hỏa|to get on a vehicle that runs on rails|Passengers are waiting to board the train.|Hành khách đang chờ lên tàu hỏa.
+j131|toeic|c|B2|an airport shuttle|xe đưa đón sân bay|a bus that goes between a hotel and planes|The hotel runs a free airport shuttle every hour.|Khách sạn có xe đưa đón sân bay miễn phí mỗi giờ.
+j132|toeic|c|B1|public transportation|phương tiện công cộng|buses and trains that everyone can use|Many workers use public transportation to save money.|Nhiều người đi làm bằng phương tiện công cộng để tiết kiệm.
+j133|toeic|c|B1|a popular destination|điểm đến được yêu thích|a place that many people travel to|Bangkok is a popular destination for families.|Bangkok là điểm đến được yêu thích của các gia đình.
+j134|toeic|c|B2|serve beverages|phục vụ đồ uống|to bring people things to drink|We will serve beverages during the break.|Chúng tôi sẽ phục vụ đồ uống trong giờ giải lao.
+j135|toeic|c|B1|fresh ingredients|nguyên liệu tươi|food that has just been picked or bought for cooking|The chef buys fresh ingredients at the market every day.|Đầu bếp mua nguyên liệu tươi ở chợ mỗi ngày.
+j136|toeic|c|B1|a welcome reception|tiệc chào mừng|a party to greet people who have just come|There will be a welcome reception for new members tonight.|Tối nay sẽ có tiệc chào mừng hội viên mới.
+j137|toeic|c|B1|celebrate an anniversary|mừng ngày kỷ niệm|to enjoy the date something began years ago|The company is celebrating its anniversary with a big sale.|Công ty mừng ngày kỷ niệm bằng một đợt giảm giá lớn.
+j138|toeic|c|B1|a live performance|buổi biểu diễn trực tiếp|a show with real singers or actors in front of you|There is a live performance in the park on Saturday.|Thứ Bảy có buổi biểu diễn trực tiếp trong công viên.
+j139|toeic|c|B1|accept an invitation|nhận lời mời|to say yes when someone asks you to come|She accepted an invitation to speak at the school.|Cô ấy nhận lời mời phát biểu ở trường.
+j140|toeic|c|B2|the event organizer|người tổ chức sự kiện|the person who plans a party or show|Ask the event organizer where to park.|Hãy hỏi người tổ chức sự kiện chỗ đỗ xe.
+j141|toeic|c|B1|host an event|đứng ra tổ chức sự kiện|to be the one who holds a party or meeting|Our school will host an event for local artists.|Trường chúng tôi sẽ đứng ra tổ chức sự kiện cho nghệ sĩ địa phương.
+j142|toeic|c|B2|an upcoming event|sự kiện sắp diễn ra|something planned that will happen soon|The poster gives details of an upcoming event.|Tấm áp phích ghi chi tiết một sự kiện sắp diễn ra.
+j143|toeic|c|B2|a registration form|mẫu đăng ký|a paper you fill in to join something|Please return the registration form by email.|Vui lòng gửi lại mẫu đăng ký qua thư điện tử.
+j144|toeic|c|B2|a museum exhibit|hiện vật bảo tàng|an object or group of objects shown to visitors|Please do not touch the museum exhibits.|Vui lòng không chạm vào hiện vật bảo tàng.
+j145|toeic|c|B1|an art exhibition|triển lãm nghệ thuật|a public show of paintings or other works|We went to an art exhibition on Sunday.|Chủ nhật chúng tôi đi xem triển lãm nghệ thuật.
+j146|toeic|c|B2|make a donation|quyên góp|to give money to help others|You can make a donation online or by phone.|Bạn có thể quyên góp trên mạng hoặc qua điện thoại.
+j147|toeic|c|B2|a monthly newsletter|bản tin hằng tháng|news sent to members twelve times a year|Our monthly newsletter lists all the new books.|Bản tin hằng tháng của chúng tôi liệt kê mọi sách mới.
+j148|toeic|c|B1|treat a patient|chữa cho bệnh nhân|to give medical care to a sick person|The doctor is treating a patient in the next room.|Bác sĩ đang chữa cho bệnh nhân ở phòng bên cạnh.
+j149|toeic|n|B1|pharmacy|hiệu thuốc|a shop that sells medicine|The pharmacy next to the clinic closes at nine.|Hiệu thuốc cạnh phòng khám đóng cửa lúc chín giờ.
+j150|toeic|c|B1|health insurance|bảo hiểm y tế|a plan that helps pay when you are sick|The job comes with health insurance for the whole family.|Công việc này có bảo hiểm y tế cho cả gia đình.
+j151|toeic|c|B2|cause inconvenience|gây bất tiện|to make things harder for people for a short time|We are sorry if the road work causes inconvenience.|Chúng tôi xin lỗi nếu việc làm đường gây bất tiện.
+j152|toeic|c|B1|be required to|bắt buộc phải|to have to do something because of a rule|All visitors are required to wear a badge.|Mọi khách đến thăm bắt buộc phải đeo thẻ.
+j153|toeic|c|B1|be expected to|được dự đoán sẽ|to be likely to happen, people think|The rain is expected to stop by noon.|Mưa được dự đoán sẽ tạnh trước buổi trưa.
+j154|toeic|c|B1|be supposed to|đáng lẽ phải|to be meant to do something by plan or rule|The bus was supposed to come ten minutes ago.|Đáng lẽ xe buýt phải đến từ mười phút trước.
+j155|toeic|c|B1|consider changing|cân nhắc thay đổi|to think about doing something in a different way|He is considering changing jobs after the summer.|Anh ấy đang cân nhắc thay đổi công việc sau mùa hè.
+j156|toeic|c|B2|determine the cause|xác định nguyên nhân|to find out why something happened|Experts are trying to determine the cause of the fire.|Các chuyên gia đang cố xác định nguyên nhân vụ cháy.
+j157|toeic|c|B2|evaluate the results|đánh giá kết quả|to judge how good or useful an outcome is|We will evaluate the results at the end of the month.|Cuối tháng chúng tôi sẽ đánh giá kết quả.
+j158|toeic|c|B1|identify the problem|tìm ra vấn đề|to discover exactly what is wrong|The mechanic quickly identified the problem.|Thợ máy nhanh chóng tìm ra vấn đề.
+j159|toeic|c|B2|results indicate that|kết quả cho thấy rằng|what was found makes it seem true|The survey results indicate that people want longer hours.|Kết quả khảo sát cho thấy mọi người muốn giờ mở cửa dài hơn.
+j160|toeic|c|B1|handle complaints|xử lý lời phàn nàn|to deal with customers who are not happy|She handles complaints from hotel guests.|Cô ấy xử lý lời phàn nàn của khách ở khách sạn.
+j161|toeic|c|B2|adjust the settings|chỉnh cài đặt|to make small changes to how a machine works|You can adjust the settings to make the screen brighter.|Bạn có thể chỉnh cài đặt để màn hình sáng hơn.
+j162|toeic|c|B1|inform customers of|báo cho khách về|to tell buyers some news or facts|The store informed customers of the price change by email.|Cửa hàng báo cho khách về việc đổi giá qua thư điện tử.
+j163|toeic|c|B2|assist customers with|hỗ trợ khách việc gì|to help shoppers do something|Our staff can assist customers with heavy bags.|Nhân viên của chúng tôi có thể hỗ trợ khách mang túi nặng.
+j164|toeic|c|B1|reduce costs|giảm chi phí|to spend less money on running something|The company moved to a smaller office to reduce costs.|Công ty chuyển sang văn phòng nhỏ hơn để giảm chi phí.
+j165|toeic|c|B2|seek advice from|xin lời khuyên của|to ask someone who knows more what to do|You should seek advice from a lawyer first.|Trước tiên bạn nên xin lời khuyên của luật sư.
+j166|toeic|c|B2|feature local artists|giới thiệu nghệ sĩ nhà|to show people from the area as a special part|The festival will feature local artists and food.|Lễ hội sẽ giới thiệu nghệ sĩ nhà và món ăn địa phương.
+j167|toeic|c|B2|highlight the benefits|nêu bật lợi ích|to make the good points easy to notice|The ad highlights the benefits of walking to work.|Quảng cáo nêu bật lợi ích của việc đi bộ đi làm.
+j168|toeic|c|C1|showcase new products|trình làng sản phẩm mới|to show the newest goods in an attractive way|The fair lets small firms showcase new products.|Hội chợ giúp các công ty nhỏ trình làng sản phẩm mới.
+j169|toeic|c|B2|specialize in|chuyên về|to do or sell one kind of thing very well|This restaurant specializes in seafood.|Nhà hàng này chuyên về hải sản.
+j170|toeic|c|B2|monitor progress|theo dõi tiến độ|to check regularly how work is going|We use a simple chart to monitor progress.|Chúng tôi dùng một biểu đồ đơn giản để theo dõi tiến độ.
+j171|toeic|c|B2|direct questions to|gửi câu hỏi đến|to tell people whom they should ask|Please direct questions to the front desk.|Vui lòng gửi câu hỏi đến quầy lễ tân.
+j172|toeic|c|B2|release a statement|đưa ra tuyên bố|to give an official message to the public|The company released a statement about the accident.|Công ty đưa ra tuyên bố về vụ tai nạn.
+j173|toeic|c|B1|be transferred to|được điều chuyển đến|to be moved to another office or place|She was transferred to the Singapore office last year.|Năm ngoái cô ấy được điều chuyển đến văn phòng Singapore.
+j174|toeic|c|B1|affect sales|ảnh hưởng đến doanh số|to change how much a business sells|Bad weather can affect sales of ice cream.|Thời tiết xấu có thể ảnh hưởng đến doanh số kem.
+j175|toeic|p|B1|pick up an order|đến lấy đồ đã đặt|to go and collect something you bought|I will pick up an order from the bakery at five.|Năm giờ tôi sẽ đến lấy đồ đã đặt ở tiệm bánh.
+j176|toeic|p|B1|stop by|ghé qua|to make a short visit to a place|Stop by my office when you have a minute.|Hãy ghé qua văn phòng tôi khi bạn rảnh.
+j177|toeic|p|B1|take off your coat|cởi áo khoác|to remove the warm thing you wear outside|Please take off your coat and sit down.|Mời bạn cởi áo khoác và ngồi xuống.
+j178|toeic|c|B1|at no additional cost|không mất thêm tiền|without paying any more money|You can change the date at no additional cost.|Bạn có thể đổi ngày mà không mất thêm tiền.
+j179|toeic|c|A2|be available for|có thời gian cho|to be free to do something at a certain time|Are you available for a short call this afternoon?|Chiều nay bạn có thời gian cho một cuộc gọi nhanh không?
+j180|toeic|c|B1|be concerned about|lo ngại về|to be worried that something may go wrong|Parents are concerned about the busy road.|Phụ huynh lo ngại về con đường đông xe.
+j181|toeic|c|B1|a convenient location|vị trí thuận tiện|a place that is easy to get to|The gym has a convenient location near the subway.|Phòng tập có vị trí thuận tiện gần tàu điện ngầm.
+j182|toeic|c|B2|effective immediately|có hiệu lực ngay|starting from this moment|Effective immediately, all visitors must sign in.|Có hiệu lực ngay, mọi khách đến phải ký tên.
+j183|toeic|c|B2|extensive experience|kinh nghiệm dày dặn|a lot of practice in a kind of work|She has extensive experience in hotel management.|Cô ấy có kinh nghiệm dày dặn về quản lý khách sạn.
+j184|toeic,ielts|c|B2|improve significantly|cải thiện đáng kể|to become much better|Her English improved significantly in six months.|Tiếng Anh của cô ấy cải thiện đáng kể trong sáu tháng.
+j185|toeic|c|B2|outstanding service|dịch vụ xuất sắc|help for customers that is extremely good|The hotel won a prize for its outstanding service.|Khách sạn đoạt giải nhờ dịch vụ xuất sắc.
+j186|toeic|c|B2|exceptional quality|chất lượng vượt trội|the state of being much better than usual|These shoes are known for their exceptional quality.|Đôi giày này nổi tiếng nhờ chất lượng vượt trội.
+j187|toeic|c|B1|an impressive result|thành tích ấn tượng|an outcome that people admire|Selling 500 bikes in a week is an impressive result.|Bán 500 xe đạp trong một tuần là thành tích ấn tượng.
+j188|toeic|c|B1|be impressed with|ấn tượng với|to admire something because it is very good|The boss was impressed with your report.|Sếp ấn tượng với báo cáo của bạn.
+j189|toeic|c|B2|appropriate for children|phù hợp với trẻ em|right and safe for young people|This film is not appropriate for children.|Bộ phim này không phù hợp với trẻ em.
+j190|toeic|c|B1|an essential part of|phần thiết yếu của|a piece that something cannot do without|Trust is an essential part of good teamwork.|Niềm tin là phần thiết yếu của làm việc nhóm tốt.
+j191|toeic|c|B2|the initial cost|chi phí ban đầu|the money you must pay at the start|The initial cost is high, but the lights save power.|Chi phí ban đầu cao, nhưng đèn này tiết kiệm điện.
+j192|toeic|c|B2|existing customers|khách hàng hiện có|people who already buy from a company|The discount is only for existing customers.|Giảm giá chỉ dành cho khách hàng hiện có.
+j193|toeic|c|B1|previous experience|kinh nghiệm trước đây|work you have already done in the past|No previous experience is needed for this job.|Công việc này không cần kinh nghiệm trước đây.
+j194|toeic|c|B1|current employees|nhân viên hiện tại|people who work for a company now|The job is open to current employees only.|Vị trí này chỉ mở cho nhân viên hiện tại.
+j195|toeic|c|B2|a corporate event|sự kiện của công ty|a party or meeting held by a business|The hall is often used for corporate events.|Hội trường thường được dùng cho sự kiện của công ty.
+j196|toeic|c|B2|a regional manager|quản lý khu vực|a person who runs shops or offices in one area|The regional manager visits each store twice a year.|Quản lý khu vực đến từng cửa hàng hai lần một năm.
+j197|toeic|c|B2|be eager to|háo hức muốn|to want very much to do something|The new staff are eager to learn.|Nhân viên mới háo hức muốn học hỏi.
+j198|toeic|c|B2|a challenging project|dự án đầy thử thách|a hard but interesting piece of work|Building the tunnel was a challenging project.|Xây đường hầm là một dự án đầy thử thách.
+j199|toeic|c|B1|a generous donation|khoản tặng hào phóng|a large gift of money to help others|A local family made a generous donation to the library.|Một gia đình địa phương dành khoản tặng hào phóng cho thư viện.
+j200|toeic|c|B2|renew automatically|tự động gia hạn|to start again by itself for another period|Your plan will renew automatically each month.|Gói của bạn sẽ tự động gia hạn mỗi tháng.
+j201|toeic|c|B2|respond promptly|phản hồi nhanh chóng|to answer without waiting|Good companies respond promptly to customers.|Công ty tốt phản hồi nhanh chóng với khách hàng.
+j202|toeic|c|B1|start immediately|bắt đầu ngay|to begin at once|We need a driver who can start immediately.|Chúng tôi cần một tài xế có thể bắt đầu ngay.
+j203|toeic|c|B1|frequently asked questions|câu hỏi thường gặp|things that many people want to know|Read the frequently asked questions before you call us.|Hãy đọc câu hỏi thường gặp trước khi gọi cho chúng tôi.
+j204|toeic|c|B1|currently unavailable|hiện không có sẵn|not able to be bought or used at this time|This model is currently unavailable in blue.|Mẫu này hiện không có sẵn màu xanh.
+j205|toeic|d|B1|unfortunately|thật không may|used when you give sad or bad news|Unfortunately, the last train has already left.|Thật không may, chuyến tàu cuối đã chạy mất rồi.
+j206|toeic|c|B2|a technical issue|sự cố kỹ thuật|a problem with a machine or computer|The flight was late because of a technical issue.|Chuyến bay bị trễ vì sự cố kỹ thuật.
+j207|toeic|c|B1|a return policy|chính sách trả hàng|a shop's rules for taking goods back|Check the return policy before you buy shoes online.|Hãy xem chính sách trả hàng trước khi mua giày trên mạng.
+j208|toeic|c|B2|safety guidelines|hướng dẫn an toàn|advice that helps people avoid getting hurt|Everyone in the lab must follow the safety guidelines.|Mọi người trong phòng thí nghiệm phải theo hướng dẫn an toàn.
+j209|toeic|c|B2|a customer inquiry|thắc mắc của khách|a question from a person who buys things|We answer every customer inquiry within a day.|Chúng tôi trả lời mọi thắc mắc của khách trong một ngày.
+j210|toeic|c|B2|check availability|xem còn chỗ không|to find out if something is free to use or buy|I will check availability for the first week of July.|Tôi sẽ xem còn chỗ không cho tuần đầu tháng Bảy.
+j211|toeic|c|B2|a wide selection of|nhiều lựa chọn về|many different kinds to choose from|The shop has a wide selection of teas.|Cửa hàng có nhiều lựa chọn về trà.
+j212|toeic|c|B2|a commitment to|sự tận tâm với|a promise to work hard for something|The company is known for its commitment to quality.|Công ty nổi tiếng về sự tận tâm với chất lượng.
+j213|toeic|c|B2|upon completion of|ngay khi hoàn thành|at the moment something is finished|You will get a certificate upon completion of the course.|Bạn sẽ nhận chứng chỉ ngay khi hoàn thành khóa học.
+j214|toeic|c|B2|a detailed analysis|bản phân tích chi tiết|a careful study of every part of something|The report gives a detailed analysis of last year's sales.|Báo cáo đưa ra bản phân tích chi tiết về doanh số năm ngoái.
+j215|toeic|c|B2|for commercial use|cho mục đích kinh doanh|to be used by a business to make money|You need to pay if the photo is for commercial use.|Bạn phải trả tiền nếu bức ảnh dùng cho mục đích kinh doanh.
+a001|ielts|c|B2|put forward a theory|đưa ra một giả thuyết|to offer an idea that explains something|The scientist put forward a theory about how birds find their way.|Nhà khoa học đưa ra một giả thuyết về cách chim tìm đường.
+a002|ielts|c|B2|a major discovery|phát hiện lớn|something very important found for the first time|The old map led to a major discovery.|Tấm bản đồ cũ dẫn tới một phát hiện lớn.
+a003|ielts|c|B2|do an experiment|làm thí nghiệm|to run a test to learn if an idea is true|The students did an experiment with salt and ice.|Các sinh viên làm thí nghiệm với muối và đá.
+a004|ielts|c|B2|an accurate prediction|dự đoán chính xác|a correct idea of what will happen|It is hard to make an accurate prediction about the weather.|Khó đưa ra dự đoán chính xác về thời tiết.
+a005|ielts|c|B2|share characteristics with|có nét giống với|to have some of the same qualities as another|Whales share many characteristics with land animals.|Cá voi có nét giống với động vật trên cạn.
+a006|ielts|c|B2|a key component of|thành phần chính của|one of the most important parts of something|Sleep is a key component of good health.|Giấc ngủ là thành phần chính của sức khỏe tốt.
+a007|ielts|c|B2|a complex process|quá trình phức tạp|a set of many steps that is hard to understand|Learning to read is a complex process.|Học đọc là một quá trình phức tạp.
+a008|ielts|c|C1|genetic diversity|đa dạng di truyền|the many differences in genes within a group|Small animal groups often have low genetic diversity.|Các nhóm động vật nhỏ thường có đa dạng di truyền thấp.
+a009|ielts|c|C1|direct observation|quan sát trực tiếp|watching something yourself to learn about it|Most of her facts came from direct observation.|Phần lớn dữ kiện của cô ấy đến từ quan sát trực tiếp.
+a010|ielts|c|B2|the invention of|sự phát minh ra|the act of making something for the first time|The invention of printing made books cheaper.|Sự phát minh ra nghề in làm sách rẻ hơn.
+a011|ielts|c|B2|a traditional technique|kỹ thuật truyền thống|an old way of making or doing something|The potter still uses a traditional technique.|Người thợ gốm vẫn dùng kỹ thuật truyền thống.
+a012|ielts|c|C1|a random sample|mẫu ngẫu nhiên|a few people or things picked by chance for a study|We asked a random sample of 500 students.|Chúng tôi hỏi một mẫu ngẫu nhiên gồm 500 sinh viên.
+a013|ielts|c|C1|meet the criteria|đáp ứng tiêu chí|to be good enough by the rules used to judge|Only ten projects met the criteria for the prize.|Chỉ mười dự án đáp ứng tiêu chí của giải thưởng.
+a014|ielts|c|C1|face extinction|có nguy cơ tuyệt chủng|to be in danger of dying out as a kind|Many sea turtles face extinction because of plastic.|Nhiều loài rùa biển có nguy cơ tuyệt chủng vì nhựa.
+a015|ielts|c|B2|climate change|biến đổi khí hậu|the way the Earth's weather is becoming different|Climate change is making summers longer and hotter.|Biến đổi khí hậu khiến mùa hè dài và nóng hơn.
+a016|ielts|c|B2|environmental damage|tổn hại môi trường|harm done to air, water, land or nature|The oil spill caused serious environmental damage.|Vụ tràn dầu gây tổn hại môi trường nghiêm trọng.
+a017|ielts|c|C1|ecological balance|cân bằng sinh thái|a healthy state between living things in a place|Cutting down the forest upset the ecological balance.|Chặt rừng làm mất cân bằng sinh thái.
+a018|ielts|c|B2|a chance of survival|cơ hội sống sót|how likely it is that a person or thing will live|Early treatment gives a better chance of survival.|Điều trị sớm cho cơ hội sống sót cao hơn.
+a019|ielts|c|C1|the destruction of|sự tàn phá|the act of damaging something until it is gone|The destruction of the forest took only ten years.|Sự tàn phá khu rừng chỉ mất mười năm.
+a020|ielts|c|B2|modern agriculture|nông nghiệp hiện đại|today's way of growing food and raising animals|Modern agriculture uses a lot of water.|Nông nghiệp hiện đại dùng rất nhiều nước.
+a021|ielts|c|B2|a recycling program|chương trình tái chế|a plan to collect and reuse old materials|Our town started a recycling program for glass.|Thị trấn chúng tôi mở chương trình tái chế thủy tinh.
+a022|ielts|c|B2|the Earth's atmosphere|bầu khí quyển Trái Đất|the layer of gases around our planet|Most small rocks burn up in the Earth's atmosphere.|Phần lớn đá nhỏ cháy hết trong bầu khí quyển Trái Đất.
+a023|ielts|c|B2|a tropical rainforest|rừng mưa nhiệt đới|a thick wet forest in a hot part of the world|A tropical rainforest is home to thousands of insects.|Rừng mưa nhiệt đới là nhà của hàng nghìn loài côn trùng.
+a024|ielts|c|B2|environmental protection|việc bảo vệ môi trường|keeping nature safe from harm|The country spends more on environmental protection now.|Nước này giờ chi nhiều hơn cho bảo vệ môi trường.
+a025|ielts|c|B2|harmful effects|tác hại|bad results that hurt people or things|Everyone knows the harmful effects of smoking.|Ai cũng biết tác hại của thuốc lá.
+a026|ielts|c|B2|a multicultural society|xã hội đa văn hóa|a country where people of many cultures live|Children in a multicultural society meet many languages.|Trẻ em trong một xã hội đa văn hóa gặp nhiều ngôn ngữ.
+a027|ielts|c|B2|a sense of community|tinh thần cộng đồng|the feeling that you belong to a group|The street market gives people a sense of community.|Khu chợ phố đem lại tinh thần cộng đồng cho mọi người.
+a028|ielts,toeic|c|B2|government funding|vốn của chính phủ|money that the state gives for a purpose|The museum cannot stay open without government funding.|Bảo tàng không thể mở cửa nếu thiếu vốn của chính phủ.
+a029|ielts|c|B2|the long-term unemployed|người thất nghiệp lâu năm|people who have had no job for a long time|The course helps the long-term unemployed find work.|Khóa học giúp người thất nghiệp lâu năm tìm việc.
+a030|ielts|c|B2|a skilled workforce|lực lao động lành nghề|a group of workers with good training|The city has a young and skilled workforce.|Thành phố có lực lao động lành nghề và trẻ.
+a031|ielts|c|B2|the Industrial Revolution|Cách mạng công nghiệp|the time when machines began to do most work|Cities grew quickly during the Industrial Revolution.|Các thành phố lớn nhanh trong Cách mạng công nghiệp.
+a032|ielts|c|C1|an early settlement|khu định cư thời đầu|a place where people first came to live|They found an early settlement near the lake.|Họ tìm thấy một khu định cư thời đầu gần hồ.
+a033|ielts|c|B2|an ancient civilization|nền văn minh cổ|a rich culture that lived thousands of years ago|The Maya were an ancient civilization in Central America.|Người Maya là một nền văn minh cổ ở Trung Mỹ.
+a034|ielts|c|B2|human behavior|hành vi con người|the way people act|Weather can change human behavior.|Thời tiết có thể thay đổi hành vi con người.
+a035|ielts|c|B2|the ability to|khả năng làm gì|the power or skill needed to do something|Babies are born with the ability to learn any language.|Trẻ sinh ra đã có khả năng học bất kỳ ngôn ngữ nào.
+a036|ielts|c|B1|attend a lecture|dự bài giảng|to go to a talk that teaches students|We attended a lecture on the history of maps.|Chúng tôi dự bài giảng về lịch sử bản đồ.
+a037|ielts|c|B2|a weekly tutorial|buổi kèm hằng tuần|a small class with a teacher every seven days|Each student has a weekly tutorial with Dr. Hall.|Mỗi sinh viên có buổi kèm hằng tuần với tiến sĩ Hall.
+a038|ielts|c|B2|hand in an assignment|nộp bài tập lớn|to give finished school work to a teacher|You must hand in the assignment by Friday.|Bạn phải nộp bài tập lớn trước thứ Sáu.
+a039|ielts|c|B2|student accommodation|chỗ ở cho sinh viên|rooms or flats for people at university|Student accommodation near the campus is expensive.|Chỗ ở cho sinh viên gần trường rất đắt.
+a040|ielts|c|B2|individual differences|khác biệt cá nhân|the ways in which one person is not like another|Good teachers think about individual differences.|Giáo viên giỏi luôn nghĩ đến khác biệt cá nhân.
+a041|ielts|c|B2|medical treatment|điều trị y tế|care given by doctors to sick or hurt people|He needed medical treatment after the fall.|Anh ấy cần điều trị y tế sau cú ngã.
+a042|ielts|c|B2|long-term memory|trí nhớ dài hạn|the part of the mind that keeps things for years|Sleep helps move facts into long-term memory.|Giấc ngủ giúp đưa thông tin vào trí nhớ dài hạn.
+a043|ielts|c|B2|leisure activities|hoạt động giải trí|things you do for fun when you are not working|Reading and fishing are popular leisure activities.|Đọc sách và câu cá là hoạt động giải trí phổ biến.
+a044|ielts|c|B1|on average|tính trung bình|usually, when you look at all the numbers|On average, people here sleep seven hours a night.|Tính trung bình, người ở đây ngủ bảy tiếng mỗi đêm.
+a045|ielts|c|B2|rise steadily|tăng đều đặn|to go up slowly without stopping|The number of visitors rose steadily until 2019.|Số khách tăng đều đặn cho đến năm 2019.
+a046|ielts|c|B2|relatively low|tương đối thấp|not high when you compare it with others|The cost of living there is relatively low.|Chi phí sinh hoạt ở đó tương đối thấp.
+a047|ielts|c|C1|be largely due to|phần lớn là do|to happen mostly because of something|The rise was largely due to cheaper flights.|Mức tăng phần lớn là do vé máy bay rẻ hơn.
+a048|ielts|c|B2|despite the fact that|mặc dù thực tế là|used when something is true but does not stop another|He went out despite the fact that it was raining.|Anh ấy ra ngoài, mặc dù thực tế là trời đang mưa.
+a049|ielts|d|B1|however|tuy nhiên|but; used to add a different fact|The plan is good. However, it will take a long time.|Kế hoạch này tốt. Tuy nhiên, sẽ mất nhiều thời gian.
+a050|ielts|d|B2|therefore|do đó|for that reason; so|The road was closed, and therefore we were late.|Đường bị chặn, do đó chúng tôi đến muộn.
+a051|ielts|d|C1|moreover|hơn thế nữa|also; used to add a stronger point|Cycling is cheap. Moreover, it keeps you fit.|Đạp xe rẻ. Hơn thế nữa, nó giúp bạn khỏe.
+a052|ielts|c|B2|benefit from|được lợi từ|to get something good because of a thing|Older people benefit from walking every day.|Người lớn tuổi được lợi từ việc đi bộ mỗi ngày.
+a053|ielts|c|B2|a considerable amount of|một lượng đáng kể|quite a lot of something|The trip took a considerable amount of money.|Chuyến đi tốn một lượng đáng kể tiền bạc.
+a054|ielts|c|B2|have the potential to|có tiềm năng để|to be able to become or do something later|This drug has the potential to save many lives.|Loại thuốc này có tiềm năng để cứu nhiều mạng sống.

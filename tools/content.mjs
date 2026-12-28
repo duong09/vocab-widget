@@ -67,6 +67,8 @@ const BY_PHRASE = {
   'i046:advocate': 'ˈædvəˌkeɪt', 'i107:implement': 'ˈɪmpləˌmɛnt', 'i110:increase': 'ˈɪnˌkris', 'i126:address': 'əˈdrɛs',
   't051:resume': 'ˈrɛzəˌmeɪ', 't099:conduct': 'kənˈdʌkt', 'h161:insult': 'ˈɪnˌsʌlt', 'h172:read': 'rid',
   'c30:live': 'lɪv', 'w42:use': 'jus', 'y11:project': 'prəˈdʒɛkt', 'n21:update': 'ˈʌpˌdeɪt', 'w15:update': 'ˈʌpˌdeɪt',
+  'j005:resume': 'ˈrɛzəˌmeɪ', 'j022:year-end': 'ˌjɪrˈɛnd', 'j027:survey': 'ˈsɝˌveɪ', 'j029:lead': 'lid', 'j070:conduct': 'kənˈdʌkt', 'j070:survey': 'ˈsɝˌveɪ',
+  'j115:permit': 'ˈpɝˌmɪt',
 };
 const FIXED = {
   ai: 'ˌeɪˈaɪ', sandcastle: 'ˈsændˌkæsəl', summative: 'ˈsʌmətɪv', biomarker: 'ˈbaɪoʊˌmɑrkɚ', comorbidity: 'ˌkoʊmɔrˈbɪdəti',
@@ -157,6 +159,9 @@ const IN_SENTENCE = {
   'h033:read': 'rɛd', 'h058:read': 'rɛd', 'g13:close': 'kloʊs', 'x071:lives': 'lɪvz', 'i084:lives': 'laɪvz',
   'i126:address': 'əˈdrɛs', 'i046:advocate': 'ˈædvəˌkeɪt', 'i110:increase': 'ˈɪnˌkris',
   'g13#1:close': 'kloʊs', 'i115#1:close': 'kloʊs', 'h129#1:close': 'kloʊs', 'h157#1:close': 'kloʊs', 'q11#1:close': 'kloʊs', 't082#1:read': 'rɛd', 'h127#1:read': 'rɛd', 'm21#1:read': 'rɛd', 'w42#1:use': 'jus', 't041#1:live': 'laɪv', 'h040#1:live': 'laɪv', 'y11#1:projects': 'prəˈdʒɛkts', 'n04#1:record': 'rəˈkɔrd', 'i126#1:address': 'əˈdrɛs', 'i107#1:implement': 'ˈɪmpləˌmɛnt', 'i110#1:increase': 'ˈɪnˌkris',
+  'j022:year-end': 'ˌjɪrˈɛnd', 'j022#1:year-end': 'ˌjɪrˈɛnd', 'j029:dr': 'ˈdɑktɚ', 'a037:dr': 'ˈdɑktɚ', 'j070:conduct': 'kənˈdʌkt',
+  'j115:permit': 'ˈpɝˌmɪt', 'j115#1:permit': 'ˈpɝˌmɪt', 'j132#1:close': 'kloʊs', 'j138:live': 'laɪv', 'j138#1:live': 'laɪv',
+  'j215:use': 'jus', 'j215#1:use': 'jus', 'a011:uses': 'ˈjuzəz', 'a020:uses': 'ˈjuzəz', 'a019#1:houses': 'ˈhaʊzəz', 'a054:lives': 'laɪvz',
 };
 const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');

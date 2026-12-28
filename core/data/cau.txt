@@ -1413,3 +1413,272 @@ u085|A small coffee shop, adjacent to the lobby, opens at six.|Một quán cà p
 u086|It is cheaper to store goods in a warehouse near the port.|Trữ hàng trong kho gần cảng thì rẻ hơn.
 u087|Please find enclosed the photographs that you ordered.|Xin gửi kèm theo những tấm ảnh mà bạn đã đặt.
 u088|The firm relocated to a new office near the station.|Công ty chuyển sang văn phòng mới gần nhà ga.
+j001|The manager interviewed three applicants before lunch.|Quản lý đã phỏng vấn ba người xin việc trước giờ ăn trưa.
+j002|We need to hire additional staff before the new store opens.|Chúng ta cần tuyển thêm nhân viên trước khi cửa hàng mới mở cửa.
+j003|More than fifty people applied for the position last week.|Tuần trước hơn năm mươi người đã ứng tuyển vị trí này.
+j004|She submitted an application for the training program.|Cô ấy đã nộp đơn đăng ký chương trình đào tạo.
+j005|He updated his resume after finishing the course.|Anh ấy cập nhật sơ yếu lý lịch sau khi học xong khóa học.
+j006|Please send a letter of reference with your form.|Vui lòng gửi thư giới thiệu cùng với mẫu đơn.
+j007|If you meet the qualifications, we will call you next week.|Nếu bạn đủ điều kiện chuyên môn, chúng tôi sẽ gọi vào tuần sau.
+j008|She works as a sales representative for a drug company.|Cô ấy làm nhân viên kinh doanh cho một công ty dược.
+j009|Each night guard reports to a supervisor.|Mỗi bảo vệ ca đêm đều làm dưới quyền giám sát.
+j010|A former colleague told me about this job.|Một đồng nghiệp cũ đã cho tôi biết về công việc này.
+j011|He started here as a summer intern and now runs the team.|Anh ấy bắt đầu là thực tập sinh mùa hè và giờ điều hành cả nhóm.
+j012|You will get your badge at new employee orientation.|Bạn sẽ nhận thẻ tại buổi đón nhân viên mới.
+j013|My brother worked the night shift at a factory for a year.|Anh trai tôi làm ca đêm ở nhà máy suốt một năm.
+j014|Do not assign a task to someone who is already busy.|Đừng giao việc cho người đang bận.
+j015|It took us three days to complete the assignment.|Chúng tôi mất ba ngày để làm xong việc được giao.
+j016|We need a manager to oversee daily operations at the hotel.|Chúng tôi cần một quản lý để giám sát việc hằng ngày ở khách sạn.
+j017|Ask a sales associate if you need a bigger pair.|Hãy hỏi nhân viên cửa hàng nếu bạn cần đôi lớn hơn.
+j018|We may hire a consultant to plan the new office.|Có thể chúng tôi sẽ thuê chuyên gia tư vấn để lên kế hoạch cho văn phòng mới.
+j019|She became a senior executive at the age of forty.|Cô ấy trở thành lãnh đạo cấp cao ở tuổi bốn mươi.
+j020|Her leadership skills kept the team calm during the move.|Kỹ năng lãnh đạo của cô ấy giúp cả nhóm bình tĩnh khi chuyển văn phòng.
+j021|The payroll department needs your bank details.|Bộ phận tính lương cần thông tin ngân hàng của bạn.
+j022|She spent her year-end bonus on a trip to Japan.|Cô ấy dùng tiền thưởng cuối năm để đi Nhật.
+j023|The new software boosted productivity in every office.|Phần mềm mới đã tăng năng suất ở mọi văn phòng.
+j024|I booked a conference room for our call with the bank.|Tôi đã đặt phòng họp cho cuộc gọi với ngân hàng.
+j025|Conference attendees can park behind the hotel.|Người dự hội nghị có thể đỗ xe phía sau khách sạn.
+j026|Lunch is free for all workshop participants.|Bữa trưa miễn phí cho mọi học viên hội thảo.
+j027|About 300 workers participated in the survey.|Khoảng 300 nhân viên đã tham gia khảo sát.
+j028|He gave a presentation on the new sales plan.|Anh ấy đã thuyết trình về kế hoạch bán hàng mới.
+j029|She led a workshop for new teachers last month.|Tháng trước cô ấy dẫn dắt lớp thực hành cho giáo viên mới.
+j030|Ten people signed up for the seminar on tax law.|Mười người đã ghi tên dự chuyên đề về luật thuế.
+j031|I missed the training session because I was ill.|Tôi bỏ lỡ buổi đào tạo vì bị ốm.
+j032|My assistant arranged a meeting for Tuesday morning.|Trợ lý của tôi đã sắp xếp cuộc họp vào sáng thứ Ba.
+j033|She made travel arrangements for twelve guests.|Cô ấy đã thu xếp chuyến đi cho mười hai vị khách.
+j034|The meeting was scheduled to end at noon.|Theo lịch thì cuộc họp kết thúc lúc trưa.
+j035|She revised the draft after talking to the lawyer.|Cô ấy chỉnh sửa bản nháp sau khi nói chuyện với luật sư.
+j036|He showed us a rough draft of his speech.|Anh ấy cho chúng tôi xem bản viết sơ bộ của bài phát biểu.
+j037|They finalized the details of the sale over lunch.|Họ đã chốt các chi tiết của vụ mua bán trong bữa trưa.
+j038|Both owners signed the documents this morning.|Sáng nay cả hai chủ sở hữu đã ký giấy tờ.
+j039|Once you complete the paperwork, the car is yours.|Khi bạn hoàn tất thủ tục giấy tờ, chiếc xe là của bạn.
+j040|We must notify staff of any change in the plan.|Chúng ta phải báo cho nhân viên về mọi thay đổi trong kế hoạch.
+j041|The dentist sends a reminder before every visit.|Phòng nha gửi lời nhắc trước mỗi buổi khám.
+j042|He forgot to respond to an email from his boss.|Anh ấy quên trả lời thư điện tử của sếp.
+j043|The pilot made an announcement about the weather.|Phi công đưa ra thông báo về thời tiết.
+j044|She joined the planning committee for the summer fair.|Cô ấy tham gia ban lập kế hoạch cho hội chợ mùa hè.
+j045|He has been on the board of directors since 2020.|Ông ấy ở trong hội đồng quản trị từ năm 2020.
+j046|They opened a new branch in Tokyo last spring.|Mùa xuân năm ngoái họ mở chi nhánh mới ở Tokyo.
+j047|He moved from accounting to the sales division.|Anh ấy chuyển từ kế toán sang khối bán hàng.
+j048|Fixing the website is our top priority this week.|Sửa trang web là ưu tiên hàng đầu của chúng tôi tuần này.
+j049|Please tell us two weeks in advance if you cannot come.|Nếu không đến được, vui lòng báo từ trước hai tuần.
+j050|He requested reimbursement for his taxi to the airport.|Anh ấy xin hoàn lại chi phí taxi ra sân bay.
+j051|She has worked in the accounting department for ten years.|Cô ấy đã làm ở phòng kế toán mười năm.
+j052|The new plant will open in the second quarter of next year.|Nhà máy mới sẽ mở trong quý hai năm sau.
+j053|He consulted an accountant about his taxes.|Anh ấy hỏi ý kiến kế toán về tiền thuế.
+j054|Their idea attracted investors from three countries.|Ý tưởng của họ thu hút nhà đầu tư từ ba nước.
+j055|A lower price may help us secure the contract.|Giá thấp hơn có thể giúp chúng ta giành được hợp đồng.
+j056|I found a strange payment on my bank statement.|Tôi thấy một khoản thanh toán lạ trên sao kê ngân hàng.
+j057|They plan to announce a merger later this year.|Họ định công bố việc sáp nhập vào cuối năm nay.
+j058|They will not charge an extra fee for gift wrapping.|Họ sẽ không thu thêm phí gói quà.
+j059|The planned expansion will create two hundred jobs.|Kế hoạch mở rộng sẽ tạo ra hai trăm việc làm.
+j060|One long-term client brings us half of our work.|Một khách hàng lâu năm mang lại một nửa công việc cho chúng tôi.
+j061|The factory cannot keep up with consumer demand.|Nhà máy không theo kịp sức mua của người dùng.
+j062|The receipt is your proof of purchase, so keep it.|Biên lai là bằng chứng mua hàng, nên bạn hãy giữ lại.
+j063|The hotel offers a complimentary breakfast until ten.|Khách sạn phục vụ bữa sáng miễn phí đến mười giờ.
+j064|We need more shelves to display merchandise.|Chúng tôi cần thêm kệ để trưng bày hàng hóa.
+j065|The brand has no retail store and sells only online.|Thương hiệu này không có cửa hàng bán lẻ, chỉ bán trên mạng.
+j066|We sent a promotional offer to all our members.|Chúng tôi đã gửi ưu đãi khuyến mãi cho mọi hội viên.
+j067|We advertised on social media and sold out in two days.|Chúng tôi quảng cáo trên mạng và bán hết trong hai ngày.
+j068|The beach looked better in the travel brochure.|Trong tờ giới thiệu du lịch, bãi biển trông đẹp hơn.
+j069|She browsed the catalog for a new desk.|Cô ấy xem danh mục hàng để tìm một chiếc bàn mới.
+j070|The city conducted a survey about bus services.|Thành phố đã làm khảo sát về dịch vụ xe buýt.
+j071|They need a new marketing strategy for the Asian market.|Họ cần một chiến lược tiếp thị mới cho thị trường châu Á.
+j072|They bought a major competitor to grow faster.|Họ mua lại một đối thủ lớn để phát triển nhanh hơn.
+j073|The jacket is cheap because it is not a well-known brand.|Chiếc áo khoác rẻ vì không phải thương hiệu nổi tiếng.
+j074|The magazine writes about the latest trends in home design.|Tạp chí viết về các xu hướng mới nhất trong thiết kế nhà.
+j075|I was not satisfied with the repair, so I called again.|Tôi không hài lòng với việc sửa chữa nên đã gọi lại.
+j076|I left my membership card at the gym.|Tôi để quên thẻ hội viên ở phòng tập.
+j077|The free trial expired yesterday.|Bản dùng thử miễn phí đã hết hạn hôm qua.
+j078|I attended a trade show and met two new suppliers.|Tôi dự hội chợ thương mại và gặp hai nhà cung cấp mới.
+j079|The students set up a booth to sell cakes.|Các sinh viên dựng gian hàng để bán bánh.
+j080|Many people bought the blender after a product demonstration.|Nhiều người mua máy xay sau một buổi dùng thử sản phẩm.
+j081|We are sorry about the shipping delay on your order.|Chúng tôi xin lỗi về việc giao hàng chậm với đơn của bạn.
+j082|Can you deliver the package before five o'clock?|Bạn có thể giao kiện hàng trước năm giờ không?
+j083|The store offers free shipping this weekend.|Cuối tuần này cửa hàng miễn phí vận chuyển.
+j084|They shipped the order to the wrong city.|Họ đã gửi hàng cho khách nhầm thành phố.
+j085|I could not open the plastic packaging without scissors.|Tôi không mở được bao bì nhựa nếu không có kéo.
+j086|The car manufacturer checked every engine twice.|Hãng sản xuất xe hơi kiểm tra từng động cơ hai lần.
+j087|About 500 people work at the manufacturing plant.|Khoảng 500 người làm việc tại nhà máy sản xuất.
+j088|They increased production by adding a night shift.|Họ tăng sản lượng bằng cách thêm ca đêm.
+j089|The noise of heavy machinery woke the whole street.|Tiếng máy móc hạng nặng làm cả con phố thức giấc.
+j090|All kitchen appliances are on sale this week.|Tuần này mọi đồ điện nhà bếp đều giảm giá.
+j091|He assembled the furniture without reading the guide.|Anh ấy lắp ráp đồ nội thất mà không đọc hướng dẫn.
+j092|She installed the software on every computer in the lab.|Cô ấy đã cài phần mềm trên mọi máy tính trong phòng.
+j093|The installation fee was higher than I expected.|Phí lắp đặt cao hơn tôi nghĩ.
+j094|It is hard to maintain high standards with fewer workers.|Khó giữ tiêu chuẩn cao khi có ít nhân viên hơn.
+j095|Workers repaired the damage in one night.|Công nhân sửa chỗ hư hỏng chỉ trong một đêm.
+j096|The replacement part will arrive on Wednesday.|Linh kiện thay thế sẽ đến vào thứ Tư.
+j097|The company sends a technician within an hour.|Công ty cử kỹ thuật viên đến trong vòng một giờ.
+j098|They inspected the factory and found no problems.|Họ kiểm tra nhà máy và không thấy vấn đề gì.
+j099|The safety inspector told them to fix the stairs.|Thanh tra an toàn yêu cầu họ sửa cầu thang.
+j100|He learned to operate a machine that cuts glass.|Anh ấy học cách vận hành máy cắt kính.
+j101|We distributed flyers to every house on the street.|Chúng tôi đã phát tờ rơi cho mọi nhà trên phố.
+j102|It took four people to load the truck.|Cần bốn người để chất hàng lên xe tải.
+j103|Boxes are stacked next to the door.|Các thùng được xếp chồng lên nhau cạnh cửa.
+j104|They rent extra storage space for old files.|Họ thuê thêm chỗ chứa đồ để cất hồ sơ cũ.
+j105|After they upgraded the system, orders moved much faster.|Sau khi họ nâng cấp hệ thống, đơn hàng chạy nhanh hơn nhiều.
+j106|They renovated the building and added an elevator.|Họ cải tạo tòa nhà và lắp thêm thang máy.
+j107|The road is closed because it is still under construction.|Con đường bị đóng vì vẫn đang được xây.
+j108|The building contractor promised to finish by June.|Nhà thầu xây dựng hứa sẽ xong trước tháng Sáu.
+j109|Our old files are kept in a storage facility.|Hồ sơ cũ của chúng tôi được giữ ở một cơ sở lưu kho.
+j110|She buys and sells commercial property in Hanoi.|Cô ấy mua bán bất động sản thương mại ở Hà Nội.
+j111|The owner painted the walls for the new tenant.|Chủ nhà sơn lại tường cho người thuê mới.
+j112|They want to build a school in this residential area.|Họ muốn xây một trường học trong khu dân cư này.
+j113|The apartment complex has parking for 200 cars.|Khu chung cư có chỗ đỗ cho 200 xe.
+j114|The manager showed us a vacant unit near the elevator.|Quản lý cho chúng tôi xem một căn hộ còn trống gần thang máy.
+j115|My parking permit is good for one year.|Giấy phép đỗ xe của tôi có hạn một năm.
+j116|We changed the office layout to make room for a printer.|Chúng tôi đổi cách bố trí văn phòng để có chỗ cho máy in.
+j117|The main entrance is closed for repairs today.|Hôm nay lối vào chính đóng để sửa chữa.
+j118|A covered walkway joins the two buildings.|Một lối đi bộ có mái che nối hai tòa nhà.
+j119|Would you like an aisle seat or one by the window?|Bạn muốn ghế sát lối đi hay ghế cạnh cửa sổ?
+j120|Some chairs have been placed on the patio.|Vài chiếc ghế đã được đặt ở sân hiên.
+j121|The construction crew starts at six every morning.|Đội thợ xây bắt đầu lúc sáu giờ mỗi sáng.
+j122|Pick a fabric sample and we will make the sofa.|Hãy chọn một mẫu vải, chúng tôi sẽ làm ghế sofa.
+j123|They turned a historic building into a hotel.|Họ biến một tòa nhà lịch sử thành khách sạn.
+j124|It was a quiet neighborhood until the club opened.|Đó từng là khu phố yên tĩnh cho đến khi câu lạc bộ mở.
+j125|She wrote to the city council about the noise.|Cô ấy viết thư cho hội đồng thành phố về tiếng ồn.
+j126|He reserved a table by the window for her birthday.|Anh ấy giữ bàn trước cạnh cửa sổ cho sinh nhật cô ấy.
+j127|The hotel could not find my confirmation number.|Khách sạn không tìm thấy mã xác nhận của tôi.
+j128|I canceled the order because it was too slow.|Tôi hủy đơn hàng vì quá chậm.
+j129|Our train departed from Hanoi an hour late.|Tàu của chúng tôi khởi hành từ Hà Nội trễ một giờ.
+j130|She boarded a train to the coast at dawn.|Cô ấy lên tàu hỏa đi ra biển lúc rạng sáng.
+j131|We took the airport shuttle instead of a taxi.|Chúng tôi đi xe đưa đón sân bay thay vì taxi.
+j132|The new office is close to public transportation.|Văn phòng mới gần phương tiện công cộng.
+j133|The island became a popular destination after the film.|Hòn đảo thành điểm đến được yêu thích sau bộ phim.
+j134|The cafe serves beverages until midnight.|Quán cà phê phục vụ đồ uống đến nửa đêm.
+j135|Good soup starts with fresh ingredients.|Món súp ngon bắt đầu từ nguyên liệu tươi.
+j136|We met the director at the welcome reception.|Chúng tôi gặp giám đốc tại tiệc chào mừng.
+j137|My parents celebrated their anniversary in Paris.|Bố mẹ tôi mừng ngày kỷ niệm ở Paris.
+j138|The crowd loved the live performance by the local band.|Khán giả rất thích buổi biểu diễn trực tiếp của ban nhạc địa phương.
+j139|I would be happy to accept your invitation.|Tôi rất vui được nhận lời mời của bạn.
+j140|The event organizer moved the show inside because of rain.|Người tổ chức sự kiện chuyển buổi diễn vào trong vì trời mưa.
+j141|The hotel hosted an event for 300 people.|Khách sạn đứng ra tổ chức sự kiện cho 300 người.
+j142|You can see all upcoming events on the website.|Bạn có thể xem mọi sự kiện sắp diễn ra trên trang web.
+j143|The registration form asks for your phone number.|Mẫu đăng ký hỏi số điện thoại của bạn.
+j144|The children drew their favorite museum exhibit.|Bọn trẻ vẽ hiện vật bảo tàng mà chúng thích nhất.
+j145|The art exhibition runs until the end of May.|Triển lãm nghệ thuật kéo dài đến hết tháng Năm.
+j146|The bank made a donation to the children's hospital.|Ngân hàng đã quyên góp cho bệnh viện nhi.
+j147|She writes a monthly newsletter for the club.|Cô ấy viết bản tin hằng tháng cho câu lạc bộ.
+j148|The clinic treated 90 patients in one day.|Phòng khám chữa cho 90 bệnh nhân trong một ngày.
+j149|I stopped at the pharmacy to buy something for my cough.|Tôi ghé hiệu thuốc mua thuốc ho.
+j150|My health insurance paid for the operation.|Bảo hiểm y tế đã trả tiền ca mổ của tôi.
+j151|The broken elevator caused inconvenience to older guests.|Thang máy hỏng gây bất tiện cho khách lớn tuổi.
+j152|You are required to show your ticket at the gate.|Bạn bắt buộc phải xuất trình vé ở cổng.
+j153|Prices are expected to rise again next year.|Giá được dự đoán sẽ lại tăng vào năm sau.
+j154|You are supposed to turn off your phone in here.|Trong này đáng lẽ bạn phải tắt điện thoại.
+j155|You should consider changing your password.|Bạn nên cân nhắc thay đổi mật khẩu.
+j156|We could not determine the cause of the error.|Chúng tôi không xác định được nguyên nhân của lỗi.
+j157|She evaluated the results before planning the next step.|Cô ấy đánh giá kết quả trước khi lên kế hoạch bước tiếp theo.
+j158|We need to identify the problem before we buy new parts.|Chúng ta cần tìm ra vấn đề trước khi mua linh kiện mới.
+j159|Early results indicate that the drug is safe.|Kết quả ban đầu cho thấy thuốc này an toàn.
+j160|New staff learn how to handle complaints politely.|Nhân viên mới học cách xử lý lời phàn nàn một cách lịch sự.
+j161|I adjusted the settings on the air conditioner.|Tôi đã chỉnh cài đặt của máy lạnh.
+j162|We must inform customers of any delay.|Chúng ta phải báo cho khách về mọi sự chậm trễ.
+j163|He assists customers with their online orders.|Anh ấy hỗ trợ khách đặt hàng trên mạng.
+j164|Using less paper reduced costs by ten percent.|Dùng ít giấy hơn đã giảm chi phí mười phần trăm.
+j165|Many young workers seek advice from older colleagues.|Nhiều nhân viên trẻ xin lời khuyên của đồng nghiệp lớn tuổi hơn.
+j166|This month the gallery features local artists.|Tháng này phòng tranh giới thiệu nghệ sĩ nhà.
+j167|In her talk, she highlighted the benefits of the plan.|Trong bài nói, cô ấy nêu bật lợi ích của kế hoạch.
+j168|They showcased new products at an event in Tokyo.|Họ trình làng sản phẩm mới tại một sự kiện ở Tokyo.
+j169|She is a lawyer who specializes in family law.|Cô ấy là luật sư chuyên về luật gia đình.
+j170|The coach monitors progress every week.|Huấn luyện viên theo dõi tiến độ hằng tuần.
+j171|You can direct questions to our help team at any time.|Bạn có thể gửi câu hỏi đến đội hỗ trợ bất cứ lúc nào.
+j172|They will release a statement after the meeting.|Họ sẽ đưa ra tuyên bố sau cuộc họp.
+j173|He hopes to be transferred to a branch near his home.|Anh ấy mong được điều chuyển đến chi nhánh gần nhà.
+j174|The new store across the street affected our sales.|Cửa hàng mới bên kia đường ảnh hưởng đến doanh số của chúng tôi.
+j175|He picked up the order on his way home.|Anh ấy đến lấy đồ đã đặt trên đường về nhà.
+j176|She stopped by the shop to say hello.|Cô ấy ghé qua cửa hàng để chào hỏi.
+j177|He took off his coat because the room was hot.|Anh ấy cởi áo khoác vì phòng nóng.
+j178|Breakfast is included at no additional cost.|Bữa sáng đã bao gồm, không mất thêm tiền.
+j179|The doctor is not available for new patients this week.|Tuần này bác sĩ không có thời gian cho bệnh nhân mới.
+j180|He was concerned about the cost of the repairs.|Anh ấy lo ngại về chi phí sửa chữa.
+j181|We chose this hotel for its convenient location.|Chúng tôi chọn khách sạn này vì vị trí thuận tiện.
+j182|The new rule is effective immediately.|Quy định mới có hiệu lực ngay.
+j183|We want someone with extensive experience in sales.|Chúng tôi cần người có kinh nghiệm dày dặn về bán hàng.
+j184|Air quality has improved significantly since the factory closed.|Chất lượng không khí đã cải thiện đáng kể từ khi nhà máy đóng cửa.
+j185|Thank you for the outstanding service during our stay.|Cảm ơn vì dịch vụ xuất sắc trong thời gian chúng tôi lưu trú.
+j186|The shop sells coffee of exceptional quality.|Cửa hàng bán cà phê có chất lượng vượt trội.
+j187|The young team had an impressive result this season.|Đội trẻ có thành tích ấn tượng mùa này.
+j188|I am impressed with how fast she learns.|Tôi ấn tượng với tốc độ học của cô ấy.
+j189|Is the game appropriate for children under six?|Trò chơi này có phù hợp với trẻ em dưới sáu tuổi không?
+j190|Rice is an essential part of a Vietnamese meal.|Cơm là phần thiết yếu của bữa ăn Việt.
+j191|A small loan covered the initial cost of the shop.|Một khoản vay nhỏ trang trải chi phí ban đầu của cửa hàng.
+j192|It is cheaper to keep existing customers than to find new ones.|Giữ khách hàng hiện có rẻ hơn tìm khách mới.
+j193|Tell me about your previous experience with children.|Hãy kể về kinh nghiệm trước đây của bạn với trẻ em.
+j194|Current employees can bring one guest to the party.|Nhân viên hiện tại có thể đưa một khách đến buổi tiệc.
+j195|She plans a corporate event for 200 people each spring.|Mỗi mùa xuân cô ấy lên kế hoạch một sự kiện của công ty cho 200 người.
+j196|He was made regional manager after five years.|Sau năm năm, anh ấy được lên làm quản lý khu vực.
+j197|She was eager to hear the results of the test.|Cô ấy háo hức muốn nghe kết quả bài kiểm tra.
+j198|I want a more challenging project next year.|Năm sau tôi muốn một dự án đầy thử thách hơn.
+j199|Thanks to a generous donation, the school has a new roof.|Nhờ một khoản tặng hào phóng, trường có mái nhà mới.
+j200|The contract renews automatically unless you cancel it.|Hợp đồng tự động gia hạn trừ khi bạn hủy.
+j201|She responded promptly to my message.|Cô ấy phản hồi nhanh chóng tin nhắn của tôi.
+j202|The repair work started immediately after the storm.|Việc sửa chữa bắt đầu ngay sau cơn bão.
+j203|The page of frequently asked questions was very useful.|Trang câu hỏi thường gặp rất hữu ích.
+j204|The manager is currently unavailable, so please call back later.|Quản lý hiện không gặp được, vui lòng gọi lại sau.
+j205|The show was, unfortunately, sold out.|Thật không may, buổi diễn đã bán hết vé.
+j206|We had a technical issue with the sound system.|Chúng tôi gặp sự cố kỹ thuật với hệ thống âm thanh.
+j207|The store has a 30 day return policy.|Cửa hàng có chính sách trả hàng trong 30 ngày.
+j208|The safety guidelines are on the wall by the door.|Hướng dẫn an toàn ở trên tường cạnh cửa.
+j209|A customer inquiry about prices came in this morning.|Sáng nay có một thắc mắc của khách về giá.
+j210|She checked availability at three hotels near the beach.|Cô ấy đã xem còn chỗ không ở ba khách sạn gần biển.
+j211|You will find a wide selection of books on the second floor.|Bạn sẽ thấy nhiều lựa chọn về sách ở tầng hai.
+j212|Her commitment to her students is clear.|Sự tận tâm của cô ấy với học sinh rất rõ ràng.
+j213|We pay the builders upon completion of each floor.|Chúng tôi trả tiền thợ xây ngay khi hoàn thành mỗi tầng.
+j214|We need a detailed analysis before we decide.|Chúng ta cần một bản phân tích chi tiết trước khi quyết định.
+j215|This oven was made for commercial use, not for homes.|Lò này làm cho mục đích kinh doanh, không phải cho gia đình.
+a001|A student put forward a theory about why the city fell.|Một sinh viên đưa ra một giả thuyết về lý do thành phố sụp đổ.
+a002|Finding water on Mars was a major discovery.|Tìm thấy nước trên Sao Hỏa là một phát hiện lớn.
+a003|We will do an experiment to see which plant grows faster.|Chúng tôi sẽ làm thí nghiệm xem cây nào lớn nhanh hơn.
+a004|The model gave accurate predictions for ten years.|Mô hình đưa ra những dự đoán chính xác trong mười năm.
+a005|The two languages share characteristics with Latin.|Hai ngôn ngữ này có nét giống với tiếng Latin.
+a006|Clean water is a key component of the plan.|Nước sạch là thành phần chính của kế hoạch.
+a007|Making glass by hand is a complex process.|Làm thủy tinh bằng tay là một quá trình phức tạp.
+a008|Farmers keep old seeds to protect genetic diversity.|Nông dân giữ hạt giống cũ để bảo vệ đa dạng di truyền.
+a009|Direct observation of wild cats is very difficult.|Quan sát trực tiếp mèo hoang rất khó.
+a010|Life changed after the invention of the light bulb.|Cuộc sống thay đổi sau sự phát minh ra bóng đèn.
+a011|Young people are learning traditional techniques again.|Người trẻ đang học lại các kỹ thuật truyền thống.
+a012|A random sample gives a fairer picture of the town.|Một mẫu ngẫu nhiên cho cái nhìn công bằng hơn về thị trấn.
+a013|Students who meet the criteria can get free housing.|Sinh viên đáp ứng tiêu chí có thể được ở miễn phí.
+a014|Some small languages are facing extinction too.|Một số ngôn ngữ nhỏ cũng có nguy cơ tuyệt chủng.
+a015|Young people worry about climate change.|Người trẻ lo lắng về biến đổi khí hậu.
+a016|The factory must pay for the environmental damage.|Nhà máy phải trả tiền cho tổn hại môi trường.
+a017|Wolves help to keep the ecological balance of the park.|Chó sói giúp giữ cân bằng sinh thái của công viên.
+a018|Baby turtles have a small chance of survival.|Rùa con có cơ hội sống sót thấp.
+a019|New roads led to the destruction of old houses.|Đường mới dẫn đến sự tàn phá những ngôi nhà cổ.
+a020|Machines are at the heart of modern agriculture.|Máy móc là trung tâm của nông nghiệp hiện đại.
+a021|The recycling program cut the school's waste in half.|Chương trình tái chế giảm một nửa rác của trường.
+a022|Trees take some gases out of the Earth's atmosphere.|Cây lấy bớt một số khí khỏi bầu khí quyển Trái Đất.
+a023|They walked through a tropical rainforest for two days.|Họ đi bộ qua một khu rừng mưa nhiệt đới suốt hai ngày.
+a024|Schools should teach environmental protection early.|Trường học nên dạy bảo vệ môi trường từ sớm.
+a025|The cream protects skin from the harmful effects of the sun.|Loại kem này bảo vệ da khỏi tác hại của ánh nắng.
+a026|Canada is often called a multicultural society.|Canada thường được gọi là một xã hội đa văn hóa.
+a027|Tall buildings can weaken the sense of community.|Nhà cao tầng có thể làm yếu tinh thần cộng đồng.
+a028|The project received government funding for three years.|Dự án nhận vốn của chính phủ trong ba năm.
+a029|Life is hard for the long-term unemployed.|Cuộc sống rất khó khăn với người thất nghiệp lâu năm.
+a030|New factories need a skilled workforce.|Nhà máy mới cần lực lao động lành nghề.
+a031|The Industrial Revolution began in Britain.|Cách mạng công nghiệp bắt đầu ở nước Anh.
+a032|The museum shows tools from an early settlement.|Bảo tàng trưng bày công cụ từ một khu định cư thời đầu.
+a033|This river fed several ancient civilizations.|Dòng sông này nuôi sống nhiều nền văn minh cổ.
+a034|She studies human behavior in large groups.|Cô ấy nghiên cứu hành vi con người trong đám đông.
+a035|Too much noise harms our ability to think.|Quá nhiều tiếng ồn làm hại khả năng suy nghĩ của ta.
+a036|Over 300 people came to attend the lecture.|Hơn 300 người đã đến dự bài giảng.
+a037|I ask most of my questions in the weekly tutorial.|Tôi hỏi phần lớn câu hỏi trong buổi kèm hằng tuần.
+a038|He handed in his assignment two days late.|Cậu ấy nộp bài tập lớn trễ hai ngày.
+a039|The university offers student accommodation in the first year.|Trường đại học có chỗ ở cho sinh viên trong năm đầu.
+a040|The study shows large individual differences in sleep.|Nghiên cứu cho thấy khác biệt cá nhân lớn về giấc ngủ.
+a041|Medical treatment is free for young children here.|Ở đây điều trị y tế miễn phí cho trẻ nhỏ.
+a042|Songs often stay in our long-term memory.|Bài hát thường ở lại trong trí nhớ dài hạn của ta.
+a043|People spend less money on leisure activities now.|Giờ mọi người chi ít tiền hơn cho hoạt động giải trí.
+a044|Women live longer than men on average.|Tính trung bình, phụ nữ sống lâu hơn nam giới.
+a045|House prices have risen steadily for ten years.|Giá nhà đã tăng đều đặn suốt mười năm.
+a046|The number of accidents stayed relatively low.|Số vụ tai nạn vẫn ở mức tương đối thấp.
+a047|Her success is largely due to hard work.|Thành công của cô ấy phần lớn là do chăm chỉ.
+a048|Despite the fact that it is old, the car runs well.|Mặc dù thực tế là đã cũ, chiếc xe vẫn chạy tốt.
+a049|Trains are fast; however, tickets cost more.|Tàu hỏa nhanh, tuy nhiên vé đắt hơn.
+a050|It is cheap to make and is therefore very popular.|Nó làm ra rẻ, do đó rất được ưa chuộng.
+a051|The house is too small; moreover, it is far from town.|Ngôi nhà quá nhỏ, hơn thế nữa lại xa thị trấn.
+a052|The whole town benefited from the new bridge.|Cả thị trấn được lợi từ cây cầu mới.
+a053|She spends a considerable amount of time in the garden.|Cô ấy dành một lượng đáng kể thời gian ở trong vườn.
+a054|Solar power has the potential to change village life.|Điện mặt trời có tiềm năng để thay đổi cuộc sống ở làng.

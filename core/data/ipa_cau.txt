@@ -1413,6 +1413,275 @@ u085|ðə ˈmitɪŋ rum ɪz əˈdʒeɪsənt tə ðə ˈlɑbi
 u086|wi stɔr ɡʊdz ɪn ə ˈwɛrˌhaʊs ˌaʊtˈsaɪd ðə ˈsɪti
 u087|pliz faɪnd ɛnˈkloʊzd ə ˈkɑpi əv jɚ nu ˈkɑnˌtrækt
 u088|ˈaʊɚ tim wɪl ˌriˈloʊkeɪt tə ə nu ˈɔfɪs ɪn ðə sprɪŋ
+j001|wi wɪl ˈɪntɚˌvju ən ˈæplɪkənt fɚ ðə seɪlz dʒɑb æt tu əˈklɑk
+j002|ðə hoʊˈtɛl ˈhaɪɚz əˈdɪʃənəl stæf ˈɛvɚi ˈsʌmɚ
+j003|ju nid tu jɪrz əv ɪkˈspɪriəns tə əˈplaɪ fɚ ðə pəˈzɪʃən
+j004|pliz səbˈmɪt ən ˌæpləˈkeɪʃən ˈɔnˌlaɪn baɪ ˈfraɪdi
+j005|ˈʌpˌdeɪt jɚ ˈrɛzəˌmeɪ bɪˈfɔr ju lʊk fɚ ə nu dʒɑb
+j006|maɪ oʊld bɑs roʊt ə ˈlɛtɚ əv ˈrɛfɚəns fɚ mi
+j007|ˈoʊnli tu ˈpipəl mit ðə ˌkwɑləfəˈkeɪʃənz fɚ ðɪs dʒɑb
+j008|ə seɪlz ˌrɛprəˈzɛntətɪv wɪl ˈvɪzɪt jɚ ˈɔfɪs ɑn ˈmʌndi
+j009|nu ˈwɝkɚz riˈpɔrt tə ə ˈsupɚˌvaɪzɚ ɑn ðə ˈsɛkənd flɔr
+j010|aɪ mɛt ə ˈfɔrmɚ ˈkɑliɡ æt ðə ˈɛrˌpɔrt ˈjɛstɚˌdeɪ
+j011|ə ˈsʌmɚ ˈɪntɚn ɪz ˈhɛlpɪŋ ʌs wɪð ðə ˈwɛbˌsaɪt
+j012|nu ɛmˈplɔɪi ˌɔriɛnˈteɪʃən stɑrts æt naɪn ɪn rum faɪv
+j013|ˈnɝsəz wɝk ðə naɪt ʃɪft twaɪs ə wik
+j014|ðə ˈmænədʒɚ əˈsaɪnd ə tæsk tə itʃ nu ˈwɝkɚ
+j015|hi ˈɔlˌweɪz kəmˈplits ən əˈsaɪnmənt bɪˈfɔr ðə du deɪt
+j016|mɪz pɑrk ˈoʊvɚˌsiz ˈdeɪli ˌɑpɚˈeɪʃənz æt ðə plænt
+j017|ə seɪlz əˈsoʊsiət hɛlpt mi faɪnd ðə raɪt saɪz
+j018|ðə ˈkʌmpəˌni ˈhaɪɚd ə kənˈsʌltənt tə kʌt ɪts kɑsts
+j019|ə ˈsinjɚ ɪɡˈzɛkjətɪv wɪl spik æt ðə ˈdɪnɚ
+j020|ðɪs kɔrs hɛlps ˈmænədʒɚz bɪld ˈlidɚˌʃɪp skɪlz
+j021|kɔl ðə ˈpeɪˌroʊl dɪˈpɑrtmənt ɪf jɚ peɪ ɪz rɔŋ
+j022|ˈɛvriˌwʌn ɑn ðə tim ɡɑt ə ˌjɪrˈɛnd ˈboʊnəs
+j023|ʃɔrt breɪks kæn bust ˌproʊdəkˈtɪvəti
+j024|pliz bʊk ə ˈkɑnfɚəns rum fɚ tɛn ˈpipəl
+j025|ɔl ˈkɑnfɚəns əˈtɛnˈdiz wɪl ɡɛt ə fri bæɡ
+j026|ˈwɝkˌʃɑp pɑrˈtɪsəpənts ʃʊd brɪŋ ə ˈlæpˌtɑp
+j027|ˈkʌstəmɚz hu pɑrˈtɪsəˌpeɪt ɪn ə ˈsɝˌveɪ ɡɛt ə smɔl ɡɪft
+j028|aɪ hæv tə ɡɪv ə ˌprɛzənˈteɪʃən tə ðə bɔrd təˈmɑˌroʊ
+j029|ˈdɑktɚ li wɪl lid ə ˈwɝkˌʃɑp ɑn ˈpʌblɪk ˈspikɪŋ
+j030|ju kæn saɪn ʌp fɚ ə ˈsɛməˌnɑr ɑn ˈaʊɚ ˈwɛbˌsaɪt
+j031|ðɛr ɪz ə ˈtreɪnɪŋ ˈsɛʃən ɑn ˈfaɪɚ ˈseɪfti ðɪs ˌæftɚˈnun
+j032|kæn ju ɚˈeɪndʒ ə ˈmitɪŋ wɪð ðə nu ˈklaɪənt
+j033|aɪ stɪl hæv tə meɪk ˈtrævəl ɚˈeɪndʒmənts fɚ ðə seɪlz tim
+j034|ðə stɔr ɪz ˈskɛdʒʊld tə ˈoʊpən ɑn meɪ fɝst
+j035|pliz rɪˈvaɪz ðə dræft ənd sɛnd ɪt bæk tə mi
+j036|ðɪs ɪz ˈoʊnli ə rʌf dræft soʊ ˌɪɡˈnɔr ðə smɔl mɪˈsteɪks
+j037|wi wɪl ˈfaɪnəˌlaɪz ðə dɪˈteɪlz əv ðə ɪˈvɛnt ɑn ˈmʌndi
+j038|ju mʌst saɪn ðə ˈdɑkjəmənts bɪˈfɔr ju ɡɛt ðə kiz
+j039|ɪt tʊk ən ˈaʊɚ tə kəmˈplit ðə ˈpeɪpɚˌwɝk fɚ ðə loʊn
+j040|ðə ˈmænədʒɚ ˈnoʊtəˌfaɪd stæf əv ðə nu ˈaʊɚz baɪ iˈmeɪl
+j041|aɪ wɪl sɛnd ə riˈmaɪndɚ ðə deɪ bɪˈfɔr ðə ˈmitɪŋ
+j042|ʃi ˈɔlˌweɪz rɪˈspɑndz tə ən iˈmeɪl wɪˈðɪn ə deɪ
+j043|ðə dɚˈɛktɚ wɪl meɪk ən əˈnaʊnsmənt æt nun
+j044|ðə ˈplænɪŋ kəˈmɪti mits ˈɛvɚi ˈθɝzˌdeɪ
+j045|ðə bɔrd əv dɚˈɛktɚz əˈpruvd ðə nu ˈbʌdʒɪt
+j046|ðə bæŋk wɪl ˈoʊpən ə nu bræntʃ nɪr ðə ˈsteɪʃən
+j047|ðə seɪlz dɪˈvɪʒən hæd ɪts bɛst jɪr ˈɛvɚ
+j048|ˈseɪfti ɪz ə tɑp praɪˈɔrəti æt ðɪs ˈfæktɚi
+j049|ˈtɪkəts ɑr ˈtʃipɚ ɪf ju baɪ ðɛm ɪn ədˈvæns
+j050|kip jɚ bɪlz soʊ ju kæn rɪˈkwɛst ˌriɪmˈbɝsmənt ˈleɪtɚ
+j051|sɛnd ɔl bɪlz tə ðə əˈkaʊntɪŋ dɪˈpɑrtmənt
+j052|seɪlz wɛnt ʌp ɪn ðə ˈsɛkənd ˈkwɔrtɚ
+j053|ju ʃʊd kənˈsʌlt ən əˈkaʊntənt bɪˈfɔr ju stɑrt ə ˈbɪznəs
+j054|ðə smɔl ˈkʌmpəˌni nidz ə klɪr plæn tə əˈtrækt ˌɪnˈvɛstɚz
+j055|wi sɪˈkjʊrd ə ˈkɑnˌtrækt wɪð ə lɑrdʒ hoʊˈtɛl ɡrup
+j056|tʃɛk jɚ bæŋk ˈsteɪtmənt æt ðə ɛnd əv itʃ mʌnθ
+j057|ðə tu ˈɛrˌlaɪnz əˈnaʊnst ə ˈmɝdʒɚ ɑn ˈfraɪdi
+j058|ðə ˈɛrˌlaɪn ˈtʃɑrdʒəz ən ˈɛkstrə fi fɚ ˈhɛvi bæɡz
+j059|ðə ˈkʌmpəˌni ˈbɑˌroʊd ˈmʌni fɚ ə plænd ɪkˈspænʃən
+j060|wi ɡeɪv ə ˈdɪskaʊnt tə ə ˈlɔŋˈtɝm ˈklaɪənt
+j061|kənˈsumɚ dɪˈmænd fɚ ɪˈlɛktrɪk baɪks ɪz ˈɡroʊɪŋ
+j062|ju nid pruf əv ˈpɝtʃəs tə rɪˈtɝn ðə ʃuz
+j063|ˈɛvɚi ɡɛst ɡɛts ə ˌkɑmpləˈmɛntɚi ˈbrɛkfəst
+j064|ðə ʃɑp dɪˈspleɪz ˈmɝtʃənˌdaɪz nɪr ðə frʌnt dɔr
+j065|ʃi ˈmænɪdʒɪz ə ˈriˌteɪl stɔr ɪn ðə ˈsɪti ˈsɛntɚ
+j066|ðɪs prəˈmoʊʃənəl ˈɔfɚ ɛndz ɑn ˈsʌnˌdeɪ naɪt
+j067|smɔl ʃɑps ˈɔfən ˈædvɚˌtaɪz ɑn ˈsoʊʃəl ˈmidiə
+j068|aɪ pɪkt ʌp ə ˈtrævəl broʊˈʃʊr æt ðə ˈsteɪʃən
+j069|ju kæn braʊz ðə ˈkætəlɔɡ ɑn ˈaʊɚ ˈwɛbˌsaɪt
+j070|wi kənˈdʌkt ə ˈsɝˌveɪ əv ˈaʊɚ ˈkʌstəmɚz ˈɛvɚi jɪr
+j071|ˈaʊɚ ˈmɑrkətɪŋ ˈstrætədʒi ɪz eɪmd æt jʌŋ ˈpɛrənts
+j072|ə ˈmeɪdʒɚ kəmˈpɛtətɚ kʌt ɪts ˈpraɪsəz læst wik
+j073|ˈpipəl wɪl peɪ mɔr fɚ ə ˈwɛlˈnoʊn brænd
+j074|ˈwɝkɪŋ frəm ə kəˈfeɪ ɪz ðə ˈleɪtəst trɛnd
+j075|moʊst ɡɛsts ɑr ˈsætəsˌfaɪd wɪð ðə ˈsɝvəs
+j076|ʃoʊ jɚ ˈmɛmbɚˌʃɪp kɑrd tə ɡɛt tɛn pɚˈsɛnt ɔf
+j077|maɪ ˈpæˌspɔrt ɪkˈspaɪɚz ɪn mɑrtʃ soʊ aɪ nid ə nu wʌn
+j078|ˈaʊɚ tim wɪl əˈtɛnd ə treɪd ʃoʊ ɪn soʊl
+j079|wi ɚˈaɪvd ˈɝli tə sɛt ʌp ə buθ nɪr ðə dɔr
+j080|ðə ˈprɑdəkt ˌdɛmənˈstreɪʃən ˈlæstəd əˈbaʊt ˈtwɛnti ˈmɪnəts
+j081|ðə stɔrm kɑzd ə ˈʃɪpɪŋ dɪˈleɪ əv θri deɪz
+j082|ðə ˈdraɪvɚ dɪˈlɪvɚd ə ˈpækədʒ tə ðə rɔŋ haʊs
+j083|ju ɡɛt fri ˈʃɪpɪŋ ɑn ˈɔrdɚz ˈoʊvɚ ˈfɪfti ˈdɑlɚz
+j084|wi ʃɪp ˈɛvɚi ˈɔrdɚ wɪˈðɪn tu deɪz
+j085|ðə ˈkʌmpəˌni wɑnts tə juz lɛs ˈplæstɪk ˈpækɪdʒɪŋ
+j086|ə ˈdʒɝmən kɑr ˌmænjəˈfæktʃɚɚ wɪl bɪld ə plænt hir
+j087|ðə ˌmænjəˈfæktʃɚɪŋ plænt rʌnz deɪ ənd naɪt
+j088|ðə ˈfæktɚi wɪl ˌɪnˈkris prəˈdʌkʃən bɪˈfɔr ðə ˈhɑləˌdeɪz
+j089|ˈoʊnli treɪnd ˈwɝkɚz meɪ juz ˈhɛvi məˈʃinɚi
+j090|ðə əˈpɑrtmənt kʌmz wɪð nu ˈkɪtʃən əˈplaɪənsəz
+j091|ɪt tʊk mi tu ˈaʊɚz tə əˈsɛmbəl ðə ˈfɝnɪtʃɚ
+j092|du nɑt ˌɪnˈstɔl ˈsɔfˌtwɛr frəm saɪts ju du nɑt noʊ
+j093|ðɛr ɪz noʊ ˌɪnstəˈleɪʃən fi ɪf ju ˈɔrdɚ təˈdeɪ
+j094|ðə ˈkɪtʃən stæf meɪnˈteɪn haɪ ˈstændɚdz əv ˈklɛnlinɪs
+j095|ɪt wɪl kɑst ə lɑt tə rɪˈpɛr ðə ˈdæmədʒ tə ðə ruf
+j096|wi ˈɔrdɚd ə rɪˈpleɪsmənt pɑrt fɚ ðə ˈprɪntɚ
+j097|wi wɪl sɛnd ə tɛkˈnɪʃən tə lʊk æt jɚ ˈhitɚ
+j098|tu əˈfɪʃəlz wɪl ˌɪnˈspɛkt ðə ˈfæktɚi təˈmɑˌroʊ
+j099|ə ˈseɪfti ˌɪnˈspɛktɚ ˈvɪzɪts ðə ˈbɪldɪŋ ˈɛvɚi jɪr
+j100|ju mʌst wɛr ɡlʌvz wɛn ju ˈɑpɚˌeɪt ðɪs məˈʃin
+j101|tu ˈstudənts ɑr dɪˈstrɪbjutɪŋ ˈflaɪɚz ˌaʊtˈsaɪd ðə ˈsteɪʃən
+j102|sʌm mɛn ɑr ˈloʊdɪŋ ə trʌk bɪˈhaɪnd ðə stɔr
+j103|pliz stæk ðə tʃɛrz əˈɡɛnst ðə wɔl
+j104|ˈaʊɚ nu ˈɔfɪs hæz ˈvɛri ˈlɪtəl ˈstɔrədʒ speɪs
+j105|wi wɪl əpˈɡreɪd ðə ˈsɪstəm ˈoʊvɚ ðə ˈwiˌkɛnd
+j106|ðə ˈsɪti plænz tə ˈrɛnəˌveɪt ðə ˈbɪldɪŋ nɛkst jɪr
+j107|ə nu brɪdʒ ɪz ˈʌndɚ kənˈstrʌkʃən nɪr ðə pɔrt
+j108|wi æskt ə ˈbɪldɪŋ ˈkɑnˌtræktɚ tə tʃɛk ðə plæn
+j109|ðə ˈkʌmpəˌni bɪlt ə ˈstɔrədʒ fəˈsɪlɪti nɪr ðə ˈhɑrbɚ
+j110|ˈpraɪsəz əv kəˈmɝʃəl ˈprɑpɚti fɛl ðɪs jɪr
+j111|ə nu ˈtɛnənt ɪz ˈmuvɪŋ ˈɪntu ðə θɝd flɔr
+j112|ju mʌst draɪv ˈsloʊli ɪn ə ˌrɛzɪˈdɛnʃəl ˈɛriə
+j113|ʃi lɪvz ɪn ən əˈpɑrtmənt ˈkɑmplɛks wɪð ə pul
+j114|ðɛr ɪz ˈoʊnli wʌn ˈveɪkənt ˈjunət ɑn ðə tɑp flɔr
+j115|ju nid ə ˈpɑrkɪŋ ˈpɝˌmɪt tə liv jɚ kɑr hir
+j116|ðə nu ˈɔfɪs ˈleɪˌaʊt ɡɪvz ˈɛvriˌwʌn mɔr laɪt
+j117|pliz mit mi æt ðə meɪn ˈɛntrəns æt eɪt
+j118|ə mæn ɪz ˈswipɪŋ livz ɔf ðə ˈwɔˌkweɪ
+j119|aɪ æskt fɚ ən aɪl sit bɪˈkɔz aɪ hæv lɔŋ lɛɡz
+j120|wi hæd ˈdɪnɚ ɑn ðə ˈpætiˌoʊ bɪˈkɔz ɪt wɑz wɔrm
+j121|ə kənˈstrʌkʃən kru ɪz ˈwɝkɪŋ ɑn ðə ruf
+j122|ðə dɪˈzaɪnɚ sɛnt ʌs ə ˈfæbrɪk ˈsæmpəl fɚ ðə ˈkɝtənz
+j123|ðə mjuˈziəm ɪz ɪn ə hɪˈstɔrɪk ˈbɪldɪŋ baɪ ðə ˈrɪvɚ
+j124|ðeɪ bɑt ə haʊs ɪn ə ˈkwaɪət ˈneɪbɚˌhʊd
+j125|ðə ˈsɪti ˈkaʊnsəl ˈvoʊtɪd fɚ ə nu pɑrk
+j126|aɪ wʊd laɪk tə rɪˈzɝv ə ˈteɪbəl fɚ sɪks
+j127|raɪt daʊn jɚ ˌkɑnfɚˈmeɪʃən ˈnʌmbɚ bɪˈfɔr ju hæŋ ʌp
+j128|ju kæn ˈkænsəl ən ˈɔrdɚ wɪˈðɪn ˈtwɛntifɔr ˈaʊɚz
+j129|ðə bʌs tə ˈbɑstən dɪˈpɑrts frəm ɡeɪt faɪv
+j130|ˈpæsəndʒɚz ɑr ˈweɪtɪŋ tə bɔrd ðə treɪn
+j131|ðə hoʊˈtɛl rʌnz ə fri ˈɛrˌpɔrt ˈʃʌtəl ˈɛvɚi ˈaʊɚ
+j132|ˈmɛni ˈwɝkɚz juz ˈpʌblɪk ˌtrænspɚˈteɪʃən tə seɪv ˈmʌni
+j133|bæŋˈkɑk ɪz ə ˈpɑpjəlɚ ˌdɛstəˈneɪʃən fɚ ˈfæməliz
+j134|wi wɪl sɝv ˈbɛvrɪdʒɪz ˈdʊrɪŋ ðə breɪk
+j135|ðə ʃɛf baɪz frɛʃ ˌɪnˈɡridiənts æt ðə ˈmɑrkət ˈɛvɚi deɪ
+j136|ðɛr wɪl bi ə ˈwɛlkəm rɪˈsɛpʃən fɚ nu ˈmɛmbɚz təˈnaɪt
+j137|ðə ˈkʌmpəˌni ɪz ˈsɛləˌbreɪtɪŋ ɪts ˌænəˈvɝsɚi wɪð ə bɪɡ seɪl
+j138|ðɛr ɪz ə laɪv pɚˈfɔrməns ɪn ðə pɑrk ɑn ˈsætɚdi
+j139|ʃi ækˈsɛptɪd ən ˌɪnvɪˈteɪʃən tə spik æt ðə skul
+j140|æsk ðə ɪˈvɛnt ˈɔrɡəˌnaɪzɚ wɛr tə pɑrk
+j141|ˈaʊɚ skul wɪl hoʊst ən ɪˈvɛnt fɚ ˈloʊkəl ˈɑrtɪsts
+j142|ðə ˈpoʊstɚ ɡɪvz dɪˈteɪlz əv ən ˈʌpˌkʌmɪŋ ɪˈvɛnt
+j143|pliz rɪˈtɝn ðə ˌrɛdʒɪˈstreɪʃən fɔrm baɪ iˈmeɪl
+j144|pliz du nɑt tʌtʃ ðə mjuˈziəm ɪɡˈzɪbəts
+j145|wi wɛnt tə ən ɑrt ˌɛksəˈbɪʃən ɑn ˈsʌnˌdeɪ
+j146|ju kæn meɪk ə doʊˈneɪʃən ˈɔnˌlaɪn ɔr baɪ foʊn
+j147|ˈaʊɚ ˈmʌnθli ˈnuzˌlɛtɚ lɪsts ɔl ðə nu bʊks
+j148|ðə ˈdɑktɚ ɪz ˈtritɪŋ ə ˈpeɪʃənt ɪn ðə nɛkst rum
+j149|ðə ˈfɑrməsi nɛkst tə ðə ˈklɪnɪk ˈkloʊzɪz æt naɪn
+j150|ðə dʒɑb kʌmz wɪð hɛlθ ˌɪnˈʃʊrəns fɚ ðə hoʊl ˈfæməli
+j151|wi ɑr ˈsɑri ɪf ðə roʊd wɝk ˈkɑzəz ˌɪnkənˈvinjəns
+j152|ɔl ˈvɪzɪtɚz ɑr riˈkwaɪɚd tə wɛr ə bædʒ
+j153|ðə reɪn ɪz ɪkˈspɛktəd tə stɑp baɪ nun
+j154|ðə bʌs wɑz səˈpoʊzd tə kʌm tɛn ˈmɪnəts əˈɡoʊ
+j155|hi ɪz kənˈsɪdɚɪŋ ˈtʃeɪndʒɪŋ dʒɑbz ˈæftɚ ðə ˈsʌmɚ
+j156|ˈɛkspɚts ɑr ˈtraɪɪŋ tə dəˈtɝmən ðə kɑz əv ðə ˈfaɪɚ
+j157|wi wɪl ɪˈvæljuˌeɪt ðə rɪˈzʌlts æt ðə ɛnd əv ðə mʌnθ
+j158|ðə məˈkænɪk ˈkwɪkli aɪˈdɛntəˌfaɪd ðə ˈprɑbləm
+j159|ðə ˈsɝˌveɪ rɪˈzʌlts ˈɪndəˌkeɪt ðæt ˈpipəl wɑnt ˈlɔŋɡɚ ˈaʊɚz
+j160|ʃi ˈhændəlz kəmˈpleɪnts frəm hoʊˈtɛl ɡɛsts
+j161|ju kæn əˈdʒʌst ðə ˈsɛtɪŋz tə meɪk ðə skrin ˈbraɪtɚ
+j162|ðə stɔr ˌɪnˈfɔrmd ˈkʌstəmɚz əv ðə praɪs tʃeɪndʒ baɪ iˈmeɪl
+j163|ˈaʊɚ stæf kæn əˈsɪst ˈkʌstəmɚz wɪð ˈhɛvi bæɡz
+j164|ðə ˈkʌmpəˌni muvd tə ə ˈsmɔlɚ ˈɔfɪs tə rɪˈdus kɑsts
+j165|ju ʃʊd sik ədˈvaɪs frəm ə ˈlɔjɚ fɝst
+j166|ðə ˈfɛstəvəl wɪl ˈfitʃɚ ˈloʊkəl ˈɑrtɪsts ənd fud
+j167|ðə æd ˈhaɪˌlaɪts ðə ˈbɛnəfɪts əv ˈwɔkɪŋ tə wɝk
+j168|ðə fɛr lɛts smɔl fɝmz ˈʃoʊˌkeɪs nu ˈprɑdəkts
+j169|ðɪs ˈrɛstɚˌɑnt ˈspɛʃəˌlaɪzəz ɪn ˈsiˌfud
+j170|wi juz ə ˈsɪmpəl tʃɑrt tə ˈmɑnətɚ ˈprɑɡrɛs
+j171|pliz dɚˈɛkt ˈkwɛstʃənz tə ðə frʌnt dɛsk
+j172|ðə ˈkʌmpəˌni riˈlist ə ˈsteɪtmənt əˈbaʊt ðə ˈæksədənt
+j173|ʃi wɑz trænsˈfɝd tə ðə ˈsɪŋəˌpɔr ˈɔfɪs læst jɪr
+j174|bæd ˈwɛðɚ kæn əˈfɛkt seɪlz əv aɪs krim
+j175|aɪ wɪl pɪk ʌp ən ˈɔrdɚ frəm ðə ˈbeɪkɚi æt faɪv
+j176|stɑp baɪ maɪ ˈɔfɪs wɛn ju hæv ə ˈmɪnət
+j177|pliz teɪk ɔf jɚ koʊt ənd sɪt daʊn
+j178|ju kæn tʃeɪndʒ ðə deɪt æt noʊ əˈdɪʃənəl kɑst
+j179|ɑr ju əˈveɪləbəl fɚ ə ʃɔrt kɔl ðɪs ˌæftɚˈnun
+j180|ˈpɛrənts ɑr kənˈsɝnd əˈbaʊt ðə ˈbɪzi roʊd
+j181|ðə dʒɪm hæz ə kənˈvinjənt loʊˈkeɪʃən nɪr ðə ˈsʌbˌweɪ
+j182|ɪˈfɛktɪv ˌɪˈmiˌdiətli ɔl ˈvɪzɪtɚz mʌst saɪn ɪn
+j183|ʃi hæz ɪkˈstɛnsɪv ɪkˈspɪriəns ɪn hoʊˈtɛl ˈmænədʒmənt
+j184|hɝ ˈɪŋɡlɪʃ ˌɪmˈpruvd sɪɡˈnɪfɪkəntli ɪn sɪks mʌnθs
+j185|ðə hoʊˈtɛl wʌn ə praɪz fɚ ɪts ˌaʊtˈstændɪŋ ˈsɝvəs
+j186|ðiz ʃuz ɑr noʊn fɚ ðɛr ɪkˈsɛpʃənəl ˈkwɑləti
+j187|ˈsɛlɪŋ faɪvˈhʌndrəd baɪks ɪn ə wik ɪz ən ˌɪmˈprɛsɪv rɪˈzʌlt
+j188|ðə bɑs wɑz ˌɪmˈprɛst wɪð jɚ riˈpɔrt
+j189|ðɪs fɪlm ɪz nɑt əˈproʊpriət fɚ ˈtʃɪldrən
+j190|trʌst ɪz ən ɛˈsɛnʃəl pɑrt əv ɡʊd ˈtimˌwɝk
+j191|ðə ˌɪˈnɪʃəl kɑst ɪz haɪ bʌt ðə laɪts seɪv ˈpaʊɚ
+j192|ðə ˈdɪskaʊnt ɪz ˈoʊnli fɚ ɪɡˈzɪstɪŋ ˈkʌstəmɚz
+j193|noʊ ˈpriviəs ɪkˈspɪriəns ɪz ˈnidəd fɚ ðɪs dʒɑb
+j194|ðə dʒɑb ɪz ˈoʊpən tə ˈkɝənt ɛmˈplɔɪiz ˈoʊnli
+j195|ðə hɔl ɪz ˈɔfən juzd fɚ ˈkɔrpɚət ɪˈvɛnts
+j196|ðə ˈridʒənəl ˈmænədʒɚ ˈvɪzɪts itʃ stɔr twaɪs ə jɪr
+j197|ðə nu stæf ɑr ˈiɡɚ tə lɝn
+j198|ˈbɪldɪŋ ðə ˈtʌnəl wɑz ə ˈtʃæləndʒɪŋ ˈprɑdʒɛkt
+j199|ə ˈloʊkəl ˈfæməli meɪd ə ˈdʒɛnɚəs doʊˈneɪʃən tə ðə ˈlaɪbrɛˌri
+j200|jɚ plæn wɪl rɪˈnu ˌɔtəˈmætɪkli itʃ mʌnθ
+j201|ɡʊd ˈkʌmpəˌniz rɪˈspɑnd ˈprɑmptli tə ˈkʌstəmɚz
+j202|wi nid ə ˈdraɪvɚ hu kæn stɑrt ˌɪˈmiˌdiətli
+j203|rid ðə ˈfrikwəntli æskt ˈkwɛstʃənz bɪˈfɔr ju kɔl ʌs
+j204|ðɪs ˈmɑdəl ɪz ˈkɝəntli ˌʌnəˈveɪləbəl ɪn blu
+j205|ənˈfɔrtʃənətli ðə læst treɪn hæz ɔlˈrɛdi lɛft
+j206|ðə flaɪt wɑz leɪt bɪˈkɔz əv ə ˈtɛknɪkəl ˈɪʃu
+j207|tʃɛk ðə rɪˈtɝn ˈpɑləsi bɪˈfɔr ju baɪ ʃuz ˈɔnˌlaɪn
+j208|ˈɛvriˌwʌn ɪn ðə læb mʌst ˈfɑloʊ ðə ˈseɪfti ˈɡaɪdˌlaɪnz
+j209|wi ˈænsɚ ˈɛvɚi ˈkʌstəmɚ ˌɪnˈkwaɪˌri wɪˈðɪn ə deɪ
+j210|aɪ wɪl tʃɛk əˌveɪləˈbɪləti fɚ ðə fɝst wik əv ˌdʒuˈlaɪ
+j211|ðə ʃɑp hæz ə waɪd səˈlɛkʃən əv tiz
+j212|ðə ˈkʌmpəˌni ɪz noʊn fɚ ɪts kəˈmɪtmənt tə ˈkwɑləti
+j213|ju wɪl ɡɛt ə sɚˈtɪfɪkət əˈpɑn kəmˈpliʃən əv ðə kɔrs
+j214|ðə riˈpɔrt ɡɪvz ə dɪˈteɪld əˈnæləsəs əv læst jɪrz seɪlz
+j215|ju nid tə peɪ ɪf ðə ˈfoʊˌtoʊ ɪz fɚ kəˈmɝʃəl jus
+a001|ðə ˈsaɪəntɪst pʊt ˈfɔrwɚd ə ˈθɪri əˈbaʊt haʊ bɝdz faɪnd ðɛr weɪ
+a002|ðə oʊld mæp lɛd tə ə ˈmeɪdʒɚ dɪˈskʌvɚi
+a003|ðə ˈstudənts dɪd ən ɪkˈspɛrəmənt wɪð sɔlt ənd aɪs
+a004|ɪt ɪz hɑrd tə meɪk ən ˈækjɚət priˈdɪkʃən əˈbaʊt ðə ˈwɛðɚ
+a005|weɪlz ʃɛr ˈmɛni ˌkɛrəktɚˈɪstɪks wɪð lænd ˈænəməlz
+a006|slip ɪz ə ki kəmˈpoʊnənt əv ɡʊd hɛlθ
+a007|ˈlɝnɪŋ tə rid ɪz ə ˈkɑmplɛks ˈprɑˌsɛs
+a008|smɔl ˈænəməl ɡrups ˈɔfən hæv loʊ dʒəˈnɛtɪk dɪˈvɝsɪti
+a009|moʊst əv hɝ fækts keɪm frəm dɚˈɛkt ˌɑbzɚˈveɪʃən
+a010|ðə ˌɪnˈvɛnʃən əv ˈprɪntɪŋ meɪd bʊks ˈtʃipɚ
+a011|ðə ˈpɑtɚ stɪl ˈjuzəz ə trəˈdɪʃənəl tɛkˈnik
+a012|wi æskt ə ˈrændəm ˈsæmpəl əv faɪvˈhʌndrəd ˈstudənts
+a013|ˈoʊnli tɛn ˈprɑdʒɛkts mɛt ðə kraɪˈtɪriə fɚ ðə praɪz
+a014|ˈmɛni si ˈtɝtəlz feɪs ɪkˈstɪŋkʃən bɪˈkɔz əv ˈplæstɪk
+a015|ˈklaɪmət tʃeɪndʒ ɪz ˈmeɪkɪŋ ˈsʌmɚz ˈlɔŋɡɚ ənd ˈhɑtɚ
+a016|ðə ɔɪl spɪl kɑzd ˈsɪriəs ɪnˌvaɪrənˈmɛntəl ˈdæmədʒ
+a017|ˈkʌtɪŋ daʊn ðə ˈfɔrəst əpˈsɛt ðə ikəˈlɑdʒɪkəl ˈbæləns
+a018|ˈɝli ˈtritmənt ɡɪvz ə ˈbɛtɚ tʃæns əv sɚˈvaɪvəl
+a019|ðə dɪˈstrʌkʃən əv ðə ˈfɔrəst tʊk ˈoʊnli tɛn jɪrz
+a020|ˈmɑdɚn ˈæɡrɪˌkʌltʃɚ ˈjuzəz ə lɑt əv ˈwɔtɚ
+a021|ˈaʊɚ taʊn ˈstɑrtɪd ə riˈsaɪkəlɪŋ ˈproʊˌɡræm fɚ ɡlæs
+a022|moʊst smɔl rɑks bɝn ʌp ɪn ðə ɝθs ˈætməsˌfɪr
+a023|ə ˈtrɑpɪkəl ˈraɪnˌfɔrəst ɪz hoʊm tə ˈθaʊzəndz əv ˈɪnˌsɛkts
+a024|ðə ˈkʌntri spɛndz mɔr ɑn ɪnˌvaɪrənˈmɛntəl prəˈtɛkʃən naʊ
+a025|ˈɛvriˌwʌn noʊz ðə ˈhɑrmfəl ɪˈfɛkts əv ˈsmoʊkɪŋ
+a026|ˈtʃɪldrən ɪn ə ˌmʌltiˈkʌltʃɚəl səˈsaɪəti mit ˈmɛni ˈlæŋɡwədʒəz
+a027|ðə strit ˈmɑrkət ɡɪvz ˈpipəl ə sɛns əv kəˈmjunəti
+a028|ðə mjuˈziəm ˈkænɑt steɪ ˈoʊpən wɪˈθaʊt ˈɡʌvɚmənt ˈfʌndɪŋ
+a029|ðə kɔrs hɛlps ðə ˈlɔŋˈtɝm ˌʌnɛmˈplɔɪd faɪnd wɝk
+a030|ðə ˈsɪti hæz ə jʌŋ ənd skɪld ˈwɝkˌfɔrs
+a031|ˈsɪtiz ɡru ˈkwɪkli ˈdʊrɪŋ ðə ˌɪnˈdʌstriəl ˌrɛvəˈluʃən
+a032|ðeɪ faʊnd ən ˈɝli ˈsɛtəlmənt nɪr ðə leɪk
+a033|ðə ˈmaɪə wɝ ən ˈeɪntʃənt ˌsɪvəlɪˈzeɪʃən ɪn ˈsɛntrəl əˈmɛrəkə
+a034|ˈwɛðɚ kæn tʃeɪndʒ ˈhjumən bɪˈheɪvjɚ
+a035|ˈbeɪbiz ɑr bɔrn wɪð ðə əˈbɪləˌti tə lɝn ˈɛni ˈlæŋɡwədʒ
+a036|wi əˈtɛndɪd ə ˈlɛktʃɚ ɑn ðə ˈhɪstɚi əv mæps
+a037|itʃ ˈstudənt hæz ə ˈwikli tuˈtɔriəl wɪð ˈdɑktɚ hɔl
+a038|ju mʌst hænd ɪn ðə əˈsaɪnmənt baɪ ˈfraɪdi
+a039|ˈstudənt əˌkɑməˈdeɪʃən nɪr ðə ˈkæmpəs ɪz ɪkˈspɛnsɪv
+a040|ɡʊd ˈtitʃɚz θɪŋk əˈbaʊt ˌɪndəˈvɪdʒəwəl ˈdɪfɚənsɪz
+a041|hi ˈnidəd ˈmɛdəkəl ˈtritmənt ˈæftɚ ðə fɔl
+a042|slip hɛlps muv fækts ˈɪntu ˈlɔŋˈtɝm ˈmɛmɚi
+a043|ˈridɪŋ ənd ˈfɪʃɪŋ ɑr ˈpɑpjəlɚ ˈlɛʒɚ ækˈtɪvətiz
+a044|ɑn ˈævɚɪdʒ ˈpipəl hir slip ˈsɛvən ˈaʊɚz ə naɪt
+a045|ðə ˈnʌmbɚ əv ˈvɪzɪtɚz roʊz ˈstɛdəli ənˈtɪl tuˈθaʊzəndˈnaɪnˈtin
+a046|ðə kɑst əv ˈlɪvɪŋ ðɛr ɪz ˈrɛlətɪvli loʊ
+a047|ðə raɪz wɑz ˈlɑrdʒli du tə ˈtʃipɚ flaɪts
+a048|hi wɛnt aʊt dɪˈspaɪt ðə fækt ðæt ɪt wɑz ˈreɪnɪŋ
+a049|ðə plæn ɪz ɡʊd ˌhaʊˈɛvɚ ɪt wɪl teɪk ə lɔŋ taɪm
+a050|ðə roʊd wɑz kloʊzd ənd ˈðɛrˌfɔr wi wɝ leɪt
+a051|ˈsaɪkəlɪŋ ɪz tʃip mɔˈroʊvɚ ɪt kips ju fɪt
+a052|ˈoʊldɚ ˈpipəl ˈbɛnəfɪt frəm ˈwɔkɪŋ ˈɛvɚi deɪ
+a053|ðə trɪp tʊk ə kənˈsɪdɚəbəl əˈmaʊnt əv ˈmʌni
+a054|ðɪs drʌɡ hæz ðə pəˈtɛnʃəl tə seɪv ˈmɛni laɪvz
 v01#1|ɪf wi stɑrt təˈdeɪ wi kæn mit ðə ˈdɛdlaɪn wɪˈθaʊt ˈwɝkɪŋ æt naɪt
 v02#1|ʃi pʊt ɔf ˈɡoʊɪŋ tə ðə ˈdɛntəst ənˈtɪl ðə peɪn bɪˈkeɪm tu strɔŋ
 v03#1|θɪŋk əˈbaʊt ɪt təˈnaɪt ənd meɪk ə dɪˈsɪʒən təˈmɑˌroʊ ˈmɔrnɪŋ
@@ -2828,3 +3097,272 @@ u085#1|ə smɔl ˈkɑfi ʃɑp əˈdʒeɪsənt tə ðə ˈlɑbi ˈoʊpənz æt s�
 u086#1|ɪt ɪz ˈtʃipɚ tə stɔr ɡʊdz ɪn ə ˈwɛrˌhaʊs nɪr ðə pɔrt
 u087#1|pliz faɪnd ɛnˈkloʊzd ðə ˈfoʊtəˌɡræfs ðæt ju ˈɔrdɚd
 u088#1|ðə fɝm ˌriˈloʊkeɪtɪd tə ə nu ˈɔfɪs nɪr ðə ˈsteɪʃən
+j001#1|ðə ˈmænədʒɚ ˈɪntɚˌvjud θri ˈæplɪkənts bɪˈfɔr lʌntʃ
+j002#1|wi nid tə ˈhaɪɚ əˈdɪʃənəl stæf bɪˈfɔr ðə nu stɔr ˈoʊpənz
+j003#1|mɔr ðæn ˈfɪfti ˈpipəl əˈplaɪd fɚ ðə pəˈzɪʃən læst wik
+j004#1|ʃi səbˈmɪtɪd ən ˌæpləˈkeɪʃən fɚ ðə ˈtreɪnɪŋ ˈproʊˌɡræm
+j005#1|hi əpˈdeɪtɪd hɪz ˈrɛzəˌmeɪ ˈæftɚ ˈfɪnɪʃɪŋ ðə kɔrs
+j006#1|pliz sɛnd ə ˈlɛtɚ əv ˈrɛfɚəns wɪð jɚ fɔrm
+j007#1|ɪf ju mit ðə ˌkwɑləfəˈkeɪʃənz wi wɪl kɔl ju nɛkst wik
+j008#1|ʃi wɝks æz ə seɪlz ˌrɛprəˈzɛntətɪv fɚ ə drʌɡ ˈkʌmpəˌni
+j009#1|itʃ naɪt ɡɑrd rɪˈpɔrts tə ə ˈsupɚˌvaɪzɚ
+j010#1|ə ˈfɔrmɚ ˈkɑliɡ toʊld mi əˈbaʊt ðɪs dʒɑb
+j011#1|hi ˈstɑrtɪd hir æz ə ˈsʌmɚ ˈɪntɚn ənd naʊ rʌnz ðə tim
+j012#1|ju wɪl ɡɛt jɚ bædʒ æt nu ɛmˈplɔɪi ˌɔriɛnˈteɪʃən
+j013#1|maɪ ˈbrʌðɚ wɝkt ðə naɪt ʃɪft æt ə ˈfæktɚi fɚ ə jɪr
+j014#1|du nɑt əˈsaɪn ə tæsk tə ˈsʌmˌwʌn hu ɪz ɔlˈrɛdi ˈbɪzi
+j015#1|ɪt tʊk ʌs θri deɪz tə kəmˈplit ðə əˈsaɪnmənt
+j016#1|wi nid ə ˈmænədʒɚ tə ˈoʊvɚˌsi ˈdeɪli ˌɑpɚˈeɪʃənz æt ðə hoʊˈtɛl
+j017#1|æsk ə seɪlz əˈsoʊsiət ɪf ju nid ə ˈbɪɡɚ pɛr
+j018#1|wi meɪ ˈhaɪɚ ə kənˈsʌltənt tə plæn ðə nu ˈɔfɪs
+j019#1|ʃi bɪˈkeɪm ə ˈsinjɚ ɪɡˈzɛkjətɪv æt ðə eɪdʒ əv ˈfɔrti
+j020#1|hɝ ˈlidɚˌʃɪp skɪlz kɛpt ðə tim kɑm ˈdʊrɪŋ ðə muv
+j021#1|ðə ˈpeɪˌroʊl dɪˈpɑrtmənt nidz jɚ bæŋk dɪˈteɪlz
+j022#1|ʃi spɛnt hɝ ˌjɪrˈɛnd ˈboʊnəs ɑn ə trɪp tə dʒəˈpæn
+j023#1|ðə nu ˈsɔfˌtwɛr ˈbustɪd ˌproʊdəkˈtɪvəti ɪn ˈɛvɚi ˈɔfɪs
+j024#1|aɪ bʊkt ə ˈkɑnfɚəns rum fɚ ˈaʊɚ kɔl wɪð ðə bæŋk
+j025#1|ˈkɑnfɚəns əˈtɛnˈdiz kæn pɑrk bɪˈhaɪnd ðə hoʊˈtɛl
+j026#1|lʌntʃ ɪz fri fɚ ɔl ˈwɝkˌʃɑp pɑrˈtɪsəpənts
+j027#1|əˈbaʊt θriˈhʌndrəd ˈwɝkɚz pɑrˈtɪsəˌpeɪtɪd ɪn ðə ˈsɝˌveɪ
+j028#1|hi ɡeɪv ə ˌprɛzənˈteɪʃən ɑn ðə nu seɪlz plæn
+j029#1|ʃi lɛd ə ˈwɝkˌʃɑp fɚ nu ˈtitʃɚz læst mʌnθ
+j030#1|tɛn ˈpipəl saɪnd ʌp fɚ ðə ˈsɛməˌnɑr ɑn tæks lɔ
+j031#1|aɪ mɪst ðə ˈtreɪnɪŋ ˈsɛʃən bɪˈkɔz aɪ wɑz ɪl
+j032#1|maɪ əˈsɪstənt ɚˈeɪndʒd ə ˈmitɪŋ fɚ ˈtuzdi ˈmɔrnɪŋ
+j033#1|ʃi meɪd ˈtrævəl ɚˈeɪndʒmənts fɚ twɛlv ɡɛsts
+j034#1|ðə ˈmitɪŋ wɑz ˈskɛdʒʊld tə ɛnd æt nun
+j035#1|ʃi rɪˈvaɪzd ðə dræft ˈæftɚ ˈtɔkɪŋ tə ðə ˈlɔjɚ
+j036#1|hi ʃoʊd ʌs ə rʌf dræft əv hɪz spitʃ
+j037#1|ðeɪ ˈfaɪnəˌlaɪzd ðə dɪˈteɪlz əv ðə seɪl ˈoʊvɚ lʌntʃ
+j038#1|boʊθ ˈoʊnɚz saɪnd ðə ˈdɑkjəmənts ðɪs ˈmɔrnɪŋ
+j039#1|wʌns ju kəmˈplit ðə ˈpeɪpɚˌwɝk ðə kɑr ɪz jʊrz
+j040#1|wi mʌst ˈnoʊtəˌfaɪ stæf əv ˈɛni tʃeɪndʒ ɪn ðə plæn
+j041#1|ðə ˈdɛntəst sɛndz ə riˈmaɪndɚ bɪˈfɔr ˈɛvɚi ˈvɪzɪt
+j042#1|hi fɚˈɡɑt tə rɪˈspɑnd tə ən iˈmeɪl frəm hɪz bɑs
+j043#1|ðə ˈpaɪlət meɪd ən əˈnaʊnsmənt əˈbaʊt ðə ˈwɛðɚ
+j044#1|ʃi dʒɔɪnd ðə ˈplænɪŋ kəˈmɪti fɚ ðə ˈsʌmɚ fɛr
+j045#1|hi hæz bɪn ɑn ðə bɔrd əv dɚˈɛktɚz sɪns ˈtwɛntiˈtwɛnti
+j046#1|ðeɪ ˈoʊpənd ə nu bræntʃ ɪn ˈtoʊkiˌoʊ læst sprɪŋ
+j047#1|hi muvd frəm əˈkaʊntɪŋ tə ðə seɪlz dɪˈvɪʒən
+j048#1|ˈfɪksɪŋ ðə ˈwɛbˌsaɪt ɪz ˈaʊɚ tɑp praɪˈɔrəti ðɪs wik
+j049#1|pliz tɛl ʌs tu wiks ɪn ədˈvæns ɪf ju ˈkænɑt kʌm
+j050#1|hi rɪˈkwɛstɪd ˌriɪmˈbɝsmənt fɚ hɪz ˈtæksi tə ðə ˈɛrˌpɔrt
+j051#1|ʃi hæz wɝkt ɪn ðə əˈkaʊntɪŋ dɪˈpɑrtmənt fɚ tɛn jɪrz
+j052#1|ðə nu plænt wɪl ˈoʊpən ɪn ðə ˈsɛkənd ˈkwɔrtɚ əv nɛkst jɪr
+j053#1|hi kənˈsʌltəd ən əˈkaʊntənt əˈbaʊt hɪz ˈtæksəz
+j054#1|ðɛr aɪˈdiə əˈtræktɪd ˌɪnˈvɛstɚz frəm θri ˈkʌntriz
+j055#1|ə ˈloʊɚ praɪs meɪ hɛlp ʌs sɪˈkjʊr ðə ˈkɑnˌtrækt
+j056#1|aɪ faʊnd ə streɪndʒ ˈpeɪmənt ɑn maɪ bæŋk ˈsteɪtmənt
+j057#1|ðeɪ plæn tə əˈnaʊns ə ˈmɝdʒɚ ˈleɪtɚ ðɪs jɪr
+j058#1|ðeɪ wɪl nɑt tʃɑrdʒ ən ˈɛkstrə fi fɚ ɡɪft ˈræpɪŋ
+j059#1|ðə plænd ɪkˈspænʃən wɪl kriˈeɪt tu ˈhʌndrəd dʒɑbz
+j060#1|wʌn ˈlɔŋˈtɝm ˈklaɪənt brɪŋz ʌs hæf əv ˈaʊɚ wɝk
+j061#1|ðə ˈfæktɚi ˈkænɑt kip ʌp wɪð kənˈsumɚ dɪˈmænd
+j062#1|ðə rɪˈsit ɪz jɚ pruf əv ˈpɝtʃəs soʊ kip ɪt
+j063#1|ðə hoʊˈtɛl ˈɔfɚz ə ˌkɑmpləˈmɛntɚi ˈbrɛkfəst ənˈtɪl tɛn
+j064#1|wi nid mɔr ʃɛlvz tə dɪˈspleɪ ˈmɝtʃənˌdaɪz
+j065#1|ðə brænd hæz noʊ ˈriˌteɪl stɔr ənd sɛlz ˈoʊnli ˈɔnˌlaɪn
+j066#1|wi sɛnt ə prəˈmoʊʃənəl ˈɔfɚ tə ɔl ˈaʊɚ ˈmɛmbɚz
+j067#1|wi ˈædvɚˌtaɪzd ɑn ˈsoʊʃəl ˈmidiə ənd soʊld aʊt ɪn tu deɪz
+j068#1|ðə bitʃ lʊkt ˈbɛtɚ ɪn ðə ˈtrævəl broʊˈʃʊr
+j069#1|ʃi braʊzd ðə ˈkætəlɔɡ fɚ ə nu dɛsk
+j070#1|ðə ˈsɪti kənˈdʌktəd ə ˈsɝˌveɪ əˈbaʊt bʌs ˈsɝvəsəz
+j071#1|ðeɪ nid ə nu ˈmɑrkətɪŋ ˈstrætədʒi fɚ ðə ˈeɪʒən ˈmɑrkət
+j072#1|ðeɪ bɑt ə ˈmeɪdʒɚ kəmˈpɛtətɚ tə ɡroʊ ˈfæstɚ
+j073#1|ðə ˈdʒækət ɪz tʃip bɪˈkɔz ɪt ɪz nɑt ə ˈwɛlˈnoʊn brænd
+j074#1|ðə ˈmæɡəˌzin raɪts əˈbaʊt ðə ˈleɪtəst trɛndz ɪn hoʊm dɪˈzaɪn
+j075#1|aɪ wɑz nɑt ˈsætəsˌfaɪd wɪð ðə rɪˈpɛr soʊ aɪ kɔld əˈɡɛn
+j076#1|aɪ lɛft maɪ ˈmɛmbɚˌʃɪp kɑrd æt ðə dʒɪm
+j077#1|ðə fri ˈtraɪəl ɪkˈspaɪrd ˈjɛstɚˌdeɪ
+j078#1|aɪ əˈtɛndɪd ə treɪd ʃoʊ ənd mɛt tu nu səˈplaɪɚz
+j079#1|ðə ˈstudənts sɛt ʌp ə buθ tə sɛl keɪks
+j080#1|ˈmɛni ˈpipəl bɑt ðə ˈblɛndɚ ˈæftɚ ə ˈprɑdəkt ˌdɛmənˈstreɪʃən
+j081#1|wi ɑr ˈsɑri əˈbaʊt ðə ˈʃɪpɪŋ dɪˈleɪ ɑn jɚ ˈɔrdɚ
+j082#1|kæn ju dɪˈlɪvɚ ðə ˈpækədʒ bɪˈfɔr faɪv əˈklɑk
+j083#1|ðə stɔr ˈɔfɚz fri ˈʃɪpɪŋ ðɪs ˈwiˌkɛnd
+j084#1|ðeɪ ʃɪpt ðə ˈɔrdɚ tə ðə rɔŋ ˈsɪti
+j085#1|aɪ kʊd nɑt ˈoʊpən ðə ˈplæstɪk ˈpækɪdʒɪŋ wɪˈθaʊt ˈsɪzɚz
+j086#1|ðə kɑr ˌmænjəˈfæktʃɚɚ tʃɛkt ˈɛvɚi ˈɛndʒən twaɪs
+j087#1|əˈbaʊt faɪvˈhʌndrəd ˈpipəl wɝk æt ðə ˌmænjəˈfæktʃɚɪŋ plænt
+j088#1|ðeɪ ˌɪnˈkrist prəˈdʌkʃən baɪ ˈædɪŋ ə naɪt ʃɪft
+j089#1|ðə nɔɪz əv ˈhɛvi məˈʃinɚi woʊk ðə hoʊl strit
+j090#1|ɔl ˈkɪtʃən əˈplaɪənsəz ɑr ɑn seɪl ðɪs wik
+j091#1|hi əˈsɛmbəld ðə ˈfɝnɪtʃɚ wɪˈθaʊt ˈridɪŋ ðə ɡaɪd
+j092#1|ʃi ˌɪnˈstɔld ðə ˈsɔfˌtwɛr ɑn ˈɛvɚi kəmˈpjutɚ ɪn ðə læb
+j093#1|ðə ˌɪnstəˈleɪʃən fi wɑz ˈhaɪɚ ðæn aɪ ɪkˈspɛktəd
+j094#1|ɪt ɪz hɑrd tə meɪnˈteɪn haɪ ˈstændɚdz wɪð ˈfjuɚ ˈwɝkɚz
+j095#1|ˈwɝkɚz rɪˈpɛrd ðə ˈdæmədʒ ɪn wʌn naɪt
+j096#1|ðə rɪˈpleɪsmənt pɑrt wɪl ɚˈaɪv ɑn ˈwɛnzdi
+j097#1|ðə ˈkʌmpəˌni sɛndz ə tɛkˈnɪʃən wɪˈðɪn ən ˈaʊɚ
+j098#1|ðeɪ ˌɪnˈspɛktɪd ðə ˈfæktɚi ənd faʊnd noʊ ˈprɑbləmz
+j099#1|ðə ˈseɪfti ˌɪnˈspɛktɚ toʊld ðɛm tə fɪks ðə stɛrz
+j100#1|hi lɝnd tə ˈɑpɚˌeɪt ə məˈʃin ðæt kʌts ɡlæs
+j101#1|wi dɪˈstrɪbjətəd ˈflaɪɚz tə ˈɛvɚi haʊs ɑn ðə strit
+j102#1|ɪt tʊk fɔr ˈpipəl tə loʊd ðə trʌk
+j103#1|ˈbɑksəz ɑr stækt nɛkst tə ðə dɔr
+j104#1|ðeɪ rɛnt ˈɛkstrə ˈstɔrədʒ speɪs fɚ oʊld faɪlz
+j105#1|ˈæftɚ ðeɪ əpˈɡreɪdɪd ðə ˈsɪstəm ˈɔrdɚz muvd mʌtʃ ˈfæstɚ
+j106#1|ðeɪ ˈrɛnəˌveɪtɪd ðə ˈbɪldɪŋ ənd ˈædəd ən ˈɛləˌveɪtɚ
+j107#1|ðə roʊd ɪz kloʊzd bɪˈkɔz ɪt ɪz stɪl ˈʌndɚ kənˈstrʌkʃən
+j108#1|ðə ˈbɪldɪŋ ˈkɑnˌtræktɚ ˈprɑməst tə ˈfɪnɪʃ baɪ dʒun
+j109#1|ˈaʊɚ oʊld faɪlz ɑr kɛpt ɪn ə ˈstɔrədʒ fəˈsɪlɪti
+j110#1|ʃi baɪz ənd sɛlz kəˈmɝʃəl ˈprɑpɚti ɪn ˈhænɔɪ
+j111#1|ðə ˈoʊnɚ ˈpeɪntɪd ðə wɔlz fɚ ðə nu ˈtɛnənt
+j112#1|ðeɪ wɑnt tə bɪld ə skul ɪn ðɪs ˌrɛzɪˈdɛnʃəl ˈɛriə
+j113#1|ðə əˈpɑrtmənt ˈkɑmplɛks hæz ˈpɑrkɪŋ fɚ tuˈhʌndrəd kɑrz
+j114#1|ðə ˈmænədʒɚ ʃoʊd ʌs ə ˈveɪkənt ˈjunət nɪr ðə ˈɛləˌveɪtɚ
+j115#1|maɪ ˈpɑrkɪŋ ˈpɝˌmɪt ɪz ɡʊd fɚ wʌn jɪr
+j116#1|wi tʃeɪndʒd ðə ˈɔfɪs ˈleɪˌaʊt tə meɪk rum fɚ ə ˈprɪntɚ
+j117#1|ðə meɪn ˈɛntrəns ɪz kloʊzd fɚ rɪˈpɛrz təˈdeɪ
+j118#1|ə ˈkʌvɚd ˈwɔˌkweɪ dʒɔɪnz ðə tu ˈbɪldɪŋz
+j119#1|wʊd ju laɪk ən aɪl sit ɔr wʌn baɪ ðə ˈwɪndoʊ
+j120#1|sʌm tʃɛrz hæv bɪn pleɪst ɑn ðə ˈpætiˌoʊ
+j121#1|ðə kənˈstrʌkʃən kru stɑrts æt sɪks ˈɛvɚi ˈmɔrnɪŋ
+j122#1|pɪk ə ˈfæbrɪk ˈsæmpəl ənd wi wɪl meɪk ðə ˈsoʊfə
+j123#1|ðeɪ tɝnd ə hɪˈstɔrɪk ˈbɪldɪŋ ˈɪntu ə hoʊˈtɛl
+j124#1|ɪt wɑz ə ˈkwaɪət ˈneɪbɚˌhʊd ənˈtɪl ðə klʌb ˈoʊpənd
+j125#1|ʃi roʊt tə ðə ˈsɪti ˈkaʊnsəl əˈbaʊt ðə nɔɪz
+j126#1|hi rɪˈzɝvd ə ˈteɪbəl baɪ ðə ˈwɪndoʊ fɚ hɝ ˈbɝθˌdeɪ
+j127#1|ðə hoʊˈtɛl kʊd nɑt faɪnd maɪ ˌkɑnfɚˈmeɪʃən ˈnʌmbɚ
+j128#1|aɪ ˈkænsəld ðə ˈɔrdɚ bɪˈkɔz ɪt wɑz tu sloʊ
+j129#1|ˈaʊɚ treɪn dɪˈpɑrtɪd frəm ˈhænɔɪ ən ˈaʊɚ leɪt
+j130#1|ʃi ˈbɔrdəd ə treɪn tə ðə koʊst æt dɔn
+j131#1|wi tʊk ðə ˈɛrˌpɔrt ˈʃʌtəl ˌɪnˈstɛd əv ə ˈtæksi
+j132#1|ðə nu ˈɔfɪs ɪz kloʊs tə ˈpʌblɪk ˌtrænspɚˈteɪʃən
+j133#1|ðə ˈaɪlənd bɪˈkeɪm ə ˈpɑpjəlɚ ˌdɛstəˈneɪʃən ˈæftɚ ðə fɪlm
+j134#1|ðə kəˈfeɪ sɝvz ˈbɛvrɪdʒɪz ənˈtɪl ˈmɪdˌnaɪt
+j135#1|ɡʊd sup stɑrts wɪð frɛʃ ˌɪnˈɡridiənts
+j136#1|wi mɛt ðə dɚˈɛktɚ æt ðə ˈwɛlkəm rɪˈsɛpʃən
+j137#1|maɪ ˈpɛrənts ˈsɛləˌbreɪtɪd ðɛr ˌænəˈvɝsɚi ɪn ˈpɛrɪs
+j138#1|ðə kraʊd lʌvd ðə laɪv pɚˈfɔrməns baɪ ðə ˈloʊkəl bænd
+j139#1|aɪ wʊd bi ˈhæpi tə ækˈsɛpt jɚ ˌɪnvɪˈteɪʃən
+j140#1|ðə ɪˈvɛnt ˈɔrɡəˌnaɪzɚ muvd ðə ʃoʊ ˌɪnˈsaɪd bɪˈkɔz əv reɪn
+j141#1|ðə hoʊˈtɛl ˈhoʊstɪd ən ɪˈvɛnt fɚ θriˈhʌndrəd ˈpipəl
+j142#1|ju kæn si ɔl ˈʌpˌkʌmɪŋ ɪˈvɛnts ɑn ðə ˈwɛbˌsaɪt
+j143#1|ðə ˌrɛdʒɪˈstreɪʃən fɔrm æsks fɚ jɚ foʊn ˈnʌmbɚ
+j144#1|ðə ˈtʃɪldrən dru ðɛr ˈfeɪvɚɪt mjuˈziəm ɪɡˈzɪbɪt
+j145#1|ðə ɑrt ˌɛksəˈbɪʃən rʌnz ənˈtɪl ðə ɛnd əv meɪ
+j146#1|ðə bæŋk meɪd ə doʊˈneɪʃən tə ðə ˈtʃɪldrənz ˈhɑˌspɪtəl
+j147#1|ʃi raɪts ə ˈmʌnθli ˈnuzˌlɛtɚ fɚ ðə klʌb
+j148#1|ðə ˈklɪnɪk ˈtritɪd ˈnaɪnti ˈpeɪʃənts ɪn wʌn deɪ
+j149#1|aɪ stɑpt æt ðə ˈfɑrməsi tə baɪ ˈsʌmθɪŋ fɚ maɪ kɑf
+j150#1|maɪ hɛlθ ˌɪnˈʃʊrəns peɪd fɚ ðə ˌɑpɚˈeɪʃən
+j151#1|ðə ˈbroʊkən ˈɛləˌveɪtɚ kɑzd ˌɪnkənˈvinjəns tə ˈoʊldɚ ɡɛsts
+j152#1|ju ɑr riˈkwaɪɚd tə ʃoʊ jɚ ˈtɪkət æt ðə ɡeɪt
+j153#1|ˈpraɪsəz ɑr ɪkˈspɛktəd tə raɪz əˈɡɛn nɛkst jɪr
+j154#1|ju ɑr səˈpoʊzd tə tɝn ɔf jɚ foʊn ɪn hir
+j155#1|ju ʃʊd kənˈsɪdɚ ˈtʃeɪndʒɪŋ jɚ ˈpæˌswɝd
+j156#1|wi kʊd nɑt dəˈtɝmən ðə kɑz əv ðə ˈɛrɚ
+j157#1|ʃi ɪˈvæljuˌeɪtəd ðə rɪˈzʌlts bɪˈfɔr ˈplænɪŋ ðə nɛkst stɛp
+j158#1|wi nid tə aɪˈdɛntəˌfaɪ ðə ˈprɑbləm bɪˈfɔr wi baɪ nu pɑrts
+j159#1|ˈɝli rɪˈzʌlts ˈɪndəˌkeɪt ðæt ðə drʌɡ ɪz seɪf
+j160#1|nu stæf lɝn haʊ tə ˈhændəl kəmˈpleɪnts pəˈlaɪtli
+j161#1|aɪ əˈdʒʌstɪd ðə ˈsɛtɪŋz ɑn ðə ɛr kənˈdɪʃənɚ
+j162#1|wi mʌst ˌɪnˈfɔrm ˈkʌstəmɚz əv ˈɛni dɪˈleɪ
+j163#1|hi əˈsɪsts ˈkʌstəmɚz wɪð ðɛr ˈɔnˌlaɪn ˈɔrdɚz
+j164#1|ˈjuzɪŋ lɛs ˈpeɪpɚ rəˈdust kɑsts baɪ tɛn pɚˈsɛnt
+j165#1|ˈmɛni jʌŋ ˈwɝkɚz sik ədˈvaɪs frəm ˈoʊldɚ ˈkɑliɡz
+j166#1|ðɪs mʌnθ ðə ˈɡælɚi ˈfitʃɚz ˈloʊkəl ˈɑrtɪsts
+j167#1|ɪn hɝ tɔk ʃi ˈhaɪˌlaɪtɪd ðə ˈbɛnəfɪts əv ðə plæn
+j168#1|ðeɪ ˈʃoʊˌkeɪst nu ˈprɑdəkts æt ən ɪˈvɛnt ɪn ˈtoʊkiˌoʊ
+j169#1|ʃi ɪz ə ˈlɔjɚ hu ˈspɛʃəˌlaɪzəz ɪn ˈfæməli lɔ
+j170#1|ðə koʊtʃ ˈmɑnətɚz ˈprɑɡrɛs ˈɛvɚi wik
+j171#1|ju kæn dɚˈɛkt ˈkwɛstʃənz tə ˈaʊɚ hɛlp tim æt ˈɛni taɪm
+j172#1|ðeɪ wɪl riˈlis ə ˈsteɪtmənt ˈæftɚ ðə ˈmitɪŋ
+j173#1|hi hoʊps tə bi trænsˈfɝd tə ə bræntʃ nɪr hɪz hoʊm
+j174#1|ðə nu stɔr əˈkrɔs ðə strit əˈfɛktɪd ˈaʊɚ seɪlz
+j175#1|hi pɪkt ʌp ðə ˈɔrdɚ ɑn hɪz weɪ hoʊm
+j176#1|ʃi stɑpt baɪ ðə ʃɑp tə seɪ həˈloʊ
+j177#1|hi tʊk ɔf hɪz koʊt bɪˈkɔz ðə rum wɑz hɑt
+j178#1|ˈbrɛkfəst ɪz ˌɪnˈkludəd æt noʊ əˈdɪʃənəl kɑst
+j179#1|ðə ˈdɑktɚ ɪz nɑt əˈveɪləbəl fɚ nu ˈpeɪʃənts ðɪs wik
+j180#1|hi wɑz kənˈsɝnd əˈbaʊt ðə kɑst əv ðə rɪˈpɛrz
+j181#1|wi tʃoʊz ðɪs hoʊˈtɛl fɚ ɪts kənˈvinjənt loʊˈkeɪʃən
+j182#1|ðə nu rul ɪz ɪˈfɛktɪv ˌɪˈmiˌdiətli
+j183#1|wi wɑnt ˈsʌmˌwʌn wɪð ɪkˈstɛnsɪv ɪkˈspɪriəns ɪn seɪlz
+j184#1|ɛr ˈkwɑləti hæz ˌɪmˈpruvd sɪɡˈnɪfɪkəntli sɪns ðə ˈfæktɚi kloʊzd
+j185#1|θæŋk ju fɚ ðə ˌaʊtˈstændɪŋ ˈsɝvəs ˈdʊrɪŋ ˈaʊɚ steɪ
+j186#1|ðə ʃɑp sɛlz ˈkɑfi əv ɪkˈsɛpʃənəl ˈkwɑləti
+j187#1|ðə jʌŋ tim hæd ən ˌɪmˈprɛsɪv rɪˈzʌlt ðɪs ˈsizən
+j188#1|aɪ æm ˌɪmˈprɛst wɪð haʊ fæst ʃi lɝnz
+j189#1|ɪz ðə ɡeɪm əˈproʊpriət fɚ ˈtʃɪldrən ˈʌndɚ sɪks
+j190#1|raɪs ɪz ən ɛˈsɛnʃəl pɑrt əv ə viˌɛtnɑˈmis mil
+j191#1|ə smɔl loʊn ˈkʌvɚd ðə ˌɪˈnɪʃəl kɑst əv ðə ʃɑp
+j192#1|ɪt ɪz ˈtʃipɚ tə kip ɪɡˈzɪstɪŋ ˈkʌstəmɚz ðæn tə faɪnd nu wʌnz
+j193#1|tɛl mi əˈbaʊt jɚ ˈpriviəs ɪkˈspɪriəns wɪð ˈtʃɪldrən
+j194#1|ˈkɝənt ɛmˈplɔɪiz kæn brɪŋ wʌn ɡɛst tə ðə ˈpɑrti
+j195#1|ʃi plænz ə ˈkɔrpɚət ɪˈvɛnt fɚ tuˈhʌndrəd ˈpipəl itʃ sprɪŋ
+j196#1|hi wɑz meɪd ˈridʒənəl ˈmænədʒɚ ˈæftɚ faɪv jɪrz
+j197#1|ʃi wɑz ˈiɡɚ tə hir ðə rɪˈzʌlts əv ðə tɛst
+j198#1|aɪ wɑnt ə mɔr ˈtʃæləndʒɪŋ ˈprɑdʒɛkt nɛkst jɪr
+j199#1|θæŋks tə ə ˈdʒɛnɚəs doʊˈneɪʃən ðə skul hæz ə nu ruf
+j200#1|ðə ˈkɑnˌtrækt rɪˈnuz ˌɔtəˈmætɪkli ənˈlɛs ju ˈkænsəl ɪt
+j201#1|ʃi rɪˈspɑndɪd ˈprɑmptli tə maɪ ˈmɛsədʒ
+j202#1|ðə rɪˈpɛr wɝk ˈstɑrtɪd ˌɪˈmiˌdiətli ˈæftɚ ðə stɔrm
+j203#1|ðə peɪdʒ əv ˈfrikwəntli æskt ˈkwɛstʃənz wɑz ˈvɛri ˈjusfəl
+j204#1|ðə ˈmænədʒɚ ɪz ˈkɝəntli ˌʌnəˈveɪləbəl soʊ pliz kɔl bæk ˈleɪtɚ
+j205#1|ðə ʃoʊ wɑz ənˈfɔrtʃənətli soʊld aʊt
+j206#1|wi hæd ə ˈtɛknɪkəl ˈɪʃu wɪð ðə saʊnd ˈsɪstəm
+j207#1|ðə stɔr hæz ə ˈθɝˌdi deɪ rɪˈtɝn ˈpɑləsi
+j208#1|ðə ˈseɪfti ˈɡaɪdˌlaɪnz ɑr ɑn ðə wɔl baɪ ðə dɔr
+j209#1|ə ˈkʌstəmɚ ˌɪnˈkwaɪˌri əˈbaʊt ˈpraɪsəz keɪm ɪn ðɪs ˈmɔrnɪŋ
+j210#1|ʃi tʃɛkt əˌveɪləˈbɪləti æt θri hoʊˈtɛlz nɪr ðə bitʃ
+j211#1|ju wɪl faɪnd ə waɪd səˈlɛkʃən əv bʊks ɑn ðə ˈsɛkənd flɔr
+j212#1|hɝ kəˈmɪtmənt tə hɝ ˈstudənts ɪz klɪr
+j213#1|wi peɪ ðə ˈbɪldɚz əˈpɑn kəmˈpliʃən əv itʃ flɔr
+j214#1|wi nid ə dɪˈteɪld əˈnæləsəs bɪˈfɔr wi ˌdɪˈsaɪd
+j215#1|ðɪs ˈʌvən wɑz meɪd fɚ kəˈmɝʃəl jus nɑt fɚ hoʊmz
+a001#1|ə ˈstudənt pʊt ˈfɔrwɚd ə ˈθɪri əˈbaʊt waɪ ðə ˈsɪti fɛl
+a002#1|ˈfaɪndɪŋ ˈwɔtɚ ɑn mɑrz wɑz ə ˈmeɪdʒɚ dɪˈskʌvɚi
+a003#1|wi wɪl du ən ɪkˈspɛrəmənt tə si wɪtʃ plænt ɡroʊz ˈfæstɚ
+a004#1|ðə ˈmɑdəl ɡeɪv ˈækjɚət priˈdɪkʃənz fɚ tɛn jɪrz
+a005#1|ðə tu ˈlæŋɡwədʒəz ʃɛr ˌkɛrəktɚˈɪstɪks wɪð ˈlætən
+a006#1|klin ˈwɔtɚ ɪz ə ki kəmˈpoʊnənt əv ðə plæn
+a007#1|ˈmeɪkɪŋ ɡlæs baɪ hænd ɪz ə ˈkɑmplɛks ˈprɑˌsɛs
+a008#1|ˈfɑrmɚz kip oʊld sidz tə prəˈtɛkt dʒəˈnɛtɪk dɪˈvɝsɪti
+a009#1|dɚˈɛkt ˌɑbzɚˈveɪʃən əv waɪld kæts ɪz ˈvɛri ˈdɪfəkəlt
+a010#1|laɪf tʃeɪndʒd ˈæftɚ ðə ˌɪnˈvɛnʃən əv ðə laɪt bʌlb
+a011#1|jʌŋ ˈpipəl ɑr ˈlɝnɪŋ trəˈdɪʃənəl tɛkˈniks əˈɡɛn
+a012#1|ə ˈrændəm ˈsæmpəl ɡɪvz ə ˈfɛrɚ ˈpɪktʃɚ əv ðə taʊn
+a013#1|ˈstudənts hu mit ðə kraɪˈtɪriə kæn ɡɛt fri ˈhaʊzɪŋ
+a014#1|sʌm smɔl ˈlæŋɡwədʒəz ɑr ˈfeɪsɪŋ ɪkˈstɪŋkʃən tu
+a015#1|jʌŋ ˈpipəl ˈwɝi əˈbaʊt ˈklaɪmət tʃeɪndʒ
+a016#1|ðə ˈfæktɚi mʌst peɪ fɚ ðə ɪnˌvaɪrənˈmɛntəl ˈdæmədʒ
+a017#1|wʊlvz hɛlp tə kip ðə ikəˈlɑdʒɪkəl ˈbæləns əv ðə pɑrk
+a018#1|ˈbeɪbi ˈtɝtəlz hæv ə smɔl tʃæns əv sɚˈvaɪvəl
+a019#1|nu roʊdz lɛd tə ðə dɪˈstrʌkʃən əv oʊld ˈhaʊzəz
+a020#1|məˈʃinz ɑr æt ðə hɑrt əv ˈmɑdɚn ˈæɡrɪˌkʌltʃɚ
+a021#1|ðə riˈsaɪkəlɪŋ ˈproʊˌɡræm kʌt ðə skulz weɪst ɪn hæf
+a022#1|triz teɪk sʌm ˈɡæsəz aʊt əv ðə ɝθs ˈætməsˌfɪr
+a023#1|ðeɪ wɔkt θru ə ˈtrɑpɪkəl ˈraɪnˌfɔrəst fɚ tu deɪz
+a024#1|skulz ʃʊd titʃ ɪnˌvaɪrənˈmɛntəl prəˈtɛkʃən ˈɝli
+a025#1|ðə krim prəˈtɛkts skɪn frəm ðə ˈhɑrmfəl ɪˈfɛkts əv ðə sʌn
+a026#1|ˈkænədə ɪz ˈɔfən kɔld ə ˌmʌltiˈkʌltʃɚəl səˈsaɪəti
+a027#1|tɔl ˈbɪldɪŋz kæn ˈwikən ðə sɛns əv kəˈmjunəti
+a028#1|ðə ˈprɑdʒɛkt rəˈsivd ˈɡʌvɚmənt ˈfʌndɪŋ fɚ θri jɪrz
+a029#1|laɪf ɪz hɑrd fɚ ðə ˈlɔŋˈtɝm ˌʌnɛmˈplɔɪd
+a030#1|nu ˈfæktɚiz nid ə skɪld ˈwɝkˌfɔrs
+a031#1|ðə ˌɪnˈdʌstriəl ˌrɛvəˈluʃən bɪˈɡæn ɪn ˈbrɪtən
+a032#1|ðə mjuˈziəm ʃoʊz tulz frəm ən ˈɝli ˈsɛtəlmənt
+a033#1|ðɪs ˈrɪvɚ fɛd ˈsɛvrəl ˈeɪntʃənt ˌsɪvəlɪˈzeɪʃənz
+a034#1|ʃi ˈstʌdiz ˈhjumən bɪˈheɪvjɚ ɪn lɑrdʒ ɡrups
+a035#1|tu mʌtʃ nɔɪz hɑrmz ˈaʊɚ əˈbɪləˌti tə θɪŋk
+a036#1|ˈoʊvɚ θriˈhʌndrəd ˈpipəl keɪm tə əˈtɛnd ðə ˈlɛktʃɚ
+a037#1|aɪ æsk moʊst əv maɪ ˈkwɛstʃənz ɪn ðə ˈwikli tuˈtɔriəl
+a038#1|hi ˈhændəd ɪn hɪz əˈsaɪnmənt tu deɪz leɪt
+a039#1|ðə ˌjunəˈvɝsəti ˈɔfɚz ˈstudənt əˌkɑməˈdeɪʃən ɪn ðə fɝst jɪr
+a040#1|ðə ˈstʌdi ʃoʊz lɑrdʒ ˌɪndəˈvɪdʒəwəl ˈdɪfɚənsɪz ɪn slip
+a041#1|ˈmɛdəkəl ˈtritmənt ɪz fri fɚ jʌŋ ˈtʃɪldrən hir
+a042#1|sɔŋz ˈɔfən steɪ ɪn ˈaʊɚ ˈlɔŋˈtɝm ˈmɛmɚi
+a043#1|ˈpipəl spɛnd lɛs ˈmʌni ɑn ˈlɛʒɚ ækˈtɪvətiz naʊ
+a044#1|ˈwɪmən lɪv ˈlɔŋɡɚ ðæn mɛn ɑn ˈævɚɪdʒ
+a045#1|haʊs ˈpraɪsəz hæv ˈrɪzən ˈstɛdəli fɚ tɛn jɪrz
+a046#1|ðə ˈnʌmbɚ əv ˈæksədənts steɪd ˈrɛlətɪvli loʊ
+a047#1|hɝ səkˈsɛs ɪz ˈlɑrdʒli du tə hɑrd wɝk
+a048#1|dɪˈspaɪt ðə fækt ðæt ɪt ɪz oʊld ðə kɑr rʌnz wɛl
+a049#1|treɪnz ɑr fæst ˌhaʊˈɛvɚ ˈtɪkəts kɑst mɔr
+a050#1|ɪt ɪz tʃip tə meɪk ənd ɪz ˈðɛrˌfɔr ˈvɛri ˈpɑpjəlɚ
+a051#1|ðə haʊs ɪz tu smɔl mɔˈroʊvɚ ɪt ɪz fɑr frəm taʊn
+a052#1|ðə hoʊl taʊn ˈbɛnəˌfɪtɪd frəm ðə nu brɪdʒ
+a053#1|ʃi spɛndz ə kənˈsɪdɚəbəl əˈmaʊnt əv taɪm ɪn ðə ˈɡɑrdən
+a054#1|ˈsoʊlɚ ˈpaʊɚ hæz ðə pəˈtɛnʃəl tə tʃeɪndʒ ˈvɪlədʒ laɪf
