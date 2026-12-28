@@ -11,7 +11,7 @@ struct AccountView: View {
 
     private var busy: Bool { cloud.status == .working }
 
-    private static let erased = "Tài khoản và tiến độ trên máy chủ bị xóa hẳn, không lấy lại được. Tiến độ trên máy này vẫn còn, nhưng phải có tài khoản mới học tiếp được."
+    private static let erased = "Tài khoản, tiến độ và các bản sao lưu trên máy chủ bị xóa hẳn, không lấy lại được. Tiến độ trên máy này vẫn còn, nhưng phải có tài khoản mới học tiếp được."
 
     var body: some View {
         Group {
@@ -54,7 +54,7 @@ struct AccountView: View {
                 AccountMessage(text: cloud.problem)
                 AccountMessage(text: cloud.notice, good: true)
                 Button(busy ? "Đang kết nối..." : "Đồng bộ ngay") { Task { await cloud.sync(force: true) } }.buttonStyle(GoldButton())
-                Text("App tự đồng bộ khi mở, sau khi học và khi bạn rời app. Widget trên máy khác đổi theo sau khi app ở máy đó được mở.")
+                Text("App tự đồng bộ khi mở, sau khi học và khi bạn rời app, và tự sao lưu mỗi ngày một bản. Widget trên máy khác đổi theo sau khi app ở máy đó được mở.")
                     .font(.system(size: 14)).foregroundStyle(Color.mist)
                 Button { leaving = true } label: { Text("Đăng xuất").frame(maxWidth: .infinity) }.buttonStyle(QuietButton())
                 Button("Xóa tài khoản", role: .destructive) { if account.usesPassword { proving = true } else { deleting = true } }

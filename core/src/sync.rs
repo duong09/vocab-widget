@@ -399,6 +399,24 @@ impl State {
     }
 }
 
+/// Chuẩn bị bản sao lưu `backup` để khôi phục vào `mine`: lấy lại những gì người học đã xóa sau khi sao lưu.
+pub fn revive(mine: &State, backup: &mut State, now: i64) {
+    for o in &backup.own {
+        // Từ đã nhập vào một từ giống nó thì vẫn còn dưới mã kia, làm sống lại sẽ thành hai.
+        if mine.sync.own_same.contains_key(&o.id) {
+            continue;
+        }
+        // Giờ mới hơn dấu xóa thì từ còn lại cả khi gộp với máy vẫn giữ dấu xóa đó.
+        if let Some(gone) = mine.sync.own_gone.get(&o.id) {
+            backup.sync.own_at.insert(o.id.clone(), now.max(gone + 1));
+        }
+    }
+    // Vừa xóa hết thì hồ sơ trống lại mới hơn hồ sơ trong bản sao lưu.
+    if backup.onboarded && !mine.onboarded {
+        backup.sync.profile_at = backup.sync.profile_at.max(mine.sync.profile_at + 1);
+    }
+}
+
 /// Đọc bản của máy khác hoặc tệp sao lưu.
 pub fn open(v: &Value) -> Result<State, Value> {
     if v["app"] != APP {

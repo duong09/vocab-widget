@@ -93,6 +93,7 @@ fn merge(s: &mut State, req: &Value, clock: Clock) -> Value {
     if req["op"] == "restore" {
         // Người học chủ động lấy lại, nên tiến độ trong tệp vẫn được nhận dù sau đó đã bấm xóa hết.
         other.sync.era = other.sync.era.max(s.sync.era);
+        sync::revive(s, &mut other, clock.now);
     }
     let theirs = json!(other.shared());
     let before = json!(s.shared());
@@ -756,6 +757,85 @@ mod tests {
         assert_eq!(req(&new, now + 61, json!({"op": "restore", "remote": file}))["ok"], true);
         let back = req(&new, now + 62, json!({"op": "backup"}))["backup"].clone();
         assert_eq!(back["state"], file["state"]);
+    }
+
+    fn stargazing() -> Value {
+        json!({"op": "own_save", "text": "go stargazing", "vi": "đi ngắm sao", "en": "to go out and look at the stars",
+            "samples": [{"en": "We go stargazing in summer.", "vi": "Mùa hè chúng tôi đi ngắm sao."}], "sounds": []})
+    }
+
+    fn copy(dir: &str, now: i64) -> Value {
+        req(dir, now, json!({"op": "backup"}))["backup"].clone()
+    }
+
+    fn own_ids(dir: &str, now: i64) -> Vec<Value> {
+        copy(dir, now)["state"]["own"].as_array().unwrap().iter().map(|o| o["id"].clone()).collect()
+    }
+
+    #[test]
+    fn a_restore_revives_a_deleted_word_on_every_phone() {
+        let (a, b) = (temp("revive_a"), temp("revive_b"));
+        let now = 1_800_000_000;
+        req(&a, now, json!({"op": "profile", "level": "B1", "topics": ["vstep"]}));
+        let id = req(&a, now + 1, stargazing())["id"].clone();
+        req(&a, now + 2, json!({"op": "pass", "id": id}));
+        let file = copy(&a, now + 3);
+        req(&a, now + 10, json!({"op": "own_remove", "id": id}));
+        req(&b, now + 11, json!({"op": "merge", "remote": copy(&a, now + 11)}));
+
+        req(&a, now + 12, json!({"op": "merge", "remote": file}));
+        assert!(own_ids(&a, now + 13).is_empty(), "gộp thường không làm từ đã xóa sống lại");
+
+        req(&a, now + 20, json!({"op": "restore", "remote": file}));
+        assert_eq!(own_ids(&a, now + 21), [id.clone()]);
+        // Máy b vẫn còn dấu xóa cũ.
+        req(&a, now + 22, json!({"op": "merge", "remote": copy(&b, now + 22)}));
+        assert_eq!(own_ids(&a, now + 23), [id.clone()]);
+        req(&b, now + 24, json!({"op": "merge", "remote": copy(&a, now + 24)}));
+        assert_eq!(own_ids(&b, now + 25), [id.clone()]);
+        let cards = req(&b, now + 26, json!({"op": "library"}))["cards"].clone();
+        assert_eq!(cards.as_array().unwrap().iter().find(|c| c["id"] == id).unwrap()["rank"], 1, "mức nhớ cũng trở lại");
+
+        req(&b, now + 30, json!({"op": "own_remove", "id": id}));
+        req(&a, now + 31, json!({"op": "merge", "remote": copy(&b, now + 31)}));
+        assert!(own_ids(&a, now + 32).is_empty(), "xóa lại sau khi khôi phục vẫn có hiệu lực");
+    }
+
+    #[test]
+    fn a_restore_never_doubles_a_word() {
+        let (a, b) = (temp("double_a"), temp("double_b"));
+        let now = 1_800_000_000;
+        // Xóa rồi thêm lại đúng từ đó.
+        let first = req(&a, now + 1, stargazing())["id"].clone();
+        let file = copy(&a, now + 2);
+        req(&a, now + 10, json!({"op": "own_remove", "id": first}));
+        req(&a, now + 100, stargazing());
+        req(&a, now + 101, json!({"op": "restore", "remote": file}));
+        assert_eq!(own_ids(&a, now + 102).len(), 1);
+
+        // Hai máy cùng thêm một từ, đã nhập làm một, rồi khôi phục bản có mã bị nhập.
+        req(&b, now + 200, stargazing());
+        let theirs = copy(&b, now + 201);
+        req(&a, now + 202, json!({"op": "merge", "remote": theirs}));
+        let kept = own_ids(&a, now + 203);
+        assert_eq!(kept.len(), 1);
+        for (n, old) in [&file, &theirs].into_iter().enumerate() {
+            req(&a, now + 300 + n as i64, json!({"op": "restore", "remote": old}));
+            assert_eq!(own_ids(&a, now + 310), kept);
+        }
+    }
+
+    #[test]
+    fn a_restore_after_a_reset_brings_the_path_back() {
+        let d = temp("undo_reset");
+        let now = 1_800_000_000;
+        req(&d, now, json!({"op": "path", "purpose": "ielts", "minutes": 15, "examIn": 90, "level": "B2"}));
+        let file = copy(&d, now + 1);
+        req(&d, now + 2, json!({"op": "reset"}));
+        assert_eq!(req(&d, now + 3, json!({"op": "today"}))["onboarded"], false);
+        req(&d, now + 4, json!({"op": "restore", "remote": file}));
+        let t = req(&d, now + 5, json!({"op": "today"}));
+        assert_eq!((&t["onboarded"], &t["level"], &t["path"]["purpose"]), (&json!(true), &json!("B2"), &json!("ielts")));
     }
 
     #[test]

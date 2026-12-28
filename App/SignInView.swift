@@ -151,7 +151,7 @@ struct SignInView: View {
 
     private var facts: some View {
         VStack(alignment: .leading, spacing: 12) {
-            fact("Được gửi lên", "Email, lộ trình, tiến độ, từ của tôi kèm câu ví dụ, kết quả luyện đề. Mật khẩu chỉ gửi tới Firebase để đăng nhập, app không lưu.", icon: "icloud.and.arrow.up.fill")
+            fact("Được gửi lên", "Email, lộ trình, tiến độ, từ của tôi kèm câu ví dụ, kết quả luyện đề, các bản sao lưu. Mật khẩu chỉ gửi tới Firebase để đăng nhập, app không lưu.", icon: "icloud.and.arrow.up.fill")
             fact("Ở lại trên máy", "Bản ghi âm giọng bạn và khóa AI.", icon: "iphone")
             fact("Ai xem được", "Chỉ tài khoản của bạn và người quản lý app. Dữ liệu nằm trên Firebase của Google.", icon: "lock.fill")
         }

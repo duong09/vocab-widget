@@ -49,10 +49,34 @@ struct RemoteCopy {
     let updated: String
 }
 
+/// Ô sao lưu trên tài khoản. Bảy ô tự động theo ngày trong tuần, nên bản mới thay bản của tuần trước.
+enum BackupSlot: String, CaseIterable {
+    case d0, d1, d2, d3, d4, d5, d6, manual, reset
+
+    static func today(_ date: Date = .now) -> BackupSlot {
+        allCases[Calendar(identifier: .gregorian).component(.weekday, from: date) - 1]
+    }
+
+    var name: String {
+        switch self {
+        case .manual: "Bạn tự lưu"
+        case .reset: "Trước khi xóa hết"
+        default: "Tự động"
+        }
+    }
+}
+
+struct SavedCopy: Identifiable, Equatable {
+    let slot: BackupSlot
+    let at: Date
+
+    var id: BackupSlot { slot }
+}
+
 /// Gọi thẳng API web của Google và Firebase, để app không phải kèm bộ thư viện Firebase.
 actor Firebase {
     private struct Token {
-        let id: String
+        let id, uid: String
         let until: Date
     }
 
@@ -110,7 +134,7 @@ actor Firebase {
     private func accept(_ reply: [String: Any], _ provider: Account.Provider) throws -> Account {
         guard let uid = reply["localId"] as? String, let id = reply["idToken"] as? String, let refresh = reply["refreshToken"] as? String
         else { throw CloudError.refused(0) }
-        keep(id, seconds: reply["expiresIn"])
+        keep(id, of: uid, seconds: reply["expiresIn"])
         return Account(uid: uid, email: reply["email"] as? String ?? "", refresh: refresh, provider: provider)
     }
 
@@ -144,40 +168,42 @@ actor Firebase {
     }
 
     private func idToken(_ account: Account) async throws -> String {
-        if let token, token.until > .now { return token.id }
+        if let token, token.uid == account.uid, token.until > .now { return token.id }
         do {
             let reply = try await send(form("https://securetoken.googleapis.com/v1/token?key=\(config.apiKey)", [
                 "grant_type": "refresh_token", "refresh_token": account.refresh,
             ]))
             guard let id = reply["id_token"] as? String else { throw CloudError.refused(0) }
-            keep(id, seconds: reply["expires_in"])
+            keep(id, of: account.uid, seconds: reply["expires_in"])
             return id
         } catch CloudError.refused(400, _) {
             throw CloudError.signedOut
         }
     }
 
-    private func keep(_ id: String, seconds: Any?) {
+    private func keep(_ id: String, of uid: String, seconds: Any?) {
         // Bỏ mã sớm 1 phút để không hết hạn giữa chừng.
         let life = (seconds as? String).flatMap(Double.init) ?? 3600
-        token = Token(id: id, until: .now.addingTimeInterval(life - 60))
+        token = Token(id: id, uid: uid, until: .now.addingTimeInterval(life - 60))
     }
 
     // MARK: Tiến độ
 
     private var root: String { "projects/\(config.project)/databases/(default)/documents" }
 
-    private func document(_ account: Account) -> String { "https://firestore.googleapis.com/v1/\(root)/learners/\(account.uid)" }
+    private func learner(_ account: Account) -> String { "\(root)/learners/\(account.uid)" }
+
+    private func backup(_ slot: BackupSlot, _ account: Account) -> String { "\(learner(account))/backups/\(slot.rawValue)" }
+
+    private func address(_ name: String) -> String { "https://firestore.googleapis.com/v1/\(name)" }
 
     func fetch(_ account: Account) async throws -> RemoteCopy? {
         do {
-            let reply = try await send(signed(request(document(account)), account))
+            let reply = try await send(signed(request(address(learner(account))), account))
             guard let fields = reply["fields"] as? [String: [String: Any]], let updated = reply["updateTime"] as? String,
-                  let version = (fields["version"]?["integerValue"] as? String).flatMap(Int.init),
-                  let packed = (fields["data"]?["bytesValue"] as? String).flatMap({ Data(base64Encoded: $0) }),
-                  let body = try? (packed as NSData).decompressed(using: .zlib) as Data
+                  let version = (fields["version"]?["integerValue"] as? String).flatMap(Int.init)
             else { throw CloudError.refused(0) }
-            return RemoteCopy(body: body, version: version, updated: updated)
+            return RemoteCopy(body: try Self.unpack(reply), version: version, updated: updated)
         } catch CloudError.refused(404, _) {
             return nil
         }
@@ -185,34 +211,75 @@ actor Firebase {
 
     /// Chỉ ghi khi bản trên máy chủ vẫn là bản `old` đã tải.
     func store(_ body: Data, over old: RemoteCopy?, _ account: Account) async throws {
-        let packed = try (body as NSData).compressed(using: .zlib) as Data
-        guard packed.count <= Self.most else { throw CloudError.refused(413) }
         let expected: [String: Any] = if let old { ["updateTime": old.updated] } else { ["exists": false] }
-        let write: [String: Any] = [
-            "update": [
-                "name": "\(root)/learners/\(account.uid)",
-                "fields": [
-                    "schema": ["integerValue": "\(Self.schema)"],
-                    "version": ["integerValue": "\((old?.version ?? 0) + 1)"],
-                    "data": ["bytesValue": packed.base64EncodedString()],
-                ],
-            ],
-            "updateTransforms": [["fieldPath": "savedAt", "setToServerValue": "REQUEST_TIME"]],
-            "currentDocument": expected,
-        ]
+        var write = try Self.write(learner(account), body, extra: ["version": ["integerValue": "\((old?.version ?? 0) + 1)"]])
+        write["currentDocument"] = expected
         do {
-            _ = try await send(signed(json("https://firestore.googleapis.com/v1/\(root):commit", ["writes": [write]]), account))
+            try await commit([write], account)
         } catch CloudError.refused(let code, _) where [400, 403, 409].contains(code) {
             // Bản cũ bị quy tắc bảo mật chặn trước khi tới bước so giờ, nên 403 ở đây cũng là máy khác ghi trước.
             throw CloudError.conflict
         }
     }
 
-    /// Xóa tiến độ trước, vì xóa tài khoản xong thì không còn quyền xóa tiến độ.
+    private static func write(_ name: String, _ body: Data, extra: [String: Any] = [:]) throws -> [String: Any] {
+        let packed = try (body as NSData).compressed(using: .zlib) as Data
+        guard packed.count <= most else { throw CloudError.refused(413) }
+        let fields: [String: Any] = ["schema": ["integerValue": "\(schema)"], "data": ["bytesValue": packed.base64EncodedString()]]
+        return [
+            "update": ["name": name, "fields": fields.merging(extra) { $1 }],
+            "updateTransforms": [["fieldPath": "savedAt", "setToServerValue": "REQUEST_TIME"]],
+        ]
+    }
+
+    private static func unpack(_ document: [String: Any]) throws -> Data {
+        let fields = document["fields"] as? [String: [String: Any]]
+        guard let packed = (fields?["data"]?["bytesValue"] as? String).flatMap({ Data(base64Encoded: $0) }),
+              let body = try? (packed as NSData).decompressed(using: .zlib) as Data
+        else { throw CloudError.refused(0) }
+        return body
+    }
+
+    private func commit(_ writes: [[String: Any]], _ account: Account) async throws {
+        _ = try await send(signed(json(address("\(root):commit"), ["writes": writes]), account))
+    }
+
+    // MARK: Sao lưu
+
+    func save(_ body: Data, in slot: BackupSlot, _ account: Account) async throws {
+        try await commit([Self.write(backup(slot, account), body)], account)
+    }
+
+    func load(_ slot: BackupSlot, _ account: Account) async throws -> Data {
+        try Self.unpack(await send(signed(request(address(backup(slot, account))), account)))
+    }
+
+    /// Chỉ hỏi giờ lưu, không tải nội dung các bản.
+    func copies(_ account: Account) async throws -> [SavedCopy] {
+        let list = "\(address(learner(account)))/backups?mask.fieldPaths=savedAt&pageSize=\(BackupSlot.allCases.count)"
+        let reply = try await send(signed(request(list), account))
+        return (reply["documents"] as? [[String: Any]] ?? []).compactMap { d in
+            let fields = d["fields"] as? [String: [String: Any]]
+            guard let name = d["name"] as? String, let slot = name.split(separator: "/").last.flatMap({ BackupSlot(rawValue: String($0)) }),
+                  let time = fields?["savedAt"]?["timestampValue"] as? String,
+                  // Bỏ phần lẻ của giây, vì số chữ số của nó thay đổi.
+                  let at = ISO8601DateFormatter().date(from: "\(time.prefix(19))Z")
+            else { return nil }
+            return SavedCopy(slot: slot, at: at)
+        }
+    }
+
+    /// Xóa tiến độ và các bản sao lưu trước, vì xóa tài khoản xong thì không còn quyền xóa chúng.
     func erase(_ account: Account) async throws {
-        var drop = request(document(account))
-        drop.httpMethod = "DELETE"
-        _ = try await send(signed(drop, account))
+        let names = BackupSlot.allCases.map { backup($0, account) } + [learner(account)]
+        do {
+            try await commit(names.map { ["delete": $0] }, account)
+        } catch CloudError.refused(403, _) {
+            // Máy chủ chưa có quy tắc cho phần sao lưu, nên cũng chưa có bản nào để xóa.
+            var drop = request(address(learner(account)))
+            drop.httpMethod = "DELETE"
+            _ = try await send(signed(drop, account))
+        }
         _ = try await send(json(identity("accounts:delete"), ["idToken": try await idToken(account)]))
         token = nil
     }

@@ -98,6 +98,7 @@ shot 65-path path path,demo,pass
 shot 65-path-late path path-late
 shot 66-today-path today path
 shot 67-backup backup
+for s in list empty loading denied nonet ask; do shot "67-backup-$s" "backup-$s"; done
 shot 68-account account
 for s in in late email delete merge foreign; do shot "68-account-$s" "account-$s"; done
 shot 80-gate-progress gate profile

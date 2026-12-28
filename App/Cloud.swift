@@ -17,6 +17,12 @@ final class Cloud: ObservableObject {
         let foreign: Bool
     }
 
+    /// Danh sách bản sao lưu trên tài khoản.
+    enum Shelf: Equatable {
+        case loading, ready
+        case failed(String)
+    }
+
     static let shared = Cloud()
 
     @Published private(set) var account: Account?
@@ -31,13 +37,17 @@ final class Cloud: ObservableObject {
     /// Lời báo thư đã gửi.
     @Published private(set) var notice = ""
     @Published private(set) var unverified = false
+    @Published private(set) var copies: [SavedCopy] = []
+    @Published private(set) var shelf = Shelf.loading
     @Published var choice: Choice?
 
     /// Chạy sau khi tiến độ trên máy đổi vì có bản từ máy khác.
     var changed: () -> Void = {}
 
     private static let attempts = 4
-    private static let ownerKey = "cloud.owner", lastKey = "cloud.last", expiredKey = "cloud.expired"
+    /// Số lần đợi việc đang chạy xong, mỗi lần 1/4 giây.
+    private static let patience = 60
+    private static let ownerKey = "cloud.owner", lastKey = "cloud.last", expiredKey = "cloud.expired", backupKey = "cloud.backup."
     private static let longestWait: TimeInterval = 6 * 3600
 
     private let firebase: Firebase?
@@ -71,8 +81,11 @@ final class Cloud: ObservableObject {
     }
 
     #if DEBUG
+    private var posed = false
+
     /// Trạng thái giả để chụp ảnh màn hình.
     func pose(_ name: String) {
+        posed = true
         let sample = Account(uid: "mau", email: "nguoihoc@example.com", refresh: "")
         let own = Account(uid: "mau", email: "nguoihoc@example.com", refresh: "", provider: .password)
         switch name {
@@ -82,6 +95,14 @@ final class Cloud: ObservableObject {
         case "offline": problem = explain(CloudError.offline)
         case "reset": notice = Self.resetSent
         case "expired": expired = true
+        case "list", "ask":
+            (account, shelf) = (sample, .ready)
+            copies = [SavedCopy(slot: .manual, at: .now), SavedCopy(slot: .d1, at: .now.addingTimeInterval(-9 * 3600)),
+                      SavedCopy(slot: .reset, at: .now.addingTimeInterval(-30 * 3600)), SavedCopy(slot: .d0, at: .now.addingTimeInterval(-33 * 3600))]
+        case "empty": (account, shelf) = (sample, .ready)
+        case "loading": account = sample
+        case "denied": (account, shelf) = (sample, .failed(complaint(CloudError.refused(403))))
+        case "nonet": (account, shelf) = (sample, .failed(complaint(CloudError.offline)))
         case "in": (account, last) = (sample, .now)
         case "late": (account, last, status) = (sample, .now.addingTimeInterval(-3 * 86_400), .failed("Chưa kết nối được. App sẽ tự thử lại, bạn vẫn học bình thường."))
         case "merge": choice = Choice(account: sample, remote: nil, foreign: false)
@@ -277,6 +298,7 @@ final class Cloud: ObservableObject {
         soon?.cancel()
         account = nil
         (expired, unverified) = (false, false)
+        (copies, shelf) = ([], .loading)
         AccountVault.save(nil)
         remember(nil)
         status = .idle
@@ -329,6 +351,8 @@ final class Cloud: ObservableObject {
             try await exchange(firebase, account)
             (failures, retryAt) = (0, .distantPast)
             remember(.now)
+            // Vẫn giữ trạng thái đang làm, để không ai xóa tài khoản giữa lúc bản sao lưu đang được ghi.
+            await backUpToday(firebase, account)
             status = .idle
             return true
         } catch {
@@ -365,10 +389,7 @@ final class Cloud: ObservableObject {
             return
         case CloudError.signedOut:
             // Giữ `owner` để lần sau đăng nhập đúng người thì gộp tiếp, không phải hỏi lại.
-            // Đặt `expired` trước để màn đăng nhập bắt buộc không kịp hiện.
-            expired = true
-            account = nil
-            AccountVault.save(nil)
+            expire()
             status = .idle
             return
         case CoreError.message(let text):
@@ -384,6 +405,89 @@ final class Cloud: ObservableObject {
         }
         failures += 1
         retryAt = .now.addingTimeInterval(min(Self.longestWait, 60 * pow(2, Double(min(failures, 10) - 1))))
+    }
+
+    /// Phiên không còn dùng được. Đặt `expired` trước để màn đăng nhập bắt buộc không kịp hiện.
+    private func expire() {
+        expired = true
+        account = nil
+        AccountVault.save(nil)
+    }
+
+    // MARK: Sao lưu
+
+    /// Mỗi ngày một bản. Lỗi thì bỏ qua, lần đồng bộ sau thử lại.
+    private func backUpToday(_ firebase: Firebase, _ account: Account) async {
+        let key = Self.backupKey + account.uid
+        let day = Date.now.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
+        guard Self.learning, UserDefaults.standard.string(forKey: key) != day else { return }
+        guard (try? await put(.today(), firebase, account)) != nil else { return }
+        UserDefaults.standard.set(day, forKey: key)
+    }
+
+    private func put(_ slot: BackupSlot, _ firebase: Firebase, _ account: Account) async throws {
+        try await firebase.save(try await Self.core("backup", nil).body, in: slot, account)
+    }
+
+    /// Trả về lời báo lỗi, trống khi đã lưu.
+    func backUp(_ slot: BackupSlot) async -> String? {
+        await alone { try await self.put(slot, $0, $1) }
+    }
+
+    func loadCopies() async {
+        #if DEBUG
+        guard !posed else { return }
+        #endif
+        guard let firebase, let account else { return }
+        shelf = .loading
+        do {
+            let found = try await firebase.copies(account)
+            guard self.account?.uid == account.uid else { return }
+            (copies, shelf) = (found.sorted { $0.at > $1.at }, .ready)
+        } catch is CancellationError {
+            return
+        } catch {
+            shelf = .failed(complaint(error))
+        }
+    }
+
+    /// Gộp một bản vào tiến độ trên máy rồi đồng bộ. Trả về lời báo lỗi, trống khi khôi phục được.
+    func restore(_ copy: SavedCopy) async -> String? {
+        let problem = await alone { _ = try await Self.core("restore", try await $0.load(copy.slot, $1)) }
+        guard problem == nil else { return problem }
+        changed()
+        await sync(force: true)
+        return nil
+    }
+
+    /// Chạy một việc sao lưu khi không có việc nào khác đang dùng tài khoản. Không đụng tới lịch đồng bộ.
+    private func alone(_ work: (Firebase, Account) async throws -> Void) async -> String? {
+        for _ in 0..<Self.patience where status == .working { try? await Task.sleep(for: .milliseconds(250)) }
+        guard let firebase, let account, owner == account.uid else { return "Bạn cần đăng nhập lại để dùng sao lưu trên tài khoản." }
+        guard status != .working else { return "App đang đồng bộ. Bạn đợi ít giây rồi thử lại nhé." }
+        let before = status
+        status = .working
+        defer { status = before }
+        do {
+            try await work(firebase, account)
+            return nil
+        } catch {
+            return complaint(error)
+        }
+    }
+
+    private func complaint(_ error: Error) -> String {
+        switch error {
+        case CloudError.signedOut:
+            expire()
+            return "Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại rồi thử nhé."
+        case CoreError.message(let text): return text
+        case CloudError.offline: return "Chưa kết nối được. Bạn kiểm tra mạng rồi thử lại nhé."
+        case CloudError.refused(403, _): return "Máy chủ chưa cho phép sao lưu. Người quản lý app cần cập nhật quy tắc."
+        case CloudError.refused(404, _): return "Bản này không còn trên tài khoản."
+        case CloudError.refused(413, _): return "Tiến độ quá lớn nên chưa sao lưu được. Bạn lưu ra tệp để giữ an toàn nhé."
+        default: return "Chưa làm được. Bạn thử lại nhé."
+        }
     }
 
     // MARK: Lõi

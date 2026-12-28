@@ -216,6 +216,10 @@ struct SettingsView: View {
     var atAccount = false
     @State private var profile = false
     @State private var confirmReset = false
+    /// Đang lưu một bản lên tài khoản trước khi xóa.
+    @State private var wiping = false
+    /// Lý do chưa lưu được bản đó. Có chữ là đang hỏi có xóa tiếp không.
+    @State private var unsaved = ""
     @State private var measuring = false
     @State private var hasKey = AI.ready
     @State private var voice = VoiceKind.chosen
@@ -250,8 +254,30 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $profile) { Onboarding() }
         .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView(stage: model.today.vocab == nil ? .intro : .result) }
-        .confirmationDialog(cloud.account == nil ? "Xóa hết tiến độ học? Chỉ lấy lại được nếu bạn đã lưu ra tệp." : "Xóa hết tiến độ học trên mọi máy của tài khoản này? Chỉ lấy lại được nếu bạn đã lưu ra tệp.", isPresented: $confirmReset, titleVisibility: .visible) {
-            Button("Xóa hết", role: .destructive) { model.change("reset") }
+        .confirmationDialog(cloud.account == nil ? "Xóa hết tiến độ học? Chỉ lấy lại được nếu bạn đã lưu ra tệp." : "Xóa hết tiến độ học trên mọi máy của tài khoản này? App sẽ lưu một bản lên tài khoản trước khi xóa.", isPresented: $confirmReset, titleVisibility: .visible) {
+            Button("Xóa hết", role: .destructive, action: wipe)
+        }
+        .confirmationDialog("Chưa có bản sao lưu trên tài khoản", isPresented: Binding { !unsaved.isEmpty } set: { if !$0 { unsaved = "" } }, titleVisibility: .visible) {
+            Button("Vẫn xóa hết", role: .destructive) { model.change("reset") }
+            Button("Thôi, giữ lại", role: .cancel) {}
+        } message: {
+            Text("\(unsaved) Nếu vẫn xóa, có thể bạn không lấy lại được phần học gần đây.")
+        }
+    }
+
+    /// Đang đăng nhập thì lưu một bản lên tài khoản trước, không lưu được thì hỏi lại.
+    private func wipe() {
+        guard cloud.account != nil else {
+            model.change("reset")
+            return
+        }
+        wiping = true
+        Task {
+            let problem = await cloud.backUp(.reset)
+            // Mất mạng thì có lỗi ngay, phải đợi hộp trước đóng hẳn mới mở được hộp hỏi lại.
+            if problem != nil { try? await Task.sleep(for: .milliseconds(600)) }
+            wiping = false
+            if let problem { unsaved = problem } else { model.change("reset") }
         }
     }
 
@@ -327,11 +353,11 @@ struct SettingsView: View {
                 }
                 Section {
                     NavigationLink("Sao lưu và khôi phục") { BackupView() }
-                    Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
+                    Button(wiping ? "Đang sao lưu trước khi xóa..." : "Xóa hết tiến độ", role: .destructive) { confirmReset = true }.disabled(wiping)
                 } header: {
                     Text("Dữ liệu học")
                 } footer: {
-                    Text("Khi xóa, từ bạn tự thêm vẫn được giữ. Nên lưu tiến độ ra tệp trước khi đổi điện thoại hoặc xóa app.")
+                    Text("Khi xóa, từ bạn tự thêm vẫn được giữ. Đang đăng nhập thì app lưu một bản lên tài khoản trước, và bạn khôi phục được trong mục Sao lưu và khôi phục.")
                 }
                 Section("Nguồn") {
                     Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Giọng đọc mẫu là Kokoro-82M của hexgrad (Apache-2.0). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
@@ -392,6 +418,8 @@ enum Shots {
         case "path-fresh": PathView(fresh: true)
         case "backup": NavigationStack { BackupView() }
         case let a where a.hasPrefix("account"): NavigationStack { AccountView(proving: a == "account-delete") }.onAppear { Cloud.shared.pose(String(a.dropFirst(8))) }
+        case let b where b.hasPrefix("backup-"):
+            NavigationStack { BackupView(picked: b == "backup-ask" ? SavedCopy(slot: .manual, at: .now) : nil) }.onAppear { Cloud.shared.pose(String(b.dropFirst(7))) }
         case "gate": Gate()
         case let s where s.hasPrefix("signin"): SignInView(creating: false, email: s == "signin" ? "" : "nguoihoc@example.com").onAppear { Cloud.shared.pose(String(s.dropFirst(7))) }
         case let s where s.hasPrefix("signup"): SignInView(creating: true, email: s == "signup" ? "" : "nguoihoc@example.com").onAppear { Cloud.shared.pose(String(s.dropFirst(7))) }

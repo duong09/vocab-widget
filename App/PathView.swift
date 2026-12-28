@@ -93,7 +93,7 @@ struct PathSetup: View {
             }
             .buttonStyle(GoldButton()).disabled(purpose == nil)
             if first, page == 0 {
-                Button("Tôi có tệp sao lưu") { restoring = true }
+                Button(Cloud.shared.account == nil ? "Tôi có tệp sao lưu" : "Tôi có bản sao lưu") { restoring = true }
                     .font(.system(size: 16, weight: .medium)).foregroundStyle(Color.mist)
                     .frame(minHeight: 44).buttonStyle(.plain)
             }
