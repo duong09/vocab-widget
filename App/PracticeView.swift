@@ -24,12 +24,9 @@ struct PracticeView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Luyện tập").font(.title(34)).foregroundStyle(.white)
-                Spacer()
+            TabHeader(title: "Luyện tập") {
                 Text(exams ? "Reading" : "\(levels.filter(\.done).count) trên \(levels.count) cấp").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.mist)
             }
-            .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8)
             Segments(names: ["Từ vựng", "Luyện đề"], at: Binding { exams ? 1 : 0 } set: { exams = $0 == 1 }).padding(.horizontal, 20).padding(.bottom, 8)
             if exams { ExamList() } else { map }
         }

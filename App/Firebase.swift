@@ -20,8 +20,14 @@ struct FirebaseConfig {
 }
 
 struct Account: Codable, Equatable {
+    enum Provider: String, Codable { case google, password }
+
     let uid, email: String
     var refresh: String
+    /// Trống với tài khoản đã lưu từ bản 0.14, lúc đó chỉ có Google.
+    var provider: Provider?
+
+    var usesPassword: Bool { provider == .password }
 }
 
 enum CloudError: Error {
@@ -32,7 +38,8 @@ enum CloudError: Error {
     case signedOut
     /// Máy khác vừa ghi trước.
     case conflict
-    case refused(Int)
+    /// Mã HTTP và lý do ngắn của Firebase, ví dụ `EMAIL_EXISTS`. Lý do trống khi máy chủ không nói.
+    case refused(Int, String = "")
 }
 
 /// Bản tiến độ trên máy chủ. `body` là JSON do lõi viết, app chỉ nén và chuyển đi.
@@ -62,6 +69,8 @@ actor Firebase {
     // MARK: Đăng nhập
 
     func signIn() async throws -> Account {
+        // Trang của Google không báo được là mất mạng, nên thử kết nối trước khi mở.
+        _ = try await send(request("https://accounts.google.com/.well-known/openid-configuration"))
         let verifier = Self.random(), state = Self.random()
         let back = "\(config.scheme):/oauth2redirect"
         var page = URLComponents(string: "https://accounts.google.com/o/oauth2/v2/auth")
@@ -83,10 +92,47 @@ actor Firebase {
         let reply = try await send(json(identity("accounts:signInWithIdp"), [
             "postBody": "id_token=\(proof)&providerId=google.com", "requestUri": "http://localhost", "returnSecureToken": true,
         ]))
+        return try accept(reply, .google)
+    }
+
+    func signIn(email: String, password: String) async throws -> Account {
+        try accept(await send(json(identity("accounts:signInWithPassword"), Self.secret(email, password))), .password)
+    }
+
+    func signUp(email: String, password: String) async throws -> Account {
+        try accept(await send(json(identity("accounts:signUp"), Self.secret(email, password))), .password)
+    }
+
+    private static func secret(_ email: String, _ password: String) -> [String: Any] {
+        ["email": email, "password": password, "returnSecureToken": true]
+    }
+
+    private func accept(_ reply: [String: Any], _ provider: Account.Provider) throws -> Account {
         guard let uid = reply["localId"] as? String, let id = reply["idToken"] as? String, let refresh = reply["refreshToken"] as? String
         else { throw CloudError.refused(0) }
         keep(id, seconds: reply["expiresIn"])
-        return Account(uid: uid, email: reply["email"] as? String ?? "", refresh: refresh)
+        return Account(uid: uid, email: reply["email"] as? String ?? "", refresh: refresh, provider: provider)
+    }
+
+    func mailReset(_ email: String) async throws {
+        try await mail(["requestType": "PASSWORD_RESET", "email": email])
+    }
+
+    func mailVerification(_ account: Account) async throws {
+        try await mail(["requestType": "VERIFY_EMAIL", "idToken": try await idToken(account)])
+    }
+
+    private func mail(_ body: [String: Any]) async throws {
+        var r = try json(identity("accounts:sendOobCode"), body)
+        r.setValue("vi", forHTTPHeaderField: "X-Firebase-Locale")
+        _ = try await send(r)
+    }
+
+    /// Người học đã bấm liên kết trong thư xác minh chưa.
+    func verified(_ account: Account) async throws -> Bool {
+        let reply = try await send(json(identity("accounts:lookup"), ["idToken": try await idToken(account)]))
+        guard let user = (reply["users"] as? [[String: Any]])?.first else { throw CloudError.refused(0) }
+        return user["emailVerified"] as? Bool ?? false
     }
 
     func forget() { token = nil }
@@ -106,7 +152,7 @@ actor Firebase {
             guard let id = reply["id_token"] as? String else { throw CloudError.refused(0) }
             keep(id, seconds: reply["expires_in"])
             return id
-        } catch CloudError.refused(400) {
+        } catch CloudError.refused(400, _) {
             throw CloudError.signedOut
         }
     }
@@ -132,7 +178,7 @@ actor Firebase {
                   let body = try? (packed as NSData).decompressed(using: .zlib) as Data
             else { throw CloudError.refused(0) }
             return RemoteCopy(body: body, version: version, updated: updated)
-        } catch CloudError.refused(404) {
+        } catch CloudError.refused(404, _) {
             return nil
         }
     }
@@ -156,7 +202,7 @@ actor Firebase {
         ]
         do {
             _ = try await send(signed(json("https://firestore.googleapis.com/v1/\(root):commit", ["writes": [write]]), account))
-        } catch CloudError.refused(let code) where [400, 403, 409].contains(code) {
+        } catch CloudError.refused(let code, _) where [400, 403, 409].contains(code) {
             // Bản cũ bị quy tắc bảo mật chặn trước khi tới bước so giờ, nên 403 ở đây cũng là máy khác ghi trước.
             throw CloudError.conflict
         }
@@ -214,9 +260,16 @@ actor Firebase {
         let code = (answer.1 as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(code) else {
             // 429 là hết hạn mức trong ngày, 5xx là máy chủ bận. Cả hai chỉ cần thử lại sau.
-            throw code == 429 || code >= 500 ? CloudError.offline : CloudError.refused(code)
+            throw code == 429 || code >= 500 ? CloudError.offline : CloudError.refused(code, Self.reason(answer.0))
         }
         return (try? JSONSerialization.jsonObject(with: answer.0) as? [String: Any]) ?? [:]
+    }
+
+    /// Firebase viết lý do ở đầu lời báo, ví dụ "WEAK_PASSWORD : Password should be at least 6 characters".
+    private static func reason(_ body: Data) -> String {
+        let reply = try? JSONSerialization.jsonObject(with: body) as? [String: Any]
+        let message = (reply?["error"] as? [String: Any])?["message"] as? String
+        return message?.components(separatedBy: " : ").first ?? ""
     }
 
     private static func random() -> String {

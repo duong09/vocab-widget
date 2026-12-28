@@ -17,7 +17,10 @@ shot() { # tên ảnh, màn hình, chuẩn bị
   sleep "${WAIT:-3}"
   xcrun simctl io "$UDID" screenshot "$OUT/$1.png" >/dev/null 2>&1
 }
-WAIT=8 shot 00-setup-purpose setup-0
+# Màn đăng nhập chụp trước khi có dữ liệu mẫu, vì có tiến độ thì màn hiện thêm một lời báo.
+WAIT=8 shot 80-gate gate
+for s in signin signin-error signin-offline signin-reset signup signup-exists; do shot "81-$s" "$s"; done
+shot 00-setup-purpose setup-0
 shot 00-setup-time setup-1
 shot 00-setup-level setup-2
 shot 01-level level
@@ -75,6 +78,7 @@ for id in i082 i121 i015; do
 done
 shot 15-milestone milestone
 shot 16-settings settings
+shot 16-settings-account settings-account
 shot 20-practice practice profile
 shot 21-practice-later practice levels
 shot 22-quiz-definition quiz-0-wrong
@@ -95,7 +99,9 @@ shot 65-path-late path path-late
 shot 66-today-path today path
 shot 67-backup backup
 shot 68-account account
-for s in in late merge foreign; do shot "68-account-$s" "account-$s"; done
+for s in in late email delete merge foreign; do shot "68-account-$s" "account-$s"; done
+shot 80-gate-progress gate profile
+shot 82-today-expired today-expired profile,goal
 shot 70-exams exams exam-draft,exam-done
 shot 71-exam-setup exam-setup-toeic1
 shot 71-exam-setup-full exam-setupfull-toeic1

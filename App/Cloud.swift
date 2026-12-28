@@ -22,13 +22,22 @@ final class Cloud: ObservableObject {
     @Published private(set) var account: Account?
     @Published private(set) var status = Status.idle
     @Published private(set) var last: Date?
+    /// Phiên cũ không còn dùng được. Vẫn cho học, chỉ nhắc đăng nhập lại.
+    @Published private(set) var expired = false {
+        didSet { UserDefaults.standard.set(expired, forKey: Self.expiredKey) }
+    }
+    /// Lỗi của lần đăng nhập, tạo hoặc xóa tài khoản gần nhất. Tách khỏi `status` để không làm lùi lịch đồng bộ.
+    @Published private(set) var problem = ""
+    /// Lời báo thư đã gửi.
+    @Published private(set) var notice = ""
+    @Published private(set) var unverified = false
     @Published var choice: Choice?
 
     /// Chạy sau khi tiến độ trên máy đổi vì có bản từ máy khác.
     var changed: () -> Void = {}
 
     private static let attempts = 4
-    private static let ownerKey = "cloud.owner", lastKey = "cloud.last"
+    private static let ownerKey = "cloud.owner", lastKey = "cloud.last", expiredKey = "cloud.expired"
     private static let longestWait: TimeInterval = 6 * 3600
 
     private let firebase: Firebase?
@@ -45,17 +54,34 @@ final class Cloud: ObservableObject {
 
     var available: Bool { firebase != nil }
 
+    /// Phải đăng nhập mới dùng được app.
+    var locked: Bool { available && account == nil && !expired }
+
+    /// Tiến độ trên máy đang thuộc về một tài khoản đã đăng nhập trước đây.
+    var returning: Bool { owner != nil }
+
     private init() {
         firebase = FirebaseConfig.main.map(Firebase.init)
-        account = firebase == nil ? nil : AccountVault.load()
         last = UserDefaults.standard.object(forKey: Self.lastKey) as? Date
+        guard firebase != nil else { return }
+        // Keychain còn lại sau khi xóa app. Lúc đó máy không có chủ tiến độ, nên phải đăng nhập để tải tiến độ về.
+        account = AccountVault.load().flatMap { $0.uid == owner ? $0 : nil }
+        // Còn giờ đồng bộ nghĩa là chưa tự đăng xuất, nên mất phiên ở đây cũng tính là hết hạn.
+        expired = account == nil && (last != nil || UserDefaults.standard.bool(forKey: Self.expiredKey))
     }
 
     #if DEBUG
     /// Trạng thái giả để chụp ảnh màn hình.
     func pose(_ name: String) {
         let sample = Account(uid: "mau", email: "nguoihoc@example.com", refresh: "")
+        let own = Account(uid: "mau", email: "nguoihoc@example.com", refresh: "", provider: .password)
         switch name {
+        case "email", "delete": (account, last, unverified) = (own, .now, true)
+        case "error": problem = explain(CloudError.refused(400, "INVALID_LOGIN_CREDENTIALS"))
+        case "exists": problem = explain(CloudError.refused(400, "EMAIL_EXISTS"))
+        case "offline": problem = explain(CloudError.offline)
+        case "reset": notice = Self.resetSent
+        case "expired": expired = true
         case "in": (account, last) = (sample, .now)
         case "late": (account, last, status) = (sample, .now.addingTimeInterval(-3 * 86_400), .failed("Chưa kết nối được. App sẽ tự thử lại, bạn vẫn học bình thường."))
         case "merge": choice = Choice(account: sample, remote: nil, foreign: false)
@@ -68,10 +94,27 @@ final class Cloud: ObservableObject {
     // MARK: Tài khoản
 
     func signIn() async {
+        await enter { try await $0.signIn() }
+    }
+
+    func signIn(email: String, password: String) async {
+        await enter { try await $0.signIn(email: email, password: password) }
+    }
+
+    func signUp(email: String, password: String) async {
+        await enter {
+            let new = try await $0.signUp(email: email, password: password)
+            // Không đợi thư: gửi lỗi thì tài khoản vẫn dùng được, và mục Tài khoản có nút gửi lại.
+            Task { [firebase = $0] in try? await firebase.mailVerification(new) }
+            return new
+        }
+    }
+
+    private func enter(_ open: (Firebase) async throws -> Account) async {
         guard let firebase, status != .working else { return }
-        status = .working
+        begin()
         do {
-            let new = try await firebase.signIn()
+            let new = try await open(firebase)
             let remote = try await firebase.fetch(new)
             let learning = Self.learning
             if owner != nil && owner != new.uid || owner == nil && learning && remote != nil {
@@ -83,7 +126,7 @@ final class Cloud: ObservableObject {
             if !learning, let remote { try await adopt(remote) }
             link(new)
         } catch {
-            fail(error)
+            report(error)
             return
         }
         status = .idle
@@ -94,7 +137,7 @@ final class Cloud: ObservableObject {
     func settle(_ choice: Choice, merge: Bool) async {
         self.choice = nil
         guard status != .working else { return }
-        status = .working
+        begin()
         do {
             if !merge {
                 try await adopt(choice.remote)
@@ -103,7 +146,7 @@ final class Cloud: ObservableObject {
             }
             link(choice.account)
         } catch {
-            fail(error)
+            report(error)
             return
         }
         status = .idle
@@ -123,7 +166,7 @@ final class Cloud: ObservableObject {
             do {
                 try await adopt(nil)
             } catch {
-                fail(error)
+                report(error)
                 return
             }
             owner = nil
@@ -132,22 +175,92 @@ final class Cloud: ObservableObject {
         if clear { changed() }
     }
 
-    /// Bắt đăng nhập lại để chắc đúng chủ tài khoản. Tiến độ trên máy được giữ.
-    func delete() async {
+    /// Bắt đăng nhập lại để chắc đúng chủ tài khoản. Tiến độ trên máy được giữ. `password` chỉ dùng với tài khoản email.
+    func delete(password: String = "") async {
         guard let firebase, let current = account, status != .working else { return }
-        status = .working
+        begin()
         do {
-            let again = try await firebase.signIn()
+            let again = try await (current.usesPassword ? firebase.signIn(email: current.email, password: password) : firebase.signIn())
             guard again.uid == current.uid else {
                 await firebase.forget()
-                status = .failed("Bạn vừa chọn một tài khoản Google khác. Chưa xóa gì cả.")
+                (status, problem) = (.idle, "Bạn vừa đăng nhập một tài khoản khác. Chưa xóa gì cả.")
                 return
             }
             try await firebase.erase(again)
             owner = nil
             await leave()
         } catch {
-            fail(error)
+            report(error)
+        }
+    }
+
+    // MARK: Thư
+
+    private static let resetSent = "Nếu email này có tài khoản, thư đặt lại mật khẩu sẽ tới trong vài phút. Xem cả thư rác."
+
+    func resetPassword(_ email: String) async {
+        guard let firebase, status != .working else { return }
+        begin()
+        do {
+            try await firebase.mailReset(email)
+        } catch CloudError.refused(_, let reason) where !["INVALID_EMAIL", "OPERATION_NOT_ALLOWED", "PASSWORD_LOGIN_DISABLED"].contains(reason) {
+            // Báo như khi gửi được, để không ai dò được email nào đã đăng ký.
+        } catch {
+            report(error)
+            return
+        }
+        (status, notice) = (.idle, Self.resetSent)
+    }
+
+    func resendVerification() async {
+        guard let firebase, let account, status != .working else { return }
+        begin()
+        do {
+            try await firebase.mailVerification(account)
+            (status, notice) = (.idle, "Đã gửi lại thư xác minh.")
+        } catch {
+            report(error)
+        }
+    }
+
+    /// Hỏi lại máy chủ vì người học bấm liên kết xác minh ở ngoài app. Không hỏi được thì giữ nguyên.
+    func checkVerified() async {
+        guard let firebase, let account, account.usesPassword, let done = try? await firebase.verified(account) else { return }
+        unverified = !done
+    }
+
+    func clearMessages() { (problem, notice) = ("", "") }
+
+    private func begin() {
+        clearMessages()
+        status = .working
+    }
+
+    private func report(_ error: Error) {
+        (status, problem) = (.idle, explain(error))
+    }
+
+    private func explain(_ error: Error) -> String {
+        switch error {
+        case CloudError.cancelled, is CancellationError: ""
+        case CoreError.message(let text): text
+        case CloudError.offline where locked: "Cần mạng cho lần đăng nhập đầu tiên. Sau đó bạn học không cần mạng."
+        case CloudError.offline: "Chưa kết nối được. Bạn kiểm tra mạng rồi thử lại nhé."
+        case CloudError.refused(let code, let reason): Self.advice(reason) ?? "Máy chủ chưa nhận (mã \(code)). Bạn thử lại sau nhé."
+        default: "Chưa làm được. Bạn thử lại nhé."
+        }
+    }
+
+    private static func advice(_ reason: String) -> String? {
+        switch reason {
+        case "EMAIL_EXISTS": "Email này đã có tài khoản. Bạn thử đăng nhập, hoặc tiếp tục với Google."
+        case "INVALID_LOGIN_CREDENTIALS", "EMAIL_NOT_FOUND", "INVALID_PASSWORD": "Email hoặc mật khẩu chưa đúng."
+        case "WEAK_PASSWORD", "PASSWORD_DOES_NOT_MEET_REQUIREMENTS": "Mật khẩu này dễ đoán quá. Bạn chọn mật khẩu dài hơn nhé."
+        case "INVALID_EMAIL": "Email chưa đúng. Bạn xem lại giúp nhé."
+        case "TOO_MANY_ATTEMPTS_TRY_LATER": "Bạn đã thử nhiều lần. Đợi vài phút rồi thử lại nhé."
+        case "USER_DISABLED": "Tài khoản này đã bị khóa."
+        case "OPERATION_NOT_ALLOWED", "PASSWORD_LOGIN_DISABLED": "App chưa bật đăng ký bằng email. Bạn tạm dùng Google nhé."
+        default: nil
         }
     }
 
@@ -155,6 +268,7 @@ final class Cloud: ObservableObject {
         if owner != new.uid { remember(nil) }
         owner = new.uid
         account = new
+        (expired, unverified) = (false, false)
         AccountVault.save(new)
         (failures, retryAt) = (0, .distantPast)
     }
@@ -162,6 +276,7 @@ final class Cloud: ObservableObject {
     private func leave() async {
         soon?.cancel()
         account = nil
+        (expired, unverified) = (false, false)
         AccountVault.save(nil)
         remember(nil)
         status = .idle
@@ -250,17 +365,19 @@ final class Cloud: ObservableObject {
             return
         case CloudError.signedOut:
             // Giữ `owner` để lần sau đăng nhập đúng người thì gộp tiếp, không phải hỏi lại.
+            // Đặt `expired` trước để màn đăng nhập bắt buộc không kịp hiện.
+            expired = true
             account = nil
             AccountVault.save(nil)
-            status = .failed("Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại để tiếp tục đồng bộ.")
+            status = .idle
             return
         case CoreError.message(let text):
             status = .failed(text)
         case CloudError.offline:
             status = .failed("Chưa kết nối được. App sẽ tự thử lại, bạn vẫn học bình thường.")
-        case CloudError.refused(413):
+        case CloudError.refused(413, _):
             status = .failed("Tiến độ quá lớn nên chưa gửi được. Bạn lưu ra tệp để giữ an toàn nhé.")
-        case CloudError.refused(let code):
+        case CloudError.refused(let code, _):
             status = .failed("Máy chủ chưa nhận (mã \(code)). App sẽ tự thử lại, bạn vẫn học bình thường.")
         default:
             status = .failed("Chưa đồng bộ được. App sẽ tự thử lại, bạn vẫn học bình thường.")

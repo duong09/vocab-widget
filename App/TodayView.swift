@@ -14,6 +14,8 @@ struct TodayView: View {
     @State private var page: ReadingPage?
     @State private var measuring = false
     @State private var planning = false
+    @State private var joining = false
+    @ObservedObject private var cloud = Cloud.shared
 
     private var t: Today { model.today }
     private var picking: Bool { !t.goalChosen || repick }
@@ -21,54 +23,13 @@ struct TodayView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 16) {
-                    hero
-                    if picking {
-                        Button(t.goalChosen ? "Đổi thành \(pick) cụm" : "Học \(pick) cụm hôm nay") {
-                            model.change("goal", ["n": pick])
-                            repick = false
-                        }
-                        .buttonStyle(GoldButton())
-                        if t.goalChosen {
-                            Text("Cụm bạn đã thuộc hôm nay vẫn được giữ.").font(.system(size: 14)).foregroundStyle(Color.mist)
-                        }
-                    } else if let c = nextCard {
-                        Button("Học cụm tiếp theo") { lesson = c }.buttonStyle(GoldButton())
-                    } else {
-                        Button("Học thêm cụm khác") {
-                            pick = goals.first { $0 > t.goal } ?? 15
-                            repick = true
-                        }
-                        .buttonStyle(GoldButton()).disabled(t.goal >= 15)
-                    }
-                    if !t.due.isEmpty {
-                        Button { review = t.due.first } label: {
-                            row("Đến hạn ôn lại", "\(t.due.count)", .gold).panel()
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    pathRow
-                    readingRow
-                    Button { adding = true } label: {
-                        row("Thêm từ muốn học", "plus", "App viết nghĩa, phiên âm và câu ví dụ, học ngay hôm nay.")
-                    }
-                    .buttonStyle(.plain)
-                    if t.vocab == nil {
-                        Button { measuring = true } label: {
-                            row("Đo vốn từ", "chart.bar.fill", "Khoảng 3 phút. App tìm từ thông dụng bạn còn thiếu để dạy trước.")
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    if !picking { list }
-                    Text(footer).font(.system(size: 14)).foregroundStyle(Color(hex: 0xB4C0D2))
-                        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
-                }
-                .padding(20)
+            VStack(spacing: 0) {
+                TabHeader(title: "Hôm nay")
+                content
             }
-            .scrollIndicators(.hidden)
             .foregroundStyle(Color.cream)
             .night()
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Card.self) { CardView(card: $0) }
         }
         .fullScreenCover(item: $lesson, onDismiss: model.reload) { LessonView(card: $0) }
@@ -79,7 +40,66 @@ struct TodayView: View {
         .fullScreenCover(isPresented: $planning, onDismiss: model.reload) {
             if t.path == nil { PathSetup() } else { PathView() }
         }
+        .sheet(isPresented: $joining) {
+            NavigationStack { SignInView().toolbar { Button("Đóng") { joining = false } } }
+        }
+        .onChange(of: cloud.account) { _, now in if now != nil { joining = false } }
         .onReceive(model.$today) { _ in page = Core.call("reading") }
+    }
+
+    private var content: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                if cloud.expired {
+                    Button { joining = true } label: {
+                        row("Đăng nhập lại để tiếp tục đồng bộ", "exclamationmark.icloud.fill", "Tiến độ trên máy vẫn được lưu, bạn cứ học bình thường.")
+                    }
+                    .buttonStyle(.plain)
+                }
+                hero
+                if picking {
+                    Button(t.goalChosen ? "Đổi thành \(pick) cụm" : "Học \(pick) cụm hôm nay") {
+                        model.change("goal", ["n": pick])
+                        repick = false
+                    }
+                    .buttonStyle(GoldButton())
+                    if t.goalChosen {
+                        Text("Cụm bạn đã thuộc hôm nay vẫn được giữ.").font(.system(size: 14)).foregroundStyle(Color.mist)
+                    }
+                } else if let c = nextCard {
+                    Button("Học cụm tiếp theo") { lesson = c }.buttonStyle(GoldButton())
+                } else {
+                    Button("Học thêm cụm khác") {
+                        pick = goals.first { $0 > t.goal } ?? 15
+                        repick = true
+                    }
+                    .buttonStyle(GoldButton()).disabled(t.goal >= 15)
+                }
+                if !t.due.isEmpty {
+                    Button { review = t.due.first } label: {
+                        row("Đến hạn ôn lại", "\(t.due.count)", .gold).panel()
+                    }
+                    .buttonStyle(.plain)
+                }
+                pathRow
+                readingRow
+                Button { adding = true } label: {
+                    row("Thêm từ muốn học", "plus", "App viết nghĩa, phiên âm và câu ví dụ, học ngay hôm nay.")
+                }
+                .buttonStyle(.plain)
+                if t.vocab == nil {
+                    Button { measuring = true } label: {
+                        row("Đo vốn từ", "chart.bar.fill", "Khoảng 3 phút. App tìm từ thông dụng bạn còn thiếu để dạy trước.")
+                    }
+                    .buttonStyle(.plain)
+                }
+                if !picking { list }
+                Text(footer).font(.system(size: 14)).foregroundStyle(Color(hex: 0xB4C0D2))
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
+            }
+            .padding(20)
+        }
+        .scrollIndicators(.hidden)
     }
 
     private var pathRow: some View {
@@ -125,7 +145,7 @@ struct TodayView: View {
     private var hero: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Hôm nay").font(.system(size: 14, weight: .medium)).foregroundStyle(Color.mist)
+                Text("Mục tiêu hôm nay").font(.system(size: 14, weight: .medium)).foregroundStyle(Color.mist)
                 Spacer()
                 if t.goalChosen {
                     Button {

@@ -1,27 +1,65 @@
 import SwiftUI
 
-/// Đăng nhập, xem tình trạng đồng bộ, đăng xuất và xóa tài khoản.
+/// Tài khoản đang dùng: tình trạng đồng bộ, đăng xuất và xóa tài khoản. Phiên hết hạn thì hiện màn đăng nhập.
 struct AccountView: View {
     @ObservedObject private var cloud = Cloud.shared
     @State private var leaving = false
     @State private var deleting = false
+    /// Đang hỏi mật khẩu để xóa tài khoản email.
+    @State var proving = false
+    @State private var password = ""
 
     private var busy: Bool { cloud.status == .working }
 
+    private static let erased = "Tài khoản và tiến độ trên máy chủ bị xóa hẳn, không lấy lại được. Tiến độ trên máy này vẫn còn, nhưng phải có tài khoản mới học tiếp được."
+
     var body: some View {
+        Group {
+            if let account = cloud.account { page(account) } else { SignInView() }
+        }
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .confirmationDialog("Đăng xuất khỏi máy này?", isPresented: $leaving, titleVisibility: .visible) {
+            Button("Đăng xuất, giữ tiến độ trên máy") { Task { await cloud.signOut(clear: false) } }
+            Button("Đăng xuất và xóa tiến độ trên máy", role: .destructive) { Task { await cloud.signOut(clear: true) } }
+        } message: {
+            Text("Bạn phải đăng nhập lại mới học tiếp được. Tiến độ trong tài khoản vẫn còn. Nếu chọn xóa, app sẽ đồng bộ xong rồi mới xóa trên máy.")
+        }
+        .confirmationDialog("Xóa tài khoản?", isPresented: $deleting, titleVisibility: .visible) {
+            Button("Xóa tài khoản", role: .destructive) { Task { await cloud.delete() } }
+        } message: {
+            Text("\(Self.erased) App sẽ hỏi bạn đăng nhập lại để chắc đúng là bạn.")
+        }
+        .alert("Xóa tài khoản?", isPresented: $proving) {
+            SecureField("Mật khẩu", text: $password).textContentType(.password)
+            Button("Xóa tài khoản", role: .destructive, action: eraseWithPassword)
+            Button("Hủy", role: .cancel) { password = "" }
+        } message: {
+            Text("\(Self.erased) Nhập mật khẩu để chắc đúng là bạn.")
+        }
+        .onDisappear(perform: cloud.clearMessages)
+    }
+
+    private func page(_ account: Account) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Học trên nhiều máy").font(.title(32)).foregroundStyle(.white)
-                if let choice = cloud.choice {
-                    ask(choice)
-                } else if let account = cloud.account {
-                    signedIn(account)
-                } else {
-                    signedOut
+                Text("Tài khoản").font(.title(32)).foregroundStyle(.white)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(account.email).font(.system(size: 18, weight: .semibold))
+                    Text(account.usesPassword ? "Đăng nhập bằng email" : "Đăng nhập bằng Google").font(.system(size: 14)).foregroundStyle(Color.mist)
+                    Text(state).font(.system(size: 16)).foregroundStyle(Color.mist)
                 }
-                if case .failed(let text) = cloud.status {
-                    Label(text, systemImage: "exclamationmark.triangle.fill").font(.system(size: 16)).foregroundStyle(Color.gold)
-                }
+                .padding(16).frame(maxWidth: .infinity, alignment: .leading).panel()
+                if cloud.unverified { verify(account) }
+                if case .failed(let text) = cloud.status { AccountMessage(text: text) }
+                AccountMessage(text: cloud.problem)
+                AccountMessage(text: cloud.notice, good: true)
+                Button(busy ? "Đang kết nối..." : "Đồng bộ ngay") { Task { await cloud.sync(force: true) } }.buttonStyle(GoldButton())
+                Text("App tự đồng bộ khi mở, sau khi học và khi bạn rời app. Widget trên máy khác đổi theo sau khi app ở máy đó được mở.")
+                    .font(.system(size: 14)).foregroundStyle(Color.mist)
+                Button { leaving = true } label: { Text("Đăng xuất").frame(maxWidth: .infinity) }.buttonStyle(QuietButton())
+                Button("Xóa tài khoản", role: .destructive) { if account.usesPassword { proving = true } else { deleting = true } }
+                    .font(.system(size: 16, weight: .medium)).foregroundStyle(Color.bad)
+                    .frame(maxWidth: .infinity, minHeight: 44).buttonStyle(.plain)
             }
             .fixedSize(horizontal: false, vertical: true)
             .padding(20)
@@ -30,52 +68,17 @@ struct AccountView: View {
         .foregroundStyle(Color.cream)
         .disabled(busy)
         .night()
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .confirmationDialog("Đăng xuất khỏi máy này?", isPresented: $leaving, titleVisibility: .visible) {
-            Button("Đăng xuất, giữ tiến độ trên máy") { Task { await cloud.signOut(clear: false) } }
-            Button("Đăng xuất và xóa tiến độ trên máy", role: .destructive) { Task { await cloud.signOut(clear: true) } }
-        } message: {
-            Text("Tiến độ trong tài khoản vẫn còn. Nếu chọn xóa, app sẽ đồng bộ xong rồi mới xóa trên máy.")
-        }
-        .confirmationDialog("Xóa tài khoản?", isPresented: $deleting, titleVisibility: .visible) {
-            Button("Xóa tài khoản", role: .destructive) { Task { await cloud.delete() } }
-        } message: {
-            Text("Tài khoản và tiến độ trên máy chủ bị xóa hẳn, không lấy lại được. Tiến độ trên máy này vẫn còn. App sẽ hỏi bạn đăng nhập lại để chắc đúng là bạn.")
-        }
-        .onDisappear { if cloud.choice != nil { Task { await cloud.dismissChoice() } } }
+        .task { await cloud.checkVerified() }
     }
 
-    private var signedOut: some View {
-        Group {
-            Text("Đăng nhập trên từng máy để dùng chung lộ trình, tiến độ và từ của tôi. Mất mạng vẫn học được, có mạng thì app tự đồng bộ.")
-                .font(.system(size: 16)).foregroundStyle(Color.mist)
-            Button(busy ? "Đang mở Google..." : "Đăng nhập bằng Google") { Task { await cloud.signIn() } }.buttonStyle(GoldButton())
-            VStack(alignment: .leading, spacing: 12) {
-                fact("Được gửi lên", "Email Google, lộ trình, tiến độ, từ của tôi kèm câu ví dụ, kết quả luyện đề.", icon: "icloud.and.arrow.up.fill")
-                fact("Ở lại trên máy", "Bản ghi âm giọng bạn và khóa AI.", icon: "iphone")
-                fact("Ai xem được", "Chỉ tài khoản của bạn và người quản lý app. Dữ liệu nằm trên Firebase của Google.", icon: "lock.fill")
-            }
-            .padding(16).frame(maxWidth: .infinity, alignment: .leading).panel()
-            Text("Dành cho người từ 18 tuổi. Bạn xóa tài khoản được bất cứ lúc nào trong mục này.")
+    private func verify(_ account: Account) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Email chưa xác minh", systemImage: "envelope.badge.fill").font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.gold)
+            Text("Mở thư gửi tới \(account.email) rồi bấm liên kết trong thư. Xem cả thư rác. Bạn vẫn học bình thường.")
                 .font(.system(size: 14)).foregroundStyle(Color.mist)
+            Button("Gửi lại thư") { Task { await cloud.resendVerification() } }.buttonStyle(QuietButton())
         }
-    }
-
-    private func signedIn(_ account: Account) -> some View {
-        Group {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(account.email).font(.system(size: 18, weight: .semibold))
-                Text(state).font(.system(size: 16)).foregroundStyle(Color.mist)
-            }
-            .padding(16).frame(maxWidth: .infinity, alignment: .leading).panel()
-            Button(busy ? "Đang đồng bộ..." : "Đồng bộ ngay") { Task { await cloud.sync(force: true) } }.buttonStyle(GoldButton())
-            Text("App tự đồng bộ khi mở, sau khi học và khi bạn rời app. Widget trên máy khác đổi theo sau khi app ở máy đó được mở.")
-                .font(.system(size: 14)).foregroundStyle(Color.mist)
-            Button { leaving = true } label: { Text("Đăng xuất").frame(maxWidth: .infinity) }.buttonStyle(QuietButton())
-            Button("Xóa tài khoản", role: .destructive) { deleting = true }
-                .font(.system(size: 16, weight: .medium)).foregroundStyle(Color.bad)
-                .frame(maxWidth: .infinity, minHeight: 44).buttonStyle(.plain)
-        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading).panel()
     }
 
     private var state: String {
@@ -84,38 +87,23 @@ struct AccountView: View {
         return "Đồng bộ lần cuối: \(when)"
     }
 
-    private func ask(_ choice: Cloud.Choice) -> some View {
-        Group {
-            Text(choice.account.email).font(.system(size: 18, weight: .semibold))
-            Text(choice.foreign
-                ? "Tiến độ trên máy này là của một tài khoản khác. Nếu tiếp tục, máy sẽ chuyển sang tiến độ của tài khoản này. Phần của người trước mà chưa đồng bộ sẽ không còn trong app, nên hãy lưu ra tệp trước."
-                : "Tài khoản này đã có tiến độ, và máy này cũng có. Nếu cả hai đều là của bạn thì nên gộp lại, không mất cụm nào đã thuộc.")
-                .font(.system(size: 16)).foregroundStyle(Color.mist)
-            if choice.foreign {
-                Button("Chuyển sang tài khoản này") { settle(choice, merge: false) }.buttonStyle(GoldButton())
-            } else {
-                Button("Gộp lại, đều là của tôi") { settle(choice, merge: true) }.buttonStyle(GoldButton())
-                Button { settle(choice, merge: false) } label: { Text("Bỏ phần trên máy, dùng của tài khoản").frame(maxWidth: .infinity) }
-                    .buttonStyle(QuietButton())
-            }
-            Button("Hủy đăng nhập") { Task { await cloud.dismissChoice() } }
-                .font(.system(size: 16, weight: .medium)).foregroundStyle(Color.mist)
-                .frame(maxWidth: .infinity, minHeight: 44).buttonStyle(.plain)
-        }
+    private func eraseWithPassword() {
+        let typed = password
+        password = ""
+        guard !typed.isEmpty else { return }
+        Task { await cloud.delete(password: typed) }
     }
+}
 
-    private func settle(_ choice: Cloud.Choice, merge: Bool) {
-        Task { await cloud.settle(choice, merge: merge) }
-    }
+/// Lời báo lỗi hoặc báo xong. Không có chữ thì không chiếm chỗ.
+struct AccountMessage: View {
+    let text: String
+    var good = false
 
-    private func fact(_ title: String, _ text: String, icon: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: icon).font(.system(size: 18)).foregroundStyle(Color.gold).frame(width: 24)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.system(size: 16, weight: .semibold))
-                Text(text).font(.system(size: 14)).foregroundStyle(Color.mist)
-            }
+    var body: some View {
+        if !text.isEmpty {
+            Label(text, systemImage: good ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                .font(.system(size: 16)).foregroundStyle(good ? Color.good : .gold)
         }
-        .accessibilityElement(children: .combine)
     }
 }

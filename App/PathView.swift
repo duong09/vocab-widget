@@ -72,7 +72,6 @@ struct PathSetup: View {
     @State private var exam = Calendar.current.date(byAdding: .month, value: 3, to: .now) ?? .now
     @State private var level = "B1"
     @State private var restoring = false
-    @State private var joining = false
 
     private var first: Bool { !model.today.onboarded }
 
@@ -94,12 +93,9 @@ struct PathSetup: View {
             }
             .buttonStyle(GoldButton()).disabled(purpose == nil)
             if first, page == 0 {
-                HStack(spacing: 24) {
-                    if Cloud.shared.available { Button("Tôi đã có tài khoản") { joining = true } }
-                    Button("Tôi có tệp sao lưu") { restoring = true }
-                }
-                .font(.system(size: 16, weight: .medium)).foregroundStyle(Color.mist)
-                .frame(minHeight: 44).buttonStyle(.plain)
+                Button("Tôi có tệp sao lưu") { restoring = true }
+                    .font(.system(size: 16, weight: .medium)).foregroundStyle(Color.mist)
+                    .frame(minHeight: 44).buttonStyle(.plain)
             }
         }
         .padding(20)
@@ -108,7 +104,6 @@ struct PathSetup: View {
         .night()
         .onAppear(perform: fill)
         .sheet(isPresented: $restoring) { NavigationStack { BackupView() } }
-        .sheet(isPresented: $joining) { NavigationStack { AccountView() } }
     }
 
     private var header: some View {

@@ -8,6 +8,9 @@ final class Model: ObservableObject {
     @Published var opened: Card?
     /// Vừa lập lộ trình lần đầu, cần mở phần tóm tắt.
     @Published var welcome = false
+    @Published var settings = false
+    /// Cụm bấm từ widget khi Cài đặt đang mở, hiện sau khi Cài đặt đóng.
+    private var waiting: Card?
 
     init() {
         #if DEBUG
@@ -33,6 +36,21 @@ final class Model: ObservableObject {
         reload()
         WidgetCenter.shared.reloadAllTimelines()
         Task { await Board.refresh(start: true) }
+    }
+
+    /// Mở cụm từ widget. iOS chỉ hiện một tấm một lúc nên phải đóng Cài đặt trước.
+    func open(_ card: Card?) {
+        guard settings else {
+            opened = card
+            return
+        }
+        waiting = card
+        settings = false
+    }
+
+    func settingsClosed() {
+        opened = waiting
+        waiting = nil
     }
 
     func card(_ id: String) -> Card? {
@@ -63,7 +81,8 @@ struct VocabApp: App {
                 .preferredColorScheme(.dark)
                 .tint(.gold)
                 .onOpenURL { url in
-                    if url.host() == "card" { model.opened = model.card(url.lastPathComponent) }
+                    guard !Cloud.shared.locked, url.host() == "card" else { return }
+                    model.open(model.card(url.lastPathComponent))
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .vocabChanged)) { _ in
                     model.reload()
@@ -92,15 +111,35 @@ struct VocabApp: App {
         if let shot = Shots.name {
             Shots.view(shot, model: model)
         } else {
-            main
+            Gate()
         }
         #else
-        main
+        Gate()
         #endif
     }
+}
 
-    @ViewBuilder private var main: some View {
-        if model.today.onboarded { Tabs() } else { PathSetup() }
+/// Chọn màn gốc: đăng nhập, lập lộ trình, rồi mới tới các thẻ.
+struct Gate: View {
+    @EnvironmentObject private var model: Model
+    @ObservedObject private var cloud = Cloud.shared
+
+    var body: some View {
+        Group {
+            if cloud.locked {
+                SignInView()
+            } else if model.today.onboarded {
+                Tabs()
+            } else {
+                PathSetup()
+            }
+        }
+        // Các thẻ biến mất thì tấm đang mở trên đó cũng phải đóng, để lần sau không tự hiện lại.
+        .onChange(of: cloud.locked || !model.today.onboarded) { _, away in
+            guard away else { return }
+            model.settings = false
+            model.opened = nil
+        }
     }
 }
 
@@ -115,15 +154,48 @@ struct Tabs: View {
             TodayView(repick: repick).tabItem { Label("Hôm nay", systemImage: "sun.horizon.fill") }.tag(0)
             LibraryView().tabItem { Label("Kho cụm từ", systemImage: "books.vertical.fill") }.tag(1)
             WidgetTab().tabItem { Label("Widget", systemImage: "square.grid.2x2.fill") }.tag(2)
-            PracticeView(exams: exams).tabItem { Label("Luyện tập", systemImage: "moon.stars.fill") }.tag(4)
-            SettingsView().tabItem { Label("Cài đặt", systemImage: "gearshape.fill") }.tag(3)
+            PracticeView(exams: exams).tabItem { Label("Luyện tập", systemImage: "moon.stars.fill") }.tag(3)
         }
+        .sheet(isPresented: $model.settings, onDismiss: model.settingsClosed) { SettingsView() }
         .sheet(item: $model.opened) { CardSheet(card: $0) }
         .fullScreenCover(isPresented: $model.welcome, onDismiss: model.reload) { PathView(fresh: true) }
     }
 }
 
 // MARK: - Thành phần dùng chung
+
+/// Bánh răng ở góc trên bên phải của mọi thẻ.
+struct SettingsButton: View {
+    @EnvironmentObject private var model: Model
+
+    var body: some View {
+        Button { model.settings = true } label: {
+            Image(systemName: "gearshape.fill").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
+                .frame(width: 44, height: 44).contentShape(.rect)
+        }
+        .buttonStyle(.plain).accessibilityLabel("Cài đặt")
+    }
+}
+
+/// Đầu trang đứng yên của một thẻ: tên, phần thêm nếu có, rồi bánh răng.
+struct TabHeader<Extra: View>: View {
+    let title: String
+    @ViewBuilder let extra: Extra
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(title).font(.title(32)).foregroundStyle(.white)
+            Spacer(minLength: 0)
+            extra
+            SettingsButton()
+        }
+        .padding(.leading, 20).padding(.trailing, 12).padding(.vertical, 8)
+    }
+}
+
+extension TabHeader where Extra == EmptyView {
+    init(title: String) { self.init(title: title) { EmptyView() } }
+}
 
 struct GoldButton: ButtonStyle {
     @Environment(\.isEnabled) private var enabled

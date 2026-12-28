@@ -57,7 +57,12 @@ struct LibraryView: View {
             .navigationTitle("Kho cụm từ")
             .toolbarBackground(.hidden, for: .navigationBar)
             .searchable(text: $search, prompt: "Tìm cụm hoặc nghĩa")
-            .toolbar { Button { adding = true } label: { Image(systemName: "plus") }.accessibilityLabel("Thêm từ muốn học") }
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button { adding = true } label: { Image(systemName: "plus") }.accessibilityLabel("Thêm từ muốn học")
+                    SettingsButton()
+                }
+            }
             .fullScreenCover(isPresented: $adding) { AddWord() }
             .navigationDestination(for: Card.self) { CardView(card: $0) }
         }
@@ -74,79 +79,9 @@ struct WidgetTab: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("Widget").font(.title(34)).foregroundStyle(.white)
-                    VStack(alignment: .leading, spacing: 10) {
-                        mode("Hiện đủ", "Luôn hiện các thông tin bạn chọn ở phần tùy chỉnh.", false)
-                        mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi trước: khi cho cụm để chọn nghĩa tiếng Anh, khi cho nghĩa tiếng Việt để chọn cụm tiếng Anh. Đúng 3 lần liên tiếp trong ngày thì cụm mới tính là đã thuộc, cụm đến hạn thì lên mốc.", true)
-                        Text("Công tắc trên widget: xanh lá là Kiểm tra trước, xám là Hiện đủ.").font(.system(size: 14)).foregroundStyle(Color.mist)
-                    }
-                    NavigationLink {
-                        CustomizeView()
-                    } label: {
-                        HStack(spacing: 14) {
-                            Image(systemName: "slider.horizontal.3").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("Tùy chỉnh hiển thị").font(.system(size: 17, weight: .bold))
-                                Text("Chọn thông tin, thời gian đổi cụm, chữ in hoa.").font(.system(size: 14)).foregroundStyle(Color.mist)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
-                        }
-                        .padding(16).panel().contentShape(.rect)
-                    }
-                    .buttonStyle(.plain)
-                    VStack(alignment: .leading, spacing: 8) {
-                        Toggle(isOn: $board) { Text("Khung to ở Màn hình khóa").font(.system(size: 17, weight: .bold)) }
-                        Text("Giống widget cỡ vừa ở Màn hình chính. Bấm Tiếp để đổi cụm. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
-                            .font(.system(size: 14)).foregroundStyle(Color.mist)
-                        if board, !Board.allowed {
-                            Text("Hãy bật Hoạt động trực tiếp cho app Sumhy trong Cài đặt của iPhone.")
-                                .font(.system(size: 14)).foregroundStyle(Color.bad)
-                        }
-                    }
-                    .padding(16).panel()
-                    .onChange(of: board) { _, now in
-                        Board.on = now
-                        Task { await Board.refresh(start: true) }
-                    }
-                    if let entry {
-                        label("Màn hình khóa, khung to")
-                        HomeCard(entry: entry, compact: true, always: true)
-                            .padding(12).frame(height: 160)
-                            .background { NightSky(stars: 0.35) }
-                            .clipShape(.rect(cornerRadius: 24)).padding(.horizontal, -12)
-                        label("Màn hình chính, cỡ lớn")
-                        HomeFrame(entry: entry).padding(.horizontal, -12)
-                        label("Màn hình khóa, ô nhỏ dưới đồng hồ")
-                        HStack(spacing: 14) {
-                            LockCard(entry: entry).frame(width: 172, height: 76)
-                            RoundSwitch(quiz: model.today.quizMode).frame(width: 72, height: 72)
-                        }
-                        .foregroundStyle(.white)
-                        .padding(18).frame(maxWidth: .infinity)
-                        .background(Color(hex: 0x0A1830), in: .rect(cornerRadius: 24))
-                        Text("Bấm được ngay ở đây để thử. Bấm ở đây tính như bấm trên widget thật.")
-                            .font(.system(size: 14)).foregroundStyle(Color.mist)
-                    }
-                    steps("Tự hiện khung to mỗi sáng", [
-                        "Mở app Phím tắt, chọn Tự động hóa, chạm dấu cộng.",
-                        "Chọn Thời gian trong ngày, đặt giờ, lặp hằng ngày, chọn Chạy ngay lập tức.",
-                        "Tìm Sumhy, chọn Hiện khung từ vựng ở Màn hình khóa.",
-                    ])
-                    steps("Thêm ô nhỏ vào Màn hình khóa", [
-                        "Nhấn giữ Màn hình khóa, chọn Tùy chỉnh, rồi chọn Màn hình khóa.",
-                        "Chạm vào ô widget dưới đồng hồ, tìm Sumhy.",
-                        "Thêm widget chữ nhật. Muốn có công tắc thì thêm cả widget tròn.",
-                        "Khi máy đang khóa, nút chỉ chạy sau khi mở khóa bằng Face ID hoặc mật mã.",
-                    ])
-                    steps("Thêm vào Màn hình chính", [
-                        "Nhấn giữ chỗ trống trên Màn hình chính, chạm Sửa, rồi Thêm tiện ích.",
-                        "Tìm Sumhy, chọn cỡ vừa hoặc cỡ lớn rồi chạm Thêm tiện ích. Cả hai rộng hết hàng.",
-                    ])
-                }
-                .padding(20)
+            VStack(spacing: 0) {
+                TabHeader(title: "Widget")
+                content
             }
             .foregroundStyle(Color.cream)
             .night()
@@ -154,6 +89,82 @@ struct WidgetTab: View {
         }
         .onAppear(perform: load)
         .onReceive(model.$today) { _ in load() }
+    }
+
+    private var content: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 10) {
+                    mode("Hiện đủ", "Luôn hiện các thông tin bạn chọn ở phần tùy chỉnh.", false)
+                    mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi trước: khi cho cụm để chọn nghĩa tiếng Anh, khi cho nghĩa tiếng Việt để chọn cụm tiếng Anh. Đúng 3 lần liên tiếp trong ngày thì cụm mới tính là đã thuộc, cụm đến hạn thì lên mốc.", true)
+                    Text("Công tắc trên widget: xanh lá là Kiểm tra trước, xám là Hiện đủ.").font(.system(size: 14)).foregroundStyle(Color.mist)
+                }
+                NavigationLink {
+                    CustomizeView()
+                } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: "slider.horizontal.3").font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.gold)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Tùy chỉnh hiển thị").font(.system(size: 17, weight: .bold))
+                            Text("Chọn thông tin, thời gian đổi cụm, chữ in hoa.").font(.system(size: 14)).foregroundStyle(Color.mist)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
+                    }
+                    .padding(16).panel().contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                VStack(alignment: .leading, spacing: 8) {
+                    Toggle(isOn: $board) { Text("Khung to ở Màn hình khóa").font(.system(size: 17, weight: .bold)) }
+                    Text("Giống widget cỡ vừa ở Màn hình chính. Bấm Tiếp để đổi cụm. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
+                        .font(.system(size: 14)).foregroundStyle(Color.mist)
+                    if board, !Board.allowed {
+                        Text("Hãy bật Hoạt động trực tiếp cho app Sumhy trong Cài đặt của iPhone.")
+                            .font(.system(size: 14)).foregroundStyle(Color.bad)
+                    }
+                }
+                .padding(16).panel()
+                .onChange(of: board) { _, now in
+                    Board.on = now
+                    Task { await Board.refresh(start: true) }
+                }
+                if let entry {
+                    label("Màn hình khóa, khung to")
+                    HomeCard(entry: entry, compact: true, always: true)
+                        .padding(12).frame(height: 160)
+                        .background { NightSky(stars: 0.35) }
+                        .clipShape(.rect(cornerRadius: 24)).padding(.horizontal, -12)
+                    label("Màn hình chính, cỡ lớn")
+                    HomeFrame(entry: entry).padding(.horizontal, -12)
+                    label("Màn hình khóa, ô nhỏ dưới đồng hồ")
+                    HStack(spacing: 14) {
+                        LockCard(entry: entry).frame(width: 172, height: 76)
+                        RoundSwitch(quiz: model.today.quizMode).frame(width: 72, height: 72)
+                    }
+                    .foregroundStyle(.white)
+                    .padding(18).frame(maxWidth: .infinity)
+                    .background(Color(hex: 0x0A1830), in: .rect(cornerRadius: 24))
+                    Text("Bấm được ngay ở đây để thử. Bấm ở đây tính như bấm trên widget thật.")
+                        .font(.system(size: 14)).foregroundStyle(Color.mist)
+                }
+                steps("Tự hiện khung to mỗi sáng", [
+                    "Mở app Phím tắt, chọn Tự động hóa, chạm dấu cộng.",
+                    "Chọn Thời gian trong ngày, đặt giờ, lặp hằng ngày, chọn Chạy ngay lập tức.",
+                    "Tìm Sumhy, chọn Hiện khung từ vựng ở Màn hình khóa.",
+                ])
+                steps("Thêm ô nhỏ vào Màn hình khóa", [
+                    "Nhấn giữ Màn hình khóa, chọn Tùy chỉnh, rồi chọn Màn hình khóa.",
+                    "Chạm vào ô widget dưới đồng hồ, tìm Sumhy.",
+                    "Thêm widget chữ nhật. Muốn có công tắc thì thêm cả widget tròn.",
+                    "Khi máy đang khóa, nút chỉ chạy sau khi mở khóa bằng Face ID hoặc mật mã.",
+                ])
+                steps("Thêm vào Màn hình chính", [
+                    "Nhấn giữ chỗ trống trên Màn hình chính, chạm Sửa, rồi Thêm tiện ích.",
+                    "Tìm Sumhy, chọn cỡ vừa hoặc cỡ lớn rồi chạm Thêm tiện ích. Cả hai rộng hết hàng.",
+                ])
+            }
+            .padding(20)
+        }
     }
 
     private func load() {
@@ -200,12 +211,16 @@ struct WidgetTab: View {
 
 struct SettingsView: View {
     @EnvironmentObject private var model: Model
+    @Environment(\.dismiss) private var dismiss
+    /// Cuộn sẵn tới mục Tài khoản, chỉ dùng khi chụp ảnh kiểm tra.
+    var atAccount = false
     @State private var profile = false
     @State private var confirmReset = false
     @State private var measuring = false
     @State private var hasKey = AI.ready
     @State private var voice = VoiceKind.chosen
     @ObservedObject private var cloud = Cloud.shared
+    private static let accountID = "tai-khoan"
     private static let sample = "Good things take time, so keep going."
 
     private var version: String {
@@ -219,103 +234,111 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Group {
-                    Section {
-                        NavigationLink { KeyView() } label: { LabeledContent { Text(hasKey ? "Đã có" : "Chưa có") } label: { Label("Khóa AI miễn phí", systemImage: "key.fill") } }
-                    } header: {
-                        Text("Viết từ mới và chấm câu")
-                    } footer: {
-                        Text("Bấm vào để xem 3 bước lấy khóa. Khóa do bạn tự lấy ở Google, không mất tiền. Không có khóa thì app vẫn học, đọc và chấm phát âm bình thường.")
-                    }
-                    Section("Học") {
-                        Picker("Mục tiêu hôm nay", selection: goal) {
-                            if !model.today.goalChosen { Text("Chưa chọn").tag(0) }
-                            ForEach(Set(goals + [model.today.goal]).sorted(), id: \.self) { Text("\($0) cụm").tag($0) }
-                        }
-                        Button("Đổi trình độ và chủ đề") { profile = true }
-                        LabeledContent("Trình độ", value: model.today.level)
-                        LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
-                    }
-                    Section {
-                        Button { measuring = true } label: {
-                            LabeledContent(model.today.vocab == nil ? "Đo vốn từ" : "Xem kết quả hoặc đo lại", value: model.today.vocab?.text ?? "Chưa đo")
-                        }
-                    } header: {
-                        Text("Vốn từ")
-                    } footer: {
-                        Text("Con số là ước lượng. Nên đo lại sau vài tháng để thấy tiến bộ.")
-                    }
-                    Section {
-                        Picker("Giọng", selection: $voice) { ForEach(VoiceKind.allCases) { Text($0.name).tag($0) } }
-                            .onChange(of: voice) { _, now in
-                                VoiceKind.chosen = now
-                                Voice.say(Self.sample)
-                            }
-                        Button("Nghe thử") { Voice.say(Self.sample) }
-                    } header: {
-                        Text("Giọng đọc mẫu")
-                    } footer: {
-                        Text(voice == .iphone
-                            ? "App đang dùng giọng \(Voice.name). Muốn hay hơn, mở Cài đặt của iPhone, Trợ năng, Đọc và nói (bản cũ ghi Nội dung được đọc), Giọng nói, Tiếng Anh, rồi tải Ava hoặc Zoe bản Premium."
-                            : "Giọng Kokoro nằm sẵn trong app, miễn phí và không cần mạng. Câu nào nghe lần đầu có thể phải đợi một chút, lần sau nghe ngay.")
-                    }
-                    Section {
-                        LabeledContent("Cách chấm", value: "Ngay trên iPhone")
-                    } header: {
-                        Text("Chấm phát âm")
-                    } footer: {
-                        Text("Không cần mạng, tài khoản hay khóa. Bản ghi không rời iPhone và bị xóa sau khi chấm.")
-                    }
-                    Section {
-                        LabeledContent("Phiên bản Sumhy", value: version)
-                        LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
-                        if let g = SharedFolder.place.group { Text(g).font(.footnote).foregroundStyle(.secondary) }
-                    } header: {
-                        Text("Kiểm tra máy")
-                    } footer: {
-                        Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
-                    }
-                    if cloud.available {
-                        Section {
-                            NavigationLink { AccountView() } label: {
-                                LabeledContent { Text(cloud.account == nil ? "Chưa đăng nhập" : "Đang bật") } label: { Label("Tài khoản", systemImage: "arrow.triangle.2.circlepath") }
-                            }
-                        } header: {
-                            Text("Học trên nhiều máy")
-                        } footer: {
-                            Text("Đăng nhập bằng Google để các máy của bạn dùng chung tiến độ. Không đăng nhập vẫn học được bình thường.")
-                        }
-                    }
-                    Section {
-                        NavigationLink("Sao lưu và khôi phục") { BackupView() }
-                        Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
-                    } header: {
-                        Text("Dữ liệu học")
-                    } footer: {
-                        Text("Khi xóa, từ bạn tự thêm vẫn được giữ. Nên lưu tiến độ ra tệp trước khi đổi điện thoại hoặc xóa app.")
-                    }
-                    Section("Nguồn") {
-                        Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Giọng đọc mẫu là Kokoro-82M của hexgrad (Apache-2.0). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
-                            .font(.footnote).foregroundStyle(.secondary)
-                    }
+            ScrollViewReader { reader in
+                form.onAppear {
+                    hasKey = AI.ready
+                    voice = .chosen
+                    if atAccount { Task { reader.scrollTo(Self.accountID, anchor: .center) } }
                 }
-                .listRowBackground(Color.panel)
-            }
-            .onAppear {
-                hasKey = AI.ready
-                voice = .chosen
             }
             .scrollContentBackground(.hidden)
             .environment(\.defaultMinListRowHeight, 48)
             .night()
             .navigationTitle("Cài đặt")
             .toolbarBackground(.hidden, for: .navigationBar)
+            .toolbar { Button("Đóng") { dismiss() } }
         }
         .sheet(isPresented: $profile) { Onboarding() }
         .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView(stage: model.today.vocab == nil ? .intro : .result) }
         .confirmationDialog(cloud.account == nil ? "Xóa hết tiến độ học? Chỉ lấy lại được nếu bạn đã lưu ra tệp." : "Xóa hết tiến độ học trên mọi máy của tài khoản này? Chỉ lấy lại được nếu bạn đã lưu ra tệp.", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Xóa hết", role: .destructive) { model.change("reset") }
+        }
+    }
+
+    private var form: some View {
+        Form {
+            Group {
+                Section {
+                    NavigationLink { KeyView() } label: { LabeledContent { Text(hasKey ? "Đã có" : "Chưa có") } label: { Label("Khóa AI miễn phí", systemImage: "key.fill") } }
+                } header: {
+                    Text("Viết từ mới và chấm câu")
+                } footer: {
+                    Text("Bấm vào để xem 3 bước lấy khóa. Khóa do bạn tự lấy ở Google, không mất tiền. Không có khóa thì app vẫn học, đọc và chấm phát âm bình thường.")
+                }
+                Section("Học") {
+                    Picker("Mục tiêu hôm nay", selection: goal) {
+                        if !model.today.goalChosen { Text("Chưa chọn").tag(0) }
+                        ForEach(Set(goals + [model.today.goal]).sorted(), id: \.self) { Text("\($0) cụm").tag($0) }
+                    }
+                    Button("Đổi trình độ và chủ đề") { profile = true }
+                    LabeledContent("Trình độ", value: model.today.level)
+                    LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
+                }
+                Section {
+                    Button { measuring = true } label: {
+                        LabeledContent(model.today.vocab == nil ? "Đo vốn từ" : "Xem kết quả hoặc đo lại", value: model.today.vocab?.text ?? "Chưa đo")
+                    }
+                } header: {
+                    Text("Vốn từ")
+                } footer: {
+                    Text("Con số là ước lượng. Nên đo lại sau vài tháng để thấy tiến bộ.")
+                }
+                Section {
+                    Picker("Giọng", selection: $voice) { ForEach(VoiceKind.allCases) { Text($0.name).tag($0) } }
+                        .onChange(of: voice) { _, now in
+                            VoiceKind.chosen = now
+                            Voice.say(Self.sample)
+                        }
+                    Button("Nghe thử") { Voice.say(Self.sample) }
+                } header: {
+                    Text("Giọng đọc mẫu")
+                } footer: {
+                    Text(voice == .iphone
+                        ? "App đang dùng giọng \(Voice.name). Muốn hay hơn, mở Cài đặt của iPhone, Trợ năng, Đọc và nói (bản cũ ghi Nội dung được đọc), Giọng nói, Tiếng Anh, rồi tải Ava hoặc Zoe bản Premium."
+                        : "Giọng Kokoro nằm sẵn trong app, miễn phí và không cần mạng. Câu nào nghe lần đầu có thể phải đợi một chút, lần sau nghe ngay.")
+                }
+                Section {
+                    LabeledContent("Cách chấm", value: "Ngay trên iPhone")
+                } header: {
+                    Text("Chấm phát âm")
+                } footer: {
+                    Text("Không cần mạng hay khóa. Bản ghi không rời iPhone và bị xóa sau khi chấm.")
+                }
+                Section {
+                    LabeledContent("Phiên bản Sumhy", value: version)
+                    LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
+                    if let g = SharedFolder.place.group { Text(g).font(.footnote).foregroundStyle(.secondary) }
+                } header: {
+                    Text("Kiểm tra máy")
+                } footer: {
+                    Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
+                }
+                if cloud.available {
+                    Section {
+                        NavigationLink { AccountView() } label: {
+                            LabeledContent { Text(cloud.account == nil ? "Cần đăng nhập lại" : "Đang bật") } label: { Label("Tài khoản", systemImage: "arrow.triangle.2.circlepath") }
+                        }
+                        .id(Self.accountID)
+                    } header: {
+                        Text("Học trên nhiều máy")
+                    } footer: {
+                        Text("Các máy đăng nhập cùng tài khoản thì dùng chung tiến độ. Mất mạng vẫn học được bình thường.")
+                    }
+                }
+                Section {
+                    NavigationLink("Sao lưu và khôi phục") { BackupView() }
+                    Button("Xóa hết tiến độ", role: .destructive) { confirmReset = true }
+                } header: {
+                    Text("Dữ liệu học")
+                } footer: {
+                    Text("Khi xóa, từ bạn tự thêm vẫn được giữ. Nên lưu tiến độ ra tệp trước khi đổi điện thoại hoặc xóa app.")
+                }
+                Section("Nguồn") {
+                    Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Giọng đọc mẫu là Kokoro-82M của hexgrad (Apache-2.0). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+            .listRowBackground(Color.panel)
         }
     }
 }
@@ -368,8 +391,12 @@ enum Shots {
         case "path": PathView()
         case "path-fresh": PathView(fresh: true)
         case "backup": NavigationStack { BackupView() }
-        case let a where a.hasPrefix("account"): NavigationStack { AccountView() }.onAppear { Cloud.shared.pose(String(a.dropFirst(8))) }
+        case let a where a.hasPrefix("account"): NavigationStack { AccountView(proving: a == "account-delete") }.onAppear { Cloud.shared.pose(String(a.dropFirst(8))) }
+        case "gate": Gate()
+        case let s where s.hasPrefix("signin"): SignInView(creating: false, email: s == "signin" ? "" : "nguoihoc@example.com").onAppear { Cloud.shared.pose(String(s.dropFirst(7))) }
+        case let s where s.hasPrefix("signup"): SignInView(creating: true, email: s == "signup" ? "" : "nguoihoc@example.com").onAppear { Cloud.shared.pose(String(s.dropFirst(7))) }
         case "today": Tabs()
+        case "today-expired": Tabs().onAppear { Cloud.shared.pose("expired") }
         case "today-goal": Tabs(repick: true)
         case let r where r.hasPrefix("round-"): RoundShot(name: r)
         case let f where f.hasPrefix("fitr-"): if let c = model.card(String(f.dropFirst(5))) { ReverseGallery(card: c) }
@@ -378,7 +405,8 @@ enum Shots {
         case "library": Tabs(tab: 1)
         case "library-psy": LibraryView(category: "psy")
         case "widget": Tabs(tab: 2)
-        case "settings": Tabs(tab: 3)
+        case "settings": Tabs().onAppear { model.settings = true }
+        case "settings-account": SettingsView(atAccount: true).onAppear { Cloud.shared.pose("in") }
         case "customize": NavigationStack { CustomizeView() }
         case "customize-lock": NavigationStack { CustomizeView(onLock: true) }
         case "card": if let c = model.today.new.first { LessonView(card: c) }
@@ -414,8 +442,8 @@ enum Shots {
         case "wide-plain": WidthGallery(ids: ["v02", "v67", "t110", "m01"], look: Look())
         case "wide-result": WidthGallery(ids: ["v02", "v67", "t110", "m01"], kind: "result")
         case "gallery": WidgetGallery()
-        case "practice": Tabs(tab: 4)
-        case "exams": Tabs(tab: 4, exams: true)
+        case "practice": Tabs(tab: 3)
+        case "exams": Tabs(tab: 3, exams: true)
         case let e where e.hasPrefix("exam-"): ExamShot(name: e)
         case "quiz-pass": QuizView(level: 1, results: Array(repeating: true, count: 9) + [false])
         case "quiz-fail": QuizView(level: 1, results: [true, false, true, false, false, true, true, true, false, true])
