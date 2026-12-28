@@ -215,7 +215,7 @@ struct ExamSetup: View {
                     }
                 }
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.hidden).shadowRoom()
             Button(parts.isEmpty ? "Chọn ít nhất một phần" : "Làm \(count) câu trong \(minutes) phút") { start(parts) }
                 .buttonStyle(GoldButton()).disabled(parts.isEmpty)
         }
@@ -741,7 +741,7 @@ struct ExamScore: View {
                         .multilineTextAlignment(.center)
                 }
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.hidden).shadowRoom()
             Button("Xem lại từng câu", action: again).buttonStyle(GoldButton())
         }
         .padding(20)

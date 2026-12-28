@@ -170,7 +170,7 @@ struct VocabTestView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.hidden).shadowRoom()
             Button("Xong") { dismiss() }.buttonStyle(GoldButton())
             Button("Đo lại") { start() }.font(.system(size: 15, weight: .medium)).foregroundStyle(Color.mist)
                 .frame(minHeight: 44).buttonStyle(.plain)

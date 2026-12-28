@@ -147,7 +147,7 @@ struct AddWord: View {
                 if !AI.ready { KeyHint(text: "Có khóa AI miễn phí thì app tự viết nghĩa tiếng Việt và ba câu ví dụ. Chưa có thì app lấy từ từ điển mở, phần thiếu bạn tự điền.") }
             }
         }
-        .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
+        .scrollIndicators(.hidden).shadowRoom().scrollDismissesKeyboard(.interactively)
         .onAppear {
             if text.isEmpty { typing = true } else if auto && AI.ready { create() }
         }
@@ -215,7 +215,7 @@ struct AddWord: View {
                     if !d.note.isEmpty { Text(d.note).font(.system(size: 14)).foregroundStyle(Color.mist) }
                 }
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.hidden).shadowRoom()
             .task(id: d) {
                 Voice.sounds = d.sounds
                 await Voice.prepare(d.text)
@@ -300,7 +300,7 @@ struct AddWord: View {
                     Text("Mỗi lần ôn, app dùng một câu ví dụ khác.").font(.system(size: 14)).foregroundStyle(Color.mist)
                 }
             }
-            .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
+            .scrollIndicators(.hidden).shadowRoom().scrollDismissesKeyboard(.interactively)
             if !problem.isEmpty {
                 Text(problem).font(.system(size: 15)).foregroundStyle(Color.bad).frame(maxWidth: .infinity, alignment: .leading)
             }

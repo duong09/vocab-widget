@@ -128,7 +128,7 @@ struct Onboarding: View {
                 .padding(.horizontal, 4)
             }
         }
-        .scrollIndicators(.hidden)
+        .scrollIndicators(.hidden).shadowRoom()
     }
 
     private func heading(_ text: String) -> some View {

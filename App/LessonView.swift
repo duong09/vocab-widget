@@ -73,7 +73,7 @@ struct LessonView: View {
             }
             switch stage {
             case .card:
-                ScrollView { CardBody(card: card) }.scrollIndicators(.hidden)
+                ScrollView { CardBody(card: card) }.scrollIndicators(.hidden).shadowRoom()
                 Button("Bắt đầu \(total) vòng") { begin() }.buttonStyle(GoldButton())
             case .choose:
                 if let item = rounds.first {
@@ -259,7 +259,7 @@ struct SpeakView: View {
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 8)
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.hidden).shadowRoom()
             controls
         }
         .onAppear {

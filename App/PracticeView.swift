@@ -284,7 +284,7 @@ struct QuizView: View {
             }
             .modifier(QuizFrame())
         }
-        .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
         Button("Câu tiếp theo") { next(!missed) }.buttonStyle(GoldButton()).disabled(matched.count < item.pairs.count)
     }
 
@@ -381,7 +381,7 @@ struct QuizView: View {
             }
             .multilineTextAlignment(.center)
         }
-        .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
         if passed, level < last {
             Button("Cấp tiếp theo") { start(level + 1) }.buttonStyle(GoldButton())
         } else if !passed {
@@ -416,7 +416,7 @@ struct QuizSingle: View {
                 }
                 .modifier(QuizFrame())
             }
-            .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
             .onChange(of: checked) { _, now in if now { withAnimation { reader.scrollTo(item.answer) } } }
         }
         // Lời giải nằm dưới danh sách, không đè lên đáp án.

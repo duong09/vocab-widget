@@ -88,3 +88,11 @@ private struct GlassEdge<S: InsettableShape>: View {
             startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 }
+
+extension View {
+    /// Chừa chỗ cho bóng đổ của khung kính: vùng cuộn rộng thêm mỗi phía, nội dung vẫn đứng yên chỗ cũ.
+    /// Thiếu chỗ này thì mép vùng cuộn cắt bóng, lộ góc vuông quanh khung bo tròn.
+    func shadowRoom(_ room: CGFloat = 12) -> some View {
+        contentMargins(.all, room, for: .scrollContent).padding(-room)
+    }
+}

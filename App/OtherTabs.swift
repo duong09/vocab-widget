@@ -288,18 +288,18 @@ struct SettingsView: View {
                 Section {
                     NavigationLink { KeyView() } label: { LabeledContent { Text(hasKey ? "Đã có" : "Chưa có") } label: { Label("Khóa AI miễn phí", systemImage: "key.fill") } }
                 } header: {
-                    Text("Viết từ mới và chấm câu")
+                    Text("Viết từ mới và chấm câu").foregroundStyle(Color.mist)
                 } footer: {
-                    Text("Bấm vào để xem 3 bước lấy khóa. Khóa do bạn tự lấy ở Google, không mất tiền. Không có khóa thì app vẫn học, đọc và chấm phát âm bình thường.")
+                    Text("Bấm vào để xem 3 bước lấy khóa. Khóa do bạn tự lấy ở Google, không mất tiền. Không có khóa thì app vẫn học, đọc và chấm phát âm bình thường.").foregroundStyle(Color.mist)
                 }
                 Section {
                     AppearancePicker()
                 } header: {
-                    Text("Giao diện")
+                    Text("Giao diện").foregroundStyle(Color.mist)
                 } footer: {
-                    Text("Hệ thống là đổi theo cài đặt Sáng, Tối của iPhone. Widget ở Màn hình chính cũng đổi theo lựa chọn này.")
+                    Text("Hệ thống là đổi theo cài đặt Sáng, Tối của iPhone. Widget ở Màn hình chính cũng đổi theo lựa chọn này.").foregroundStyle(Color.mist)
                 }
-                Section("Học") {
+                Section {
                     Picker("Mục tiêu hôm nay", selection: goal) {
                         if !model.today.goalChosen { Text("Chưa chọn").tag(0) }
                         ForEach(Set(goals + [model.today.goal]).sorted(), id: \.self) { Text("\($0) cụm").tag($0) }
@@ -307,15 +307,17 @@ struct SettingsView: View {
                     Button("Đổi trình độ và chủ đề") { profile = true }
                     LabeledContent("Trình độ", value: model.today.level)
                     LabeledContent("Chủ đề đang học", value: "\(model.today.topics.count)")
+                } header: {
+                    Text("Học").foregroundStyle(Color.mist)
                 }
                 Section {
                     Button { measuring = true } label: {
                         LabeledContent(model.today.vocab == nil ? "Đo vốn từ" : "Xem kết quả hoặc đo lại", value: model.today.vocab?.text ?? "Chưa đo")
                     }
                 } header: {
-                    Text("Vốn từ")
+                    Text("Vốn từ").foregroundStyle(Color.mist)
                 } footer: {
-                    Text("Con số là ước lượng. Nên đo lại sau vài tháng để thấy tiến bộ.")
+                    Text("Con số là ước lượng. Nên đo lại sau vài tháng để thấy tiến bộ.").foregroundStyle(Color.mist)
                 }
                 Section {
                     Picker("Giọng", selection: $voice) { ForEach(VoiceKind.allCases) { Text($0.name).tag($0) } }
@@ -325,27 +327,27 @@ struct SettingsView: View {
                         }
                     Button("Nghe thử") { Voice.say(Self.sample) }
                 } header: {
-                    Text("Giọng đọc mẫu")
+                    Text("Giọng đọc mẫu").foregroundStyle(Color.mist)
                 } footer: {
                     Text(voice == .iphone
                         ? "App đang dùng giọng \(Voice.name). Muốn hay hơn, mở Cài đặt của iPhone, Trợ năng, Đọc và nói (bản cũ ghi Nội dung được đọc), Giọng nói, Tiếng Anh, rồi tải Ava hoặc Zoe bản Premium."
-                        : "Giọng Kokoro nằm sẵn trong app, miễn phí và không cần mạng. Câu nào nghe lần đầu có thể phải đợi một chút, lần sau nghe ngay.")
+                        : "Giọng Kokoro nằm sẵn trong app, miễn phí và không cần mạng. Câu nào nghe lần đầu có thể phải đợi một chút, lần sau nghe ngay.").foregroundStyle(Color.mist)
                 }
                 Section {
                     LabeledContent("Cách chấm", value: "Ngay trên iPhone")
                 } header: {
-                    Text("Chấm phát âm")
+                    Text("Chấm phát âm").foregroundStyle(Color.mist)
                 } footer: {
-                    Text("Không cần mạng hay khóa. Bản ghi không rời iPhone và bị xóa sau khi chấm.")
+                    Text("Không cần mạng hay khóa. Bản ghi không rời iPhone và bị xóa sau khi chấm.").foregroundStyle(Color.mist)
                 }
                 Section {
                     LabeledContent("Phiên bản Sumhy", value: version)
                     LabeledContent("App và widget chung dữ liệu", value: SharedFolder.place.group == nil ? "Không" : "Có")
                     if let g = SharedFolder.place.group { Text(g).font(.footnote).foregroundStyle(.secondary) }
                 } header: {
-                    Text("Kiểm tra máy")
+                    Text("Kiểm tra máy").foregroundStyle(Color.mist)
                 } footer: {
-                    Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.")
+                    Text("Nếu ghi Không, widget sẽ không thấy mục tiêu và cụm bạn đã học trong app.").foregroundStyle(Color.mist)
                 }
                 if cloud.available {
                     Section {
@@ -354,22 +356,24 @@ struct SettingsView: View {
                         }
                         .id(Self.accountID)
                     } header: {
-                        Text("Học trên nhiều máy")
+                        Text("Học trên nhiều máy").foregroundStyle(Color.mist)
                     } footer: {
-                        Text("Các máy đăng nhập cùng tài khoản thì dùng chung tiến độ. Mất mạng vẫn học được bình thường.")
+                        Text("Các máy đăng nhập cùng tài khoản thì dùng chung tiến độ. Mất mạng vẫn học được bình thường.").foregroundStyle(Color.mist)
                     }
                 }
                 Section {
                     NavigationLink("Sao lưu và khôi phục") { BackupView() }
                     Button(wiping ? "Đang sao lưu trước khi xóa..." : "Xóa hết tiến độ", role: .destructive) { confirmReset = true }.disabled(wiping)
                 } header: {
-                    Text("Dữ liệu học")
+                    Text("Dữ liệu học").foregroundStyle(Color.mist)
                 } footer: {
-                    Text("Khi xóa, từ bạn tự thêm vẫn được giữ. Đang đăng nhập thì app lưu một bản lên tài khoản trước, và bạn khôi phục được trong mục Sao lưu và khôi phục.")
+                    Text("Khi xóa, từ bạn tự thêm vẫn được giữ. Đang đăng nhập thì app lưu một bản lên tài khoản trước, và bạn khôi phục được trong mục Sao lưu và khôi phục.").foregroundStyle(Color.mist)
                 }
-                Section("Nguồn") {
+                Section {
                     Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Giọng đọc mẫu là Kokoro-82M của hexgrad (Apache-2.0). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(Color.mist)
+                } header: {
+                    Text("Nguồn").foregroundStyle(Color.mist)
                 }
             }
             .listRowBackground(Color.frost.opacity(0.5))

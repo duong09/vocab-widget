@@ -32,7 +32,7 @@ struct SentenceView: View {
                             .font(.system(size: 14)).foregroundStyle(Color.mist).frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
-                .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
+                .scrollIndicators(.hidden).shadowRoom().scrollDismissesKeyboard(.interactively)
                 Button(action: check) {
                     if busy { ProgressView().tint(Color.ink) } else { Text(verdict == nil ? "Chấm câu này" : "Viết câu khác") }
                 }

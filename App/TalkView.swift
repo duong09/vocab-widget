@@ -209,7 +209,7 @@ struct TalkCover: View {
                 }
                 .padding(.bottom, 8)
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.hidden).shadowRoom()
             if talk.made, AI.ready {
                 HStack(spacing: 12) {
                     Button { again(easier: false) } label: { Label("Soạn lại", systemImage: "arrow.clockwise").frame(maxWidth: .infinity) }
@@ -281,7 +281,7 @@ struct TalkView: View {
                 ending
             } else {
                 lamps
-                ScrollView { talking.padding(.vertical, 4) }.scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+                ScrollView { talking.padding(.vertical, 4) }.scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
                 controls
             }
         }
@@ -545,7 +545,7 @@ struct TalkView: View {
                 }
                 .multilineTextAlignment(.leading)
             }
-            .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
             Button("Nói lại, không nhìn chữ") { run.begin(hidden: true) }.buttonStyle(GoldButton())
             Button(action: close) { Text("Xong").frame(maxWidth: .infinity) }.buttonStyle(QuietButton())
         }

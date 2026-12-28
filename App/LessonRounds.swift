@@ -84,7 +84,7 @@ struct TypeRound: View {
                 }
                 .modifier(QuizFrame())
             }
-            .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
             if let result {
                 HStack(spacing: 14) {
                     Moon(happy: result)

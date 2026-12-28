@@ -39,7 +39,7 @@ struct ReadingView: View {
                             }
                             .padding(.bottom, 20)
                         }
-                        .scrollIndicators(.hidden)
+                        .scrollIndicators(.hidden).shadowRoom()
                         .onAppear { if atQuiz { Task { reader.scrollTo("quiz", anchor: .top) } } }
                     }
                 } else {

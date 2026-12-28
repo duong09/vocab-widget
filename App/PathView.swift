@@ -86,7 +86,7 @@ struct PathSetup: View {
                     }
                 }
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.hidden).shadowRoom()
             Button(page < Self.last ? "Tiếp tục" : "Lập lộ trình") {
                 if page < Self.last { page += 1 } else { save() }
             }
@@ -221,7 +221,7 @@ struct PathView: View {
                         if model.today.vocab == nil { measure }
                     }
                 }
-                .scrollIndicators(.hidden)
+                .scrollIndicators(.hidden).shadowRoom()
                 Button(fresh ? "Bắt đầu học" : "Sửa lộ trình") { if fresh { dismiss() } else { editing = true } }
                     .buttonStyle(GoldButton())
             }
