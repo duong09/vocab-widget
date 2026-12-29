@@ -1,6 +1,7 @@
 //! Lõi của app từ vựng. App và widget gọi cùng một hàm: gửi JSON vào, nhận JSON ra.
 //! Trạng thái nằm trong `state.json` ở thư mục chung, có khóa file để app và widget không ghi đè nhau.
 
+pub mod challenge;
 pub mod engine;
 pub mod exam;
 pub mod gop;
@@ -492,6 +493,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                     let list = vocab::words(s.seed, req["salt"].as_u64().unwrap_or(0));
                     json!({"words": list.iter().map(|(w, real)| json!({"text": w, "real": real})).collect::<Vec<_>>()})
                 }
+                "challenge" => s.challenge(req),
+                "challenge_score" => challenge::score(req),
                 "talks" => talk::list(),
                 "talk_try" => talk::check(req),
                 "exams" => s.exams_json(),

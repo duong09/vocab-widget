@@ -485,6 +485,48 @@ struct TalkShot: View {
     }
 }
 
+/// Từng bước của thử thách phát âm, đứng yên để chụp.
+struct ChallengeShot: View {
+    let name: String
+
+    var body: some View { ChallengeView(run: posed(), still: true) {} }
+
+    private func posed() -> ChallengeRun {
+        let run = ChallengeRun()
+        let draw = ChallengeItem(id: "v41", text: "draw a conclusion", vi: "Rút ra kết luận", ipa: "drɔ ə kənˈkluʒən", sentence: 0)
+        let reach = ChallengeItem(id: "k29", text: "reach a compromise", vi: "Đạt được thỏa hiệp", ipa: "ritʃ ə ˈkɑmprəˌmaɪz", sentence: 0)
+        let jump = ChallengeItem(id: "h183", text: "Don't jump to conclusions; maybe he is late because of the traffic.",
+                                 vi: "Đừng kết luận vội vàng; có thể anh ấy đến muộn vì kẹt xe.", ipa: "", sentence: 1)
+        let z = Pronunciation.Fix(word: "compromise", ipa: "z", score: 22, tip: "Đừng bỏ âm cuối. Kéo hơi như “xì” nhưng cổ họng rung.")
+        let ch = Pronunciation.Fix(word: "reach", ipa: "tʃ", score: 64, tip: "Chạm lưỡi rồi bật mạnh như “ch” kèm hơi gió ở cuối từ.")
+        let zh = Pronunciation.Fix(word: "conclusions", ipa: "ʒ", score: 22, tip: "Chu môi, đẩy hơi như “suỵt” nhưng cổ họng rung.")
+        let k = Pronunciation.Fix(word: "traffic", ipa: "k", score: 64, tip: "Đừng bỏ âm cuối. Bật nhẹ hơi “k” ở cuống lưỡi.")
+        func save(_ streak: Int, spare: Bool = true) -> ChallengeSave { ChallengeSave(streak: streak, best: max(12, streak), before: 12, spare: spare) }
+        switch name {
+        case "dare-first": run.pose(.intro, ChallengeSave(), item: draw)
+        case "dare-intro": run.pose(.intro, save(7), item: draw)
+        case "dare-ready": run.pose(.ready, save(7, spare: false), item: draw)
+        case "dare-listen": run.pose(.listening, save(7), item: draw)
+        case "dare-pass": run.pose(.passed, save(8), item: draw, score: Self.marked(draw.text, 92, []))
+        case "dare-retry": run.pose(.retry, save(8, spare: false), item: reach, score: Self.marked(reach.text, 64, [z, ch]))
+        case "dare-stage": run.pose(.stage, save(10), item: draw)
+        case "dare-sentence": run.pose(.ready, save(12), item: jump)
+        case "dare-unheard": run.pose(.ready, save(7), item: draw, problem: "Không nghe rõ tiếng bạn. Hãy đọc to hơn, gần micrô hơn.")
+        case "dare-over": run.pose(.over, save(0), item: reach, score: Self.marked(reach.text, 64, [z, ch]), ending: .init(streak: 8, before: 12))
+        default: run.pose(.over, save(0), item: jump, score: Self.marked(jump.text, 71, [zh, k]), ending: .init(streak: 13, before: 12))
+        }
+        return run
+    }
+
+    private static func marked(_ text: String, _ score: Int, _ fixes: [Pronunciation.Fix]) -> Pronunciation {
+        let words = text.split(separator: " ").map { w in
+            let n = fixes.first { w.hasPrefix($0.word) }?.score ?? 92
+            return Pronunciation.Word(text: String(w), score: n, missed: false, parts: [.init(text: String(w), score: n)], sounds: [])
+        }
+        return Pronunciation(ok: score >= 80, score: score, words: words, problem: "", fixes: fixes)
+    }
+}
+
 /// Mở thẳng một màn hình để máy build chụp ảnh kiểm tra.
 enum Shots {
     static var name: String? {
@@ -565,6 +607,7 @@ enum Shots {
         case "exams": Tabs(tab: 3, part: 1)
         case "talk", "talk-nokey": Tabs(tab: 3, part: 2)
         case let t where t.hasPrefix("talk-"): TalkShot(name: t)
+        case let c where c.hasPrefix("dare-"): ChallengeShot(name: c)
         case let e where e.hasPrefix("exam-"): ExamShot(name: e)
         case "quiz-pass": QuizView(level: 1, results: Array(repeating: true, count: 9) + [false])
         case "quiz-fail": QuizView(level: 1, results: [true, false, true, false, false, true, true, true, false, true])

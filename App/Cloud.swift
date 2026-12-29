@@ -161,7 +161,7 @@ final class Cloud: ObservableObject {
         begin()
         do {
             if !merge {
-                if choice.foreign { TalkBook.clear() }
+                if choice.foreign { Self.forgetSpeaking() }
                 try await adopt(choice.remote)
             } else if let remote = choice.remote {
                 _ = try await Self.core("restore", remote.body)
@@ -181,13 +181,19 @@ final class Cloud: ObservableObject {
         await firebase?.forget()
     }
 
+    /// Bài luyện nói và chuỗi thử thách chỉ nằm trên máy, nên đổi người học thì xóa.
+    private static func forgetSpeaking() {
+        TalkBook.clear()
+        ChallengeSave.clear()
+    }
+
     /// Xóa tiến độ trên máy chỉ sau khi đã gửi xong, để không mất phần chưa đồng bộ.
     func signOut(clear: Bool) async {
         if clear {
             guard await sync(force: true) else { return }
             do {
                 try await adopt(nil)
-                TalkBook.clear()
+                Self.forgetSpeaking()
             } catch {
                 report(error)
                 return

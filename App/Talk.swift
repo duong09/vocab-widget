@@ -307,7 +307,7 @@ final class TalkRun: ObservableObject {
         Voice.stop()
     }
 
-    private static func save(_ audio: [Float], to url: URL) -> Bool {
+    static func save(_ audio: [Float], to url: URL) -> Bool {
         guard let format = AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1),
               let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(audio.count)), let data = buffer.floatChannelData
         else { return false }

@@ -28,6 +28,8 @@ struct TalkHome: View {
     @State private var done = TalkBook.done
     @State private var keying = false
     @State private var ready = AI.ready
+    @State private var challenge = ChallengeSave.load()
+    @State private var challenging = false
     @FocusState private var typing: Bool
 
     private let ideas = ["Đi chợ", "Hỏi đường", "Cuối tuần"]
@@ -42,6 +44,7 @@ struct TalkHome: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                ChallengeEntry(save: challenge) { challenging = true }
                 if ready { composer } else { needsKey }
                 if !made.isEmpty { list("Bài bạn đã soạn", made) }
                 list("Bài có sẵn, không cần mạng", TalkBook.bundled)
@@ -50,6 +53,7 @@ struct TalkHome: View {
         }
         .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
         .fullScreenCover(item: $opened, onDismiss: refresh) { TalkCover(talk: $0) }
+        .fullScreenCover(isPresented: $challenging, onDismiss: refresh) { ChallengeView(run: ChallengeRun()) { challenging = false } }
         .sheet(isPresented: $keying, onDismiss: { ready = AI.ready }) {
             NavigationStack { KeyView().toolbar { Button("Đóng") { keying = false } } }
         }
@@ -140,6 +144,7 @@ struct TalkHome: View {
     private func refresh() {
         made = TalkBook.made
         done = TalkBook.done
+        challenge = ChallengeSave.load()
     }
 
     private func compose() {
@@ -420,23 +425,7 @@ struct TalkView: View {
                     Text("Lần thử thứ \(run.tries)").font(.system(size: 14)).foregroundStyle(Color.mist)
                 }
             }
-            ForEach(list, id: \.self) { f in
-                Divider().overlay(Color.line.opacity(0.6))
-                Button { run.hear(word: f.word) } label: {
-                    HStack(spacing: 12) {
-                        Text("/\(f.ipa)/").font(.system(size: 18, weight: .bold)).foregroundStyle(f.score < 60 ? Color.bad : .gold)
-                            .frame(width: 56, height: 44).background(Color.chip, in: .rect(cornerRadius: 14))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(f.word).font(.system(size: 16, weight: .semibold))
-                            Text(f.tip).font(.system(size: 14)).foregroundStyle(Color.mist).fixedSize(horizontal: false, vertical: true)
-                        }
-                        Spacer(minLength: 0)
-                        Image(systemName: "speaker.wave.2.fill").foregroundStyle(Color.gold)
-                    }
-                    .multilineTextAlignment(.leading).contentShape(.rect)
-                }
-                .buttonStyle(.plain).accessibilityHint("Nghe từ này")
-            }
+            FixRows(list: list, hear: run.hear(word:))
         }
         .padding(20).frame(maxWidth: .infinity, alignment: .leading).glass(dense: true)
     }
@@ -552,8 +541,34 @@ struct TalkView: View {
     }
 }
 
+/// Những chỗ cần sửa, mỗi hàng một âm kèm cách sửa. Bấm vào thì nghe từ đó.
+struct FixRows: View {
+    let list: [Pronunciation.Fix]
+    let hear: (String) -> Void
+
+    var body: some View {
+        ForEach(list, id: \.self) { f in
+            Divider().overlay(Color.line.opacity(0.6))
+            Button { hear(f.word) } label: {
+                HStack(spacing: 12) {
+                    Text("/\(f.ipa)/").font(.system(size: 18, weight: .bold)).foregroundStyle(f.score < 60 ? Color.bad : .gold)
+                        .frame(width: 56, height: 44).background(Color.chip, in: .rect(cornerRadius: 14))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(f.word).font(.system(size: 16, weight: .semibold))
+                        Text(f.tip).font(.system(size: 14)).foregroundStyle(Color.mist).fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "speaker.wave.2.fill").foregroundStyle(Color.gold)
+                }
+                .multilineTextAlignment(.leading).contentShape(.rect)
+            }
+            .buttonStyle(.plain).accessibilityHint("Nghe từ này")
+        }
+    }
+}
+
 /// Sóng âm nhấp nhô khi đang nghe. Đứng yên khi bật Giảm chuyển động.
-private struct Waves: View {
+struct Waves: View {
     @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
