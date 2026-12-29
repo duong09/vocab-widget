@@ -621,6 +621,7 @@ enum Shots {
         case "customize-lock": NavigationStack { CustomizeView(onLock: true) }
         case "card": LessonView(cards: Array(model.today.new.prefix(3)))
         case "speak": if let c = model.today.new.first { LessonView(cards: [c], pose: .init(step: "speak")) }
+        case let f where f.hasPrefix("speak-"): if let c = model.card(String(f.dropFirst(6))) { LessonView(cards: [c], pose: .init(step: "speak")) }
         case "scored": if let c = model.card("v41") { LessonView(cards: [c], pose: .init(step: "speak", sample: true)) }
         case "result": LessonView(cards: Array(model.library().filter { ["v02", "l24", "t009"].contains($0.id) }), pose: .init(result: true))
         case "milestone": if let c = model.today.due.first { MilestoneView(card: c, still: true) }

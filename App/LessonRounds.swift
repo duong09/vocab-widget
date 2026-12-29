@@ -66,11 +66,11 @@ struct ChooseRound: View {
 
     @ViewBuilder private var feedback: some View {
         if right {
-            Feedback(title: "Chính xác!", color: .good) { Text(round.full) }
+            Feedback(title: "Chính xác!", color: .good) { PairLine(id: item.answer, text: Text(round.full)) }
         } else {
             Feedback(title: "Chưa đúng, hai cụm dễ nhầm", color: .bad, happy: false) {
                 ForEach(pair) { c in
-                    Text("\(Text(c.text).bold()): \(c.vi.prefix(1).lowercased() + c.vi.dropFirst())")
+                    PairLine(id: c.id, text: Text("\(Text(c.text).bold()): \(c.vi.prefix(1).lowercased() + c.vi.dropFirst())"))
                 }
             }
         }
@@ -87,6 +87,19 @@ struct ChooseRound: View {
         guard !right else { return }
         let library = model.library()
         pair = [picked, item.answer].compactMap { id in library.first { $0.id == id } }
+    }
+}
+
+/// Một dòng trong lời báo, kèm tranh của cụm. Tranh chỉ hiện sau khi trả lời, để không lộ đáp án.
+private struct PairLine: View {
+    let id: String
+    let text: Text
+
+    var body: some View {
+        HStack(spacing: 12) {
+            if Picture.has(id) { Picture(id: id, radius: 12).frame(width: 72, height: 58) }
+            text
+        }
     }
 }
 

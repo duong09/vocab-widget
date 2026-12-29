@@ -29,6 +29,7 @@ shot 03-today-pick today profile
 shot 04-today today goal
 shot 05-card card
 shot 07-speak speak
+shot 07-speak-tranh speak-v02
 shot 50-today-own today goal,own,read
 shot 51-own-card own
 shot 52-library-own library-own

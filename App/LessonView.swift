@@ -205,7 +205,9 @@ struct SpeakView: View {
                     if let scored {
                         ScoreRing(score: scored.score, passed: scored.ok)
                     } else {
-                        status.frame(minHeight: 120)
+                        // Câu ví dụ dài hơn cụm, nên lúc đọc câu thì nhường chỗ cho chữ.
+                        if !sentence { Banner(id: card.id, height: 150) }
+                        status.frame(minHeight: !sentence && Picture.has(card.id) ? 60 : 120)
                     }
                     VStack(spacing: 8) {
                         PhraseMarks(text: text, words: scored?.words ?? [])
