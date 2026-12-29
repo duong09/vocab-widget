@@ -1,0 +1,87 @@
+# Nhật ký thay đổi
+
+Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
+Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
+
+## [0.30] - 2026-12-29
+
+### Thêm
+
+- Bài học: vòng chọn cụm hiện tranh sau khi trả lời, vòng phát âm hiện tranh của cụm.
+
+### Sửa
+
+- Đố hình: thẻ nào cũng có hình. Bộ ít tranh thì app lấy thêm cụm có tranh ở ngoài bộ cho đủ 10 thẻ và ghi rõ đã thêm mấy cụm.
+
+## [0.29] - 2026-12-29
+
+### Đổi
+
+- Đo vốn từ dùng câu hỏi trắc nghiệm: mỗi từ bốn nghĩa và nút Không biết, mất khoảng 5 phút thay vì 3 phút.
+- Kết quả đo trừ phần đoán trúng. Đoán sai quá nhiều thì app không tính và giữ kết quả cũ.
+
+### Thêm
+
+- Xem lại các từ chọn sai kèm nghĩa đúng sau khi đo.
+
+## [0.28] - 2026-12-29
+
+Gồm cả phần của 0.26, vì 0.26 không phát hành riêng.
+
+### Thêm
+
+- Flashcard có tranh, hai kiểu Đố hình và Tự nhớ, bốn bộ thẻ: Cụm hôm nay, Đến hạn ôn, Hay quên, Bộ của tôi. Flashcard không đổi lịch ôn.
+- 321 tranh minh họa cho cụm từ.
+
+### Đổi
+
+- Học theo nhóm tối đa ba cụm, các vòng đan xen: chọn cụm, điền vào câu, tự nhớ cả cụm, phát âm. Vòng sai được hỏi lại sau.
+- Đáp án sai là những cụm dễ nhầm, và phần lớn phải tự gõ. Sai đúng một chữ cái thì được sửa, không tính là quên.
+
+### Sửa
+
+- Chữ của đáp án vẫn rõ sau khi trả lời, chỉ gạch chân đúng từ gõ sai.
+
+## [0.27] - 2026-12-29
+
+### Thêm
+
+- Góp ý phát âm nói rõ bạn đọc thành âm gì, hoặc bỏ mất âm cuối, kèm cách sửa.
+- Góp ý nhấn nhá so với giọng mẫu: trọng âm, từ cần nhấn, từ đọc lướt, lên xuống giọng cuối câu. Có hình đường giọng của bạn cạnh giọng mẫu.
+- Đã đạt mà còn chỗ nên sửa thì app vẫn góp ý. Áp dụng cho bài học, Luyện nói và Thử thách phát âm.
+
+## [0.25] - 2026-12-29
+
+### Thêm
+
+- Thử thách phát âm trong mục Luyện nói: tự nói trước rồi mới nghe mẫu, từ 80 điểm là đạt và chuỗi tăng 1.
+- Mỗi chặng 5 cụm có một lần nói lại, từ chặng 3 nói cả câu. Chuỗi và kỷ lục chỉ nằm trên máy, đổi người học thì xóa.
+
+## [0.24.1] - 2026-12-29
+
+### Sửa
+
+- Bài kiểm tra cấp có câu hỏi trở lại. Lỗi do bản 0.24 đặt hai lệnh trùng tên.
+
+## [0.24] - 2026-12-29
+
+### Thêm
+
+- Hỏi bằng thông báo ở Màn hình khóa, trả lời ngay khi máy đang khóa, không cần quét mặt. Mỗi lúc chỉ có một câu, ban đêm không hỏi.
+- Bật tắt và chọn nhịp hỏi 15 phút, 30 phút, 1 giờ hoặc 2 giờ trong thẻ Widget. Chỉ dùng được ở chế độ Kiểm tra trước.
+
+## [0.23] - 2026-12-29
+
+### Sửa
+
+- Bóng của khung kính không còn bị cắt vuông góc.
+- Chữ phụ trong Cài đặt đậm hơn, dễ đọc hơn.
+
+[0.30]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-82
+[0.29]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-81
+[0.28]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-79
+[0.27]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-78
+[0.25]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-73
+[0.24.1]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-72
+[0.24]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-70
+[0.23]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-67
