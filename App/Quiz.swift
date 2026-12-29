@@ -70,7 +70,7 @@ actor Quiz {
         let next = pending.map { $0 > now && $0 < latest ? $0 : latest } ?? latest
         // Hôm nay hết cụm thì câu kế tiếp là sáng mai.
         let times = (result == nil ? [] : [now]) + [next, Self.morning(after: now)]
-        let plan: Questions? = Self.on ? Core.call("quiz", ["times": times, "last": Self.last]) : nil
+        let plan: Questions? = Self.on ? Core.call("ask_times", ["times": times, "last": Self.last]) : nil
         center.removeAllPendingNotificationRequests()
 
         guard let q = plan?.questions.first else {

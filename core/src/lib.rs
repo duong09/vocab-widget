@@ -381,7 +381,7 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 .collect();
             json!({"entries": entries, "quizMode": s.quiz_mode, "onboarded": s.onboarded})
         }
-        "quiz" => {
+        "ask_times" => {
             changed = fresh_plan;
             let times: Vec<i64> = req["times"].as_array().into_iter().flatten().filter_map(|t| t.as_i64()).collect();
             let asked = if s.onboarded && s.quiz_mode { s.quiz(&times, str_of("last"), clock.tz) } else { vec![] };
@@ -656,12 +656,20 @@ mod tests {
     }
 
     #[test]
+    fn level_quiz_still_has_its_questions() {
+        let d = temp("level_quiz");
+        let q = req(&d, 1_800_000_000, json!({"op": "quiz", "n": 1, "salt": 5}));
+        assert_eq!(q["questions"].as_array().unwrap().len(), 10);
+        assert_eq!(q["need"], 8);
+    }
+
+    #[test]
     fn notification_questions_rotate_and_drop_finished_phrases() {
         let d = temp("quiz");
         let now = 1_800_000_000;
         let ask = |last: &str| {
             let times: Vec<i64> = (0..30).map(|i| now + i * 60).collect();
-            req(&d, now, json!({"op": "quiz", "times": times, "last": last}))["questions"].as_array().unwrap().clone()
+            req(&d, now, json!({"op": "ask_times", "times": times, "last": last}))["questions"].as_array().unwrap().clone()
         };
         req(&d, now, json!({"op": "profile", "level": "B1", "topics": ["vstep"]}));
         // Chế độ Hiện đủ thì không hỏi.
