@@ -10,8 +10,10 @@ pub mod gop;
 pub mod grade;
 pub mod letters;
 pub mod levels;
+pub mod melody;
 pub mod path;
 pub mod phrases;
+pub mod pitch;
 pub mod reading;
 pub mod say;
 pub mod speech;
@@ -567,8 +569,17 @@ unsafe fn table<'a>(data: *const f32, rows: isize, columns: isize) -> (&'a [f32]
     (unsafe { std::slice::from_raw_parts(data, rows * columns) }, columns)
 }
 
+/// Số đo giọng mẫu do `vocab_melody` trả về. NULL hoặc chuỗi lạ thì coi như không có.
+///
+/// # Safety
+/// `p` là NULL hoặc chuỗi C hợp lệ.
+unsafe fn melody_of(p: *const c_char) -> Option<melody::Melody> {
+    (!p.is_null()).then(|| unsafe { CStr::from_ptr(p) }.to_string_lossy()).and_then(|s| serde_json::from_str(&s).ok())
+}
+
 /// # Safety
 /// `sentence` là câu ví dụ cần chấm, tính từ 1, còn 0 là chấm cụm. `id` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
+/// `audio` có `count` số, là bản ghi 16 kHz đã đưa vào model. `sample` là NULL hoặc kết quả của `vocab_melody`.
 #[no_mangle]
 pub unsafe extern "C" fn vocab_grade(
     id: *const c_char,
@@ -578,16 +589,22 @@ pub unsafe extern "C" fn vocab_grade(
     vocab: isize,
     hidden: *const f32,
     dim: isize,
+    audio: *const f32,
+    count: isize,
+    sample: *const c_char,
 ) -> *mut c_char {
     let id = unsafe { CStr::from_ptr(id) }.to_string_lossy();
     let ((logits, vocab), (hidden, dim)) = unsafe { (table(logits, frames, vocab), table(hidden, frames, dim)) };
-    graded(std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, sentence.max(0) as usize, logits, vocab, hidden, dim))))
+    let sample = unsafe { melody_of(sample) };
+    let voice = grade::Voice { audio: unsafe { table(audio, count, 1) }.0, sample: sample.as_ref() };
+    graded(std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, sentence.max(0) as usize, logits, vocab, hidden, dim, &voice))))
 }
 
 /// Chấm một câu không có trong kho, ví dụ câu của bài luyện nói. `ipa` lấy từ lệnh `talk_try`.
 ///
 /// # Safety
 /// `text` và `ipa` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
+/// `audio` có `count` số, là bản ghi 16 kHz đã đưa vào model. `sample` là NULL hoặc kết quả của `vocab_melody`.
 #[no_mangle]
 pub unsafe extern "C" fn vocab_grade_text(
     text: *const c_char,
@@ -597,10 +614,35 @@ pub unsafe extern "C" fn vocab_grade_text(
     vocab: isize,
     hidden: *const f32,
     dim: isize,
+    audio: *const f32,
+    count: isize,
+    sample: *const c_char,
 ) -> *mut c_char {
     let (text, ipa) = unsafe { (CStr::from_ptr(text).to_string_lossy(), CStr::from_ptr(ipa).to_string_lossy()) };
     let ((logits, vocab), (hidden, dim)) = unsafe { (table(logits, frames, vocab), table(hidden, frames, dim)) };
-    graded(std::panic::catch_unwind(|| Some(grade::grade_text(&text, &ipa, logits, vocab, hidden, dim))))
+    let sample = unsafe { melody_of(sample) };
+    let voice = grade::Voice { audio: unsafe { table(audio, count, 1) }.0, sample: sample.as_ref() };
+    graded(std::panic::catch_unwind(|| Some(grade::grade_text(&text, &ipa, logits, vocab, hidden, dim, &voice))))
+}
+
+/// Đo cách nhấn nhá của giọng mẫu. Kết quả là JSON để đưa lại vào `sample` khi chấm người học, hoặc "null" khi không đo được.
+///
+/// # Safety
+/// `text` và `ipa` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `audio` có `count` số.
+#[no_mangle]
+pub unsafe extern "C" fn vocab_melody(
+    text: *const c_char,
+    ipa: *const c_char,
+    logits: *const f32,
+    frames: isize,
+    vocab: isize,
+    audio: *const f32,
+    count: isize,
+) -> *mut c_char {
+    let (text, ipa) = unsafe { (CStr::from_ptr(text).to_string_lossy(), CStr::from_ptr(ipa).to_string_lossy()) };
+    let ((logits, vocab), (audio, _)) = unsafe { (table(logits, frames, vocab), table(audio, count, 1)) };
+    let found = std::panic::catch_unwind(|| grade::melody(&text, &ipa, logits, vocab, audio)).ok().flatten();
+    CString::new(json!(found).to_string()).unwrap_or_default().into_raw()
 }
 
 /// # Safety

@@ -127,6 +127,19 @@ pub fn parts(word: &str, sounds: &[(String, i64)]) -> Vec<Value> {
     out.into_iter().map(|(text, score)| json!({"text": text, "score": score})).collect()
 }
 
+/// Chia chữ của một từ theo âm tiết. `beat[i]` là số thứ tự âm tiết của âm thứ `i`.
+pub fn syllables(word: &str, sounds: &[&str], beat: &[usize]) -> Vec<String> {
+    let mut out = vec![String::new(); beat.last().map_or(0, |b| b + 1)];
+    let marked: Vec<(String, i64)> = sounds.iter().zip(beat).map(|(s, b)| (s.to_string(), *b as i64)).collect();
+    let word = word.trim_matches(|c: char| !c.is_alphanumeric());
+    for (c, b) in word.chars().zip(scores(word, &marked)) {
+        if let Some(part) = out.get_mut(b as usize) {
+            part.push(c);
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

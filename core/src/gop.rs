@@ -9,8 +9,71 @@ pub const PHONES: [&str; 39] = [
 const BLANK: usize = 39;
 const COLS: usize = 40;
 /// Số đặc trưng của mỗi âm.
-pub const FEATURES: usize = 8;
+pub const FEATURES: usize = 10;
 const LOW: f32 = -1e9;
+
+/// Những âm người Việt hay đọc thay cho âm này. Bộ chấm soi riêng các âm này, và chỉ nói "bạn đọc thành" với chúng.
+fn confused(phone: &str) -> &'static [&'static str] {
+    match phone {
+        "TH" => &["T", "S", "F", "D"],
+        "DH" => &["D", "Z", "T"],
+        "T" => &["D", "K", "CH"],
+        "D" => &["T", "DH"],
+        "K" => &["G", "T"],
+        "G" => &["K"],
+        "P" => &["B", "F"],
+        "B" => &["P", "V"],
+        "F" => &["P", "V"],
+        "V" => &["Y", "B", "F", "P", "W"],
+        "S" => &["SH", "Z", "T", "TH"],
+        "Z" => &["S", "JH", "Y"],
+        "SH" => &["S", "CH"],
+        "ZH" => &["Z", "JH", "S", "SH"],
+        "CH" => &["T", "SH", "JH", "K"],
+        "JH" => &["Z", "CH", "T", "Y"],
+        "L" => &["N", "R", "UW", "OW"],
+        "N" => &["L", "NG", "M"],
+        "NG" => &["N", "M"],
+        "M" => &["N"],
+        "R" => &["L", "Z", "W"],
+        "Y" => &["Z", "JH"],
+        "W" => &["V"],
+        "HH" => &["K"],
+        "AE" => &["EH", "AA", "AH"],
+        "EH" => &["AE", "EY"],
+        "IH" => &["IY", "EH"],
+        "IY" => &["IH"],
+        "UH" => &["UW", "AH"],
+        "UW" => &["UH"],
+        "AH" => &["AA", "AO", "AE"],
+        "AA" => &["AO", "AE", "AH"],
+        "AO" => &["OW", "AA"],
+        "ER" => &["AH", "AO", "EH"],
+        "EY" => &["EH", "AE", "IH"],
+        "OW" => &["AO", "AA", "UW"],
+        "AY" => &["AE", "AA", "EY"],
+        "AW" => &["AA", "AO", "OW"],
+        "OY" => &["AO", "OW"],
+        _ => &[],
+    }
+}
+
+/// Số thứ tự trong `PHONES` của các âm dễ nhầm với âm `p`.
+fn rivals(p: usize) -> impl Iterator<Item = usize> {
+    confused(PHONES[p]).iter().filter_map(|n| PHONES.iter().position(|x| x == n))
+}
+
+/// Điều máy nghe được ở chỗ của một âm.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Heard {
+    pub features: [f32; FEATURES],
+    /// Khung đầu và khung cuối (không gồm).
+    pub span: (usize, usize),
+    /// Âm dễ nhầm khớp nhất với bản ghi, và phần nó hơn âm đúng.
+    pub instead: Option<(usize, f32)>,
+    /// Phần "không có âm này" hơn "có âm này".
+    pub dropped: f32,
+}
 
 fn add(a: f32, b: f32) -> f32 {
     let (hi, lo) = if a > b { (a, b) } else { (b, a) };
@@ -134,11 +197,11 @@ impl Frames {
     }
 
     /// Đặc trưng của từng âm, cùng khung đầu và cuối.
-    pub fn features(&self, phones: &[usize]) -> Option<Vec<([f32; FEATURES], (usize, usize))>> {
+    pub fn features(&self, phones: &[usize]) -> Option<Vec<Heard>> {
         let spans = self.align(phones)?;
         let (n, t) = (phones.len(), self.rows.len());
         let peak = |c: usize, a: usize, b: usize| self.rows[a..b].iter().map(|r| r[c]).fold(LOW, f32::max);
-        let mut out: Vec<([f32; FEATURES], (usize, usize))> = Vec::with_capacity(n);
+        let mut out: Vec<Heard> = Vec::with_capacity(n);
         for i in 0..n {
             let (a, b) = spans[i];
             let p = phones[i];
@@ -156,14 +219,17 @@ impl Frames {
             without.remove(at);
             let dropped = self.likelihood(&without, from, to);
             let mut other = near.to_vec();
-            let mut swapped = LOW;
-            for q in (0..BLANK).filter(|q| *q != p) {
-                other[at] = q;
-                swapped = swapped.max(self.likelihood(&other, from, to));
-            }
+            let chance: Vec<f32> = (0..BLANK)
+                .map(|q| {
+                    other[at] = q;
+                    if q == p { LOW } else { self.likelihood(&other, from, to) }
+                })
+                .collect();
+            let swapped = chance.iter().copied().fold(LOW, f32::max);
+            let instead = rivals(p).map(|q| (q, chance[q] - full)).max_by(|a, b| a.1.total_cmp(&b.1));
             let clip = |x: f32| x.clamp(-15.0, 15.0);
-            out.push((
-                [
+            out.push(Heard {
+                features: [
                     clip(margin),
                     clip(peak(p, a, b)),
                     clip(peak(p, wa, wb) - rival),
@@ -172,15 +238,19 @@ impl Frames {
                     ((b - a) as f32).ln(),
                     clip(peak(p, a.saturating_sub(3), (b + 3).min(t))),
                     0.0,
+                    clip(-instead.map_or(LOW, |x| x.1)),
+                    clip(full - dropped.max(swapped)),
                 ],
-                (a, b),
-            ));
+                span: (a, b),
+                instead,
+                dropped: dropped - full,
+            });
         }
         // Âm hai bên bị đọc sai thường kéo theo âm này.
         for i in 0..n {
             let around: Vec<f32> =
-                [i.checked_sub(1), (i + 1 < n).then_some(i + 1)].into_iter().flatten().map(|k| out[k].0[4]).collect();
-            out[i].0[7] = around.iter().sum::<f32>() / around.len().max(1) as f32;
+                [i.checked_sub(1), (i + 1 < n).then_some(i + 1)].into_iter().flatten().map(|k| out[k].features[4]).collect();
+            out[i].features[7] = around.iter().sum::<f32>() / around.len().max(1) as f32;
         }
         Some(out)
     }
@@ -217,15 +287,31 @@ mod tests {
         let right = f.features(&[3, 10, 8]).unwrap();
         let wrong = f.features(&[3, 11, 8]).unwrap();
         for k in [0, 1, 2, 4, 6] {
-            assert!(right[1].0[k] > wrong[1].0[k] + 2.0, "đặc trưng {k}");
+            assert!(right[1].features[k] > wrong[1].features[k] + 2.0, "đặc trưng {k}");
         }
-        assert!(right.iter().all(|r| r.0.iter().all(|x| x.is_finite())));
+        assert!(right.iter().all(|r| r.features.iter().all(|x| x.is_finite())));
+    }
+
+    #[test]
+    fn names_the_sound_that_was_said_instead() {
+        let at = |n: &str| PHONES.iter().position(|p| *p == n).unwrap();
+        let f = fake(&[None, Some(at("T")), Some(at("IH")), Some(at("NG")), None]);
+        let r = f.features(&[at("TH"), at("IH"), at("NG")]).unwrap();
+        let (said, by) = r[0].instead.unwrap();
+        assert!(said == at("T") && by > 2.0 && r[1].instead.unwrap().1 < 0.0);
+    }
+
+    #[test]
+    fn every_confusion_is_a_real_sound() {
+        for p in PHONES {
+            assert!(!confused(p).is_empty() && confused(p).iter().all(|q| PHONES.contains(q) && *q != p), "{p}");
+        }
     }
 
     #[test]
     fn missing_sound_is_noticed() {
         let f = fake(&[None, Some(3), Some(8), None]);
         let r = f.features(&[3, 20, 8]).unwrap();
-        assert!(r[1].0[3] < 0.0 && r[0].0[3] > 0.0);
+        assert!(r[1].dropped > 0.0 && r[0].dropped < 0.0);
     }
 }
