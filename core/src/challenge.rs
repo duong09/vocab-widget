@@ -107,7 +107,7 @@ pub fn score(req: &Value) -> Value {
     run.best = run.best.max(run.streak);
     run.id.clear();
     run.sentence = 0;
-    let through = run.streak % STAGE == 0;
+    let through = run.streak.is_multiple_of(STAGE);
     run.spare |= through;
     json!({"end": if through { "stage" } else { "passed" }, "streak": run.streak, "run": run})
 }

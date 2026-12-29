@@ -634,6 +634,18 @@ mod tests {
     }
 
     #[test]
+    fn challenge_goes_through_call_without_touching_progress() {
+        let d = temp("thu_thach");
+        let now = 1_800_000_000;
+        let before = req(&d, now, json!({"op": "profile", "level": "B1", "topics": ["vstep"]}));
+        let open = req(&d, now, json!({"op": "challenge", "run": {}, "salt": 5}));
+        assert_eq!(open["item"]["id"], open["run"]["id"]);
+        let scored = req(&d, now, json!({"op": "challenge_score", "run": open["run"], "ok": true}));
+        assert_eq!((&scored["end"], &scored["run"]["streak"]), (&json!("passed"), &json!(1)));
+        assert_eq!(req(&d, now, json!({"op": "today"})), before);
+    }
+
+    #[test]
     fn app_and_widget_share_one_state() {
         let d = temp("share");
         let now = 1_800_000_000;
