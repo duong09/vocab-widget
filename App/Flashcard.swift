@@ -17,7 +17,7 @@ struct FlashcardView: View {
         let round: Round
     }
 
-    private struct Deck: Decodable, Identifiable { let id: String; let count: Int }
+    private struct Deck: Decodable, Identifiable { let id: String; let count, drawn, quiz: Int }
     private struct Decks: Decodable { let decks: [Deck]; let most: Int }
     private struct Hand: Decodable { let cards: [Item] }
 
@@ -40,7 +40,10 @@ struct FlashcardView: View {
     @State private var saved: [String: Bool] = [:]
 
     private var item: Item? { at < items.count ? items[at] : nil }
-    private var count: Int { min(decks.first { $0.id == deck }?.count ?? 0, most) }
+    private var chosen: Deck? { decks.first { $0.id == deck } }
+    private var count: Int { mode == 0 ? chosen?.quiz ?? 0 : min(chosen?.count ?? 0, most) }
+    /// Bộ có ít tranh thì đố hình lấy thêm cụm ở ngoài bộ, nên nói trước cho người học biết.
+    private var added: Int { mode == 0 ? count - min(chosen?.drawn ?? 0, count) : 0 }
     private var title: String {
         switch stage {
         case .pick: "Flashcard"
@@ -90,6 +93,10 @@ struct FlashcardView: View {
             }
         }
         .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
+        if added > 0 {
+            Text("Bộ này có \(count - added) cụm có hình. App thêm \(added) cụm có hình khác.")
+                .font(.system(size: 14)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
+        }
         Button(count > 0 ? "Bắt đầu \(count) thẻ" : "Bộ này chưa có thẻ", action: start).buttonStyle(GoldButton()).disabled(count == 0)
     }
 
@@ -173,16 +180,11 @@ struct FlashcardView: View {
 
     private func quiz(_ item: Item) -> some View {
         let options = item.round.item?.options ?? []
-        let drawn = Picture.has(item.card.id)
         return ScrollView {
             VStack(spacing: 16) {
-                if drawn {
-                    Button(action: flip) { Picture(id: item.card.id).frame(maxWidth: .infinity).aspectRatio(1.25, contentMode: .fit) }
-                        .buttonStyle(.plain).accessibilityLabel("Lật thẻ")
-                } else {
-                    cloze(item.round)
-                }
-                Text(drawn ? "Cụm nào hợp với hình này?" : "Cụm nào hợp với câu này?").font(.system(size: 17, weight: .bold)).foregroundStyle(Color.gold)
+                Button(action: flip) { Picture(id: item.card.id).frame(maxWidth: .infinity).aspectRatio(1.25, contentMode: .fit) }
+                    .buttonStyle(.plain).accessibilityLabel("Lật thẻ")
+                Text("Cụm nào hợp với hình này?").font(.system(size: 17, weight: .bold)).foregroundStyle(Color.gold)
                 Grid(horizontalSpacing: 12, verticalSpacing: 12) {
                     ForEach([0, 2], id: \.self) { i in
                         GridRow {
@@ -193,7 +195,7 @@ struct FlashcardView: View {
                     }
                 }
                 Button(action: flip) {
-                    Label(drawn ? "Chạm vào hình để lật thẻ" : "Lật thẻ", systemImage: "rotate.3d")
+                    Label("Chạm vào hình để lật thẻ", systemImage: "rotate.3d")
                         .font(.system(size: 15)).foregroundStyle(Color.mist).frame(minHeight: 44).contentShape(.rect)
                 }
                 .buttonStyle(.plain)
@@ -308,7 +310,9 @@ struct FlashcardView: View {
     }
 
     private func start() {
-        let hand: Hand? = Core.call("flash", ["deck": deck, "salt": Int.random(in: 0..<1_000_000)])
+        var args: [String: Any] = ["deck": deck, "salt": Int.random(in: 0..<1_000_000)]
+        if mode == 0 { args["drawn"] = Picture.ids }
+        let hand: Hand? = Core.call("flash", args)
         deal(hand?.cards ?? [])
     }
 
@@ -355,7 +359,7 @@ struct FlashcardView: View {
 
     private func open() {
         guard decks.isEmpty else { return }
-        let all: Decks? = Core.call("decks")
+        let all: Decks? = Core.call("decks", ["drawn": Picture.ids])
         decks = all?.decks ?? []
         most = all?.most ?? most
         if count == 0 { deck = decks.first { $0.count > 0 }?.id ?? deck }

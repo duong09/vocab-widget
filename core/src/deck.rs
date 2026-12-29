@@ -2,13 +2,17 @@
 //! Flashcard chỉ để luyện thêm, nên không hàm nào ở đây đụng tới tiến độ hay lịch ôn.
 
 use crate::engine::{hash, Clock, State};
-use crate::phrases::{self, Phrase};
+use crate::phrases::{self, level_rank, Phrase};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Số thẻ nhiều nhất trong một lượt.
 const MOST: usize = 20;
+/// Số thẻ ít nhất của một lượt đố hình. Bộ có ít tranh hơn thì lấy thêm cụm có tranh ở ngoài bộ.
+const PICTURED: usize = 10;
+/// Các bộ thẻ, theo thứ tự hiện trên màn hình.
+const DECKS: [&str; 4] = ["today", "due", "weak", "saved"];
 
 /// Một dấu bật tắt kèm giờ đổi. Giữ cả dấu đã tắt, để máy khác không làm nó bật lại.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -85,20 +89,54 @@ impl State {
         ids.iter().filter_map(|id| phrases::get(id)).collect()
     }
 
-    pub fn decks_json(&self, day: i64) -> Value {
-        let list: Value =
-            ["today", "due", "weak", "saved"].iter().map(|name| json!({"id": name, "count": self.deck(name, day).len()})).collect();
+    /// Cụm của một lượt. `drawn` là các cụm có tranh: có danh sách này thì mọi thẻ đều có tranh.
+    /// Thiếu thì lấy thêm từ các bộ khác, rồi cụm đã học, rồi cụm đúng chủ đề và gần trình độ nhất. Bộ trống thì vẫn trống.
+    fn hand(&self, name: &str, drawn: Option<&BTreeSet<&str>>, seed: u64, day: i64) -> Vec<&'static Phrase> {
+        let mut list = self.deck(name, day);
+        list.sort_by_key(|p| hash(seed, p.id));
+        let Some(drawn) = drawn.filter(|_| !list.is_empty()) else {
+            list.truncate(MOST);
+            return list;
+        };
+        list.retain(|p| drawn.contains(p.id));
+        if list.len() < PICTURED {
+            let level = level_rank(&self.level);
+            let mut rest: Vec<&'static Phrase> = phrases::all().iter().collect();
+            rest.sort_by_cached_key(|p| {
+                (self.prog(p.id).class == 0, !self.in_topics(p), (level_rank(p.level) - level).abs(), hash(seed, p.id))
+            });
+            for p in DECKS.iter().flat_map(|d| self.deck(d, day)).chain(rest) {
+                if list.len() == PICTURED {
+                    break;
+                }
+                if drawn.contains(p.id) && list.iter().all(|o| o.id != p.id) {
+                    list.push(p);
+                }
+            }
+        }
+        list.truncate(MOST);
+        list
+    }
+
+    /// `count` là số cụm của bộ, `drawn` là số cụm trong đó có tranh, `quiz` là số thẻ của một lượt đố hình.
+    pub fn decks_json(&self, drawn: &BTreeSet<&str>, day: i64) -> Value {
+        let list: Value = DECKS
+            .iter()
+            .map(|name| {
+                let all = self.deck(name, day);
+                let pictured = all.iter().filter(|p| drawn.contains(p.id)).count();
+                json!({"id": name, "count": all.len(), "drawn": pictured, "quiz": self.hand(name, Some(drawn), 0, day).len()})
+            })
+            .collect();
         json!({"decks": list, "most": MOST})
     }
 
     /// Các thẻ của một lượt. Mỗi thẻ có sẵn bốn đáp án dễ nhầm và một câu đục lỗ cho cụm chưa có tranh.
-    pub fn flash_json(&self, name: &str, salt: u64, day: i64) -> Value {
+    pub fn flash_json(&self, name: &str, drawn: Option<&BTreeSet<&str>>, salt: u64, day: i64) -> Value {
         let seed = hash(self.seed ^ salt, name);
-        let mut list = self.deck(name, day);
-        list.sort_by_key(|p| hash(seed, p.id));
-        let cards: Value = list
+        let cards: Value = self
+            .hand(name, drawn, seed, day)
             .into_iter()
-            .take(MOST)
             .map(|p| json!({"card": crate::card(p, self, day), "round": self.round("choose", p, &[], self.sample_no(p.id, day), seed)}))
             .collect();
         json!({"cards": cards})
@@ -133,12 +171,32 @@ mod tests {
         for p in phrases::all().iter().take(30) {
             s.keep(p.id, true, at(5));
         }
-        let v = s.flash_json("saved", 1, 0);
+        let v = s.flash_json("saved", None, 1, 0);
         let mut ids: Vec<&str> = v["cards"].as_array().unwrap().iter().map(|c| c["card"]["id"].as_str().unwrap()).collect();
         ids.sort_unstable();
         ids.dedup();
         assert_eq!(ids.len(), MOST);
-        assert_eq!(s.decks_json(0)["decks"][3]["count"], 30);
+        assert_eq!(s.decks_json(&BTreeSet::new(), 0)["decks"][3]["count"], 30);
+    }
+
+    #[test]
+    fn a_picture_quiz_only_has_cards_with_pictures() {
+        let clock = at(1_800_000_000);
+        let mut s = State { seed: 7, ..Default::default() };
+        s.set_profile("C1", vec!["acad".into()], clock);
+        let new = s.new_ids(clock.day());
+        // Trong bộ hôm nay chỉ một cụm có tranh, ngoài bộ thì nhiều.
+        let mut drawn: BTreeSet<&str> = phrases::all().iter().map(|p| p.id).filter(|id| !new.iter().any(|n| n == id)).take(300).collect();
+        drawn.insert(&new[0]);
+        let ids = |name: &str, drawn: &BTreeSet<&str>| -> Vec<&str> { s.hand(name, Some(drawn), 3, clock.day()).iter().map(|p| p.id).collect() };
+        let hand = ids("today", &drawn);
+        assert_eq!((hand[0], hand.len()), (new[0].as_str(), PICTURED));
+        assert!(hand.iter().all(|id| drawn.contains(id)));
+        assert_eq!(hand.iter().collect::<BTreeSet<_>>().len(), PICTURED, "không thẻ nào lặp lại");
+        assert!(ids("saved", &drawn).is_empty(), "bộ trống không tự có thẻ");
+        assert_eq!(ids("today", &BTreeSet::from([new[1].as_str()])), [new[1].as_str()], "hết tranh thì ra ít thẻ hơn");
+        let deck = &s.decks_json(&drawn, clock.day())["decks"][0];
+        assert_eq!((&deck["drawn"], &deck["quiz"]), (&json!(1), &json!(PICTURED)));
     }
 
     #[test]

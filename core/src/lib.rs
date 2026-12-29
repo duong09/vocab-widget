@@ -26,6 +26,7 @@ pub mod vocab;
 use engine::{Clock, Entry, Kind, Look, State, LAST_CLASS, NEEDED};
 use phrases::{Own, OwnSample, Phrase};
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 use std::ffi::{c_char, CStr, CString};
 use std::fs;
 use std::path::Path;
@@ -187,6 +188,11 @@ pub(crate) fn card(p: &Phrase, s: &State, day: i64) -> Value {
         "passedToday": g.class > 0 && g.passed_day == day,
         "saved": s.is_saved(p.id),
     })
+}
+
+/// Danh sách mã cụm app gửi vào.
+fn names(list: &Value) -> BTreeSet<&str> {
+    list.as_array().into_iter().flatten().filter_map(Value::as_str).collect()
 }
 
 /// Đáp án là định nghĩa tiếng Anh, hoặc là cụm tiếng Anh khi câu hỏi cho nghĩa Việt.
@@ -503,8 +509,11 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                     })
                 }
                 "quiz" => s.quiz_json(req["n"].as_u64().unwrap_or(1) as usize, req["salt"].as_u64().unwrap_or(0)),
-                "decks" => s.decks_json(day),
-                "flash" => s.flash_json(str_of("deck"), req["salt"].as_u64().unwrap_or(0), day),
+                "decks" => s.decks_json(&names(&req["drawn"]), day),
+                "flash" => {
+                    let drawn = req["drawn"].is_array().then(|| names(&req["drawn"]));
+                    s.flash_json(str_of("deck"), drawn.as_ref(), req["salt"].as_u64().unwrap_or(0), day)
+                }
                 "drill" => {
                     let ids: Vec<&str> = req["ids"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
                     s.drill_json(&ids, req["salt"].as_u64().unwrap_or(0), day)
@@ -805,6 +814,10 @@ mod tests {
         let decks = ask(json!({"op": "decks"}));
         let counts: Vec<i64> = decks["decks"].as_array().unwrap().iter().map(|x| x["count"].as_i64().unwrap()).collect();
         assert_eq!(counts, [10, 0, 1, 1]);
+        let quiz = ask(json!({"op": "flash", "deck": "saved", "salt": 3, "drawn": ["v10", "v23"]}));
+        let drawn: Vec<&str> = quiz["cards"].as_array().unwrap().iter().map(|c| c["card"]["id"].as_str().unwrap()).collect();
+        assert_eq!(drawn, ["v10", "v23"], "đố hình bỏ cụm không có tranh");
+        assert_eq!(ask(json!({"op": "decks", "drawn": ["v02"]}))["decks"][3], json!({"id": "saved", "count": 1, "drawn": 1, "quiz": 1}));
         let cards = ask(json!({"op": "flash", "deck": "saved", "salt": 3}));
         assert_eq!((&cards["cards"][0]["card"]["id"], &cards["cards"][0]["card"]["saved"]), (&json!("v02"), &json!(true)));
         assert_eq!(cards["cards"][0]["round"]["item"]["options"].as_array().unwrap().len(), 4);

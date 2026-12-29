@@ -11,6 +11,10 @@ struct Picture: View {
         Bundle.main.url(forResource: id, withExtension: "webp", subdirectory: "tranh")
     }
 
+    /// Mã các cụm có tranh, để lõi chọn thẻ đố hình.
+    static let ids: [String] = (Bundle.main.urls(forResourcesWithExtension: "webp", subdirectory: "tranh") ?? [])
+        .map { $0.deletingPathExtension().lastPathComponent }
+
     static func has(_ id: String) -> Bool { file(id) != nil }
 
     private static func image(_ id: String) -> UIImage? {
