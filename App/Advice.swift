@@ -146,7 +146,16 @@ extension Pronunciation.Melody {
     fileprivate var rows: [[Beat]] {
         let most: CGFloat = 290
         let whole = beats.reduce(0) { $0 + $1.room }
-        let limit = min(most, whole / (whole / most).rounded(.up) + 24)
+        let count = Int((whole / most).rounded(.up))
+        // Bắt đầu từ mức chia đều rồi nới dần tới khi đủ ít hàng.
+        for limit in stride(from: whole / CGFloat(max(count, 1)), to: most, by: 8) {
+            let split = rows(within: limit)
+            if split.count <= count { return split }
+        }
+        return rows(within: most)
+    }
+
+    private func rows(within limit: CGFloat) -> [[Beat]] {
         var out: [[Beat]] = [[]]
         var used: CGFloat = 0
         for word in Dictionary(grouping: beats, by: \.word).sorted(by: { $0.key < $1.key }).map(\.value) {

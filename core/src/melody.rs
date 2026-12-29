@@ -232,7 +232,7 @@ pub fn compare(text: &str, you: &Melody, sample: &Melody, parts: &[Vec<String>])
         .map(|b| b.stress == 1 || (parts[b.word].len() == 1 && !(words.len() > 1 && speech::is_light(words[b.word]))))
         .collect();
     let (mine, theirs): (Vec<f32>, Vec<f32>) = (you.beats.iter().map(weight).collect(), sample.beats.iter().map(weight).collect());
-    let tips = [stress(&words, you, parts, &mine, &theirs), ending(&words, you, n), flat(you, sample, n), rhythm(&words, you, &strong, &mine, &theirs), pause(&words, you, sample)];
+    let tips = [stress(&words, you, parts, &mine, &theirs), ending(&words, you, sample, n), flat(you, sample, n), rhythm(&words, you, &strong, &mine, &theirs), pause(&words, you, sample)];
     let tips: Vec<Tip> = tips.into_iter().flatten().take(MOST_TIPS).collect();
     let (a, b) = (tones(you), tones(sample));
     let low = a.iter().chain(&b).copied().fold(f32::MAX, f32::min);
@@ -278,10 +278,12 @@ fn stress(words: &[&str], you: &Melody, parts: &[Vec<String>], mine: &[f32], the
 }
 
 /// Câu kể và câu hỏi có từ để hỏi thì hạ giọng ở cuối. Câu hỏi có hay không thì lên hay xuống đều được.
-fn ending(words: &[&str], you: &Melody, n: usize) -> Option<Tip> {
+fn ending(words: &[&str], you: &Melody, sample: &Melody, n: usize) -> Option<Tip> {
     let last = words.last()?;
     let open = last.ends_with('?') && !ASKS.contains(&format!(" {} ", bare(words[0]).to_lowercase()));
-    if open || !last.ends_with(['.', '!', '?']) || !you.ending.is_some_and(|e| RISING.contains(&e)) {
+    let rises = |m: &Melody| m.ending.is_some_and(|e| RISING.contains(&e));
+    // Giọng mẫu cũng lên ở câu này thì người học đọc giống mẫu, không có gì để sửa.
+    if open || !last.ends_with(['.', '!', '?']) || !rises(you) || rises(sample) {
         return None;
     }
     let text = if last.ends_with('?') {
@@ -407,6 +409,7 @@ mod tests {
         let mut you = sample.clone();
         you.ending = Some(5.0);
         assert_eq!(kinds(&compare(text, &you, &sample, &parts).unwrap()), ["ending"]);
+        assert!(kinds(&compare(text, &you, &you, &parts).unwrap()).is_empty());
         assert!(kinds(&compare("Did we go to that place?", &you, &sample, &parts).unwrap()).is_empty());
         assert_eq!(kinds(&compare("Where did we go to eat?", &you, &sample, &parts).unwrap()), ["ending"]);
     }
