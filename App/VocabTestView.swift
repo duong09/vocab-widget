@@ -1,19 +1,19 @@
 import SwiftUI
 
-struct TestWord: Decodable, Identifiable {
-    let text: String
-    let real: Bool
-    var id: String { text }
+/// Một câu của bài đo: chọn nghĩa đúng trong bốn nghĩa.
+struct TestWord: Decodable {
+    let text, answer: String
+    let options: [String]
 }
 
 struct TestWords: Decodable { let words: [TestWord] }
 
 private struct Scored: Decodable {
     let ok: Bool
-    let fakes: [String]
+    let missed: [Choice]
 }
 
-/// Đo vốn từ: mỗi từ chỉ trả lời biết hay không biết. Có từ không có thật để trừ phần đoán.
+/// Đo vốn từ bằng câu hỏi trắc nghiệm. Có nút Không biết để khỏi phải đoán, còn đoán trúng thì lõi trừ đi.
 struct VocabTestView: View {
     enum Stage { case intro, asking, unsure, result }
 
@@ -22,8 +22,12 @@ struct VocabTestView: View {
     @State var stage = Stage.intro
     @State var at = 0
     @State private var words: [TestWord] = []
-    @State private var yes: [String] = []
-    @State private var fakes: [String] = []
+    /// Nghĩa đã chọn cho từng từ, trống là không biết.
+    @State private var answers: [String: String] = [:]
+    /// Từ chọn sai và nghĩa đúng của nó.
+    @State var missed: [Choice] = []
+    /// Đang cho thấy đáp án vừa chọn trước khi sang câu sau, bấm thêm thì không tính.
+    @State private var moving = false
 
     var body: some View {
         VStack(spacing: 20) {
@@ -49,28 +53,27 @@ struct VocabTestView: View {
 
     private func start() {
         load()
-        yes = []
+        answers = [:]
         at = 0
         stage = .asking
     }
 
-    private func answer(_ known: Bool) {
-        guard at < words.count else { return }
-        if known { yes.append(words[at].text) }
-        if at + 1 < words.count {
-            at += 1
-            return
+    private func answer(_ sense: String) {
+        guard !moving, at < words.count else { return }
+        answers[words[at].text] = sense
+        moving = true
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(250))
+            moving = false
+            if at + 1 < words.count { at += 1 } else { finish() }
         }
-        let r: Scored? = Core.call("vocab_score", ["asked": words.map(\.text), "yes": yes])
-        fakes = r?.fakes ?? []
-        model.reload()
-        stage = r?.ok == true ? .result : .unsure
     }
 
-    private func back() {
-        guard at > 0 else { return }
-        at -= 1
-        yes.removeAll { $0 == words[at].text }
+    private func finish() {
+        let r: Scored? = Core.call("vocab_score", ["answers": answers])
+        missed = r?.missed ?? []
+        model.reload()
+        stage = r?.ok == true ? .result : .unsure
     }
 
     private var intro: some View {
@@ -78,9 +81,9 @@ struct VocabTestView: View {
             Spacer(minLength: 0)
             Text("Bạn biết khoảng\nbao nhiêu từ?").font(.title(34)).foregroundStyle(Color.snow)
             VStack(alignment: .leading, spacing: 14) {
-                line("rectangle.stack", "Bạn xem \(words.count) từ, mất khoảng 3 phút.")
-                line("checkmark", "Chỉ chọn Biết khi bạn nói được nghĩa của từ.")
-                line("questionmark", "Trong đó có vài từ không có thật. App dùng chúng để trừ phần đoán, nên bạn đừng đoán.")
+                line("rectangle.stack", "Bạn trả lời \(words.count) câu, mất khoảng 5 phút.")
+                line("checkmark", "Mỗi câu có một từ tiếng Anh và bốn nghĩa, bạn chọn nghĩa đúng.")
+                line("questionmark", "Không biết thì chọn Không biết, đừng đoán. Đoán bừa làm kết quả bị trừ.")
                 line("arrow.up.forward", "Sau đó app dạy bù các từ thông dụng bạn còn thiếu trước từ hiếm.")
             }
             .padding(20).frame(maxWidth: .infinity, alignment: .leading).panel()
@@ -99,41 +102,50 @@ struct VocabTestView: View {
     private var asking: some View {
         VStack(spacing: 20) {
             ProgressView(value: Double(at), total: Double(max(words.count, 1))).tint(.gold)
-                .accessibilityLabel("Từ \(at + 1) trên \(words.count)")
-            Spacer()
+                .accessibilityLabel("Câu \(at + 1) trên \(words.count)")
+            Spacer(minLength: 0)
             if at < words.count {
-                Text(words[at].text).font(.title(44)).foregroundStyle(Color.snow)
-                    .lineLimit(1).minimumScaleFactor(0.5).id(at).transition(.opacity)
+                let word = words[at]
+                VStack(spacing: 8) {
+                    Text(word.text).font(.title(44)).foregroundStyle(Color.snow).lineLimit(1).minimumScaleFactor(0.5)
+                    Text("Từ này nghĩa là gì?").font(.system(size: 16)).foregroundStyle(Color.mist)
+                }
+                .id(at).transition(.opacity)
+                Spacer(minLength: 0)
+                VStack(spacing: 12) {
+                    ForEach(word.options, id: \.self) { sense($0, of: word) }
+                    sense("", of: word)
+                }
+                .allowsHitTesting(!moving)
             }
-            Text("Bạn có biết nghĩa của từ này không?").font(.system(size: 16)).foregroundStyle(Color.mist)
-            Spacer()
-            HStack(spacing: 12) {
-                Button { answer(false) } label: { choice("Không biết", .chip, .cream) }
-                Button { answer(true) } label: { choice("Biết", .glow, .ink) }
-            }
-            .buttonStyle(.plain)
-            Button("Quay lại từ trước") { back() }
+            Button("Quay lại câu trước") { at -= 1 }
                 .font(.system(size: 15, weight: .medium)).foregroundStyle(Color.mist).frame(minHeight: 44)
-                .buttonStyle(.plain).opacity(at > 0 ? 1 : 0).disabled(at == 0)
+                .buttonStyle(.plain).opacity(at > 0 ? 1 : 0).disabled(at == 0 || moving)
         }
         .animation(.easeOut(duration: 0.15), value: at)
     }
 
-    private func choice(_ text: String, _ back: Color, _ front: Color) -> some View {
-        Text(text).font(.system(size: 18, weight: .bold)).foregroundStyle(front)
-            .frame(maxWidth: .infinity).frame(height: 64)
-            .background(back, in: .rect(cornerRadius: 20))
-            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(Color.edge, lineWidth: 1.5))
-            .contentShape(.rect)
+    /// Một nghĩa để chọn, trống là nút Không biết. Chỉ tô câu đã chọn, không báo đúng sai giữa bài.
+    private func sense(_ text: String, of word: TestWord) -> some View {
+        let on = answers[word.text] == text
+        return Button { answer(text) } label: {
+            Text(text.isEmpty ? "Không biết" : text)
+                .font(.system(size: 17, weight: text.isEmpty ? .medium : .semibold))
+                .foregroundStyle(on ? Color.ink : text.isEmpty ? .mist : .cream)
+                .padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 56, alignment: text.isEmpty ? .center : .leading)
+                .background(on ? Color.glow : .chip, in: .rect(cornerRadius: 18))
+                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(on ? Color.rim : .edge, lineWidth: 1.5))
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private var unsure: some View {
         VStack(alignment: .leading, spacing: 20) {
             Spacer()
             Text("Lần này chưa đo được").font(.title(32)).foregroundStyle(Color.snow)
-            Text("Bạn đã chọn Biết cho \(fakes.count) từ không có thật, nên con số sẽ không đúng. Kết quả cũ, nếu có, vẫn được giữ.")
+            Text("Bạn chọn sai \(missed.count) trên \(words.count) câu, nhiều câu có vẻ là đoán nên con số sẽ không đúng. Lần sau gặp từ lạ, bạn chọn Không biết. Kết quả cũ, nếu có, vẫn được giữ.")
                 .font(.system(size: 17)).fixedSize(horizontal: false, vertical: true)
-            Text(fakes.joined(separator: ", ")).font(.system(size: 15)).foregroundStyle(Color.mist)
             Spacer()
             Button("Làm lại") { start() }.buttonStyle(GoldButton())
         }
@@ -163,10 +175,7 @@ struct VocabTestView: View {
                     }
                     .padding(20).panel()
                     Text(plan(v)).font(.system(size: 16)).fixedSize(horizontal: false, vertical: true)
-                    if !fakes.isEmpty {
-                        Text("Từ không có thật mà bạn đã chọn Biết: \(fakes.joined(separator: ", ")).")
-                            .font(.system(size: 14)).foregroundStyle(Color.mist).fixedSize(horizontal: false, vertical: true)
-                    }
+                    if !missed.isEmpty { MissedWords(list: missed) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -200,5 +209,25 @@ struct VocabTestView: View {
             .frame(height: 8)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Các từ chọn sai trong bài đo, kèm nghĩa đúng để xem lại.
+struct MissedWords: View {
+    let list: [Choice]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Từ bạn chọn sai").font(.system(size: 16, weight: .semibold))
+            ForEach(list) { w in
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    Text(w.id).font(.title(18)).foregroundStyle(Color.snow)
+                    Spacer(minLength: 0)
+                    Text(w.text).font(.system(size: 15)).foregroundStyle(Color.mist).multilineTextAlignment(.trailing)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .padding(20).frame(maxWidth: .infinity, alignment: .leading).panel()
     }
 }

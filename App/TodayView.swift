@@ -98,7 +98,7 @@ struct TodayView: View {
                 .buttonStyle(.plain)
                 if t.vocab == nil {
                     Button { measuring = true } label: {
-                        row("Đo vốn từ", "chart.bar.fill", "Khoảng 3 phút. App tìm từ thông dụng bạn còn thiếu để dạy trước.")
+                        row("Đo vốn từ", "chart.bar.fill", "Khoảng 5 phút. App tìm từ thông dụng bạn còn thiếu để dạy trước.")
                     }
                     .buttonStyle(.plain)
                 }

@@ -99,6 +99,8 @@ shot 28-quiz-fail quiz-fail
 shot 60-vocab vocab
 shot 61-vocab-ask vocab-ask
 shot 62-vocab-result vocab-result vocab
+shot 62-vocab-missed vocab-missed
+shot 62-vocab-unsure vocab-unsure
 shot 63-today-gaps today
 shot 64-library-core library-core
 shot 65-path-fresh path-fresh path
@@ -159,6 +161,7 @@ light reading reading
 light reading-quiz reading-quiz
 light path path
 light vocab-ask vocab-ask
+light vocab-missed vocab-missed
 light customize customize
 light gallery gallery
 light signin signin

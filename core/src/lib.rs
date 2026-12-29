@@ -452,8 +452,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
         }
         "exam_submit" => s.submit_exam(id, req, day),
         "vocab_score" => {
-            let list = |k: &str| -> Vec<&str> { req[k].as_array().into_iter().flatten().filter_map(|w| w.as_str()).collect() };
-            s.score_words(&list("asked"), &list("yes"), day)
+            let answers = req["answers"].as_object().into_iter().flatten().filter_map(|(w, a)| Some((w.as_str(), a.as_str()?))).collect();
+            s.score_words(&answers, day)
         }
         "backup" => {
             changed = fresh_plan;
@@ -484,8 +484,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 },
                 "layout" => reading_json(s, &req["paragraphs"], &req["ids"], day),
                 "vocab_words" => {
-                    let list = vocab::words(s.seed, req["salt"].as_u64().unwrap_or(0));
-                    json!({"words": list.iter().map(|(w, real)| json!({"text": w, "real": real})).collect::<Vec<_>>()})
+                    let list = vocab::questions(s.seed, req["salt"].as_u64().unwrap_or(0));
+                    json!({"words": list.iter().map(|q| json!({"text": q.word, "answer": q.answer, "options": q.options})).collect::<Vec<_>>()})
                 }
                 "challenge" => s.challenge(req),
                 "challenge_score" => challenge::score(req),
@@ -666,6 +666,22 @@ mod tests {
         let scored = req(&d, now, json!({"op": "challenge_score", "run": open["run"], "ok": true}));
         assert_eq!((&scored["end"], &scored["run"]["streak"]), (&json!("passed"), &json!(1)));
         assert_eq!(req(&d, now, json!({"op": "today"})), before);
+    }
+
+    #[test]
+    fn the_word_test_goes_through_call_and_keeps_the_old_result_when_guessing() {
+        let d = temp("do_von_tu");
+        let now = 1_800_000_000;
+        let words = req(&d, now, json!({"op": "vocab_words", "salt": 5}))["words"].as_array().unwrap().clone();
+        let score = |pick: &dyn Fn(&Value) -> Value| {
+            let answers: serde_json::Map<String, Value> = words.iter().map(|w| (w["text"].as_str().unwrap().into(), pick(w))).collect();
+            req(&d, now, json!({"op": "vocab_score", "answers": answers}))
+        };
+        let good = score(&|w| w["answer"].clone());
+        assert!(good["ok"] == true && good["missed"] == json!([]) && good["vocab"]["high"] == 10000, "{good}");
+        let wrong = score(&|w| w["options"].as_array().unwrap().iter().find(|o| **o != w["answer"]).unwrap().clone());
+        assert!(wrong["ok"] == false && wrong["missed"].as_array().unwrap().len() == words.len());
+        assert_eq!(req(&d, now, json!({"op": "today"}))["vocab"], good["vocab"]);
     }
 
     #[test]
