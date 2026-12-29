@@ -1,0 +1,1 @@
+Tranh minh họa flashcard, tên tệp là mã cụm. Vẽ bằng tools/tranh.sh (FLUX.2 klein 4B, giấy phép Apache 2.0).

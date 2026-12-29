@@ -551,12 +551,13 @@ enum Shots {
         case let s where s.hasPrefix("signin"): SignInView(creating: false, email: s == "signin" ? "" : "nguoihoc@example.com").onAppear { Cloud.shared.pose(String(s.dropFirst(7))) }
         case let s where s.hasPrefix("signup"): SignInView(creating: true, email: s == "signup" ? "" : "nguoihoc@example.com").onAppear { Cloud.shared.pose(String(s.dropFirst(7))) }
         case "today": Tabs()
+        case let f where f.hasPrefix("flash"): FlashShot(name: f)
         case "today-expired": Tabs().onAppear { Cloud.shared.pose("expired") }
         case "today-goal": Tabs(repick: true)
         case let r where r.hasPrefix("round-"): RoundShot(name: r)
         case let f where f.hasPrefix("fitr-"): if let c = model.card(String(f.dropFirst(5))) { ReverseGallery(card: c) }
-        case let f where f.hasPrefix("sentence-"): if let c = model.card(String(f.dropFirst(9))) { LessonView(card: c, stage: .speak, sentence: true) }
-        case let f where f.hasPrefix("scoreds-"): if let c = model.card(String(f.dropFirst(8))) { LessonView(card: c, stage: .speak, sample: true, sentence: true) }
+        case let f where f.hasPrefix("sentence-"): if let c = model.card(String(f.dropFirst(9))) { LessonView(cards: [c], pose: .init(step: "speak", sentence: true)) }
+        case let f where f.hasPrefix("scoreds-"): if let c = model.card(String(f.dropFirst(8))) { LessonView(cards: [c], pose: .init(step: "speak", sample: true, sentence: true)) }
         case "library": Tabs(tab: 1)
         case "library-psy": LibraryView(category: "psy")
         case "widget": Tabs(tab: 2)
@@ -570,14 +571,14 @@ enum Shots {
         case "settings-account": SettingsView(atAccount: true).onAppear { Cloud.shared.pose("in") }
         case "customize": NavigationStack { CustomizeView() }
         case "customize-lock": NavigationStack { CustomizeView(onLock: true) }
-        case "card": if let c = model.today.new.first { LessonView(card: c) }
-        case "speak": if let c = model.today.new.first { LessonView(card: c, stage: .speak) }
-        case "scored": if let c = model.card("v41") { LessonView(card: c, stage: .speak, sample: true) }
-        case "result": if let c = model.today.new.first { LessonView(card: c, stage: .result) }
-        case "milestone": if let c = model.today.due.first { MilestoneView(card: c) }
+        case "card": LessonView(cards: Array(model.today.new.prefix(3)))
+        case "speak": if let c = model.today.new.first { LessonView(cards: [c], pose: .init(step: "speak")) }
+        case "scored": if let c = model.card("v41") { LessonView(cards: [c], pose: .init(step: "speak", sample: true)) }
+        case "result": LessonView(cards: Array(model.library().filter { ["v02", "l24", "t009"].contains($0.id) }), pose: .init(result: true))
+        case "milestone": if let c = model.today.due.first { MilestoneView(card: c, still: true) }
         case let f where f.hasPrefix("fit-"): if let c = model.card(String(f.dropFirst(4))) { FitGallery(card: c) }
-        case let f where f.hasPrefix("card-"): if let c = model.card(String(f.dropFirst(5))) { LessonView(card: c) }
-        case let f where f.hasPrefix("scored-"): if let c = model.card(String(f.dropFirst(7))) { LessonView(card: c, stage: .speak, sample: true) }
+        case let f where f.hasPrefix("card-"): if let c = model.card(String(f.dropFirst(5))) { LessonView(cards: [c]) }
+        case let f where f.hasPrefix("scored-"): if let c = model.card(String(f.dropFirst(7))) { LessonView(cards: [c], pose: .init(step: "speak", sample: true)) }
         case "reading": ReadingView()
         case "reading-quiz": ReadingView(atQuiz: true)
         case "reading-phrase": ReadingView(tap: "phrase")
@@ -781,20 +782,32 @@ private struct QuizShot: View {
     }
 }
 
-/// Từng vòng của phần học từ: `round-<vòng>-<mã cụm>`, thêm `-right` hoặc `-wrong` khi đã trả lời.
+/// Từng vòng của phần học từ: `round-<bước>-<mã cụm>`, thêm `-right`, `-near` hoặc `-wrong` khi đã trả lời.
 struct RoundShot: View {
     @EnvironmentObject private var model: Model
     let name: String
 
     var body: some View {
         let p = name.split(separator: "-").map(String.init)
-        let shown: Bool? = p.count > 3 ? p[3] == "right" : nil
         if let c = model.card(p[2]) {
-            if let n = Int(p[1]) {
-                LessonView(card: c, stage: .choose, shown: shown, skip: n)
-            } else {
-                LessonView(card: c, stage: .type, sample: true, shown: shown)
-            }
+            let end = p.count > 3 ? p[3] : ""
+            let outcome: TypeRound.Outcome? = ["right": .right, "near": .near, "wrong": .wrong][end]
+            let text = ["right": c.text, "near": String(c.text.dropLast()), "wrong": "make it"][end] ?? ""
+            LessonView(cards: [c], pose: .init(step: p[1], shown: outcome, text: text))
+        }
+    }
+}
+
+/// `flash` là màn chọn bộ thẻ. `flash-<mặt>-<mã cụm>` là một thẻ: `quiz`, `front`, `back` hoặc `end`.
+struct FlashShot: View {
+    let name: String
+
+    var body: some View {
+        let p = name.split(separator: "-").map(String.init)
+        if p.count > 2 {
+            FlashcardView(pose: .init(recalling: p[1] != "quiz", card: p[2], flipped: p[1] == "back", end: p[1] == "end"))
+        } else {
+            FlashcardView()
         }
     }
 }

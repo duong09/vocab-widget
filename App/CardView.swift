@@ -43,7 +43,7 @@ struct CardView: View {
         .foregroundStyle(Color.cream)
         .night()
         .toolbarBackground(.hidden, for: .navigationBar)
-        .fullScreenCover(isPresented: $lesson) { LessonView(card: card) }
+        .fullScreenCover(isPresented: $lesson) { LessonView(cards: [card]) }
         .fullScreenCover(isPresented: $speaking) { SpeakPractice(card: card) }
         .fullScreenCover(isPresented: $writing) { SentenceView(card: card) }
         .fullScreenCover(item: $draft, onDismiss: { if let c = model.card(card.id) { card = c } }) { AddWord(draft: $0.draft, auto: $0.rewrite, form: !$0.rewrite) }
@@ -98,6 +98,7 @@ struct CardBody: View {
 
     var body: some View {
         VStack(spacing: 10) {
+            Banner(id: card.id).padding(.bottom, 6)
             Text(card.kind).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.mist)
             Text(card.categoryNames).font(.system(size: 13)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
             Text(card.text).font(.title(38)).foregroundStyle(Color.snow).multilineTextAlignment(.center)

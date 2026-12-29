@@ -6,7 +6,8 @@ let goals = [3, 5, 10, 15]
 struct TodayView: View {
     @EnvironmentObject private var model: Model
     @State private var pick = 5
-    @State private var lesson: Card?
+    @State private var lesson: Lot?
+    @State private var flashing = false
     @State private var review: Card?
     @State var repick = false
     @State private var adding = false
@@ -19,7 +20,10 @@ struct TodayView: View {
 
     private var t: Today { model.today }
     private var picking: Bool { !t.goalChosen || repick }
-    private var nextCard: Card? { t.new.first { $0.rank == 0 } }
+    /// Nhóm cụm học tiếp, tối đa ba cụm một lần.
+    private var next: [Card] { Array(t.new.filter { $0.rank == 0 }.prefix(3)) }
+
+    private struct Lot: Identifiable { let id = UUID(); let cards: [Card] }
 
     var body: some View {
         NavigationStack {
@@ -32,7 +36,8 @@ struct TodayView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Card.self) { CardView(card: $0) }
         }
-        .fullScreenCover(item: $lesson, onDismiss: model.reload) { LessonView(card: $0) }
+        .fullScreenCover(item: $lesson, onDismiss: model.reload) { LessonView(cards: $0.cards) }
+        .fullScreenCover(isPresented: $flashing, onDismiss: model.reload) { FlashcardView() }
         .fullScreenCover(item: $review, onDismiss: model.reload) { MilestoneView(card: $0) }
         .fullScreenCover(isPresented: $adding, onDismiss: model.reload) { AddWord() }
         .fullScreenCover(isPresented: $reading, onDismiss: model.reload) { ReadingView() }
@@ -66,8 +71,8 @@ struct TodayView: View {
                     if t.goalChosen {
                         Text("Cụm bạn đã thuộc hôm nay vẫn được giữ.").font(.system(size: 14)).foregroundStyle(Color.mist).frosted()
                     }
-                } else if let c = nextCard {
-                    Button("Học cụm tiếp theo") { lesson = c }.buttonStyle(GoldButton())
+                } else if !next.isEmpty {
+                    Button("Học \(next.count) cụm tiếp theo") { lesson = Lot(cards: next) }.buttonStyle(GoldButton())
                 } else {
                     Button("Học thêm cụm khác") {
                         pick = goals.first { $0 > t.goal } ?? 15
@@ -81,6 +86,10 @@ struct TodayView: View {
                     }
                     .buttonStyle(.plain)
                 }
+                Button { flashing = true } label: {
+                    row("Flashcard", "rectangle.on.rectangle.angled", t.weak > 0 ? "\(t.new.count) thẻ hôm nay, \(t.weak) thẻ hay quên" : "\(t.new.count) thẻ hôm nay")
+                }
+                .buttonStyle(.plain)
                 pathRow
                 readingRow
                 Button { adding = true } label: {

@@ -84,6 +84,8 @@ struct Card: Codable, Identifiable, Hashable {
     /// Lời giải thích tiếng Việt của từ tự thêm.
     var hint: String?
     var exampleMute: Bool?
+    /// Đang nằm trong "Bộ của tôi" của flashcard.
+    var saved: Bool?
 }
 
 struct Choice: Codable, Identifiable, Hashable {
@@ -145,6 +147,8 @@ struct Today: Decodable {
     var due: [Card] = []
     var classes: [Int] = []
     var oldCount = 0
+    /// Số cụm trong bộ Hay quên của flashcard.
+    var weak = 0
     /// Trống khi chưa đo vốn từ.
     var vocab: VocabScore?
     /// Trống khi chưa lập lộ trình.
@@ -200,11 +204,6 @@ struct Pronunciation: Decodable {
     var fixes: [Fix]?
     /// Điểm trước khi đổi sang thang 100, chỉ để kiểm tra.
     var raw: Double?
-}
-
-struct Question: Decodable {
-    let title, prompt: String
-    let options: [Choice]
 }
 
 let rankNames = ["Chưa học", "Mới thuộc", "Nhớ sau 3 ngày", "Nhớ sau 1 tuần", "Nhớ sau 1 tháng", "Nhớ sau 3 tháng", "Nhớ sau 6 tháng", "Nhớ sau 1 năm"]

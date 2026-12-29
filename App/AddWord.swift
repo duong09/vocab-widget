@@ -80,7 +80,7 @@ struct AddWord: View {
             .night()
             .toolbar(.hidden, for: .navigationBar)
         }
-        .fullScreenCover(item: $lesson, onDismiss: { dismiss() }) { LessonView(card: $0) }
+        .fullScreenCover(item: $lesson, onDismiss: { dismiss() }) { LessonView(cards: [$0]) }
         .onAppear { if auto && draft != nil { rewrite() } }
         .onDisappear { Voice.stop() }
     }

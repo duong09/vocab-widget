@@ -2,6 +2,8 @@
 //! Trạng thái nằm trong `state.json` ở thư mục chung, có khóa file để app và widget không ghi đè nhau.
 
 pub mod challenge;
+pub mod deck;
+pub mod drill;
 pub mod engine;
 pub mod exam;
 pub mod gop;
@@ -167,7 +169,7 @@ pub(crate) fn cap(s: &str) -> String {
     c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
 }
 
-fn card(p: &Phrase, s: &State, day: i64) -> Value {
+pub(crate) fn card(p: &Phrase, s: &State, day: i64) -> Value {
     let g = s.prog(p.id);
     let n = s.sample_no(p.id, day) % p.samples.len();
     let example = p.sample(n);
@@ -181,6 +183,7 @@ fn card(p: &Phrase, s: &State, day: i64) -> Value {
         "due": s.still_due(p.id, day), "daysLeft": if g.class > 0 && g.class < LAST_CLASS { g.due_day - day } else { -1 },
         "streak": if g.streak_day == day { g.streak } else { 0 },
         "passedToday": g.class > 0 && g.passed_day == day,
+        "saved": s.is_saved(p.id),
     })
 }
 
@@ -239,22 +242,9 @@ fn today(s: &State, clock: Clock) -> Value {
         "onboarded": s.onboarded, "level": s.level, "topics": s.topics, "quizMode": s.quiz_mode,
         "goal": goal, "goalChosen": chosen, "done": done,
         "new": cards(new), "due": cards(due),
-        "classes": classes, "oldCount": s.plan_for(day).old.len(), "vocab": s.vocab_json(),
+        "classes": classes, "oldCount": s.plan_for(day).old.len(), "weak": s.weak_count(), "vocab": s.vocab_json(),
         "path": s.path_json(day),
     })
-}
-
-fn question(s: &State, id: &str, form: &str, clock: Clock) -> Value {
-    let Some(p) = phrases::get(id) else { return json!({"error": "không có cụm này"}) };
-    let (four, _) = s.options(id, clock.now);
-    let (title, prompt, by_phrase) = match form {
-        "phrase" => ("Cụm nào có nghĩa này?", cap(p.vi), true),
-        "fill" => ("Điền cụm còn thiếu", text::blank(p.sample(s.sample_no(id, clock.day())).en, p.text), true),
-        _ => ("Nghĩa là gì?", p.text.to_string(), false),
-    };
-    let options: Value =
-        four.iter().map(|o| json!({"id": o.id, "text": if by_phrase { o.text.to_string() } else { cap(o.en) }})).collect();
-    json!({"title": title, "prompt": prompt, "options": options})
 }
 
 /// Lưu một từ tự thêm. Phiên âm lấy từ từ điển trong app, chữ nào không có thì dùng cách đọc gửi kèm trong `sounds`.
@@ -430,6 +420,8 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
             json!({"ok": true})
         }
         "pass" => json!({"passed": s.pass(id, clock)}),
+        "keep" => json!({"ok": s.keep(id, req["on"].as_bool().unwrap_or(true), clock)}),
+        "remember" => json!({"ok": s.remember(id, req["known"].as_bool().unwrap_or(false), clock)}),
         "own_save" => own_save(s, req, clock),
         "speak" => {
             changed = fresh_plan;
@@ -472,7 +464,7 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
         }
         "reset" => {
             // Từ tự thêm là của người học viết ra, nên xóa tiến độ thì vẫn giữ.
-            *s = State { seed: s.seed, own: std::mem::take(&mut s.own), lengthened: true, ..Default::default() };
+            *s = State { seed: s.seed, own: std::mem::take(&mut s.own), saved: std::mem::take(&mut s.saved), lengthened: true, ..Default::default() };
             today(s, clock)
         }
         other => {
@@ -502,9 +494,14 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 "exam_result" => s.exam_result(id),
                 "levels" => s.levels_json(),
                 "quiz" => s.quiz_json(req["n"].as_u64().unwrap_or(1) as usize, req["salt"].as_u64().unwrap_or(0)),
-                "lesson" => s.lesson_json(id, req["salt"].as_u64().unwrap_or(0), day),
-                "typed" => json!({"correct": phrases::get(id).is_some_and(|p| text::same_answer(str_of("text"), p.text))}),
-                "question" => question(s, id, str_of("form"), clock),
+                "decks" => s.decks_json(day),
+                "flash" => s.flash_json(str_of("deck"), req["salt"].as_u64().unwrap_or(0), day),
+                "drill" => {
+                    let ids: Vec<&str> = req["ids"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+                    s.drill_json(&ids, req["salt"].as_u64().unwrap_or(0), day)
+                }
+                "review" => s.review_json(id, req["count"].as_u64().unwrap_or(0) as usize, req["salt"].as_u64().unwrap_or(0), day),
+                "typed" => phrases::get(id).map_or(json!({"correct": false, "near": false}), |p| drill::typed(p, str_of("text"), str_of("full"))),
                 _ => json!({"error": format!("không có lệnh {other}")}),
             }
         }
@@ -758,8 +755,8 @@ mod tests {
         let c = req(&d, now, json!({"op": "own_find", "text": "Go stargazing"}));
         assert_eq!(c["card"]["example"], "We went stargazing together.");
         assert_eq!((&c["card"]["mute"], &c["card"]["exampleMute"]), (&json!(false), &json!(true)));
-        let q = req(&d, now, json!({"op": "lesson", "id": id}));
-        assert_eq!(q["questions"][2]["prompt"], "We ____ together.");
+        let q = req(&d, now, json!({"op": "drill", "ids": [id]}));
+        assert_eq!(q["rounds"][1]["line"], "We ____ together.");
         assert_eq!(req(&d, now, json!({"op": "own", "id": id}))["samples"].as_array().unwrap().len(), 1);
         req(&d, now, json!({"op": "reset"}));
         assert!(req(&d, now, json!({"op": "own_find", "text": "go stargazing"}))["card"].is_object());
@@ -768,6 +765,32 @@ mod tests {
         assert_eq!(req(&d, now, json!({"op": "own_find", "text": "put off"}))["card"]["id"], "v02");
         let said = |text: &str| req(&d, now, json!({"op": "speak", "text": text, "dict": dict.to_string_lossy()}))["codes"].as_array().unwrap().len();
         assert!(said("put off") > 5 && said("We go.") > 4 && said("We zorb.") == 0);
+    }
+
+    #[test]
+    fn flashcards_and_group_lessons_work_through_commands() {
+        let d = temp("flash");
+        let now = 1_800_000_000;
+        let ask = |v: Value| req(&d, now, v);
+        ask(json!({"op": "profile", "level": "B1", "topics": []}));
+        let before = ask(json!({"op": "today"}));
+        assert_eq!(ask(json!({"op": "keep", "id": "v02", "on": true}))["ok"], true);
+        assert_eq!(ask(json!({"op": "remember", "id": "v10", "known": false}))["ok"], true);
+        let decks = ask(json!({"op": "decks"}));
+        let counts: Vec<i64> = decks["decks"].as_array().unwrap().iter().map(|x| x["count"].as_i64().unwrap()).collect();
+        assert_eq!(counts, [10, 0, 1, 1]);
+        let cards = ask(json!({"op": "flash", "deck": "saved", "salt": 3}));
+        assert_eq!((&cards["cards"][0]["card"]["id"], &cards["cards"][0]["card"]["saved"]), (&json!("v02"), &json!(true)));
+        assert_eq!(cards["cards"][0]["round"]["item"]["options"].as_array().unwrap().len(), 4);
+        assert_eq!(ask(json!({"op": "drill", "ids": ["v02", "v10", "v23"]}))["rounds"].as_array().unwrap().len(), 12);
+        assert_eq!(ask(json!({"op": "review", "id": "v02", "count": 0}))["step"], "recall");
+        let typed = ask(json!({"op": "typed", "id": "v02", "text": "put of", "full": ""}));
+        assert_eq!((&typed["correct"], &typed["near"]), (&json!(false), &json!(true)));
+        let after = ask(json!({"op": "today"}));
+        assert_eq!((&after["weak"], &after["new"], &after["due"]), (&json!(1), &before["new"], &before["due"]));
+        ask(json!({"op": "reset"}));
+        assert_eq!(ask(json!({"op": "decks"}))["decks"][3]["count"], 1, "xóa tiến độ vẫn giữ bộ thẻ tự lưu");
+        assert_eq!(ask(json!({"op": "today"}))["weak"], 0);
     }
 
     #[test]
@@ -988,7 +1011,7 @@ mod tests {
         assert!(call("không phải json")["error"].is_string());
         assert!(req(&d, 0, json!({"op": "lạ"}))["error"].is_string());
         assert!(req(&d, 0, json!({"op": "answer", "id": "zz"}))["error"].is_string());
-        assert!(req(&d, 0, json!({"op": "question", "id": "zz"}))["error"].is_string());
+        assert!(req(&d, 0, json!({"op": "review", "id": "zz"}))["error"].is_string());
         let c = CString::new("{}").unwrap();
         unsafe { vocab_free(vocab_call(c.as_ptr())) };
     }

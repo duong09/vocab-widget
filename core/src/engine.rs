@@ -190,6 +190,9 @@ pub struct State {
     pub exam_drafts: BTreeMap<String, serde_json::Value>,
     /// Lộ trình riêng, trống khi người học chưa lập.
     pub path: Option<crate::path::Path>,
+    /// Cụm người học tự lưu và cụm hay quên của phần flashcard. Xem `deck`.
+    pub saved: crate::deck::Flags,
+    pub weak: crate::deck::Flags,
     /// Giờ sửa của từng mục, để gộp với máy khác. Xem `sync`.
     pub sync: crate::sync::Meta,
 }
@@ -775,6 +778,8 @@ impl State {
             return false;
         }
         self.progress.remove(id);
+        self.saved.remove(id);
+        self.weak.remove(id);
         if let Some(p) = &mut self.plan {
             p.order.retain(|x| x != id);
             p.old.retain(|x| x != id);
@@ -1135,7 +1140,7 @@ mod tests {
         assert_eq!(s.new_ids(at(1, 0).day())[0], "u-a");
         let (four, two) = s.options("u-a", 1);
         assert_eq!((four.len(), two.len()), (4, 2));
-        assert_eq!(s.lesson_json("u-a", 1, 0)["questions"].as_array().unwrap().len(), 3);
+        assert_eq!(s.drill_json(&["u-a"], 1, 0)["rounds"].as_array().unwrap().len(), 3, "thiếu phiên âm thì không có vòng đọc");
         assert!(s.timeline(at(1, 0), 30).iter().any(|e| e.phrase.id == "u-a"));
         learn(&mut s, "u-a", at(1, 0));
         assert!(s.is_due("u-a", at(4, 0).day()));

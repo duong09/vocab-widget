@@ -8,8 +8,8 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
-    MARKETING_VERSION: "0.25"
-    CURRENT_PROJECT_VERSION: "30"
+    MARKETING_VERSION: "0.26"
+    CURRENT_PROJECT_VERSION: "31"
     SWIFT_OBJC_BRIDGING_HEADER: Shared/Bridge.h
     # tools/build-core.sh đặt thư viện Rust ở đây, mỗi nền tảng một thư mục.
     LIBRARY_SEARCH_PATHS: $(PROJECT_DIR)/build/core/$(PLATFORM_NAME)
@@ -23,6 +23,10 @@ targets:
       - App
       - Shared
       # Máy build tải model và thư viện vào đây bằng tools/fetch.sh.
+      # Tranh minh họa của flashcard, tools/tranh.sh vẽ. Giữ nguyên thư mục, để widget không phải mang theo.
+      - path: tranh
+        type: folder
+        buildPhase: resources
       - path: vendor/phones.onnx
         buildPhase: resources
       # Giọng đọc mẫu Kokoro và hai kiểu giọng nữ, nam.

@@ -3,6 +3,7 @@
 //! Mỗi máy học trên trạng thái của chính nó. Khi có bản của máy khác thì gộp từng mục, nên không máy nào ghi đè máy nào.
 //! Gộp theo thứ tự nào, bao nhiêu lần cũng ra một kết quả. `pin`, cách trình bày và chế độ của widget là riêng từng máy.
 
+use crate::deck;
 use crate::engine::{hash, DayLog, Plan, Progress, State};
 use crate::exam::Attempt;
 use crate::phrases::Own;
@@ -223,6 +224,8 @@ impl State {
         for (id, p) in &other.progress {
             put_progress(self, id, p, at(&other.sync.touched, id));
         }
+        deck::join(&mut self.saved, &other.saved);
+        deck::join(&mut self.weak, &other.weak);
         self.merge_own(&other);
         for (id, t) in &other.sync.draft_at {
             let mine = (at(&self.sync.draft_at, id), text_of(&self.exam_drafts.get(id)));
@@ -284,6 +287,7 @@ impl State {
         self.vocab.clear();
         self.exams.clear();
         self.exam_drafts.clear();
+        self.weak.clear();
         self.sync = Meta {
             device: std::mem::take(&mut self.sync.device),
             era,
@@ -364,7 +368,10 @@ impl State {
         for id in gone {
             let touched = self.sync.touched.remove(&id).unwrap_or(0);
             self.sync.own_at.remove(&id);
-            if let (Some(p), Some(keep)) = (self.progress.remove(&id), self.own_now(&id)) {
+            let keep = self.own_now(&id);
+            deck::rename(&mut self.saved, &id, keep.as_deref());
+            deck::rename(&mut self.weak, &id, keep.as_deref());
+            if let (Some(p), Some(keep)) = (self.progress.remove(&id), keep) {
                 put_progress(self, &keep, &p, touched);
             }
         }
@@ -553,6 +560,20 @@ mod tests {
     }
 
     #[test]
+    fn flashcard_decks_follow_the_learner_to_other_phones() {
+        let mut a = started("a", 7);
+        act(&mut a, clock(0, 1), |s| s.save_own(own("u1-0", "zorb"), clock(0, 1)));
+        a.own.iter().for_each(crate::phrases::register);
+        act(&mut a, clock(0, 2), |s| assert!(s.keep("u1-0", true, clock(0, 2)) && s.remember("v02", false, clock(0, 2))));
+        let mut b = joined(&learner("b", 9), &a);
+        assert!(b.is_saved("u1-0") && b.weak_count() == 1);
+        act(&mut b, clock(0, 3), |s| assert!(s.remember("v02", true, clock(0, 3))));
+        assert_eq!(joined(&a, &b).weak_count(), 0);
+        act(&mut b, clock(0, 4), |s| assert!(s.remove_own("u1-0")));
+        assert!(!b.is_saved("u1-0") && !joined(&a, &b).is_saved("u1-0"));
+    }
+
+    #[test]
     fn exams_keep_answers_only_for_the_last_try() {
         let try_of = |day, answers: &[(u32, &str)]| Attempt {
             exam: "e".into(),
@@ -581,7 +602,9 @@ mod tests {
                         let mut ids = s.new_ids(c.day());
                         ids.extend(s.progress.keys().take(4).cloned());
                         let id = ids[r as usize / 7 % ids.len()].clone();
-                        match r % 6 {
+                        match r % 8 {
+                            6 => drop(s.keep(&id, r.is_multiple_of(3), c)),
+                            7 => drop(s.remember(&id, r.is_multiple_of(3), c)),
                             0 => s.set_goal(3 + (r % 9) as usize, c),
                             1 => s.save_own(own(&format!("u{n}-{i}"), ["zorb", "glorp", "plim"][(r / 11 % 3) as usize]), c),
                             2 => drop(s.pass(&id, c)),

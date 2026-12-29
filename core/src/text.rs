@@ -139,6 +139,23 @@ pub fn same_answer(typed: &str, phrase: &str) -> bool {
     !tokens(typed).is_empty() && plain(typed) == plain(phrase)
 }
 
+/// Chỉ sai một chữ cái: thiếu, thừa, nhầm, hoặc hai chữ liền nhau đổi chỗ. Cụm quá ngắn thì không tính là gần đúng.
+pub fn almost(typed: &str, phrase: &str) -> bool {
+    let (a, b): (Vec<char>, Vec<char>) = (tokens(typed).join(" ").chars().collect(), tokens(phrase).join(" ").chars().collect());
+    if b.len() < 5 || a.len().abs_diff(b.len()) > 1 {
+        return false;
+    }
+    let head = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
+    let (x, y) = (&a[head..], &b[head..]);
+    match (x, y) {
+        ([], []) => false,
+        ([p, q, r @ ..], [s, t, u @ ..]) if p == t && q == s && r == u => true,
+        _ if x.len() == y.len() => x[1..] == y[1..],
+        _ if x.len() < y.len() => *x == y[1..],
+        _ => x[1..] == *y,
+    }
+}
+
 /// Thay cụm trong câu ví dụ bằng chỗ trống.
 pub fn blank(sentence: &str, phrase: &str) -> String {
     let Some((a, b)) = find_phrase(sentence, phrase) else {
@@ -191,6 +208,17 @@ mod tests {
         assert!(!same_answer("put a way", "put away"));
         assert!(!same_answer("", "a"));
         assert!(crate::phrases::all().iter().all(|p| same_answer(p.text, p.text)));
+    }
+
+    #[test]
+    fn one_wrong_letter_is_almost_right() {
+        for typed in ["prcrastinate", "procrastinatee", "procrostinate", "porcrastinate", "Procrastinat"] {
+            assert!(almost(typed, "procrastinate"), "{typed}");
+        }
+        for typed in ["procrastinate", "", "procrast", "porcrastinat"] {
+            assert!(!almost(typed, "procrastinate"), "{typed}");
+        }
+        assert!(!almost("cat", "car"));
     }
 
     #[test]

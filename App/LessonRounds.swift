@@ -1,122 +1,270 @@
 import SwiftUI
 
-/// Một vòng trắc nghiệm của phần học từ. Đáp án đổi chỗ mỗi lần hỏi lại.
-struct ChooseRound: View {
-    let item: QuizItem
-    let onNext: (Bool) -> Void
-    @State private var options: [Choice]
-    @State private var picked: String?
-    @State private var checked: Bool
+/// Một vòng hỏi do lõi chọn. `line` là câu có chỗ trống, `full` là câu đủ, `hint` là câu dịch.
+struct Round: Decodable {
+    let id, step, line, full, hint: String
+    /// Bốn đáp án, chỉ có ở vòng chọn cụm.
+    let item: QuizItem?
 
-    /// `shown` chỉ dùng khi chụp ảnh kiểm tra.
-    init(item: QuizItem, shown: Bool? = nil, onNext: @escaping (Bool) -> Void) {
-        self.item = item
-        self.onNext = onNext
-        _options = State(initialValue: item.options.shuffled())
-        _picked = State(initialValue: shown.flatMap { $0 ? item.answer : item.options.first { $0.id != item.answer }?.id })
-        _checked = State(initialValue: shown != nil)
-    }
-
-    var body: some View {
-        VStack(spacing: 16) {
-            Text(item.title).font(.system(size: 21, weight: .bold)).foregroundStyle(Color.gold).multilineTextAlignment(.center)
-            QuizSingle(item: item, options: options, picked: $picked, checked: $checked,
-                       go: picked == item.answer ? "Vòng tiếp theo" : "Tiếp, vòng này sẽ hỏi lại", onNext: onNext)
+    var title: String {
+        switch step {
+        case "choose": "Chọn cụm đúng"
+        case "fill": "Điền vào câu"
+        case "recall": "Nhớ lại cả cụm"
+        default: "Phát âm"
         }
     }
 }
 
-/// Vòng tự gõ lại cụm từ trí nhớ. Sai thì xem đáp án rồi gõ lại, đúng mới qua.
-struct TypeRound: View {
-    let card: Card
-    let onDone: () -> Void
-    @State private var text = ""
-    @State private var result: Bool?
-    @State private var hinted = false
-    @FocusState private var typing: Bool
+/// Chọn cụm hợp với câu giữa các cụm dễ nhầm. Chạm là trả lời luôn. Chọn sai thì xem hai cụm khác nhau ở đâu.
+struct ChooseRound: View {
+    @EnvironmentObject private var model: Model
+    let round: Round
+    let item: QuizItem
+    /// Chữ trên nút khi trả lời sai.
+    let again: String
+    let onAnswer: (Bool) -> Void
+    let onNext: (Bool) -> Void
+    @State private var options: [Choice]
+    @State private var picked: String?
+    /// Cụm đúng và cụm vừa chọn nhầm, để so nghĩa.
+    @State private var pair: [Card] = []
 
-    private struct Reply: Decodable { let correct: Bool }
-
-    init(card: Card, text: String = "", result: Bool? = nil, hinted: Bool = false, onDone: @escaping () -> Void) {
-        self.card = card
-        self.onDone = onDone
-        _text = State(initialValue: text)
-        _result = State(initialValue: result)
-        _hinted = State(initialValue: hinted)
+    /// `shown` chỉ dùng khi chụp ảnh kiểm tra.
+    init(round: Round, item: QuizItem, again: String, shown: Bool? = nil, onAnswer: @escaping (Bool) -> Void = { _ in }, onNext: @escaping (Bool) -> Void) {
+        self.round = round
+        self.item = item
+        self.again = again
+        self.onAnswer = onAnswer
+        self.onNext = onNext
+        _options = State(initialValue: item.options.shuffled())
+        _picked = State(initialValue: shown.flatMap { $0 ? item.answer : item.options.first { $0.id != item.answer }?.id })
     }
 
-    /// Chữ đầu của mỗi từ, các chữ còn lại là gạch dưới.
-    private var hint: String {
-        card.text.split(separator: " ").map { w in
-            String(w.prefix(1)) + w.dropFirst().map { $0.isLetter ? " _" : " \($0)" }.joined()
-        }
-        .joined(separator: "    ")
-    }
-
-    private var edge: Color { result == nil ? Color.edge : result == true ? .good : .bad }
+    private var right: Bool { picked == item.answer }
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("Tự gõ lại cụm này").font(.system(size: 21, weight: .bold)).foregroundStyle(Color.gold)
             ScrollView {
                 VStack(spacing: 16) {
-                    VStack(spacing: 8) {
-                        Text(card.vi).font(.system(size: 26, weight: .bold)).foregroundStyle(Color.snow)
-                        Text(card.en).font(.system(size: 16)).foregroundStyle(Color.mist)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(gap(round.line)).font(.title(24)).foregroundStyle(Color.snow)
+                        Text(round.hint).font(.system(size: 15)).foregroundStyle(Color.mist)
                     }
-                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, minHeight: 88)
-                    TextField("Gõ cụm tiếng Anh", text: $text)
-                        .font(.system(size: 20, weight: .semibold)).multilineTextAlignment(.center)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.asciiCapable)
-                        .submitLabel(.done).focused($typing).disabled(result != nil).onSubmit(check)
-                        .padding(.horizontal, 16).frame(minHeight: 60)
-                        .background(Color.field, in: .rect(cornerRadius: 18))
-                        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(edge, lineWidth: 1.5))
-                    if result == nil {
-                        if hinted {
-                            Text(hint).font(.system(size: 18, weight: .semibold, design: .monospaced)).foregroundStyle(Color.gold)
-                                .multilineTextAlignment(.center).accessibilityLabel("Gợi ý chữ đầu của mỗi từ")
-                        } else {
-                            Button("Gợi ý chữ đầu") { hinted = true }.buttonStyle(QuietButton())
-                        }
-                    }
+                    .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                    VStack(spacing: 12) { ForEach(options) { OptionButton(choice: $0, answer: item.answer, picked: picked, pick: pick) } }
+                    if picked != nil { feedback }
                 }
                 .modifier(QuizFrame())
             }
             .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
-            if let result {
-                HStack(spacing: 14) {
-                    Moon(happy: result)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(result ? "Chính xác!" : "Chưa đúng, cố lên!").font(.system(size: 17, weight: .bold)).foregroundStyle(result ? Color.good : .bad)
-                        Text(result ? "Bạn đã tự nhớ ra cụm này." : "Đáp án là “\(card.text)”. Xem kỹ rồi gõ lại nhé.")
-                            .font(.system(size: 15)).fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .padding(14).panel()
-            }
-            Button(result == nil ? "Kiểm tra" : result == true ? (card.mute == true ? "Hoàn thành" : "Sang vòng phát âm") : "Gõ lại") {
-                switch result {
-                case nil: check()
-                case true?: onDone()
-                default:
-                    text = ""
-                    result = nil
-                    typing = true
+            Button(picked == nil ? "Chọn một cụm" : right ? "Tiếp tục" : again) { onNext(right) }
+                .buttonStyle(GoldButton()).disabled(picked == nil)
+        }
+        .onAppear { if picked != nil { compare() } }
+    }
+
+    @ViewBuilder private var feedback: some View {
+        if right {
+            Feedback(title: "Chính xác!", color: .good) { Text(round.full) }
+        } else {
+            Feedback(title: "Chưa đúng, hai cụm dễ nhầm", color: .bad, happy: false) {
+                ForEach(pair) { c in
+                    Text("\(Text(c.text).bold()): \(c.vi.prefix(1).lowercased() + c.vi.dropFirst())")
                 }
             }
-            .buttonStyle(GoldButton())
-            .disabled(result == nil && text.trimmingCharacters(in: .whitespaces).isEmpty)
+        }
+    }
+
+    private func pick(_ id: String) {
+        guard picked == nil else { return }
+        withAnimation(.snappy) { picked = id }
+        compare()
+        onAnswer(id == item.answer)
+    }
+
+    private func compare() {
+        guard !right else { return }
+        let library = model.library()
+        pair = [picked, item.answer].compactMap { id in library.first { $0.id == id } }
+    }
+}
+
+/// Một đáp án. Chọn xong thì đáp án đúng xanh, đáp án chọn sai đỏ, kèm dấu để không chỉ dựa vào màu.
+struct OptionButton: View {
+    let choice: Choice
+    let answer: String
+    let picked: String?
+    var centered = false
+    let pick: (String) -> Void
+
+    private var good: Bool { picked != nil && choice.id == answer }
+    private var bad: Bool { picked == choice.id && !good }
+
+    var body: some View {
+        Button { pick(choice.id) } label: {
+            HStack(spacing: 8) {
+                Text(choice.text).font(.system(size: 17, weight: .semibold)).multilineTextAlignment(centered ? .center : .leading)
+                    .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
+                if good || bad {
+                    Image(systemName: good ? "checkmark" : "xmark").font(.system(size: 16, weight: .bold)).foregroundStyle(good ? Color.good : .bad)
+                }
+            }
+            .padding(.horizontal, centered ? 10 : 18).padding(.vertical, 10).frame(maxWidth: .infinity, minHeight: 58, maxHeight: centered ? .infinity : nil)
+            .background(good ? Color.goodBack : bad ? Color.badBack : Color.field, in: .rect(cornerRadius: 18))
+            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(good ? Color.good : bad ? .bad : .edge, lineWidth: good || bad ? 1.5 : 1))
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain).disabled(picked != nil)
+        .accessibilityValue(good ? "Đáp án đúng" : bad ? "Bạn chọn sai" : "")
+    }
+}
+
+/// Tự gõ cụm: điền vào câu, hoặc nhớ lại cả cụm từ nghĩa tiếng Việt. Sai đúng một chữ cái thì được sửa, không tính là quên.
+struct TypeRound: View {
+    enum Outcome { case right, near, wrong }
+
+    let card: Card
+    let round: Round
+    let again: String
+    let onAnswer: (Bool) -> Void
+    let onNext: (Bool) -> Void
+    @State private var text: String
+    @State private var outcome: Outcome?
+    @State private var hinted = false
+    @FocusState private var typing: Bool
+    private let still: Bool
+
+    private struct Reply: Decodable { let correct, near: Bool }
+
+    /// `text` và `outcome` chỉ dùng khi chụp ảnh kiểm tra, `still` là không tự mở bàn phím.
+    init(card: Card, round: Round, again: String, text: String = "", outcome: Outcome? = nil, still: Bool = false,
+         onAnswer: @escaping (Bool) -> Void = { _ in }, onNext: @escaping (Bool) -> Void) {
+        self.card = card
+        self.round = round
+        self.again = again
+        self.still = still
+        self.onAnswer = onAnswer
+        self.onNext = onNext
+        _text = State(initialValue: text)
+        _outcome = State(initialValue: outcome)
+    }
+
+    private var filling: Bool { round.step == "fill" }
+    private var empty: Bool { text.trimmingCharacters(in: .whitespaces).isEmpty }
+    private var edge: Color {
+        switch outcome {
+        case nil: typing ? .gold : .edge
+        case .right?: .good
+        case .near?: .gold
+        case .wrong?: .bad
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Lúc gõ thì tranh thấp lại, để bàn phím không che ô nhập.
+                    Banner(id: card.id, height: typing ? 104 : 176)
+                    prompt
+                    field
+                    if outcome == nil { HintButton(text: card.text, shown: $hinted) }
+                }
+                .modifier(QuizFrame())
+                feedback.padding(.top, 16)
+            }
+            .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
+            Button(button, action: go).buttonStyle(GoldButton()).disabled(outcome == nil && empty)
+        }
+        .animation(.snappy, value: typing)
+        .onAppear { if !still, outcome == nil { typing = true } }
+    }
+
+    private var prompt: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if filling {
+                Text(gap(round.line)).font(.title(24)).foregroundStyle(Color.snow)
+                Text(round.hint).font(.system(size: 15)).foregroundStyle(Color.mist)
+            } else {
+                Text(card.vi).font(.title(28)).foregroundStyle(Color.snow)
+                Text(card.en).font(.system(size: 15)).foregroundStyle(Color.mist)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var field: some View {
+        Group {
+            if outcome == nil {
+                TextField("Gõ cụm tiếng Anh", text: $text)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.asciiCapable)
+                    .submitLabel(.done).focused($typing).onSubmit(check)
+            } else {
+                Text(marked)
+            }
+        }
+        .font(.system(size: 20, weight: .semibold)).multilineTextAlignment(.center)
+        .padding(.horizontal, 16).padding(.vertical, 8).frame(maxWidth: .infinity, minHeight: 60)
+        .background(Color.field, in: .rect(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(edge, lineWidth: 1.5))
+    }
+
+    /// Chữ vừa gõ, từ nào không có trong đáp án thì đỏ và gạch chân.
+    private var marked: AttributedString {
+        let known = Set("\(card.text) \(filling ? round.full : "")".lowercased().split { !$0.isLetter && $0 != "'" && $0 != "-" })
+        var out = AttributedString()
+        for (i, w) in text.split(separator: " ").enumerated() {
+            var part = AttributedString(i == 0 ? String(w) : " \(w)")
+            if outcome != .right, !known.contains(where: { $0 == w.lowercased() }) {
+                part.foregroundColor = .bad
+                part.underlineStyle = .single
+            }
+            out += part
+        }
+        return out
+    }
+
+    @ViewBuilder private var feedback: some View {
+        switch outcome {
+        case nil: EmptyView()
+        case .right?: Feedback(title: "Chính xác!", color: .good) { Text(filling ? round.full : "Bạn đã tự nhớ ra cụm này.") }
+        case .near?: Feedback(title: "Gần đúng, sai một chữ", color: .gold) { Text("Bạn đã nhớ ra cụm. Sửa lại chính tả rồi kiểm tra lần nữa.") }
+        case .wrong?:
+            Feedback(title: "Chưa đúng, cố lên!", color: .bad, happy: false) {
+                Text("Đáp án là “\(card.text)”: \(card.vi.prefix(1).lowercased() + card.vi.dropFirst()).")
+                if filling { Text(round.full) }
+            }
+        }
+    }
+
+    private var button: String {
+        switch outcome {
+        case nil: "Kiểm tra"
+        case .right?: "Tiếp tục"
+        case .near?: "Sửa lại"
+        case .wrong?: again
+        }
+    }
+
+    private func go() {
+        switch outcome {
+        case nil: check()
+        case .right?: onNext(true)
+        case .wrong?: onNext(false)
+        case .near?:
+            outcome = nil
+            typing = true
         }
     }
 
     private func check() {
-        guard result == nil, !text.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        guard outcome == nil, !empty else { return }
         typing = false
-        let r: Reply? = Core.call("typed", ["id": card.id, "text": text])
-        withAnimation(.snappy) { result = r?.correct ?? false }
+        let r: Reply? = Core.call("typed", ["id": card.id, "text": text, "full": filling ? round.full : ""])
+        let now: Outcome = r?.correct == true ? .right : r?.near == true ? .near : .wrong
+        withAnimation(.snappy) { outcome = now }
+        if now != .near { onAnswer(now == .right) }
     }
 }
 
