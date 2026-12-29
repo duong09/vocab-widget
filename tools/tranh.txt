@@ -8,7 +8,7 @@ v14|a young man at a desk with a glowing light bulb above his head, looking exci
 v15|two people in suits shaking hands across a table, both smiling
 v18|a woman reading many open books in a library, writing in a notebook
 v21|an old woman and a young man smiling at each other on a video call, each in their own home, split scene
-v23|a woman politely raising her palm to refuse a gift box offered by a man
+v23|a woman frowning and shaking her head, both palms raised to push away a red gift box that a disappointed man holds out to her
 v24|a runner breaking the finish line ribbon with arms raised
 v25|a student listening carefully in the front row while the teacher points at a plant, other students looking out of the window
 v26|two friends hanging a blank sign over the door of their new small bakery
@@ -192,7 +192,7 @@ c10|a child cutting a star shape out of paper with scissors
 c14|a hen sitting in a nest with one egg
 c15|a small chick coming out of a cracked egg
 c16|a happy dog wagging its tail in front of a boy
-c17|a caterpillar, a cocoon and a colorful butterfly on one branch
+c17|three stages of life side by side on a branch: a long striped green caterpillar, a hanging green chrysalis pod, and a monarch butterfly with open wings
 c18|a grandfather and girl watering carrots and tomatoes in a garden
 c19|children picking red apples from a tree into baskets
 c20|one slice of bread beside a loaf on a wooden board
@@ -217,7 +217,7 @@ c42|children standing in a straight line at a classroom door
 c43|a pupil raising a hand high in class
 c44|an astronaut stepping on the moon, Earth in the sky
 e17|a woman giving a form to a clerk at a college desk, students behind
-e18|a hiker far behind his group on a trail, tired
+e18|an exhausted boy hiker alone in the foreground bending over with his hands on his knees, his group small in the distance walking away up the trail
 e19|a student at midnight surrounded by many books and empty cups, panicking
 e25|two students exchanging their papers and marking them with pens
 e37|an old carpenter guiding the hands of a young student at work
@@ -227,7 +227,7 @@ m44|a nurse measuring an old man's arm with a blood pressure cuff
 m49|surgeons in green around an operating table under bright lamps
 n10|a phone scanning a woman's face with soft light lines
 n20|a woman moving papers from a laptop into a safe box, a second copy of each
-n22|a programmer chasing a little beetle out of a computer
+n22|a programmer catching a big green beetle with a small net as it crawls out of an open computer
 n28|a child on a sofa staring at a tablet while the sun shines outside
 n31|a boy wearing virtual reality glasses reaching for dinosaurs that appear around him
 n33|a passenger reading in a car with no one at the steering wheel
@@ -239,7 +239,7 @@ y39|a tired traveler pulling many heavy old suitcases along a road
 y53|a small girl standing bravely in front of a huge shadow monster
 k02|a woman dropping a folded paper into a voting box
 k19|two kings signing a paper together, soldiers putting down swords
-k34|a king taking off his crown and walking down from the throne
+k34|an old white-bearded king standing beside his throne, handing his golden crown to his young son
 l01|two women laughing over coffee cups in a cafe
 l02|two friends quickly eating sandwiches at a street food stand near a cinema
 l03|friends at a restaurant table each putting some money on a small tray
