@@ -310,12 +310,12 @@ struct TalkView: View {
         HStack(spacing: 10) {
             ForEach(0..<run.talk.mine, id: \.self) { i in
                 Circle().fill(i < run.passed ? Color.glow : .lamp)
-                    .overlay(Circle().strokeBorder(i <= run.passed ? Color.rim : .edge, lineWidth: i == run.passed ? 2.5 : 1.5))
+                    .overlay(Circle().strokeBorder(i < run.number ? Color.rim : .edge, lineWidth: i == run.passed && i < run.number ? 2.5 : 1.5))
                     .frame(width: 20, height: 20)
                     .shadow(color: i < run.passed ? .glow.opacity(0.7) : .clear, radius: 7)
             }
             Spacer(minLength: 0)
-            Text("Câu \(min(run.passed + 1, run.talk.mine)) trên \(run.talk.mine)").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
+            Text("Câu \(run.number) trên \(run.talk.mine)").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
         }
         .padding(.bottom, 4)
         .accessibilityElement(children: .ignore).accessibilityLabel("Đã qua \(run.passed) trên \(run.talk.mine) câu")
@@ -326,9 +326,9 @@ struct TalkView: View {
     private var talking: some View {
         VStack(spacing: 14) {
             if run.line.me {
-                if run.at > 0, run.step != .fix || run.score == nil { bubble(run.talk.lines[run.at - 1], translated: true) }
+                if run.at > 0, !run.advising, run.step != .fix || run.score == nil { bubble(run.talk.lines[run.at - 1], translated: true) }
                 mine
-                if run.step == .fix, let p = run.score { fixes(p) }
+                if run.step == .fix || run.advising, let p = run.score { advice(p) }
             } else {
                 if run.at > 1 {
                     bubble(run.talk.lines[run.at - 2])
@@ -388,15 +388,16 @@ struct TalkView: View {
         let veiled = run.hidden && run.score == nil
         return VStack(spacing: 10) {
             Text("CÂU CỦA BẠN").font(.system(size: 13, weight: .bold)).tracking(0.8).foregroundStyle(Color.label)
-            if let p = run.score {
-                Text(p.ok ? "\(p.score) điểm, đạt" : "\(p.score) điểm, cần 80").font(.system(size: 16, weight: .bold)).foregroundStyle(p.ok ? Color.good : .gold)
-            }
             if veiled {
                 Text(run.line.vi).font(.title(26)).foregroundStyle(Color.snow)
                 Text("Nghe rồi nói lại bằng tiếng Anh").font(.system(size: 15)).foregroundStyle(Color.mist)
             } else {
                 PhraseMarks(text: run.line.en, words: run.score?.words ?? [])
-                if run.score == nil { Text(run.line.vi).font(.system(size: 15)).foregroundStyle(Color.mist) }
+                if let p = run.score {
+                    Text(p.ok ? "\(p.score) điểm, đạt" : "\(p.score) điểm, cần 80").font(.system(size: 16, weight: .bold)).foregroundStyle(p.ok ? Color.good : .gold)
+                } else {
+                    Text(run.line.vi).font(.system(size: 15)).foregroundStyle(Color.mist)
+                }
             }
             status
         }
@@ -415,24 +416,32 @@ struct TalkView: View {
         }
     }
 
-    private func fixes(_ p: Pronunciation) -> some View {
-        let list = p.fixes ?? []
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 12) {
-                Moon(happy: false, size: 44)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(list.isEmpty ? "Đọc rõ hơn chút nữa nhé" : "Sửa \(list.count) chỗ rồi nói lại nhé").font(.system(size: 17, weight: .bold))
-                    Text("Lần thử thứ \(run.tries)").font(.system(size: 14)).foregroundStyle(Color.mist)
-                }
-            }
-            FixRows(list: list, hear: run.hear(word:))
-        }
-        .padding(20).frame(maxWidth: .infinity, alignment: .leading).glass(dense: true)
+    private func advice(_ p: Pronunciation) -> some View {
+        let count = p.fixes?.count ?? 0
+        return Advice(score: p, title: count == 0 ? "Đọc rõ hơn chút nữa nhé" : "Sửa \(count) chỗ rồi nói lại nhé", note: "Lần thử thứ \(run.tries)", hear: run.hear(word:))
     }
 
     // MARK: Điều khiển
 
-    private var controls: some View {
+    @ViewBuilder private var controls: some View {
+        if run.advising { onward } else { microphone }
+    }
+
+    /// Đạt rồi mà còn góp ý: người học đọc xong thì tự đi tiếp.
+    private var onward: some View {
+        VStack(spacing: 14) {
+            Button("Câu tiếp theo") { run.forward() }.buttonStyle(GoldButton())
+            HStack(spacing: 12) {
+                Button { run.listen() } label: { Label("Nói lại", systemImage: "mic.fill").frame(maxWidth: .infinity) }
+                Button { run.hear() } label: { Label("Nghe mẫu", systemImage: "speaker.wave.2.fill").frame(maxWidth: .infinity) }
+            }
+            .lineLimit(1).minimumScaleFactor(0.8)
+            .buttonStyle(QuietButton())
+        }
+        .padding(.top, 8)
+    }
+
+    private var microphone: some View {
         VStack(spacing: 14) {
             if run.line.me { helpers }
             Button(action: press) {
@@ -444,7 +453,7 @@ struct TalkView: View {
             .buttonStyle(.plain).allowsHitTesting(!waiting).accessibilityLabel(prompt)
             HStack(spacing: 12) {
                 Text(prompt).font(.system(size: 16, weight: .semibold)).frosted()
-                if run.canSkip { Button("Để sau") { run.skip() }.buttonStyle(QuietButton()) }
+                if run.canSkip { Button(run.cleared ? "Câu tiếp theo" : "Để sau") { run.skip() }.buttonStyle(QuietButton()) }
             }
         }
         .padding(.top, 8)
@@ -537,32 +546,6 @@ struct TalkView: View {
             .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
             Button("Nói lại, không nhìn chữ") { run.begin(hidden: true) }.buttonStyle(GoldButton())
             Button(action: close) { Text("Xong").frame(maxWidth: .infinity) }.buttonStyle(QuietButton())
-        }
-    }
-}
-
-/// Những chỗ cần sửa, mỗi hàng một âm kèm cách sửa. Bấm vào thì nghe từ đó.
-struct FixRows: View {
-    let list: [Pronunciation.Fix]
-    let hear: (String) -> Void
-
-    var body: some View {
-        ForEach(list, id: \.self) { f in
-            Divider().overlay(Color.line.opacity(0.6))
-            Button { hear(f.word) } label: {
-                HStack(spacing: 12) {
-                    Text("/\(f.ipa)/").font(.system(size: 18, weight: .bold)).foregroundStyle(f.score < 60 ? Color.bad : .gold)
-                        .frame(width: 56, height: 44).background(Color.chip, in: .rect(cornerRadius: 14))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(f.word).font(.system(size: 16, weight: .semibold))
-                        Text(f.tip).font(.system(size: 14)).foregroundStyle(Color.mist).fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer(minLength: 0)
-                    Image(systemName: "speaker.wave.2.fill").foregroundStyle(Color.gold)
-                }
-                .multilineTextAlignment(.leading).contentShape(.rect)
-            }
-            .buttonStyle(.plain).accessibilityHint("Nghe từ này")
         }
     }
 }

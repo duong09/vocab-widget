@@ -50,7 +50,7 @@ opts = ort.SessionOptions()
 opts.intra_op_num_threads = 4
 net = ort.InferenceSession(model_path, opts, providers=["CPUExecutionProvider"])
 say("Đầu ra:", [(o.name, o.shape) for o in net.get_outputs()])
-FEATURES = 8
+FEATURES = 10
 
 
 def listen(audio):

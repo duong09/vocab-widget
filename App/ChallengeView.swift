@@ -131,10 +131,11 @@ struct ChallengeView: View {
             VStack(spacing: 16) {
                 phrase
                 if !run.problem.isEmpty { unheard }
-                if run.step == .passed { praise }
-                if run.step == .retry, let p = run.score { retry(p) }
+                if run.step == .passed || run.step == .retry, let p = run.score {
+                    if p.ok, !p.advised { praise } else { advice(p) }
+                }
                 if run.score != nil {
-                    helpers
+                    if !advising { helpers }
                 } else {
                     Button { withAnimation(.snappy) { run.showsIPA.toggle() } } label: {
                         Label(run.showsIPA ? "Ẩn phiên âm" : "Xem phiên âm", systemImage: run.showsIPA ? "eye.slash.fill" : "eye.fill")
@@ -146,10 +147,14 @@ struct ChallengeView: View {
         .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
         if run.step == .passed {
             Button(run.practicing ? "Về kết quả" : "Cụm tiếp theo") { run.practicing ? run.backToEnding() : run.forward() }.buttonStyle(GoldButton())
+            if advising { helpers }
         } else {
             microphone
         }
     }
+
+    /// Đạt rồi mà còn góp ý thì góp ý chiếm chỗ lời khen.
+    private var advising: Bool { run.step == .passed && run.score?.advised == true }
 
     private var lamps: some View {
         HStack(spacing: 10) {
@@ -228,19 +233,10 @@ struct ChallengeView: View {
         return now == old ? "Bằng kỷ lục rồi, thêm 1 cụm nữa là phá." : "Còn \(old - now) cụm nữa là bằng kỷ lục \(old)."
     }
 
-    private func retry(_ p: Pronunciation) -> some View {
-        let list = p.fixes ?? []
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 12) {
-                Moon(happy: false, size: 48)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(run.practicing ? "Chưa đạt, nói lại nhé" : "Còn 1 lần nói lại").font(.system(size: 17, weight: .bold))
-                    Text(list.isEmpty ? "Đọc rõ và chậm hơn chút nữa." : "Sửa \(list.count) chỗ này rồi thử nhé.").font(.system(size: 14)).foregroundStyle(Color.mist)
-                }
-            }
-            FixRows(list: list, hear: run.hear(word:))
-        }
-        .padding(20).frame(maxWidth: .infinity, alignment: .leading).glass(dense: true)
+    private func advice(_ p: Pronunciation) -> some View {
+        let count = p.fixes?.count ?? 0
+        return Advice(score: p, title: run.practicing ? "Chưa đạt, nói lại nhé" : "Còn 1 lần nói lại",
+                      note: count == 0 ? "Đọc rõ và chậm hơn chút nữa." : "Sửa \(count) chỗ này rồi thử nhé.", hear: run.hear(word:))
     }
 
     private var helpers: some View {

@@ -495,6 +495,13 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 "exam" => s.exam_json(id),
                 "exam_result" => s.exam_result(id),
                 "levels" => s.levels_json(),
+                "said" => {
+                    let n = req["sentence"].as_u64().unwrap_or(0) as usize;
+                    phrases::get(id).map_or(json!({"error": "không có cụm này"}), |p| match n {
+                        0 => json!({"text": p.text, "ipa": p.ipa}),
+                        n => json!({"text": p.sample(n - 1).en, "ipa": p.sample(n - 1).ipa}),
+                    })
+                }
                 "quiz" => s.quiz_json(req["n"].as_u64().unwrap_or(1) as usize, req["salt"].as_u64().unwrap_or(0)),
                 "decks" => s.decks_json(day),
                 "flash" => s.flash_json(str_of("deck"), req["salt"].as_u64().unwrap_or(0), day),
@@ -577,30 +584,7 @@ unsafe fn melody_of(p: *const c_char) -> Option<melody::Melody> {
     (!p.is_null()).then(|| unsafe { CStr::from_ptr(p) }.to_string_lossy()).and_then(|s| serde_json::from_str(&s).ok())
 }
 
-/// # Safety
-/// `sentence` là câu ví dụ cần chấm, tính từ 1, còn 0 là chấm cụm. `id` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
-/// `audio` có `count` số, là bản ghi 16 kHz đã đưa vào model. `sample` là NULL hoặc kết quả của `vocab_melody`.
-#[no_mangle]
-pub unsafe extern "C" fn vocab_grade(
-    id: *const c_char,
-    sentence: i32,
-    logits: *const f32,
-    frames: isize,
-    vocab: isize,
-    hidden: *const f32,
-    dim: isize,
-    audio: *const f32,
-    count: isize,
-    sample: *const c_char,
-) -> *mut c_char {
-    let id = unsafe { CStr::from_ptr(id) }.to_string_lossy();
-    let ((logits, vocab), (hidden, dim)) = unsafe { (table(logits, frames, vocab), table(hidden, frames, dim)) };
-    let sample = unsafe { melody_of(sample) };
-    let voice = grade::Voice { audio: unsafe { table(audio, count, 1) }.0, sample: sample.as_ref() };
-    graded(std::panic::catch_unwind(|| phrases::get(&id).map(|p| grade::grade(p, sentence.max(0) as usize, logits, vocab, hidden, dim, &voice))))
-}
-
-/// Chấm một câu không có trong kho, ví dụ câu của bài luyện nói. `ipa` lấy từ lệnh `talk_try`.
+/// Chấm một cụm hoặc câu có sẵn phiên âm. Cụm trong kho thì lấy chữ và phiên âm từ lệnh `said`, câu luyện nói thì từ `talk_try`.
 ///
 /// # Safety
 /// `text` và `ipa` là chuỗi C hợp lệ, `logits` có `frames * vocab` số và `hidden` có `frames * dim` số.
@@ -833,6 +817,36 @@ mod tests {
         ask(json!({"op": "reset"}));
         assert_eq!(ask(json!({"op": "decks"}))["decks"][3]["count"], 1, "xóa tiến độ vẫn giữ bộ thẻ tự lưu");
         assert_eq!(ask(json!({"op": "today"}))["weak"], 0);
+    }
+
+    #[test]
+    fn a_saved_phrase_tells_what_to_read_aloud() {
+        let d = temp("said");
+        let p = phrases::get("v02").unwrap();
+        let said = |n: usize| req(&d, 0, json!({"op": "said", "id": "v02", "sentence": n}));
+        assert_eq!(said(0), json!({"text": p.text, "ipa": p.ipa}));
+        assert_eq!(said(1), json!({"text": p.sample(0).en, "ipa": p.sample(0).ipa}));
+        assert!(req(&d, 0, json!({"op": "said", "id": "zz"}))["error"].is_string());
+    }
+
+    /// Đi đúng đường app gọi: đo giọng mẫu, rồi chấm người học kèm số đo đó.
+    #[test]
+    fn melody_and_grade_work_through_c() {
+        let (text, ipa) = (CString::new("put off").unwrap(), CString::new("ˈpʊt ˈɔf").unwrap());
+        let (logits, hidden, audio) = (vec![0.0f32; 392 * 20], vec![0.0f32; 1024 * 20], vec![0.0f32; 6400]);
+        let take = |p: *mut c_char| {
+            let v: Value = serde_json::from_str(&unsafe { CStr::from_ptr(p) }.to_string_lossy()).unwrap();
+            unsafe { vocab_free(p) };
+            v
+        };
+        let grade = |sample: *const c_char| {
+            take(unsafe {
+                vocab_grade_text(text.as_ptr(), ipa.as_ptr(), logits.as_ptr(), 20, 392, hidden.as_ptr(), 1024, audio.as_ptr(), 6400, sample)
+            })
+        };
+        let quiet = take(unsafe { vocab_melody(text.as_ptr(), ipa.as_ptr(), logits.as_ptr(), 20, 392, audio.as_ptr(), 6400) });
+        assert!(quiet.is_null());
+        assert!(grade(std::ptr::null())["score"].is_number() && grade(ipa.as_ptr())["melody"].is_null());
     }
 
     #[test]

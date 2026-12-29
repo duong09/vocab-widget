@@ -166,14 +166,15 @@ fn weight(b: &Beat) -> f32 {
     2.4 * (b.end - b.start).max(0.03).ln() + 0.1 * b.level + 0.06 * b.tone.unwrap_or(0.0)
 }
 
-/// Âm tiết nhấn yếu hơn giọng mẫu chừng này thì coi là nhấn sai chỗ. Ở mức này câu đọc đúng bị báo nhầm khoảng 2%.
-const MISPLACED: f32 = -1.4;
+// Bốn mốc dưới đây chọn bằng cách đo: giọng Mỹ đọc đúng bị góp ý 5%, người học được chuyên gia khen ngữ điệu 40%, bị chê 83%.
+/// Âm tiết nhấn yếu hơn giọng mẫu chừng này thì coi là nhấn sai chỗ.
+const MISPLACED: f32 = -1.6;
 /// Độ khớp nhịp với giọng mẫu. Hai người bản xứ đọc cùng một câu thường trên 0,8.
-const IN_STEP: f32 = 0.6;
+const IN_STEP: f32 = 0.5;
 /// Dải cao độ hẹp hơn chừng này lần giọng mẫu thì nghe đều đều.
-const FLAT: f32 = 0.4;
+const FLAT: f32 = 0.25;
 /// Cuối câu cao hơn giọng trung bình chừng này nửa cung thì nghe như đang hỏi. Quá mức trên là máy đo nhầm.
-const RISING: std::ops::Range<f32> = 2.0..8.5;
+const RISING: std::ops::Range<f32> = 3.0..8.5;
 /// Nghỉ lâu hơn chừng này giây ở chỗ không có dấu câu thì nghe bị ngắt.
 const BREAK: f32 = 0.45;
 /// Nhiều hơn thì người học không nhớ hết.
@@ -211,6 +212,8 @@ struct Tip {
     kind: &'static str,
     title: String,
     text: String,
+    /// Tóm lại trong một dòng, hiện dưới tên thẻ.
+    note: String,
     beats: Vec<usize>,
 }
 
@@ -244,8 +247,9 @@ pub fn compare(text: &str, you: &Melody, sample: &Melody, parts: &[Vec<String>])
             })
         })
         .collect();
+    let note = tips.first().map_or("", |t| &t.note).to_string();
     let tips: Vec<Value> = tips.iter().map(|t| json!({"kind": t.kind, "title": t.title, "text": t.text})).collect();
-    Some(json!({"beats": beats, "tips": tips}))
+    Some(json!({"note": note, "beats": beats, "tips": tips}))
 }
 
 /// Từ nhiều âm tiết mà âm nổi nhất không phải trọng âm. Chỉ báo từ lệch nhiều nhất.
@@ -263,10 +267,12 @@ fn stress(words: &[&str], you: &Melody, parts: &[Vec<String>], mine: &[f32], the
         .min_by(|a, b| a.3.total_cmp(&b.3))?;
     let first = you.beats.iter().position(|b| b.word == w)?;
     let shown: Vec<String> = parts[w].iter().enumerate().map(|(k, p)| if first + k == at { p.to_uppercase() } else { p.clone() }).collect();
+    let light: Vec<String> = parts[w].iter().enumerate().filter(|(k, _)| first + k != at).map(|(_, p)| format!("“{p}”")).collect();
     Some(Tip {
         kind: "stress",
         title: shown.join("-"),
-        text: format!("Trọng âm nằm ở “{}”. Đọc âm này to và dài hơn, các âm còn lại đọc nhẹ.", parts[w][at - first]),
+        text: format!("Đọc “{}” to và dài hơn, {} đọc nhẹ.", parts[w][at - first], light.join(" và ")),
+        note: format!("Trọng âm của “{}” nằm ở âm thứ {}", bare(words[w]), ["nhất", "hai", "ba", "tư", "năm"].get(at - first).unwrap_or(&"sáu")),
         beats: vec![at, other],
     })
 }
@@ -283,7 +289,7 @@ fn ending(words: &[&str], you: &Melody, n: usize) -> Option<Tip> {
     } else {
         format!("Câu kể thì hạ giọng ở “{}”. Lên giọng nghe như đang hỏi.", bare(last))
     };
-    Some(Tip { kind: "ending", title: "Xuống giọng ở cuối câu".into(), text, beats: vec![n - 1] })
+    Some(Tip { kind: "ending", title: "Xuống giọng ở cuối câu".into(), text, note: "Cuối câu đang lên giọng".into(), beats: vec![n - 1] })
 }
 
 fn flat(you: &Melody, sample: &Melody, n: usize) -> Option<Tip> {
@@ -291,6 +297,7 @@ fn flat(you: &Melody, sample: &Melody, n: usize) -> Option<Tip> {
         kind: "flat",
         title: "Lên xuống giọng nhiều hơn".into(),
         text: "Bạn đang đọc đều một giọng. Lên cao ở những chỗ có chấm to rồi hạ xuống.".into(),
+        note: "Bạn đang đọc đều một giọng".into(),
         beats: Vec::new(),
     })
 }
@@ -313,7 +320,7 @@ fn rhythm(words: &[&str], you: &Melody, strong: &[bool], mine: &[f32], theirs: &
     } else {
         (format!("Đọc lướt “{word}”"), "Từ nối thì đọc nhanh và nhẹ, gần như dính vào từ sau.")
     };
-    Some(Tip { kind: if strong[at] { "push" } else { "light" }, title, text: text.into(), beats: vec![at] })
+    Some(Tip { kind: if strong[at] { "push" } else { "light" }, title, text: text.into(), note: "Nhịp câu còn khác giọng mẫu".into(), beats: vec![at] })
 }
 
 fn pause(words: &[&str], you: &Melody, sample: &Melody) -> Option<Tip> {
@@ -327,6 +334,125 @@ fn pause(words: &[&str], you: &Melody, sample: &Melody) -> Option<Tip> {
         kind: "join",
         title: format!("Nối liền “{} {}”", bare(words[w - 1]), bare(words[*w])),
         text: "Bạn nghỉ giữa hai từ này. Đọc liền một hơi, chỉ nghỉ ở dấu câu.".into(),
+        note: "Câu đang bị ngắt giữa chừng".into(),
         beats: vec![at],
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn at(names: &str) -> Vec<usize> {
+        names.split(' ').map(|n| PHONES.iter().position(|p| *p == n).unwrap()).collect()
+    }
+
+    /// Mỗi âm tiết: từ, dấu nhấn, độ dài, cao độ.
+    fn sung(list: &[(usize, u8, f32, f32)]) -> Melody {
+        let mut now = 0.0;
+        let beats: Vec<Beat> = list
+            .iter()
+            .map(|&(word, stress, long, tone)| {
+                now += long;
+                Beat { word, stress, start: now - long, end: now, tone: Some(tone), level: -6.0 }
+            })
+            .collect();
+        let mut tones: Vec<f32> = list.iter().map(|b| b.3).collect();
+        tones.sort_by(f32::total_cmp);
+        Melody { beats, range: tones[tones.len() - 1] - tones[0], ..Default::default() }
+    }
+
+    fn split(list: &[&[&str]]) -> Vec<Vec<String>> {
+        list.iter().map(|w| w.iter().map(|p| p.to_string()).collect()).collect()
+    }
+
+    fn kinds(v: &Value) -> Vec<&str> {
+        v["tips"].as_array().unwrap().iter().map(|t| t["kind"].as_str().unwrap()).collect()
+    }
+
+    /// "We had to put off lunch."
+    fn lunch() -> (&'static str, Vec<Vec<String>>, Melody) {
+        let m = sung(&[(0, 0, 0.1, 0.0), (1, 0, 0.12, 1.0), (2, 0, 0.06, -1.0), (3, 0, 0.2, 4.0), (4, 0, 0.25, 5.0), (5, 0, 0.3, -3.0)]);
+        ("We had to put off lunch.", split(&[&["We"], &["had"], &["to"], &["put"], &["off"], &["lunch"]]), m)
+    }
+
+    #[test]
+    fn consonants_go_with_the_next_vowel_when_english_allows() {
+        assert_eq!(beats_of(&at("D IH S IH ZH AH N")), [0, 0, 1, 1, 2, 2, 2]);
+        assert_eq!(beats_of(&at("AH F T ER")), [0, 0, 1, 1]);
+        assert_eq!(beats_of(&at("S T")), [0, 0]);
+    }
+
+    #[test]
+    fn stress_marks_follow_the_vowels() {
+        assert_eq!(marks("dɪˈsɪʒən"), [0, 1, 0]);
+        assert_eq!(marks("ˈkɑmprəˌmaɪz"), [1, 0, 2]);
+    }
+
+    #[test]
+    fn stress_on_the_wrong_syllable_is_named() {
+        let parts = split(&[&["de", "ci", "sion"]]);
+        let right = sung(&[(0, 0, 0.08, 0.0), (0, 1, 0.24, 4.0), (0, 0, 0.12, -2.0)]);
+        let wrong = sung(&[(0, 0, 0.26, 4.0), (0, 1, 0.09, 0.0), (0, 0, 0.12, -2.0)]);
+        let v = compare("decision", &wrong, &right, &parts).unwrap();
+        assert_eq!((&v["tips"][0]["title"], &v["note"]), (&json!("de-CI-sion"), &json!("Trọng âm của “decision” nằm ở âm thứ hai")));
+        assert_eq!(v["tips"][0]["text"], "Đọc “ci” to và dài hơn, “de” và “sion” đọc nhẹ.");
+        assert!(v["beats"][1]["off"] == true && v["beats"][1]["strong"] == true && v["beats"][2]["off"] == false);
+        assert!(kinds(&compare("decision", &right, &right, &parts).unwrap()).is_empty());
+    }
+
+    #[test]
+    fn a_statement_should_not_end_on_a_rise() {
+        let (text, parts, sample) = lunch();
+        let mut you = sample.clone();
+        you.ending = Some(5.0);
+        assert_eq!(kinds(&compare(text, &you, &sample, &parts).unwrap()), ["ending"]);
+        assert!(kinds(&compare("Did we go to that place?", &you, &sample, &parts).unwrap()).is_empty());
+        assert_eq!(kinds(&compare("Where did we go to eat?", &you, &sample, &parts).unwrap()), ["ending"]);
+    }
+
+    #[test]
+    fn a_flat_voice_and_a_long_gap_are_noticed() {
+        let (text, parts, sample) = lunch();
+        let mut you = sample.clone();
+        you.range = 0.5;
+        assert_eq!(kinds(&compare(text, &you, &sample, &parts).unwrap()), ["flat"]);
+        let mut you = sample.clone();
+        you.pauses = vec![(3, 0.8)];
+        let v = compare(text, &you, &sample, &parts).unwrap();
+        assert_eq!((kinds(&v), &v["tips"][0]["title"]), (vec!["join"], &json!("Nối liền “to put”")));
+    }
+
+    #[test]
+    fn a_heavy_small_word_is_noticed() {
+        let (text, parts, sample) = lunch();
+        let mut list = [(0, 0, 0.1, 0.0), (1, 0, 0.12, 1.0), (2, 0, 0.45, 3.0), (3, 0, 0.1, 0.0), (4, 0, 0.1, 0.0), (5, 0, 0.3, -3.0)];
+        let v = compare(text, &sung(&list), &sample, &parts).unwrap();
+        assert_eq!((kinds(&v), &v["tips"][0]["title"]), (vec!["light"], &json!("Đọc lướt “to”")));
+        list[2].2 = 0.06;
+        list[4].2 = 0.25;
+        list[3].2 = 0.2;
+        assert!(kinds(&compare(text, &sung(&list), &sample, &parts).unwrap()).is_empty());
+    }
+
+    #[test]
+    fn recordings_of_different_length_are_not_compared() {
+        let (text, parts, sample) = lunch();
+        let mut you = sample.clone();
+        you.beats.pop();
+        assert!(compare(text, &you, &sample, &parts).is_none());
+    }
+
+    #[test]
+    fn a_measured_voice_keeps_its_stress_and_height() {
+        // Hai âm tiết: thấp và ngắn, rồi cao và dài.
+        let tone = |hz: f32, long: f32| (0..(long * 16_000.0) as usize).map(move |i| 0.3 * (std::f32::consts::TAU * hz * i as f32 / 16_000.0).sin());
+        let audio: Vec<f32> = tone(120.0, 0.2).chain(tone(180.0, 0.4)).collect();
+        let m = measure(&audio, "əˈɔ", &[at("AH AO")], &[(3, 7), (16, 20)]).unwrap();
+        assert_eq!(m.beats.iter().map(|b| b.stress).collect::<Vec<_>>(), [0, 1]);
+        assert!(m.beats[1].tone.unwrap() - m.beats[0].tone.unwrap() > 5.0, "{m:?}");
+        let kept: Melody = serde_json::from_str(&serde_json::to_string(&m).unwrap()).unwrap();
+        assert_eq!(kept.beats.len(), 2);
+        assert!(measure(&[0.0; 16_000], "əˈɔ", &[at("AH AO")], &[(3, 7), (16, 20)]).is_none());
+    }
 }

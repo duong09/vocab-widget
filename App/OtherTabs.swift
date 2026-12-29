@@ -465,6 +465,8 @@ struct TalkShot: View {
         case "talk-listen": run.pose(.listening, at: 3, results: [first])
         case "talk-hidden": run.pose(.model, at: 3, results: [first], hidden: true)
         case "talk-fix": run.pose(.fix, at: 3, score: Self.weak(talk.lines[3].en), tries: 2, results: [first])
+        case "talk-melody": run.pose(.fix, at: 3, score: Self.even(talk.lines[3].en), tries: 2, results: [first])
+        case "talk-tips": run.pose(.passed, at: 3, score: Self.rising, tries: 1, results: [first, second])
         case "talk-fix-skip": run.pose(.fix, at: 3, score: Self.weak(talk.lines[3].en), tries: 3, results: [first])
         case "talk-reply": run.pose(.partner, at: 4, results: [first, second])
         default:
@@ -479,10 +481,52 @@ struct TalkShot: View {
             return Pronunciation.Word(text: String(w), score: n, missed: false, parts: [.init(text: String(w), score: n)], sounds: [])
         }
         return Pronunciation(ok: false, score: 68, words: words, problem: "", fixes: [
-            .init(word: "usually", ipa: "ʒ", score: 22, tip: "Rung cổ họng, môi hơi tròn, giữ hơi dài một chút."),
-            .init(word: "iced", ipa: "t", score: 64, tip: "Đừng bỏ âm cuối. Chạm lưỡi sau răng trên rồi bật nhẹ “t”."),
-        ])
+            .init(word: "usually", ipa: "ʒ", score: 22, tip: "Rung cổ họng, môi hơi tròn, giữ hơi dài một chút.", said: "Bạn đọc thành /z/."),
+            .init(word: "iced", ipa: "t", score: 64, tip: "Đừng bỏ âm cuối. Chạm lưỡi sau răng trên rồi bật nhẹ “t”.", said: "Bạn bỏ mất âm cuối."),
+        ], melody: steady)
     }
+
+    /// Đọc các từ đều nhau.
+    private static let steady = Pronunciation.Melody(note: "Nhịp câu còn khác giọng mẫu", beats: MelodyShot.beats([
+        ("I", 0, false, 48, 40, false), ("u", 1, true, 50, 78, false), ("sual", 1, false, 48, 50, false), ("ly", 1, false, 48, 44, false),
+        ("get", 2, false, 48, 46, false), ("an", 3, false, 48, 26, false), ("iced", 4, true, 62, 62, false), ("cof", 5, true, 54, 96, true),
+        ("fee", 5, false, 48, 38, false), ("with", 6, false, 50, 18, true), ("milk", 7, true, 48, 34, false),
+    ]), tips: [
+        .init(kind: "push", title: "Nhấn mạnh “coffee”", text: "Từ này mang ý chính. Đọc to hơn, dài hơn các từ quanh nó."),
+        .init(kind: "light", title: "Đọc lướt “with”", text: "Từ nối thì đọc nhanh và nhẹ, gần như dính vào từ sau."),
+    ])
+
+    /// Chỉ còn góp ý nhấn nhá, không có âm sai.
+    private static func even(_ text: String) -> Pronunciation {
+        var p = weak(text)
+        p.fixes = []
+        return p
+    }
+
+    /// Câu dài đã đạt mà cuối câu còn lên giọng.
+    private static let rising = Pronunciation(
+        ok: true, score: 88,
+        words: "We had to put off the picnic because of the rain.".split(separator: " ").map {
+            .init(text: String($0), score: 92, missed: false, parts: [.init(text: String($0), score: 92)], sounds: [])
+        },
+        problem: "", fixes: [],
+        melody: .init(note: "Cuối câu đang lên giọng", beats: MelodyShot.beats([
+            ("We", 0, false, 40, 40, false), ("had", 1, false, 44, 42, false), ("to", 2, false, 36, 34, false), ("put", 3, true, 60, 62, false),
+            ("off", 4, true, 76, 74, false), ("the", 5, false, 42, 44, false), ("pic", 6, true, 50, 84, false), ("nic", 6, false, 46, 46, false),
+            ("be", 7, false, 40, 42, false), ("cause", 7, false, 48, 50, false), ("of", 8, false, 38, 38, false), ("the", 9, false, 34, 30, false),
+            ("rain", 10, true, 78, 24, true),
+        ]), tips: [.init(kind: "ending", title: "Xuống giọng ở cuối câu", text: "Câu kể thì hạ giọng ở “rain”. Lên giọng nghe như đang hỏi.")]))
+}
+
+/// Đường giọng mẫu để chụp ảnh.
+private enum MelodyShot {
+    static func beats(_ list: [(String, Int, Bool, Int, Int, Bool)]) -> [Pronunciation.Melody.Beat] {
+        list.map { .init(text: $0.0, word: $0.1, strong: $0.2, you: $0.3, sample: $0.4, off: $0.5) }
+    }
+
+    static let conclusion = Pronunciation.Melody(note: "Trọng âm của “conclusion” nằm ở âm thứ hai", beats: beats([
+        ("draw", 0, true, 60, 62, false), ("a", 1, false, 34, 36, false), ("con", 2, false, 92, 34, true), ("clu", 2, true, 46, 90, true), ("sion", 2, false, 30, 24, false),
+    ]), tips: [.init(kind: "stress", title: "con-CLU-sion", text: "Đọc “clu” to và dài hơn, “con” và “sion” đọc nhẹ.")])
 }
 
 /// Từng bước của thử thách phát âm, đứng yên để chụp.
@@ -497,7 +541,7 @@ struct ChallengeShot: View {
         let reach = ChallengeItem(id: "k29", text: "reach a compromise", vi: "Đạt được thỏa hiệp", ipa: "ritʃ ə ˈkɑmprəˌmaɪz", sentence: 0)
         let jump = ChallengeItem(id: "h183", text: "Don't jump to conclusions; maybe he is late because of the traffic.",
                                  vi: "Đừng kết luận vội vàng; có thể anh ấy đến muộn vì kẹt xe.", ipa: "", sentence: 1)
-        let z = Pronunciation.Fix(word: "compromise", ipa: "z", score: 22, tip: "Đừng bỏ âm cuối. Kéo hơi như “xì” nhưng cổ họng rung.")
+        let z = Pronunciation.Fix(word: "compromise", ipa: "z", score: 22, tip: "Đừng bỏ âm cuối. Kéo hơi như “xì” nhưng cổ họng rung.", said: "Bạn đọc thành /s/.")
         let ch = Pronunciation.Fix(word: "reach", ipa: "tʃ", score: 64, tip: "Chạm lưỡi rồi bật mạnh như “ch” kèm hơi gió ở cuối từ.")
         let zh = Pronunciation.Fix(word: "conclusions", ipa: "ʒ", score: 22, tip: "Chu môi, đẩy hơi như “suỵt” nhưng cổ họng rung.")
         let k = Pronunciation.Fix(word: "traffic", ipa: "k", score: 64, tip: "Đừng bỏ âm cuối. Bật nhẹ hơi “k” ở cuống lưỡi.")
@@ -508,6 +552,10 @@ struct ChallengeShot: View {
         case "dare-ready": run.pose(.ready, save(7, spare: false), item: draw)
         case "dare-listen": run.pose(.listening, save(7), item: draw)
         case "dare-pass": run.pose(.passed, save(8), item: draw, score: Self.marked(draw.text, 92, []))
+        case "dare-tips":
+            var p = Self.marked(draw.text, 86, [])
+            p.melody = MelodyShot.conclusion
+            run.pose(.passed, save(8), item: draw, score: p)
         case "dare-retry": run.pose(.retry, save(8, spare: false), item: reach, score: Self.marked(reach.text, 64, [z, ch]))
         case "dare-stage": run.pose(.stage, save(10), item: draw)
         case "dare-sentence": run.pose(.ready, save(12), item: jump)
@@ -642,7 +690,7 @@ enum Shots {
             let name = f.deletingPathExtension().lastPathComponent
             guard let audio = Tape.samples(f) else { continue }
             let start = clock.now
-            let p = await Grader.shared.grade(audio, id: String(name.prefix { $0 != "-" }), sentence: name.contains("-cau") ? 1 : 0)
+            let p = await grade(audio, id: String(name.prefix { $0 != "-" }), sentence: name.contains("-cau") ? 1 : 0)
             let marks = p?.words.flatMap { $0.sounds.map { "\($0.ipa):\($0.score)" } }.joined(separator: " ") ?? ""
             out += "\(name)|\(p?.score ?? -1)|\(p?.raw ?? 0)|\(start.duration(to: clock.now))|\(marks)|\(p?.problem ?? "lỗi")\n"
         }
@@ -660,13 +708,12 @@ enum Shots {
             guard let c = cards.first(where: { $0.id == id }) else { continue }
             for (k, text) in [c.text, c.example].enumerated() {
                 let start = clock.now
-                guard let url = await Narrator.shared.file(text, voice: n % 2 == 0 ? .heart : .michael, sounds: []), let high = Tape.samples(url), high.count > 100 else {
+                guard let url = await Narrator.shared.file(text, voice: n % 2 == 0 ? .heart : .michael, sounds: []), let audio = Tape.lowered(url) else {
                     out += "\(id)|\(k)|không đọc được\n"
                     continue
                 }
                 let took = start.duration(to: clock.now)
-                let audio = lower(high)
-                let p = await Grader.shared.grade(audio, id: id, sentence: k == 0 ? 0 : c.exampleNo ?? 1)
+                let p = await grade(audio, id: id, sentence: k == 0 ? 0 : c.exampleNo ?? 1)
                 out += "\(id)|\(k)|điểm \(p?.score ?? -1)|đọc \(Double(audio.count) / 16000) giây|mất \(took)|\(text)\n"
             }
         }
@@ -675,12 +722,10 @@ enum Shots {
         try? out.write(to: dir.appending(path: "giong-doc.txt"), atomically: true, encoding: .utf8)
     }
 
-    /// Máy chấm nghe ở 16 kHz, giọng đọc ghi ở 24 kHz.
-    private static func lower(_ high: [Float]) -> [Float] {
-        (0..<(high.count - 2) * 2 / 3).map { i in
-            let k = i * 3 / 2
-            return i % 2 == 0 ? (high[max(0, k - 1)] + 2 * high[k] + high[k + 1]) / 4 : (high[k] + high[k + 1]) / 2
-        }
+    /// Chấm một cụm trong kho, hoặc câu ví dụ của nó.
+    private static func grade(_ audio: [Float], id: String, sentence: Int) async -> Pronunciation? {
+        guard let t = Grader.target(id, sentence: sentence) else { return nil }
+        return await Grader.shared.grade(audio, text: t.text, ipa: t.ipa)
     }
 
     /// Đọc câu của người học trong từng bài luyện nói rồi chấm: đúng câu thì phải đạt, chấm với câu khác thì không.
@@ -691,15 +736,16 @@ enum Shots {
             if let e = checked.error { out += "\(talk.id)|LỖI|\(e)\n" }
             let mine = checked.lines.filter(\.me)
             for (l, other) in zip(mine.prefix(2), mine.dropFirst()) {
-                guard let url = await Narrator.shared.file(l.en, voice: .heart, sounds: [], ipa: l.ipa ?? ""), let high = Tape.samples(url) else {
+                guard let url = await Narrator.shared.file(l.en, voice: .heart, sounds: [], ipa: l.ipa ?? ""), let audio = Tape.lowered(url) else {
                     out += "\(talk.id)|không đọc được|\(l.en)\n"
                     continue
                 }
-                let audio = lower(high)
-                let right = await Grader.shared.grade(audio, text: l.en, ipa: l.ipa ?? "")
+                // So giọng mẫu với chính nó: phải so được và không có góp ý nhấn nhá nào.
+                let sample = await Grader.shared.melody(url, text: l.en, ipa: l.ipa ?? "")
+                let right = await Grader.shared.grade(audio, text: l.en, ipa: l.ipa ?? "", sample: sample)
                 let wrong = await Grader.shared.grade(audio, text: other.en, ipa: other.ipa ?? "")
                 let weak = (right?.fixes ?? []).map { "\($0.word) /\($0.ipa)/ \($0.score)" }.joined(separator: ", ")
-                out += "\(talk.id)|đúng \(right?.score ?? -1)|khác câu \(wrong?.score ?? -1)|\(l.en)|\(weak)\n"
+                out += "\(talk.id)|đúng \(right?.score ?? -1)|khác câu \(wrong?.score ?? -1)|\(l.en)|\(weak)|nhấn nhá \(right?.melody?.tips.count ?? -1)\n"
             }
         }
         try? out.write(to: dir.appending(path: "luyen-noi.txt"), atomically: true, encoding: .utf8)

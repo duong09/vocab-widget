@@ -70,6 +70,13 @@ enum Voice {
         if await file(text, ipa: ipa, voice: voice) == nil { _ = await file(text, ipa: ipa, voice: voice) }
     }
 
+    /// Số đo nhấn nhá của giọng mẫu đọc câu này, để so với người học. Trống khi không đo được.
+    /// `saved` là cụm trong kho: giọng mẫu của nó được ghi mà không kèm phiên âm.
+    static func melody(_ text: String, ipa: String, saved: Bool = false) async -> String? {
+        guard let url = await file(text, ipa: saved ? "" : ipa) else { return nil }
+        return await Grader.shared.melody(url, text: text, ipa: ipa)
+    }
+
     private static func play(_ url: URL, slow: Bool) -> Bool {
         guard let p = try? AVAudioPlayer(contentsOf: url) else { return false }
         p.enableRate = true

@@ -152,6 +152,14 @@ mod tests {
     }
 
     #[test]
+    fn a_word_splits_into_spoken_syllables() {
+        let cut = |w: &str, s: &str, b: &[usize]| syllables(w, &s.split(' ').collect::<Vec<_>>(), b).join("-");
+        assert_eq!(cut("decision,", "d ɪ s ɪ ʒ ə n", &[0, 0, 1, 1, 2, 2, 2]), "de-ci-sion");
+        assert_eq!(cut("coffee", "k ɔ f i", &[0, 0, 1, 1]).replace('-', ""), "coffee");
+        assert_eq!(cut("rain", "r eɪ n", &[0, 0, 0]), "rain");
+    }
+
+    #[test]
     fn marks_the_letters_of_the_wrong_sound() {
         let v = "v æ l ɪ d eɪ ʃ ə n";
         assert_eq!(wrong("validation", v, 0), "v");
