@@ -87,13 +87,13 @@ actor Quiz {
         center.setNotificationCategories(kept.filter { $0.identifier != fresh.identifier }.union([fresh]))
 
         let chained = result != nil && q.at == now
-        center.add(Self.request(q, result: chained ? result : nil, now: chained))
+        center.add(Self.request(q, result: chained ? result : nil, now: chained), withCompletionHandler: nil)
         // Hết cụm để hỏi thì vẫn báo kết quả câu cuối.
         if let result, !chained {
             let content = UNMutableNotificationContent()
             content.title = result
             content.body = "Hôm nay bạn đã trả lời đủ các cụm."
-            center.add(UNNotificationRequest(identifier: "xong", content: content, trigger: nil))
+            center.add(UNNotificationRequest(identifier: "xong", content: content, trigger: nil), withCompletionHandler: nil)
         }
     }
 
