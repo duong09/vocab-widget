@@ -490,7 +490,7 @@ t108|a hotel receptionist on the phone nodding and ticking a box in a big book
 t115|a young woman signing a paper while a landlord holds out house keys
 t117|a man running out of the house with an open suitcase, clothes falling out, taxi waiting
 t119|a woman making a phone call with a notebook, looking at a note on the wall
-t122|a waiter tying on an apron while another waiter with a red nose and a scarf leaves the restaurant
+t122|a young woman putting on a chef hat in a kitchen while the old chef lies in bed with a fever and a thermometer, seen through an open door
 t123|a street worker on a ladder taking down an old rusty street lamp, new modern lamps already shine along the road
 c11|a pair of red scissors on colorful paper
 c12|a little boy counting on his ten fingers with a proud smile
@@ -665,7 +665,7 @@ o153|a woman covering her eyes from very bright sun light, wincing
 o155|a bucket on a living room floor catching water drops from the ceiling, a woman putting tape on the crack
 o156|a very old man crossing a marathon finish line with arms up
 o157|a girl standing tall in front of a mirror with hands on her hips, smiling
-o163|a pizza on a table with exactly one half eaten, the other half still there
+o163|one tall glass of milk that is half empty, milk only in the bottom half of the glass, plain table
 z018|identical twin girls with the same dress and same hair looking at each other
 z026|a girl in a raincoat feeding a carrot to a friendly giraffe at the zoo
 z034|people of many ages and skin colors standing together and smiling
@@ -803,7 +803,7 @@ v60|workers from two cliffs meeting in the middle of a rope bridge
 v72|a woman holding a lantern in a dark cave and revealing old wall paintings
 x063|a woman putting a paper plan on the table in front of her listening boss
 x064|a cyclist putting on a helmet, gloves and knee pads before a ride
-x066|a married couple sitting back to back with crossed arms
+x066|a man and a woman arguing, pulling a map in two directions, angry faces, pointing at opposite roads
 x074|a man with a broken down car discovering a beautiful waterfall beside the road
 i002|an oil pump and a coal train under a smoky orange sky
 i007|a farmer looking into a completely dry empty well
@@ -815,19 +815,19 @@ i022|a man coughing in a thick cloud of cigarette smoke
 i023|a nurse putting a cool wet cloth on the forehead of a feverish child
 i024|a woman in a traditional embroidered dress looking proudly in a mirror
 i025|a foreign family learning to cook with their new neighbours in a village kitchen
-i029|a prisoner learning carpentry from a kind teacher in a workshop
+i029|a prisoner in a uniform learning to bake bread with a kind teacher in a sunny kitchen
 i034|a woman buried under a huge pile of shopping bags and boxes
 i043|a mole digging holes under a leaning stone tower
 i046|a woman speaking on a small stage while holding a rescued dog, people listening
 i047|a fallen tree blocking a road in front of a truck
-i049|a dog chasing its own tail in a circle
+i049|a white snake biting its own tail and forming a perfect circle on the grass
 i051|a man pointing at water rushing through a big crack in a dam
 i056|a man with scissors cutting pieces out of a newspaper
 i058|a judge giving a medal to his own son while a faster boy looks on
 i066|wind turbines and solar panels beside a green village and a clean river
 i094|people in many different traditional clothes sharing food at one long table
 i103|a big fierce guard dog behind a fence, a thief turning away
-i123|dominoes falling one after another toward a glass vase
+i123|a boy pushing the first tile in a long curved row of standing dominoes on a floor, the tiles falling one after another
 i124|a small stone at the top of an arch holding the whole arch together
 i125|two men shouting red faced over a table with flames between them
 i127|an athlete lifting the high jump bar higher in a stadium
@@ -837,8 +837,8 @@ i130|builders pouring concrete into the base of a new house
 i131|a river rising fast up the steps of a house while a man looks on in shock
 t042|a woman putting a bill into an envelope at an office desk
 t062|a traveller planning a route with pins on a map beside an open suitcase
-t084|a driver stopping exactly at the line in front of a red traffic light
-t092|two small rivers joining into one big river
+t084|drivers in cars waiting patiently at a red traffic light while an old woman crosses the street
+t092|two small rivers joining into one big river, seen from high above, a clear Y shape
 h001|the same red mailbox on every single corner of a town street
 h002|a cherry blossom petal falling and a soap bubble about to pop
 h003|a watchmaker with a magnifying glass placing a tiny gear with tweezers
@@ -850,7 +850,7 @@ h008|a cheerful man in the middle of a big group of friends at a party
 h009|a woman giving a speech with golden birds flying from her mouth, audience enchanted
 h010|a silent fisherman sitting with closed lips while a man beside him talks a lot
 h011|an old woman mending an old sock by candle light, a jar of saved coins beside her
-h012|a little girl honestly telling the baker that his bread is burnt
+h012|a little girl honestly telling her father that his new hat looks ugly, the father surprised, the hat is huge and green
 h013|a man measuring the distance between forks on a dinner table with a ruler
 h014|a man pulling a heavy sled through deep snow up a mountain
 h015|a clerk yawning while stamping an endless stack of papers
@@ -870,18 +870,18 @@ h030|a hooded monk reading a strange book full of secret symbols in a candle lit
 h033|a man speaking with an endless long scroll coming out of his mouth, listeners asleep
 h034|a king choosing a prisoner by throwing dice
 h035|a little girl with crossed arms refusing to move from a chair
-h036|a farmer pulling a donkey that refuses to walk
-h037|a young man buying a bridge from a smiling trickster with a top hat
-h038|a woman raising one eyebrow at a salesman with a bottle of magic oil
+h036|a donkey sitting down stubbornly on a road while a farmer pulls hard on the rope from the front
+h037|a smiling farm boy handing his coins to a sly fox man in a top hat who offers him one magic bean
+h038|a woman with one raised eyebrow and crossed arms listening to a salesman who holds up a glowing bottle
 h039|a young volunteer running ahead with a huge flag, sleeves rolled up
 h040|a teenager lying on a sofa looking bored while a parade passes the window
 h041|a winning knight helping his defeated rival to stand up
 h042|a kind old king giving bread to poor children
-h043|a cold hearted lord throwing a family out of their house in the snow
+h043|a cold landlord in a black coat throwing a poor family with suitcases out of a house into the snow
 h044|an old miser hugging a chest of gold and giving one tiny coin to a beggar
 h045|a rich family on the terrace of a grand villa with a fountain
 h046|a ragged man sleeping under a bridge with a thin blanket in the rain
-h047|a sloth like tired man melting over an armchair at noon
+h047|a tired man lying half asleep over a sofa on a hot afternoon, a fan beside him, his cat asleep too
 h048|a girl jumping high with joy in a field of flowers
 h049|a woman sitting by a rainy window looking down with sad eyes
 h050|an old man listening to an old record player with a photo of his youth
@@ -890,8 +890,8 @@ h052|a huge snowball rolling just above a village roof
 h053|a man bumping a paint bucket off a ladder with his elbow by accident
 h054|a couple suddenly dancing in the rain on a street
 h055|a stern coach watching athletes do hard exercises in rows
-h057|a teacher smiling gently at a boy who arrives late
-h058|a man admiring only the shiny cover of a book with empty pages
+h057|a teacher smiling and waving a late student into the classroom, a clock on the wall
+h058|a beautiful gift box with golden paper, opened and completely empty, a disappointed girl looking inside
 h059|a very detailed golden lace pattern being made by an old jeweller
 h060|a man lost in a twisting maze of stairs and pipes
 h061|a man in a bright pink suit among people in grey suits
@@ -905,40 +905,40 @@ h069|a thin knight on an old horse charging at a windmill
 h071|a student playing with paper planes while a pile of homework waits
 h072|a jeweller looking very closely at a diamond with a loupe
 h073|a family stepping onto a big sailing ship with trunks
-h075|a boy telling his teacher that a dragon burned his homework
-h076|a father looking away and shrugging while his son breaks flower pots
+h075|a boy telling a tall story to friends, above his head a cloud showing him fighting a dragon, his fingers crossed behind his back
+h076|a mother looking away and smiling while her son draws on the living room wall with crayons
 h077|a scarecrow in a field and crows flying away
 h078|a candle burned down very small, with a tiny flame
 h079|a tiny mouse speaking into a megaphone and making a giant sound wave
 h080|a diver looking down into an endless dark deep sea
 h081|two brothers hugging after a long fight, a broken fence between them
-h082|a queen taking off her crown and putting it on a cushion
+h082|an old king taking off his crown and placing it in the hands of a young princess
 h083|a man climbing over a wall at night with a bag of money
-h084|a bully twisting a boy's arm to make him give his lunch
+h084|a big bully boy with a raised fist forcing a small frightened boy to give him his lunch box
 h085|a mother giving a teddy bear to a screaming toddler
-h087|a scientist crossing out a wrong drawing of a flat earth beside a round globe
+h087|a scientist shaking his head and pointing at a round globe while another man holds up a flat map
 h088|a woman on a platform pointing angrily at a corrupt official, crowd shouting
-h090|a garden bursting with flowers, butterflies and fruit
-h091|a long line of candles, each one shorter than the last
+h090|a garden full of tall bright flowers and butterflies after rain, no people
+h091|an hourglass with only a few grains of sand left in the upper part, on a dark wooden table
 h092|the last guest still sitting in an empty cafe while the waiter stacks chairs
 h093|a young man throwing banknotes from a balcony
 h094|a healthy big tree full of fruit beside a stream
 h095|a boy looking back and forth between two ice cream flavours, sweating
-h096|a boy whispering to two dogs and pointing them at each other
+h096|a sneaky boy whispering into the ear of another boy and pointing at a third boy, starting a fight
 h097|an architect looking at an empty field and imagining a glowing castle
-h098|a detective looking at wet footprints and an umbrella, a light bulb above his head
+h098|a woman at a door looking at a wet umbrella and wet shoes on the floor and guessing that it rains outside
 h099|a woman smelling fresh bread and seeing her grandmother's kitchen in the steam
-h102|a squid releasing a cloud of black ink to hide
-h104|a shiny electric train passing an old rusty steam train
-h105|a man between a lion on one side and a cliff on the other side
-h106|a staircase that goes up forever in an impossible square loop
+h102|a man writing on a sign that is completely covered with tangled scribbles, two confused readers scratch their heads
+h104|a modern white high speed train passing an old rusty steam train that stands on a side track covered in grass
+h105|a woman standing between two open doors, one leads to the sea and one leads to the mountains, she cannot choose
+h106|an endless square staircase that loops back into itself, one small man walking on it
 h107|a girl sitting beside a crying boy in the rain and crying with him, holding his hand
 h108|a man returning a lost wallet full of money to its owner
-h109|a boy standing up in the snow again and again while learning to ski, many fall marks behind
+h109|a tired girl climbing the last steps of a steep mountain in the rain, never stopping, the top is close
 h111|a pyramid of people with a king at the top and farmers at the bottom
 h112|a cashier with two different piles of coins, scratching his head
 h113|one blue sheep in a herd of white sheep
-h114|a chemist dropping one drop into a flask that suddenly glows and bubbles
+h114|a single drop falling from a pipette into a glass flask that bubbles and glows, close view, no people
 h116|a woman staring angrily from behind a curtain at her happy neighbour
 h117|a hare sleeping under a tree while a tortoise passes by
 h118|a man with wax wings flying too close to the sun, feathers falling
@@ -949,7 +949,7 @@ h122|a man jumping out of his bath with a sudden bright idea
 h123|a painter mixing many very close shades of blue on a palette
 h124|a man in a suit walking a lobster on a leash in the park
 h126|a lone cabin by a quiet misty lake, one person sitting on the pier
-h127|a small boat spinning in a violent storm at sea
+h127|a small ship thrown around by giant dark waves in a storm, frightened sailors holding the mast
 h128|a foot stepping over a door sill from a dark room into light
 h129|many big eyes and magnifying glasses pointed at one nervous man
 h130|a salesman on a cart holding up one magic bottle for all illnesses
@@ -968,7 +968,7 @@ h146|a lone wounded general holding a trophy on an empty ruined battlefield
 h151|a man holding a shield at the front while a wave of water hits him first
 h152|a big tree with its long roots visible under the ground
 h154|a chef reading a newspaper with flames coming out of it, shocked
-h157|a boxing coach throwing a white towel into the ring
+h157|a boxing coach throwing a white towel into the ring while his tired boxer sits on the floor
 h158|a man building a crooked house with tape and missing bricks
 h159|people running to jump on a colorful parade wagon with musicians
 h160|a dog barking at an empty tree while the cat sits in another tree
@@ -976,7 +976,7 @@ h161|a man who fell in the mud being splashed by a passing car
 h162|a big elephant standing in a living room while a family drinks tea and pretends not to see
 h163|a cat jumping out of an open bag in a market
 h164|a single drop of water falling into a huge ocean
-h165|a woman holding a man away with a straight arm and open palm
+h165|a woman with a stretched out arm and open palm stopping a man who wants to hug her
 h166|a policeman covering one eye with his hand while a thief runs behind him
 h168|a man behind a curtain holding puppet strings tied to officials
 h169|a tiny sailing boat coming through giant waves toward the harbour, people cheering
@@ -993,18 +993,18 @@ h182|a cyclist pushing his bike up an extremely steep hill
 h183|a man jumping over a gap and landing on the wrong rock
 h185|a tiny woman with a small broom in front of a gigantic messy hall
 h186|a tree with roots growing deep into old stone
-h187|a finished house with its front door on the roof, builder embarrassed
-h189|a tornado tearing through a farm
+h187|a brand new house whose front door was built on the upper floor with no stairs, the builder covers his face
+h189|a tornado tearing the roof off a barn, chairs and branches flying in the air
 h190|a happy farmer harvesting golden wheat in the sun
-h191|an old man carrying a heavy black stone on his back, looking angrily at his neighbour
+h191|an old man with a dark angry face sitting alone and staring at a cracked photograph of two friends
 h192|a boy with a broken bat behind his back pointing at the dog beside a broken window
 h195|a child opening every drawer and box in an attic with shining eyes
 h198|a woman holding her hand back from a plate of chocolates
 h199|two musicians nodding to each other without words while playing
 h200|a rope bridge with missing boards above crocodiles
-h202|a tweezer holding one single tiny hair under a lamp
+h202|a detective holding one tiny shining crumb with tweezers under a magnifying glass, big empty room
 h203|a woman ironing a very wrinkled shirt flat
-h206|a man keeping hungry wolves away with a burning torch
+h206|a brave shepherd with a burning torch keeping a wolf away from his sheep
 h207|a string of garlic on a door and a vampire turning away
 h208|a woman dusting off an old violin and practising again
 h209|an old man walking slowly in a garden with his hand on his chin
@@ -1012,26 +1012,26 @@ h210|a spotlight shining on one girl in a big choir
 h211|a boss pointing his finger at an embarrassed worker who dropped a cake
 e02|a teacher putting a big red stamp on a thick exam paper
 e05|a father holding the back of a child's bike without training wheels
-e07|a girl covering her book with her hand and trying to remember
+e07|a student with closed eyes and a finger on her forehead trying to remember, her book is closed on the desk
 e08|a boy watering the same plant on several different days, plant growing each day
-e24|a student copying from his neighbour's paper
+e24|a sneaky student copying from the paper of the student next to him during writing
 e27|a tired happy student carrying a very thick book to an old professor
 m01|a doctor tossing a coin between two groups of patients
-m02|a patient smiling after eating a pill made of sugar, a sugar jar behind the doctor
-m09|a man with a red itchy rash on his arms looking at a pill bottle
+m02|a patient smiling and stretching with new energy after taking a plain sugar cube from a doctor
+m09|a man holding a pill bottle and scratching small pink dots of rash on his neck
 m13|a doctor pointing at a hidden crack in a heart model
 m17|small green germs with shields standing against flying pills
 m18|a calendar on the wall and tiny germs sleeping inside a healthy looking man
 m20|a circle of people holding hands and protecting a baby from germs
 m24|a doctor explaining a paper to a patient who is holding a pen
-m31|a man at work touching his forehead and feeling the first fever
+m31|a woman at her office desk who suddenly sneezes into a tissue, a thermometer beside her
 m32|a doctor looking at a small piece of tissue under a microscope
 m36|a man looking at his red swollen knee
 m40|a woman in a head scarf ringing a bell in a hospital corridor, nurses clapping
 m43|a nurse measuring medicine in a small spoon
 m47|an old man putting his glasses in the fridge, confused
-m48|a glowing DNA ladder with one red broken step
-n05|a glowing net of light dots shaped like a brain
+m48|a field of white daisies with one daisy that has blue petals in a strange double shape
+n05|a human brain made of glowing dots joined by thin lines on a dark blue background, no people
 n06|a robot confidently pointing at a cow and drawing a horse with wings
 n07|a small robot butler booking a trip, cooking and writing letters with many arms
 n09|a hand turning a tiny screw on a robot's head
@@ -1053,7 +1053,7 @@ y09|a woman pushing a chest of old photos into a dark cellar
 y11|an angry man looking at a calm man and seeing an angry face on him
 y14|a man covering his mouth with his hand, shocked by what he has just said
 y15|a patient lying on a couch while a bearded doctor takes notes
-y17|a man smoking while he is reading about lungs, two arrows pulling his head apart
+y17|a man eating a big hamburger while looking worriedly at a salad and a pair of running shoes
 y20|an elephant tied to a tiny stick with a thin rope and not trying to leave
 y21|a crowd watching a man who fell on the street, nobody helping
 y22|a handsome man with a golden ring of light, people admiring him blindly
@@ -1070,24 +1070,24 @@ y50|a tidy white garden on one side and a wild stormy jungle on the other side
 y55|a team laughing kindly while one worker shows his mistake
 k05|a politician carried by a huge happy crowd
 k06|four politicians in different colored suits holding one steering wheel together
-k12|a president stopping a paper with his open palm
+k12|a president at a desk pushing a document away with a firm hand and shaking his head, lawmakers look shocked
 k17|two ambassadors exchanging gifts in a grand hall
-k18|a guard closing a harbour gate in front of a cargo ship
+k18|a harbor gate closed with a heavy chain, a cargo ship waiting outside, a guard raising his hand to say stop
 k20|two soldiers from opposite sides putting their guns down and sharing bread
 k25|villagers walking together with lanterns, more people joining from every house
 k27|a cracked ground between a red crowd and a blue crowd
-k30|a manager standing in front of a judge beside a polluted river
+k30|a judge in a black robe looking down at a businessman in a suit who stands with his head lowered in court
 k32|a glass office where everybody can see the workers inside
 k38|a tired family with bags standing at a border gate, a kind officer
 w10|two colleagues leaving a meeting to talk quietly in the corridor
-w20|a woman running beside a moving train to jump on, a friend helping her up
-w25|a man imagining his picnic with lightning, bears and flood at once
+w20|a woman explaining a wall full of pinned photos and arrows to a new colleague who just arrived with a coat
+w25|a family camping while their tent flies away in a storm and the car sinks in mud, worried faces
 w27|a tower of blocks held together by tape and rope
-w28|a big bridge hanging from one single thin rope
+w28|a heavy piano hanging in the air from one single thin rope that is starting to break, people look up in fear
 w29|a man with an umbrella, spare shoes and a life ring in his bag
 w34|a boss signing the last page, a team waiting happily
-w46|a man exchanging his cow for a boat
-w52|a small snowman becoming bigger and bigger because children keep adding snow
+w46|an old weighing scale with a bag of gold coins on one side and an hourglass on the other side
+w52|a tiny wooden shed that has grown extra towers, balconies and rooms on top, the builder looks overwhelmed
 w57|a cook dividing one cake into equal plates for many people
 o079|a team of workers looking at a map before building a long railway
 o089|a football player holding his knee on the grass, a medic running
@@ -1100,13 +1100,13 @@ o161|a tall basketball player next to much shorter players
 z002|one man with a mountain of gold beside many people sharing a few coins
 z004|a busy small island harbour with new shops, ships, cranes and markets full of people
 z008|an old ruined house on the left turning into a beautiful new house on the right
-z010|a wind growing stronger, trees bending more and more
+z010|three campfires in a row from left to right, a tiny flame, a medium fire, a huge roaring fire
 z011|a doctor listening to a boy's chest with a stethoscope and nodding
 z014|a mother pointing step by step at how to plant a seed to her son
-z015|children from different countries playing one game together
+z015|children of different backgrounds fitting the last pieces of one big colorful puzzle together
 z016|a big lion sitting on a rock above the other animals
 z017|rowers in one boat pulling at the same moment
-z020|a man sneezing on a train, small germs flying to other people
+z020|a man sneezing on a bus, small green germs flying from him to the worried passengers beside him
 z022|a woman comparing two houses with a notebook and calm face
 z024|an old book opening and a stage play rising from its pages
 z027|a scientist counting and measuring many plants with a ruler
@@ -1122,14 +1122,14 @@ z050|a farmer using rain water, sun panels and compost on his farm
 z053|a pilot training in a flight simulator
 z054|a fat factory owner counting coins while thin workers carry heavy boxes
 z055|a group around a table all raising their thumbs together
-z059|a man sitting alone at the back of a bus while others move away from him
+z059|two cafe workers refusing to let a sad Black man enter while other guests go in freely
 z065|a man stacking coins higher and higher over the years
 z066|neighbours with different religions drinking tea together
 z067|a strange modern statue in a square, people arguing around it
 z069|a scientist working with a very complex shining machine
 z071|an old man holding tightly to his typewriter while a girl offers a laptop
 z079|a man trying to see a blurry shape in thick fog
-z080|a politician whose nose grows while the audience leaves
+z080|a politician on a stage whose mask is falling off his face, the audience turns away
 u002|water starting to leak from many pipes at once around a plumber
 u004|a table overflowing with fruit, bread and flowers
 u007|a man holding up a gigantic heavy stone above his head
@@ -1152,7 +1152,7 @@ u042|a boy suddenly smiling at a blackboard, reaching out and catching a glowing
 u043|a rich busy harbour city with golden rooftops and happy traders
 u044|a girl opening her lunch box and finding it empty
 u045|a storyteller by a fire with children listening with wide eyes
-u048|a doctor treating a patient with food, music, sleep and exercise around them
+u048|a doctor showing a patient four pictures, an apple, running shoes, a sleeping person and a smiling friend
 u049|a burnt black forest with a single man standing in ash
 u051|a woman standing proud in front of her own busy bakery
 u053|a sad woman playing the piano alone by candle light, calm face
@@ -1167,7 +1167,7 @@ u073|a woman with glasses checking a paper with a red pencil
 u075|closed shops with wooden boards on an empty rainy street
 u076|workers passing boxes in one smooth line
 u077|a neighbourhood with a park, a pool, a library and a cafe
-u080|a beautiful car with only three wheels
+u080|a beautiful sports car with square wheels, the owner scratching his head
 u081|a boy pushing a snail on a skateboard
 u083|a worker checking wooden crates beside a cargo ship
 u084|an old wooden house with peeling paint and a broken roof
