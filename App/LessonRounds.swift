@@ -41,23 +41,28 @@ struct ChooseRound: View {
         _picked = State(initialValue: shown.flatMap { $0 ? item.answer : item.options.first { $0.id != item.answer }?.id })
     }
 
+    private static let reply = "loi-bao"
     private var right: Bool { picked == item.answer }
 
     var body: some View {
         VStack(spacing: 16) {
-            ScrollView {
-                VStack(spacing: 16) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(gap(round.line)).font(.title(24)).foregroundStyle(Color.snow)
-                        Text(round.hint).font(.system(size: 15)).foregroundStyle(Color.mist)
+            ScrollViewReader { reader in
+                ScrollView {
+                    VStack(spacing: 16) {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(gap(round.line)).font(.title(24)).foregroundStyle(Color.snow)
+                            Text(round.hint).font(.system(size: 15)).foregroundStyle(Color.mist)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                        VStack(spacing: 12) { ForEach(options) { OptionButton(choice: $0, answer: item.answer, picked: picked, pick: pick) } }
+                        if picked != nil { feedback.id(Self.reply) }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
-                    VStack(spacing: 12) { ForEach(options) { OptionButton(choice: $0, answer: item.answer, picked: picked, pick: pick) } }
-                    if picked != nil { feedback }
+                    .modifier(QuizFrame())
                 }
-                .modifier(QuizFrame())
+                .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
+                // Lời báo có tranh nên dài, máy nhỏ phải cuộn mới thấy hết.
+                .onChange(of: picked) { withAnimation(.snappy) { reader.scrollTo(Self.reply, anchor: .bottom) } }
             }
-            .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
             Button(picked == nil ? "Chọn một cụm" : right ? "Tiếp tục" : again) { onNext(right) }
                 .buttonStyle(GoldButton()).disabled(picked == nil)
         }
