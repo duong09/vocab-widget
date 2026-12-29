@@ -3,6 +3,16 @@
 Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
 Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
 
+## [0.32] - 2026-12-29
+
+### Thêm
+
+- Thêm 465 tranh cho flashcard và bài học, tổng cộng 786 cụm có hình.
+
+### Sửa
+
+- Vòng chọn cụm tự cuộn tới lời báo sau khi trả lời, không phải kéo tay mới thấy hết tranh.
+
 ## [0.31] - 2026-12-29
 
 ### Thêm
@@ -84,6 +94,7 @@ Gồm cả phần của 0.26, vì 0.26 không phát hành riêng.
 - Bóng của khung kính không còn bị cắt vuông góc.
 - Chữ phụ trong Cài đặt đậm hơn, dễ đọc hơn.
 
+[0.32]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-86
 [0.31]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-84
 [0.30]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-82
 [0.29]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-81
