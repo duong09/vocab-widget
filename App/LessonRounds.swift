@@ -115,7 +115,8 @@ struct OptionButton: View {
             .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(good ? Color.good : bad ? .bad : .edge, lineWidth: good || bad ? 1.5 : 1))
             .contentShape(.rect)
         }
-        .buttonStyle(.plain).disabled(picked != nil)
+        // Không dùng `disabled`, vì chữ của đáp án đúng và sai sẽ bị mờ đi.
+        .buttonStyle(.plain).allowsHitTesting(picked == nil)
         .accessibilityValue(good ? "Đáp án đúng" : bad ? "Bạn chọn sai" : "")
     }
 }
@@ -215,7 +216,8 @@ struct TypeRound: View {
         let known = Set("\(card.text) \(filling ? round.full : "")".lowercased().split { !$0.isLetter && $0 != "'" && $0 != "-" })
         var out = AttributedString()
         for (i, w) in text.split(separator: " ").enumerated() {
-            var part = AttributedString(i == 0 ? String(w) : " \(w)")
+            if i > 0 { out += AttributedString(" ") }
+            var part = AttributedString(String(w))
             if outcome != .right, !known.contains(where: { $0 == w.lowercased() }) {
                 part.foregroundColor = .bad
                 part.underlineStyle = .single
