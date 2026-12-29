@@ -3,6 +3,12 @@
 Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
 Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
 
+## [0.33] - 2026-12-30
+
+### Thêm
+
+- Thêm 378 tranh, phần lớn cho cụm khó bậc C1 và C2, tổng cộng 1164 cụm có hình.
+
 ## [0.32] - 2026-12-29
 
 ### Thêm
@@ -94,6 +100,7 @@ Gồm cả phần của 0.26, vì 0.26 không phát hành riêng.
 - Bóng của khung kính không còn bị cắt vuông góc.
 - Chữ phụ trong Cài đặt đậm hơn, dễ đọc hơn.
 
+[0.33]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-87
 [0.32]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-86
 [0.31]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-84
 [0.30]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-82
