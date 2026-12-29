@@ -449,6 +449,28 @@ impl State {
         all.into_iter().partition(|id| self.still_due(id, day))
     }
 
+    /// Các cụm hỏi bằng thông báo vào những thời điểm `times`, xoay vòng bắt đầu sau cụm `last` vừa hỏi.
+    pub fn quiz(&self, times: &[i64], last: &str, tz: i64) -> Vec<(i64, i64, &'static Phrase)> {
+        let mut last = last.to_string();
+        let mut cached: Option<(i64, Vec<String>)> = None;
+        let mut out = Vec::new();
+        for &at in times {
+            let day = day_of(at, tz);
+            if cached.as_ref().is_none_or(|c| c.0 != day) {
+                let (mut ids, rest) = self.cycle(day);
+                ids.extend(rest);
+                cached = Some((day, ids));
+            }
+            let Some((_, ids)) = &cached else { continue };
+            let from = ids.iter().position(|id| *id == last).map_or(0, |i| i + 1);
+            let found = ids.iter().cycle().skip(from).take(ids.len()).find(|id| self.askable(id, day));
+            let Some(phrase) = found.and_then(|id| phrases::get(id)) else { continue };
+            last = phrase.id.to_string();
+            out.push((at, day, phrase));
+        }
+        out
+    }
+
     /// Cụm ở lượt `i` trong ngày. Cụm đến hạn chưa đủ 3 lần chiếm ít nhất nửa số lượt.
     fn pick(due: &[String], rest: &[String], i: i64) -> Option<String> {
         let i = i.max(0) as usize;

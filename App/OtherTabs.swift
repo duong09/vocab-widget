@@ -116,7 +116,7 @@ struct WidgetTab: View {
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: $board) { Text("Khung to ở Màn hình khóa").font(.system(size: 17, weight: .bold)) }
-                    Text("Giống widget cỡ vừa ở Màn hình chính. Bấm Tiếp để đổi cụm. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
+                    Text("Giống widget cỡ vừa ở Màn hình chính. Bấm Tiếp để đổi cụm, nút chỉ chạy khi máy đã mở khóa. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
                         .font(.system(size: 14)).foregroundStyle(Color.mist)
                     if board, !Board.allowed {
                         Text("Hãy bật Hoạt động trực tiếp cho app Sumhy trong Cài đặt của iPhone.")
@@ -128,6 +128,7 @@ struct WidgetTab: View {
                     Board.on = now
                     Task { await Board.refresh(start: true) }
                 }
+                QuizPanel(asking: model.today.quizMode)
                 if let entry {
                     label("Màn hình khóa, khung to")
                     HomeCard(entry: entry, compact: true, always: true)
@@ -517,6 +518,12 @@ enum Shots {
         case "library": Tabs(tab: 1)
         case "library-psy": LibraryView(category: "psy")
         case "widget": Tabs(tab: 2)
+        case "hoi":
+            VStack(spacing: 18) {
+                QuizPanel(asking: true, on: true)
+                QuizPanel(asking: false)
+            }
+            .padding(20).frame(maxHeight: .infinity).foregroundStyle(Color.cream).night()
         case "settings": Tabs().onAppear { model.settings = true }
         case "settings-account": SettingsView(atAccount: true).onAppear { Cloud.shared.pose("in") }
         case "customize": NavigationStack { CustomizeView() }

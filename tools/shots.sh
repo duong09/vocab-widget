@@ -67,6 +67,7 @@ shot 17-customize customize
 shot 18-customize-lock customize-lock
 shot 13-widget-quiz widget quiz
 shot 14-gallery-ask gallery quiz,next
+shot 14d-hoi hoi
 shot 14a-gallery-ask2 gallery next
 shot 14b-gallery-right gallery right
 shot 14c-gallery-wrong gallery next,wrong
@@ -128,6 +129,7 @@ light today today full
 light goal today-goal
 light library library
 light widget widget
+light hoi hoi
 light practice practice
 light exams exams
 light settings settings

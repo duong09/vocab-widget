@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import WidgetKit
 
 @MainActor
@@ -35,7 +36,10 @@ final class Model: ObservableObject {
     func refresh() {
         reload()
         WidgetCenter.shared.reloadAllTimelines()
-        Task { await Board.refresh(start: true) }
+        Task {
+            await Board.refresh(start: true)
+            await Quiz.shared.refresh()
+        }
     }
 
     /// Mở cụm từ widget. iOS chỉ hiện một tấm một lúc nên phải đóng Cài đặt trước.
@@ -72,7 +76,11 @@ struct VocabApp: App {
     @Environment(\.scenePhase) private var phase
 
     init() {
-        Board.changed = { await Board.refresh(start: true) }
+        Board.changed = {
+            await Board.refresh(start: true)
+            await Quiz.shared.refresh()
+        }
+        UNUserNotificationCenter.current().delegate = QuizDelegate.shared
     }
 
     var body: some Scene {
@@ -94,17 +102,25 @@ struct VocabApp: App {
                 }
                 .onChange(of: phase) { _, now in
                     if now == .background {
+                        // Câu tới giờ lúc app đang mở thì iOS không hiện, nên hẹn lại khi rời app.
+                        Task { await Quiz.shared.refresh() }
                         Cloud.shared.leaving()
                         Task { await Narrator.shared.rest() }
                     }
                     guard now == .active else { return }
                     model.reload()
                     WidgetCenter.shared.reloadAllTimelines()
-                    Task { await Board.refresh(start: true) }
+                    Task {
+                        await Board.refresh(start: true)
+                        await Quiz.shared.refresh(opened: true)
+                    }
                     Task { await Cloud.shared.sync() }
                 }
         }
-        .backgroundTask(.appRefresh(Board.task)) { await Board.refresh(start: false) }
+        .backgroundTask(.appRefresh(Board.task)) {
+            await Board.refresh(start: false)
+            await Quiz.shared.refresh()
+        }
     }
 
     @ViewBuilder private var root: some View {

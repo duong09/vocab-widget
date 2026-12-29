@@ -207,6 +207,19 @@ fn entry(e: &Entry, s: &State, day: i64) -> Value {
     })
 }
 
+/// Một câu hỏi trong thông báo. Nút của thông báo hẹp nên đáp án là nghĩa Việt hoặc cụm, không phải định nghĩa tiếng Anh.
+fn asking(s: &State, at: i64, day: i64, p: &'static Phrase) -> Value {
+    let reversed = s.reversed(p.id, day);
+    let (four, _) = s.options(p.id, at);
+    let label = |p: &Phrase| if reversed { p.text.to_string() } else { cap(p.vi) };
+    json!({
+        "at": at, "id": p.id, "text": p.text, "vi": p.vi,
+        "ask": if reversed { cap(p.vi) } else { p.text.to_string() },
+        "tail": if reversed { "tiếng Anh là gì?" } else { "nghĩa là gì?" },
+        "options": four.iter().map(|o| json!({"id": o.id, "text": label(o)})).collect::<Value>(),
+    })
+}
+
 fn today(s: &State, clock: Clock) -> Value {
     let day = clock.day();
     let (goal, chosen) = s.goal_for(day);
@@ -367,6 +380,12 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                 .map(|e| entry(e, s, day))
                 .collect();
             json!({"entries": entries, "quizMode": s.quiz_mode, "onboarded": s.onboarded})
+        }
+        "quiz" => {
+            changed = fresh_plan;
+            let times: Vec<i64> = req["times"].as_array().into_iter().flatten().filter_map(|t| t.as_i64()).collect();
+            let asked = if s.onboarded && s.quiz_mode { s.quiz(&times, str_of("last"), clock.tz) } else { vec![] };
+            json!({"questions": asked.iter().map(|(at, day, p)| asking(s, *at, *day, p)).collect::<Value>()})
         }
         "profile" => {
             let topics = req["topics"].as_array().into_iter().flatten();
@@ -634,6 +653,38 @@ mod tests {
         assert_eq!(w["entries"][0]["count"], 1);
         assert_ne!(w["entries"][1]["kind"], "result");
         assert_eq!(req(&d, now, json!({"op": "today"}))["due"].as_array().unwrap().len(), 10);
+    }
+
+    #[test]
+    fn notification_questions_rotate_and_drop_finished_phrases() {
+        let d = temp("quiz");
+        let now = 1_800_000_000;
+        let ask = |last: &str| {
+            let times: Vec<i64> = (0..30).map(|i| now + i * 60).collect();
+            req(&d, now, json!({"op": "quiz", "times": times, "last": last}))["questions"].as_array().unwrap().clone()
+        };
+        req(&d, now, json!({"op": "profile", "level": "B1", "topics": ["vstep"]}));
+        // Chế độ Hiện đủ thì không hỏi.
+        assert!(ask("").is_empty());
+        req(&d, now, json!({"op": "mode", "quiz": true}));
+        let list = ask("");
+        assert_eq!(list.len(), 30);
+        for pair in list.windows(2) {
+            assert_ne!(pair[0]["id"], pair[1]["id"]);
+        }
+        for q in &list {
+            let options = q["options"].as_array().unwrap();
+            assert_eq!(options.len(), 4);
+            assert_eq!(options.iter().filter(|o| o["id"] == q["id"]).count(), 1);
+        }
+        let first = list[0]["id"].as_str().unwrap();
+        assert_eq!(ask(first)[0]["id"], list[1]["id"]);
+        for n in 1..=3 {
+            assert_eq!(req(&d, now, json!({"op": "answer", "id": first, "choice": first}))["count"], n);
+        }
+        assert!(ask("").iter().all(|q| q["id"] != first));
+        // Trả lời từ thông báo không ghim kết quả lên widget.
+        assert_ne!(req(&d, now, json!({"op": "timeline", "count": 1}))["entries"][0]["kind"], "result");
     }
 
     #[test]
