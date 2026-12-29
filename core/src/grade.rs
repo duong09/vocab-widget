@@ -1,8 +1,9 @@
 //! Chấm phát âm ngay trên máy: từ xác suất của model âm ra điểm từng âm, từng từ và cả cụm.
 //! Thang điểm học từ speechocean762, nơi năm chuyên gia chấm từng âm. Xem `eval/`.
 
-use crate::gop::{Frames, FEATURES, PHONES};
-use crate::{letters, phrases::Phrase, tips};
+use crate::gop::{Frames, Heard, FEATURES, PHONES};
+use crate::melody::{self, Melody};
+use crate::{letters, tips};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::sync::OnceLock;
@@ -11,6 +12,12 @@ use std::sync::OnceLock;
 pub const PASS_SCORE: i64 = 80;
 /// Chỉ ra nhiều hơn chừng này một lượt thì người học không nhớ hết.
 const MOST_FIXES: usize = 3;
+/// Dưới mức này là sai rõ, đã đạt cả câu vẫn nhắc.
+const WRONG_SCORE: i64 = 60;
+/// Âm khác phải khớp hơn âm đúng chừng này mới dám nói "bạn đọc thành".
+const SURE: f32 = 1.0;
+/// Phần "không có âm này" phải hơn chừng này mới dám nói là bị bỏ mất.
+const GONE: f32 = 2.0;
 
 /// Âm trong phiên âm của app, theo thứ tự tìm: ký hiệu hai chữ đứng trước.
 const IPA: [(&str, &str); 41] = [
@@ -145,37 +152,51 @@ fn reading(f: &Frames, text: &str, ipa: &str) -> Vec<Vec<(&'static str, usize)>>
     words
 }
 
-/// `logits` và `hidden` là hai đầu ra của model, mỗi khung một hàng. `sentence` là câu ví dụ cần chấm, tính từ 1, còn 0 là chấm cụm.
-pub fn grade(p: &Phrase, sentence: usize, logits: &[f32], vocab: usize, hidden: &[f32], dim: usize) -> Value {
-    let (text, ipa) = match sentence {
-        0 => (p.text, p.ipa),
-        n => (p.sample(n - 1).en, p.sample(n - 1).ipa),
-    };
-    grade_text(text, ipa, logits, vocab, hidden, dim)
+/// Âm nghe ra thay cho âm đúng: ký hiệu để hiện. Trống khi chưa đủ chắc.
+fn instead(h: &Heard) -> Option<&'static str> {
+    let (phone, by) = h.instead.filter(|(_, by)| *by > SURE && *by > h.dropped)?;
+    IPA.iter().find(|(_, name)| *name == PHONES[phone]).map(|(s, _)| *s).filter(|_| by.is_finite())
 }
 
-/// Những từ cần sửa, nặng nhất trước, mỗi từ một âm yếu nhất kèm cách sửa.
+/// Nói rõ người học đã đọc thế nào, chỉ khi máy nghe ra rõ ràng.
+fn said(h: &Heard, last: bool) -> Option<String> {
+    if let Some(ipa) = instead(h) {
+        return Some(format!("Bạn đọc thành /{ipa}/."));
+    }
+    let gone = h.dropped > GONE && h.dropped > h.instead.map_or(0.0, |x| x.1) + 1.0;
+    gone.then(|| if last { "Bạn bỏ mất âm cuối.".into() } else { "Bạn bỏ mất âm này.".into() })
+}
+
+/// Những âm cần sửa, nặng nhất trước, kèm điều nghe được và cách sửa. Đã đạt thì chỉ nhắc âm sai rõ.
 /// Bỏ qua từ chỉ có một âm như "I" và "a": người bản xứ đọc lướt nên máy hay chấm thấp dù đọc đúng.
-fn fixes(text: &str, words: &[Vec<(&'static str, usize)>], points: &[Vec<i64>]) -> Vec<Value> {
-    let mut found: Vec<(i64, Value)> = text
-        .split(' ')
-        .zip(words.iter().zip(points))
-        .filter_map(|(word, (sounds, points))| {
-            let (at, score) = points.iter().copied().enumerate().min_by_key(|(_, n)| *n)?;
-            if score >= PASS_SCORE || sounds.len() == 1 {
-                return None;
+fn fixes(text: &str, words: &[Vec<(&'static str, usize)>], points: &[Vec<i64>], found: &[Heard], ok: bool) -> Vec<Value> {
+    let limit = if ok { WRONG_SCORE } else { PASS_SCORE };
+    let mut heard = found.iter();
+    let mut list: Vec<(i64, &str, &str, Value)> = Vec::new();
+    for (word, (sounds, points)) in text.split(' ').zip(words.iter().zip(points)) {
+        let word = word.trim_matches(|c: char| !c.is_alphanumeric());
+        for (at, ((ipa, _), score)) in sounds.iter().zip(points).enumerate() {
+            let Some(h) = heard.next() else { return Vec::new() };
+            if *score >= limit || sounds.len() == 1 {
+                continue;
             }
-            let ipa = sounds[at].0;
-            let word = word.trim_matches(|c: char| !c.is_alphanumeric());
-            Some((score, json!({"word": word, "ipa": ipa, "score": score, "tip": tips::tip(ipa, at + 1 == sounds.len())})))
-        })
-        .collect();
-    found.sort_by_key(|(score, _)| *score);
-    found.into_iter().take(MOST_FIXES).map(|(_, v)| v).collect()
+            let last = at + 1 == sounds.len();
+            list.push((*score, word, ipa, json!({"word": word, "ipa": ipa, "score": score, "tip": tips::tip(ipa, last), "said": said(h, last)})));
+        }
+    }
+    list.sort_by_key(|x| x.0);
+    let mut out: Vec<(&str, &str, Value)> = Vec::new();
+    for (_, word, ipa, fix) in list {
+        // Cùng một âm trong cùng một từ thì nói một lần là đủ.
+        if out.len() < MOST_FIXES && out.iter().all(|x| (x.0, x.1) != (word, ipa)) {
+            out.push((word, ipa, fix));
+        }
+    }
+    out.into_iter().map(|x| x.2).collect()
 }
 
 /// Chấm một câu bất kỳ có sẵn phiên âm. Số chữ của `text` và `ipa` phải bằng nhau.
-pub fn grade_text(text: &str, ipa: &str, logits: &[f32], vocab: usize, hidden: &[f32], dim: usize) -> Value {
+pub fn grade_text(text: &str, ipa: &str, logits: &[f32], vocab: usize, hidden: &[f32], dim: usize, voice: &Voice) -> Value {
     if ipa.is_empty() {
         return json!({"ok": false, "score": 0, "words": [], "problem": "Phần này chưa có phiên âm nên app không chấm được."});
     }
@@ -191,13 +212,14 @@ pub fn grade_text(text: &str, ipa: &str, logits: &[f32], vocab: usize, hidden: &
     let marks: Vec<f32> = found
         .iter()
         .zip(&phones)
-        .map(|((x, (a, b)), phone)| {
+        .map(|(heard, phone)| {
+            let (a, b) = heard.span;
             let (from, to) = (a.saturating_sub(1), (b + 1).min(f.len()));
             let mut mean = vec![0.0f32; dim];
             for row in hidden[from * dim..to * dim].chunks_exact(dim) {
                 mean.iter_mut().zip(row).for_each(|(m, h)| *m += h / (to - from) as f32);
             }
-            mark(s, x, *phone, &mean)
+            mark(s, &heard.features, *phone, &mean)
         })
         .collect();
     let mean = |m: &[f32]| m.iter().sum::<f32>() / m.len().max(1) as f32;
@@ -226,7 +248,43 @@ pub fn grade_text(text: &str, ipa: &str, logits: &[f32], vocab: usize, hidden: &
     let low = mean(&sorted[..(sorted.len() / 4).max(1)]);
     let raw = s.phrase[0] * mean(&marks) + s.phrase[1] * low + s.phrase[2] * lowest + s.phrase[3];
     let total = points(&s.phrase_points, raw);
-    json!({"ok": total >= PASS_SCORE, "score": total, "raw": raw, "words": shown, "fixes": fixes(text, &words, &points_by_word), "problem": ""})
+    let spans: Vec<(usize, usize)> = found.iter().map(|h| h.span).collect();
+    json!({
+        "ok": total >= PASS_SCORE, "score": total, "raw": raw, "words": shown, "fixes": fixes(text, &words, &points_by_word, &found, total >= PASS_SCORE), "problem": "",
+        "melody": advice(text, ipa, &words, &spans, voice),
+    })
+}
+
+/// Bản ghi kèm câu mẫu để góp ý nhấn nhá. Thiếu `sample` thì chỉ chấm âm.
+pub struct Voice<'a> {
+    pub audio: &'a [f32],
+    pub sample: Option<&'a Melody>,
+}
+
+/// Đo cách nhấn nhá của giọng mẫu, để so với người học sau đó.
+pub fn melody(text: &str, ipa: &str, logits: &[f32], vocab: usize, audio: &[f32]) -> Option<Melody> {
+    let f = Frames::new(logits, vocab, &scale().classes, 0);
+    if ipa.is_empty() || f.is_empty() {
+        return None;
+    }
+    let phones = numbers(&reading(&f, text, ipa));
+    melody::measure(audio, ipa, &phones, &f.align(&phones.concat())?)
+}
+
+fn numbers(words: &[Vec<(&'static str, usize)>]) -> Vec<Vec<usize>> {
+    words.iter().map(|w| w.iter().map(|s| s.1).collect()).collect()
+}
+
+/// Góp ý nhấn nhá, khi đo được cả hai giọng.
+fn advice(text: &str, ipa: &str, words: &[Vec<(&'static str, usize)>], spans: &[(usize, usize)], voice: &Voice) -> Option<Value> {
+    let phones = numbers(words);
+    let you = melody::measure(voice.audio, ipa, &phones, spans)?;
+    let parts: Vec<Vec<String>> = text
+        .split(' ')
+        .zip(words.iter().zip(&phones))
+        .map(|(text, (sounds, phones))| letters::syllables(text, &sounds.iter().map(|s| s.0).collect::<Vec<_>>(), &melody::beats_of(phones)))
+        .collect();
+    melody::compare(text, &you, voice.sample?, &parts)
 }
 
 #[cfg(test)]
@@ -260,6 +318,14 @@ mod tests {
         }
     }
 
+    const NONE: Voice = Voice { audio: &[], sample: None };
+
+    /// Chấm cụm, hoặc câu ví dụ đầu tiên của nó khi `sentence`.
+    fn grade(p: &phrases::Phrase, sentence: bool, logits: &[f32], hidden: &[f32]) -> Value {
+        let (text, ipa) = if sentence { (p.sample(0).en, p.sample(0).ipa) } else { (p.text, p.ipa) };
+        grade_text(text, ipa, logits, 392, hidden, 1024, &NONE)
+    }
+
     /// Bản ghi giả: mỗi âm giữ ba khung.
     fn fake(ipa: &str) -> (Vec<f32>, Vec<f32>) {
         let mut logits = Vec::new();
@@ -285,7 +351,7 @@ mod tests {
     fn right_phrase_beats_another_phrase() {
         let (a, b) = (phrases::get("v01").unwrap(), phrases::get("v02").unwrap());
         let (l, h) = fake(a.ipa);
-        let raw = |p| grade(p, 0, &l, 392, &h, 1024)["raw"].as_f64().unwrap();
+        let raw = |p| grade(p, false, &l, &h)["raw"].as_f64().unwrap();
         assert!(raw(a) > raw(b) + 0.3, "{} {}", raw(a), raw(b));
     }
 
@@ -293,9 +359,9 @@ mod tests {
     fn a_whole_sentence_can_be_scored() {
         let (a, b) = (phrases::get("t015").unwrap(), phrases::get("v02").unwrap());
         let (l, h) = fake(a.sample(0).ipa);
-        let r = grade(a, 1, &l, 392, &h, 1024);
+        let r = grade(a, true, &l, &h);
         assert_eq!(r["words"].as_array().unwrap().len(), a.sample(0).en.split(' ').count());
-        let other = grade(b, 1, &l, 392, &h, 1024);
+        let other = grade(b, true, &l, &h);
         assert!(other["raw"].is_null() || r["raw"].as_f64() > other["raw"].as_f64(), "{r} {other}");
     }
 
@@ -303,8 +369,8 @@ mod tests {
     fn a_free_sentence_names_the_words_to_fix() {
         let said = "aɪ ˈjuʒəli drɪŋk ti";
         let (l, h) = fake("aɪ ˈjuʒəli drɪŋk koʊld");
-        let good = grade_text("I usually drink tea.", said, &fake(said).0, 392, &fake(said).1, 1024);
-        let bad = grade_text("I usually drink tea.", said, &l, 392, &h, 1024);
+        let good = grade_text("I usually drink tea.", said, &fake(said).0, 392, &fake(said).1, 1024, &NONE);
+        let bad = grade_text("I usually drink tea.", said, &l, 392, &h, 1024, &NONE);
         assert_eq!(good["words"].as_array().unwrap().len(), 4);
         assert!(good["raw"].as_f64() > bad["raw"].as_f64());
         let fixes = bad["fixes"].as_array().unwrap();
@@ -313,10 +379,21 @@ mod tests {
     }
 
     #[test]
+    fn fixes_say_what_was_heard() {
+        let fix = |heard: &str| {
+            let (l, h) = fake(heard);
+            let r = grade_text("I think so.", "aɪ θɪŋk soʊ", &l, 392, &h, 1024, &NONE);
+            r["fixes"].as_array().unwrap().iter().find(|f| f["word"] == "think").cloned().unwrap_or_default()
+        };
+        assert_eq!((&fix("aɪ tɪŋk soʊ")["ipa"], &fix("aɪ tɪŋk soʊ")["said"]), (&json!("θ"), &json!("Bạn đọc thành /t/.")));
+        assert_eq!((&fix("aɪ θɪŋ soʊ")["ipa"], &fix("aɪ θɪŋ soʊ")["said"]), (&json!("k"), &json!("Bạn bỏ mất âm cuối.")));
+    }
+
+    #[test]
     fn silence_is_reported() {
         let mut l = vec![0.0f32; 392 * 40];
         l.iter_mut().step_by(392).for_each(|x| *x = 12.0);
-        let r = grade(phrases::get("v01").unwrap(), 0, &l, 392, &vec![0.0; 1024 * 40], 1024);
+        let r = grade(phrases::get("v01").unwrap(), false, &l, &vec![0.0; 1024 * 40]);
         assert_ne!(r["problem"], "");
         assert_eq!(r["ok"], false);
     }

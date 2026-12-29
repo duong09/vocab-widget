@@ -127,6 +127,19 @@ pub fn parts(word: &str, sounds: &[(String, i64)]) -> Vec<Value> {
     out.into_iter().map(|(text, score)| json!({"text": text, "score": score})).collect()
 }
 
+/// Chia chữ của một từ theo âm tiết. `beat[i]` là số thứ tự âm tiết của âm thứ `i`.
+pub fn syllables(word: &str, sounds: &[&str], beat: &[usize]) -> Vec<String> {
+    let mut out = vec![String::new(); beat.last().map_or(0, |b| b + 1)];
+    let marked: Vec<(String, i64)> = sounds.iter().zip(beat).map(|(s, b)| (s.to_string(), *b as i64)).collect();
+    let word = word.trim_matches(|c: char| !c.is_alphanumeric());
+    for (c, b) in word.chars().zip(scores(word, &marked)) {
+        if let Some(part) = out.get_mut(b as usize) {
+            part.push(c);
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -136,6 +149,14 @@ mod tests {
         let list: Vec<(String, i64)> =
             sounds.split(' ').enumerate().map(|(i, s)| (s.to_string(), if i == bad { 10 } else { 95 })).collect();
         word.chars().zip(scores(word, &list)).filter(|(_, s)| *s < 60).map(|(c, _)| c).collect()
+    }
+
+    #[test]
+    fn a_word_splits_into_spoken_syllables() {
+        let cut = |w: &str, s: &str, b: &[usize]| syllables(w, &s.split(' ').collect::<Vec<_>>(), b).join("-");
+        assert_eq!(cut("decision,", "d ɪ s ɪ ʒ ə n", &[0, 0, 1, 1, 2, 2, 2]), "de-ci-sion");
+        assert_eq!(cut("coffee", "k ɔ f i", &[0, 0, 1, 1]).replace('-', ""), "coffee");
+        assert_eq!(cut("rain", "r eɪ n", &[0, 0, 0]), "rain");
     }
 
     #[test]

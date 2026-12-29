@@ -17,6 +17,11 @@ const WEAK: [(&str, &str); 9] = [
 ];
 const ONSETS: &str = "|P R|P L|B R|B L|T R|D R|K R|K L|K W|G R|G L|F R|F L|TH R|SH R|S P|S T|S K|S M|S N|S W|S L|T W|S P R|S T R|S K R|S P L|S K W|P Y|B Y|K Y|M Y|F Y|HH Y|V Y|";
 
+/// Các phụ âm này đứng đầu một âm tiết được không.
+pub(crate) fn starts(cons: &[&str]) -> bool {
+    if cons.len() < 2 { cons != ["NG"] } else { ONSETS.contains(&format!("|{}|", cons.join(" "))) }
+}
+
 fn find(table: &[(&str, &'static str)], key: &str) -> Option<&'static str> {
     table.iter().find(|(k, _)| *k == key).map(|(_, v)| *v)
 }
@@ -41,8 +46,7 @@ pub fn word_ipa(phones: &str) -> Option<String> {
         while let Some(last) = cons.last() {
             let mut next = vec![*last];
             next.extend(&onset);
-            let ok = if next.len() == 1 { next[0] != "NG" } else { ONSETS.contains(&format!("|{}|", next.join(" "))) };
-            if !ok {
+            if !starts(&next) {
                 break;
             }
             onset = next;

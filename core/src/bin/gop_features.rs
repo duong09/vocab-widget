@@ -2,7 +2,7 @@
 //! Chỉ chạy trên máy build, không nằm trong app.
 
 use std::io::{self, Read, Write};
-use vocab_core::gop::{Frames, FEATURES};
+use vocab_core::gop::Frames;
 
 fn number(r: &mut impl Read) -> Option<usize> {
     let mut b = [0u8; 4];
@@ -29,9 +29,9 @@ fn main() -> io::Result<()> {
         let logits: Vec<f32> = bytes.chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect();
         let found = Frames::new(&logits, vocab, &classes, blank).features(&phones);
         w.write_all(&(found.as_ref().map_or(0, Vec::len) as u32).to_le_bytes())?;
-        for (values, (a, b)) in found.into_iter().flatten() {
-            debug_assert_eq!(values.len(), FEATURES);
-            for v in values.into_iter().chain([a as f32, b as f32]) {
+        for h in found.into_iter().flatten() {
+            let (a, b) = h.span;
+            for v in h.features.into_iter().chain([a as f32, b as f32]) {
                 w.write_all(&v.to_le_bytes())?;
             }
         }

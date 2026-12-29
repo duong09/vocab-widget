@@ -90,12 +90,31 @@ final class Tape: ObservableObject {
         else { return nil }
         return Array(UnsafeBufferPointer(start: data[0], count: Int(b.frameLength)))
     }
+
+    /// Đọc file rồi đổi về 16 kHz như bản ghi của người học. Giọng mẫu được ghi ở 24 kHz.
+    nonisolated static func lowered(_ file: URL) -> [Float]? {
+        guard let f = try? AVAudioFile(forReading: file, commonFormat: .pcmFormatFloat32, interleaved: false), f.length > 0,
+              let whole = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(f.length)), (try? f.read(into: whole)) != nil,
+              let format = AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1), let converter = AVAudioConverter(from: f.processingFormat, to: format),
+              let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(Double(f.length) * 16_000 / f.processingFormat.sampleRate) + 1024)
+        else { return nil }
+        var given = false
+        var error: NSError?
+        let status = converter.convert(to: out, error: &error) { _, state in
+            defer { given = true }
+            state.pointee = given ? .endOfStream : .haveData
+            return given ? nil : whole
+        }
+        guard status != .error, out.frameLength > 0, let data = out.floatChannelData else { return nil }
+        return Array(UnsafeBufferPointer(start: data[0], count: Int(out.frameLength)))
+    }
 }
 
 /// Chấm phát âm bằng model âm nằm sẵn trong app. Không cần mạng, bản ghi không rời iPhone.
 actor Grader {
     static let shared = Grader()
     private var session: UnsafeMutableRawPointer?
+    private var melodies: [String: String] = [:]
 
     /// Mở model mất khoảng một giây nên gọi trước khi người học đọc.
     func warm() {
@@ -106,21 +125,35 @@ actor Grader {
     /// Hai đầu ra của model âm, mỗi khung một hàng.
     private typealias Heard = (logits: UnsafePointer<Float>?, frames: Int, vocab: Int, hidden: UnsafePointer<Float>?, dim: Int)
 
-    /// `sentence` là số thứ tự câu ví dụ, tính từ 1. Số 0 là chấm cụm.
-    func grade(_ audio: [Float], id: String, sentence: Int = 0) -> Pronunciation? {
-        grade(audio) { vocab_grade(id, Int32(sentence), $0.logits, $0.frames, $0.vocab, $0.hidden, $0.dim) }
-    }
+    /// Chữ và phiên âm của một cụm trong kho. `sentence` là số thứ tự câu ví dụ, tính từ 1. Số 0 là cả cụm.
+    struct Target: Decodable { let text, ipa: String }
+    nonisolated static func target(_ id: String, sentence: Int = 0) -> Target? { Core.call("said", ["id": id, "sentence": sentence]) }
 
-    /// Chấm một câu không có trong kho, `ipa` do lõi trả về cùng bài luyện nói.
-    func grade(_ audio: [Float], text: String, ipa: String) -> Pronunciation? {
-        grade(audio) { vocab_grade_text(text, ipa, $0.logits, $0.frames, $0.vocab, $0.hidden, $0.dim) }
-    }
-
-    private func grade(_ audio: [Float], with score: (Heard) -> UnsafeMutablePointer<CChar>?) -> Pronunciation? {
-        warm()
+    /// Chấm một cụm hoặc câu. `sample` là số đo của giọng mẫu, thiếu thì chỉ chấm âm.
+    func grade(_ audio: [Float], text: String, ipa: String, sample: String? = nil) -> Pronunciation? {
         guard let audio = Self.trim(audio) else {
             return Pronunciation(ok: false, score: 0, words: [], problem: "Không nghe rõ tiếng bạn. Hãy đọc to hơn, gần micrô hơn.")
         }
+        let json = hear(audio) {
+            vocab_grade_text(text, ipa, $0.logits, $0.frames, $0.vocab, $0.hidden, $0.dim, audio, audio.count, sample)
+        }
+        return json.flatMap { try? JSONDecoder().decode(Pronunciation.self, from: Data($0.utf8)) }
+    }
+
+    /// Số đo nhấn nhá của giọng mẫu, giữ lại vì mỗi câu thường nói vài lần. Trống khi không đo được.
+    func melody(_ file: URL, text: String, ipa: String) -> String? {
+        let key = file.lastPathComponent + "|" + text
+        if let known = melodies[key] { return known }
+        guard let audio = Tape.lowered(file).flatMap(Self.trim) else { return nil }
+        let json = hear(audio) { vocab_melody(text, ipa, $0.logits, $0.frames, $0.vocab, audio, audio.count) }
+        guard let json, json != "null" else { return nil }
+        melodies[key] = json
+        return json
+    }
+
+    /// Cho model nghe bản ghi rồi đưa kết quả cho lõi. `audio` ở 16 kHz.
+    private func hear(_ audio: [Float], then ask: (Heard) -> UnsafeMutablePointer<CChar>?) -> String? {
+        warm()
         var logits: UnsafeMutablePointer<Float>?, hidden: UnsafeMutablePointer<Float>?
         var frames = 0, vocab = 0, dim = 0
         guard phones_run(session, audio, audio.count, &logits, &hidden, &frames, &vocab, &dim) == 1 else { return nil }
@@ -128,9 +161,9 @@ actor Grader {
             phones_free(logits)
             phones_free(hidden)
         }
-        guard let raw = score((UnsafePointer(logits), frames, vocab, UnsafePointer(hidden), dim)) else { return nil }
+        guard let raw = ask((UnsafePointer(logits), frames, vocab, UnsafePointer(hidden), dim)) else { return nil }
         defer { vocab_free(raw) }
-        return try? JSONDecoder().decode(Pronunciation.self, from: Data(String(cString: raw).utf8))
+        return String(cString: raw)
     }
 
     /// Bỏ phần im lặng ở hai đầu, chừa lại 0,3 giây. Trả về nil khi gần như không có tiếng.

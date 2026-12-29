@@ -180,7 +180,13 @@ final class TalkRun: ObservableObject {
     var line: Talk.Line { talk.lines[min(at, talk.lines.count - 1)] }
     /// Số câu của người học đã qua.
     var passed: Int { results.count }
-    var canSkip: Bool { step == .fix && tries >= Self.patience }
+    /// Câu này đã đạt ở lần nói trước, nên nói lại chưa đạt vẫn đi tiếp được.
+    var cleared: Bool { line.me && results.last?.id == at }
+    /// Câu thứ mấy của người học, tính cả câu sắp tới.
+    var number: Int { min(cleared ? passed : passed + 1, talk.mine) }
+    var canSkip: Bool { step == .fix && (cleared || tries >= Self.patience) }
+    /// Đạt rồi nhưng còn góp ý, dừng lại cho người học đọc.
+    var advising: Bool { step == .passed && score?.advised == true }
 
     func begin(hidden: Bool = false) {
         self.hidden = hidden
@@ -227,6 +233,9 @@ final class TalkRun: ObservableObject {
         problem = ""
         score = nil
         step = .listening
+        let line = line
+        // Đo giọng mẫu trong lúc người học nói, để chấm không phải chờ.
+        Task { _ = await Voice.melody(line.en, ipa: line.ipa ?? "") }
         tape.start(long: true) { [weak self] audio in self?.grade(audio) }
     }
 
@@ -237,7 +246,8 @@ final class TalkRun: ObservableObject {
         step = .grading
         let line = line
         flow = Task {
-            let p = await Grader.shared.grade(audio, text: line.en, ipa: line.ipa ?? "")
+            let ipa = line.ipa ?? ""
+            let p = await Grader.shared.grade(audio, text: line.en, ipa: ipa, sample: await Voice.melody(line.en, ipa: ipa))
             guard !Task.isCancelled else { return }
             guard let p, p.problem.isEmpty else {
                 problem = p?.problem ?? "Không chấm được bản ghi này. Bạn thử lại nhé."
@@ -252,11 +262,13 @@ final class TalkRun: ObservableObject {
                 // Cho người học nhìn chỗ sai trước, rồi đọc lại mẫu.
                 try? await Task.sleep(for: .milliseconds(1200))
                 guard !Task.isCancelled, step == .fix else { return }
-                _ = await Voice.finish(line.en, ipa: line.ipa ?? "", voice: .chosen)
+                _ = await Voice.finish(line.en, ipa: ipa, voice: .chosen)
                 return
             }
             step = .passed
-            results.append(Result(id: at, text: line.en, score: p.score, tries: tries))
+            let before = cleared ? results.removeLast().score ?? 0 : 0
+            results.append(Result(id: at, text: line.en, score: max(before, p.score), tries: tries))
+            guard !p.advised else { return }
             try? await Task.sleep(for: .milliseconds(1400))
             guard !Task.isCancelled else { return }
             go(to: at + 1)
@@ -264,9 +276,12 @@ final class TalkRun: ObservableObject {
     }
 
     func skip() {
-        results.append(Result(id: at, text: line.en, score: nil, tries: tries))
+        if !cleared { results.append(Result(id: at, text: line.en, score: nil, tries: tries)) }
         go(to: at + 1)
     }
+
+    /// Đọc xong góp ý thì sang câu sau.
+    func forward() { go(to: at + 1) }
 
     /// Đọc lại câu mẫu thật chậm rồi mở micrô.
     func slower() { play(slow: true) }
@@ -291,10 +306,10 @@ final class TalkRun: ObservableObject {
     /// App xuống nền thì dừng hẳn, không thu tiếng khi người học không nhìn màn hình.
     func pause() {
         halt()
-        if ![.fix, .finished].contains(step) { step = .paused }
+        if ![.fix, .finished].contains(step), !advising { step = .paused }
     }
 
-    func resume() { score?.ok == true ? go(to: at + 1) : play() }
+    func resume() { cleared ? go(to: at + 1) : play() }
 
     func leave() {
         halt()
