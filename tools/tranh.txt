@@ -348,7 +348,7 @@ v40|a village woman filling a bucket at a new water tap, children cheering aroun
 v44|a woman standing up and speaking with one hand raised at a round table meeting
 v45|a girl pointing with her finger at a hole in her father's sock
 v46|cyclists and an electric tram on a clean green city street, clear sky
-v51|a tightrope walker balancing with a long pole high above a circus ring
+v51|side view of a circus acrobat walking on a horizontal rope high above the ground, arms stretched out wide
 v53|a small boy running hard to stay beside his taller brother in a park
 v56|a boy happily eating a slice of strawberry cake
 v57|a young traveller on a hilltop with a backpack looking at a wide land with sea, desert and city far away
@@ -373,7 +373,7 @@ r10|a girl carefully building a model bridge from wooden sticks late in the even
 r11|a boy with a glowing light bulb shining above his head and a finger raised
 r15|a family of four playing a board game together on the living room carpet
 g01|a mother holding back a small child from a hot steaming pot on the stove
-g02|a father kneeling and breathing slowly with his angry red faced son
+g02|a gentle mother holding the hands of an upset little boy, both with eyes closed taking a slow deep breath
 g05|a child in a bathtub full of toys holding up five fingers to his mother
 g06|a little boy with his head down offering a flower to his upset sister
 g08|a child in a life jacket sitting in a small boat with her father
@@ -386,7 +386,7 @@ b07|a mother tucking a blanket around a sleeping little girl
 b08|a father reading a storybook to his child in bed by a small lamp, a closed book beside them
 b11|a child in bed holding her mother's hand and asking her to stay, night lamp on
 b14|a mother stroking the hair of a little boy who sits awake in bed at night
-x010|a man breaking a cigarette in half with both hands, determined face
+x010|a man dropping a whole pack of cigarettes into a trash bin, proud happy face
 x012|a clown making a group of children laugh in a park
 x018|a girl pushing a huge round stone up a hill with all her strength
 x019|a teenager walking out of a school gate alone carrying his backpack, other students still inside
@@ -399,13 +399,13 @@ x040|a boy practising the guitar with careful fingers in his bedroom
 x043|an office worker holding his head with both hands, piles of paper around him
 x047|a grandfather with a paper newspaper and a teenager with headphones and a phone on the same sofa, looking away from each other
 x049|a public park with benches, a playground and a small library building
-x054|a boy surrounded by classmates who push him to smoke a cigarette, he looks unsure
+x054|one shy boy on a high diving board while a group of friends below wave and shout at him to jump
 x055|a carpenter smiling proudly at the beautiful wooden chair he has made
 x056|a chef cooking fast with many pans on fire while waiters wait at the counter
 x071|a huge blue full moon above a quiet lake, a man staring at it in wonder
 x072|two friends facing each other and nodding with the same smile, shaking hands
-i001|a giant black footprint of smoke pressed on a green meadow
-i004|a sweating planet Earth with a thermometer, melting ice at the top
+i001|a single human shoe print stamped in black soot on green grass, a smoking factory far behind
+i004|a polar bear standing on a tiny melting piece of ice in a warm sea under a huge hot sun
 i010|a happy young family receiving keys in front of a small simple apartment block
 i011|a student handing a stack of banknotes to a cashier window at a university
 i020|a smiling very old couple walking hand in hand in a park
@@ -434,9 +434,9 @@ i098|a rich man in a fur coat walking past a poor man sitting on the street
 i099|a poor family sharing one small bowl of rice in a broken wooden hut
 i100|a long line of worried men with folders waiting outside a closed factory gate
 i101|a kind woman giving food boxes and blankets to old people at a community hall
-i104|a police officer writing a fine for a man who dropped rubbish on the ground
+i104|a stern traffic police officer handing a paper ticket to a sad driver sitting in a car
 i108|a house at night with every lamp, television and air conditioner on, a spinning electric meter
-i110|a row of plants in pots, each one a little taller than the one before
+i110|a staircase of four plant pots from left to right, tiny sprout, small plant, medium plant, tall tree
 i111|a man on a sled sliding down a very steep snowy cliff slope
 i112|a rocket shooting straight up into the sky from the ground
 i118|one snowy white mountain side and one green sunny side with a line between them
@@ -445,8 +445,8 @@ i133|tourists paddling quiet canoes through a green mangrove river
 i136|an old man smiling at a small photo of himself as a boy flying a kite
 i137|a stern father with crossed arms watching his son do homework at a desk
 i138|a mother closing her laptop and hugging her child at home
-i139|a man reading a newspaper with a long wooden nose growing out of the page
-t001|a shop owner hanging a blank sign in the window while a hopeful young man looks at it
+i139|a shocked woman looking at a phone that shows a flying pig, a friend beside her shaking his head and laughing
+t001|a smiling cafe owner pointing at an empty apron hanging on a hook while a young man raises his hand
 t014|a traveller running between two airport gates, one plane behind and one plane ahead
 t020|a woman at a restaurant counter pointing at a menu while a waiter writes it down
 t023|a worker putting on a hard hat, gloves and goggles before entering a factory
@@ -465,7 +465,7 @@ t051|a young man handing a paper folder to a receptionist
 t056|a woman putting a white envelope on her boss's desk, the boss looks surprised
 t057|a middle aged man fishing happily by a lake, his office tie hanging on a tree
 t060|a manager and a worker sitting together and looking at a paper with stars on it
-t061|a manager handing different tools to three workers in a row
+t061|a woman boss at a desk giving one folder to each of three office workers
 t064|a traveller at a train ticket window holding one long ticket, a train behind
 t067|a woman giving out free ice cream to happy children from a cart
 t070|a barista greeting an old man at the coffee bar and already handing him his cup
@@ -490,8 +490,8 @@ t108|a hotel receptionist on the phone nodding and ticking a box in a big book
 t115|a young woman signing a paper while a landlord holds out house keys
 t117|a man running out of the house with an open suitcase, clothes falling out, taxi waiting
 t119|a woman making a phone call with a notebook, looking at a note on the wall
-t122|a waiter taking an apron from a sick coughing waiter
-t123|a worker putting old light bulbs in a box and fitting new ones one by one
+t122|a waiter tying on an apron while another waiter with a red nose and a scarf leaves the restaurant
+t123|a street worker on a ladder taking down an old rusty street lamp, new modern lamps already shine along the road
 c11|a pair of red scissors on colorful paper
 c12|a little boy counting on his ten fingers with a proud smile
 c13|a tiger standing in tall jungle grass
@@ -521,23 +521,23 @@ m53|an old couple laughing together in a sunny garden with tea
 n01|a small robot sitting at a school desk learning from flash cards
 n03|a friendly robot painting a colorful picture on a canvas
 n11|computers sending glowing papers up into a big white cloud
-n12|a fridge, a lamp, a clock and a car joined by glowing threads
+n12|a person on a sofa holding a phone, glowing lines from the phone to a lamp, a fridge and a washing machine
 n13|a tiny man standing before a gigantic mountain of paper files
 n17|a hooded thief fishing with a hook that holds an envelope, a laptop in front
 n27|a phone with a cat video, hearts and faces flying out to crowds of people
-n29|glowing footprints walking across a giant phone screen
+n29|a phone lying flat on a table, a trail of small glowing shoe prints leading away from it
 n30|a runner checking a smart watch on his wrist
 n36|a technician walking between long rows of tall server cabinets with blue lights
 n38|two puzzle pieces fitting together perfectly in two hands
 n40|three young people working on laptops in a small garage with pizza
 n42|a small friendly robot chatting with a woman on a phone screen
-y10|a man with his hands over his ears and eyes closed while his friend points at a burning house
+y10|a man sitting calmly drinking tea with eyes shut while water floods the living room around his knees
 y27|a woman talking sadly to a friend who listens and holds her hand
 y30|a crying toddler reaching for his mother who is leaving at the kindergarten door
 y31|a girl looking sadly into a mirror that shows a very small version of herself
 y33|a frightened man on a bus holding his chest and breathing hard
 y34|a shy young woman standing alone in a corner at a crowded party
-y35|a man lying awake in bed at night with a tangled ball of thread above his head
+y35|one woman alone awake in bed at night, a big tangled cloud of string floating above her head
 y38|a woman releasing a balloon into the sky from a hill, peaceful face
 y40|a tired smiling woman carrying plates, bags and coffee for many people at once
 y43|a girl at home looking at her phone sadly while friends party in the picture
@@ -548,7 +548,7 @@ k23|a woman speaking through a megaphone on a wooden box in a public square
 k29|two men cutting one big cake into two equal halves and shaking hands
 k31|a judge pointing at a man in a suit who hides banknotes behind his back
 k33|a new president with a raised hand taking an oath in front of a crowd
-k35|a king's tax collector taking more coins from an unhappy farmer
+k35|a king on a throne pointing at a growing pile of coins while farmers empty their small purses
 k37|two leaders shaking hands in front of a container ship
 l09|a man jumping onto a train just before the door closes
 l10|a woman on the phone looking at heavy rain through the window, picnic basket on the table
@@ -568,7 +568,7 @@ l41|a short boy asking a tall man to take a ball from a high shelf
 l42|a man helping an old lady carry her bags and waving away her thanks
 l45|a woman at dinner pointing out of the window while two men are arguing
 l46|a man resting in a hammock with a straw hat and a cold drink
-w04|a runner passing a baton to the next runner on a track
+w04|a relay race, one runner puts a red stick into the open hand of the runner in front
 w07|a woman blowing a whistle and kicking a football in front of colleagues at a table
 w08|a secretary writing quickly in a notebook during a meeting
 w11|a woman tying a ribbon around a finished box
@@ -590,14 +590,14 @@ q09|a father waiting calmly while his toddler slowly puts on one shoe
 q10|a child brushing teeth in pajamas, a bed with a storybook and lamp in the next room
 q12|a father picking up rubbish in the park while his small son copies him
 o001|a poor old woman counting a few coins at a table with a small bowl of soup
-o003|a boy looking at a bicycle through a shop window with empty pockets turned out
+o003|a sad boy pulling out his empty trouser pockets in front of a toy shop window with a big red toy car
 o004|a man with his hand on his chest speaking honestly to his boss beside a broken vase
-o005|a worker taking away an old wooden bench and putting in a new one
+o005|a man carrying a broken old chair out of a room while another man carries in a shiny new chair
 o012|a man pulling a curtain aside to show a hidden painting
 o013|a lifeguard blowing a whistle and waving a red flag at swimmers near big waves
 o016|a small boy trying to carry a very heavy school bag up the stairs
 o017|a woman choosing the best tomato from a pile and holding it to the light
-o018|a proud man pushing away a gift box with one hand
+o018|an angry woman with crossed arms turning her head away from a man who offers her a gift
 o019|a bear coming out of a dark cave into spring light
 o022|a cooking teacher showing students how to chop an onion
 o023|an old lady shaking the hands of a boy who carried her basket
@@ -606,8 +606,8 @@ o026|two strangers chatting happily on a train
 o032|a man scratching his head in front of three identical doors
 o033|a crowd of angry people with blank signs in front of a bulldozer near old trees
 o036|a small white hotel on the edge of a cliff above the sea
-o037|a woman tying a string around her finger
-o039|a detective looking sideways at a butler with muddy shoes
+o037|a wife pointing at a clock while handing an umbrella to her forgetful husband at the door
+o039|a detective with a magnifying glass looking at muddy shoe prints that lead to a nervous man
 o040|an angry customer pointing at a fly in his soup, the waiter embarrassed
 o041|a man with a clipboard looking at a car with a crushed front
 o043|a pirate pointing his sword at a frightened sailor
@@ -637,7 +637,7 @@ o088|a girl holding a small spider on her open hand with a brave smile
 o091|a man with flowers bowing at the door in front of an upset woman
 o096|a boy placing the last brick on a finished toy castle
 o097|a wise queen on a throne looking at a map with her ministers
-o099|a donkey cart loaded so high that the donkey is lifted into the air
+o099|a tiny car with a huge mountain of suitcases and furniture on its roof, the car bending under the weight
 o100|a line of fish, lizard, monkey and human walking along a beach
 o101|a father and son fishing together on a small pier at sunset
 o102|a man eating junk food at his desk at night, an unused gym bag full of dust
@@ -649,7 +649,7 @@ o109|a market stall with many different colorful fruits
 o110|an old man trying hard to read tiny letters with a magnifying glass
 o111|a girl smiling and dancing under the rain with an umbrella
 o116|a nurse washing her hands carefully step by step at a sink
-o117|two boys pulling the same toy truck from both sides
+o117|two angry children pulling one teddy bear in opposite directions
 o122|a family in formal clothes raising glasses at a decorated table
 o123|a bus completely full with people pressed against the windows
 o125|a well dressed young man shaking hands with a smiling interviewer
@@ -657,17 +657,17 @@ o128|a boy standing up first to pick up rubbish while others are only watching
 o130|an actor on stage with tomatoes thrown at him by an unhappy audience
 o135|a guard closing a gate with a chain in front of walkers
 o136|a crowd celebrating in the street with fireworks and blank red flags
-o137|a woman lying in the sun on a beach with a wide hat and sunscreen
+o137|a farmer in a straw hat wiping sweat from his forehead under a big bright sun in an open field
 o142|a boy raising his hand to ask his teacher something, pointing at the door
 o150|a man on his knees hugging the firefighter who saved his cat
 o152|a detective table with a glove, a footprint cast and photos joined by string
 o153|a woman covering her eyes from very bright sun light, wincing
-o155|a bucket catching drops from a leaking roof
+o155|a bucket on a living room floor catching water drops from the ceiling, a woman putting tape on the crack
 o156|a very old man crossing a marathon finish line with arms up
 o157|a girl standing tall in front of a mirror with hands on her hips, smiling
-o163|a glass of orange juice filled to the middle
+o163|a pizza on a table with exactly one half eaten, the other half still there
 z018|identical twin girls with the same dress and same hair looking at each other
-z026|a child touching noses with a dolphin at the edge of a pool
+z026|a girl in a raincoat feeding a carrot to a friendly giraffe at the zoo
 z034|people of many ages and skin colors standing together and smiling
 z042|a boy reading a book in a library, pictures of the story rising from the pages
 z068|a tiny boxer facing a giant boxer in a ring
@@ -683,7 +683,7 @@ u057|a man wiping a mark from one day on a wall calendar and moving it to anothe
 u070|a technician carrying away an old dusty computer and placing a new laptop
 j001|a manager at a table asking a nervous young man questions
 j002|three new workers in uniform walking in through a restaurant door, the boss welcoming them
-j003|a young woman giving a folder across a desk with a hopeful smile
+j003|a hopeful young woman in a suit handing a paper to a manager behind an office desk
 j008|a salesman with an open suitcase of brushes at a front door
 j010|two people meeting in a cafe, a photo of them in old work uniforms on the table
 j011|a young student with a lanyard carrying coffee cups in an office
@@ -709,7 +709,7 @@ j051|workers with calculators and thick ledgers in an office
 j053|a farmer showing his papers to an accountant with glasses and a calculator
 j054|a young inventor showing a small flying machine to men with money bags
 j055|two business people shaking hands over a signed paper
-j060|an old tailor measuring an old gentleman, both laughing like friends
+j060|an old barber cutting the hair of an old smiling man in a barber chair, photos of both when young on the wall
 j062|a woman showing a paper receipt to a shop clerk
 j064|a shop worker placing shoes and bags in a bright shop window
 j065|a street view of a small clothing shop with open doors and customers
@@ -752,11 +752,11 @@ j139|a girl opening an envelope with a card and jumping with joy
 j140|a woman with a headset and clipboard directing workers who hang party lights
 j141|a man in a bow tie on a small stage welcoming guests
 j145|visitors looking at large colorful paintings in a white gallery
-j148|a doctor bandaging the arm of a patient
+j148|a doctor wrapping a white bandage around the arm of a boy sitting on a hospital bed
 j151|people climbing around a big hole in the road with annoyed faces
 j160|a calm shop worker listening to an angry woman with a broken kettle
 j161|a hand turning a round knob on an old radio
-j163|a shop worker helping an old man reach a box on a high shelf
+j163|a shop worker on a ladder passing a box down to an old woman
 j165|a young man sitting with a wise old monk under a tree
 j166|a street painter showing her pictures on a wall, neighbours admiring
 j175|a woman taking a paper bag of food at a cafe window
@@ -764,7 +764,7 @@ j176|a man on a bicycle stopping at his grandmother's gate with fruit
 j180|a mother looking through the window at a storm, waiting, worried face
 j181|a small shop right beside a busy train station door
 j185|a waiter bringing an umbrella to guests in the rain with a smile
-j188|judges with wide open eyes watching a small girl play the violin
+j188|an audience clapping with amazed faces while a small girl plays the violin alone on a stage
 j189|children happily playing in a soft colorful indoor play area
 j195|office workers in matching shirts pulling a rope together on a beach
 j197|a dog pulling at its leash toward the park, tail up
@@ -775,7 +775,7 @@ j205|a man dropping his ice cream on the ground, sad face
 j206|a computer with smoke coming out, a worker with shocked face
 j209|a customer asking a shop clerk a question about a camera
 j211|a cheese shop with a huge number of different cheeses
-a001|a professor drawing planets on a blackboard for a curious audience
+a001|an old professor standing beside a blackboard with drawings of planets, students raising hands
 a002|archaeologists opening a buried golden treasure room with torches
 a004|a woman with an umbrella on a sunny street smiling as the first rain drops fall, others without one
 a010|an old inventor lighting the first light bulb in his workshop
@@ -784,9 +784,9 @@ a015|one dry cracked half of land and one flooded half under a hot sun
 a016|a river full of dead fish and black oil
 a018|a sailor holding on to a wooden plank in the sea, a ship coming far away
 a020|a big green tractor and a drone over wide crop fields
-a022|planet Earth seen from space with a thin glowing blue layer
+a022|planet Earth alone in dark empty space with a thin glowing blue layer around it
 a024|volunteers cleaning plastic from a beach
-a026|a street festival with people in costumes from many countries
+a026|friends from different countries in traditional clothes sharing food at one long table, a kimono, a sari, an ao dai, an African dress
 a027|neighbours sharing a long dinner table in the street
 a030|workers with different tools, a welder, a carpenter and an electrician, standing proud
 a031|an old city with steam engines, brick factories and tall chimneys
