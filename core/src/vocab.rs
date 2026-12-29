@@ -1,7 +1,7 @@
 //! Đo vốn từ và chọn từ nền còn thiếu.
 //!
-//! Bài đo kiểu "biết hay không biết" (Meara và Buxton, 1987): mỗi dải tần suất lấy vài từ, trộn với từ không có thật.
-//! Tỉ lệ nhận bừa từ không có thật được trừ khỏi tỉ lệ biết, nên con số là ước lượng, luôn hiện dạng khoảng.
+//! Bài đo trắc nghiệm: mỗi dải tần suất lấy vài từ, mỗi từ chọn một nghĩa trong bốn nghĩa, hoặc nhận là không biết.
+//! Chọn bừa thì cứ ba câu sai lại có một câu đúng nhờ may, nên phần đó bị trừ. Con số là ước lượng, luôn hiện dạng khoảng.
 
 use crate::engine::{hash, State};
 use crate::phrases::{self, Phrase};
@@ -12,11 +12,12 @@ use std::sync::OnceLock;
 
 /// Hạng cuối của từng dải, xếp theo tần suất trong bảng NGSL with SFI.
 const EDGES: [u32; 7] = [1000, 2000, 3000, 4000, 5000, 7000, 10000];
-/// Số từ thật lấy ở mỗi dải và số từ không có thật.
+/// Số từ lấy ở mỗi dải.
 const EACH: usize = 8;
-const FAKES: usize = 20;
-/// Nhận quá nhiều từ không có thật thì kết quả không dùng được.
-const MOST_FALSE: f64 = 0.35;
+/// Số nghĩa sai trong mỗi câu.
+const WRONG: usize = 3;
+/// Chọn sai quá nhiều là đang đoán, kết quả không dùng được.
+const MOST_WRONG: f64 = 0.5;
 /// Biết từ mức này trở lên thì coi như dải đã đủ, không cần bù.
 const FULL: f64 = 0.9;
 
@@ -34,11 +35,24 @@ fn size(band: usize) -> f64 {
     (EDGES[band] - if band == 0 { 0 } else { EDGES[band - 1] }) as f64
 }
 
-/// Từ của bài đo và dải của nó. Dải 0 là từ không có thật.
-fn pool() -> &'static HashMap<&'static str, usize> {
-    static POOL: OnceLock<HashMap<&'static str, usize>> = OnceLock::new();
+/// Một từ của bài đo. Nghĩa đúng đứng đầu, sau đó là các nghĩa sai.
+struct Entry {
+    word: &'static str,
+    band: usize,
+    senses: [&'static str; WRONG + 1],
+}
+
+fn pool() -> &'static [Entry] {
+    static POOL: OnceLock<Vec<Entry>> = OnceLock::new();
     POOL.get_or_init(|| {
-        include_str!("../data/do.txt").lines().filter_map(|l| l.split_once('|')).filter_map(|(b, w)| Some((w, b.parse().ok()?))).collect()
+        include_str!("../data/do.txt")
+            .lines()
+            .filter_map(|l| {
+                let mut f = l.split('|');
+                let (band, word) = (f.next()?.parse::<usize>().ok()?.checked_sub(1)?, f.next()?);
+                Some(Entry { word, band, senses: f.collect::<Vec<_>>().try_into().ok()? })
+            })
+            .collect()
     })
 }
 
@@ -57,59 +71,87 @@ fn bases() -> &'static HashMap<&'static str, usize> {
     })
 }
 
-/// Các từ của một lần đo, đã trộn. `salt` khác nhau thì ra bộ từ khác.
-pub fn words(seed: u64, salt: u64) -> Vec<(&'static str, bool)> {
-    let seed = hash(seed ^ salt, "do");
-    let mut out: Vec<(&'static str, bool)> = Vec::new();
-    for band in 0..=EDGES.len() {
-        let mut list: Vec<&'static str> = pool().iter().filter(|(_, b)| **b == band).map(|(w, _)| *w).collect();
-        list.sort_by_key(|w| hash(seed, w));
-        out.extend(list.into_iter().take(if band == 0 { FAKES } else { EACH }).map(|w| (w, band > 0)));
-    }
-    out.sort_by_key(|(w, _)| hash(seed ^ 3, w));
-    out
+/// Một câu của bài đo, các nghĩa đã trộn.
+pub struct Question {
+    pub word: &'static str,
+    pub answer: &'static str,
+    pub options: Vec<&'static str>,
 }
 
-/// Tính vốn từ. Trả về tỉ lệ nhận bừa và kết quả, không có kết quả khi nhận bừa quá nhiều hoặc thiếu câu trả lời.
-fn measure(asked: &[&str], yes: &[&str], day: i64) -> (f64, Option<Measure>) {
-    let mut total = [0f64; EDGES.len() + 1];
-    let mut said = [0f64; EDGES.len() + 1];
-    for w in asked {
-        if let Some(&b) = pool().get(w) {
-            total[b] += 1.0;
-            said[b] += yes.contains(w) as u8 as f64;
-        }
+/// Các câu của một lần đo, đã trộn. `salt` khác nhau thì ra bộ từ khác.
+pub fn questions(seed: u64, salt: u64) -> Vec<Question> {
+    let seed = hash(seed ^ salt, "do");
+    let mut picked: Vec<&Entry> = Vec::new();
+    for band in 0..EDGES.len() {
+        let mut list: Vec<&Entry> = pool().iter().filter(|e| e.band == band).collect();
+        list.sort_by_key(|e| hash(seed, e.word));
+        picked.extend(list.into_iter().take(EACH));
     }
-    if total.contains(&0.0) {
-        return (0.0, None);
+    picked.sort_by_key(|e| hash(seed ^ 3, e.word));
+    picked
+        .into_iter()
+        .map(|e| {
+            let mut options = e.senses.to_vec();
+            options.sort_by_key(|o| hash(hash(seed, e.word), o));
+            Question { word: e.word, answer: e.senses[0], options }
+        })
+        .collect()
+}
+
+/// Số câu của một dải: đã hỏi, đúng, sai. Phần còn lại là "không biết".
+#[derive(Clone, Copy, Default)]
+struct Tally {
+    asked: f64,
+    right: f64,
+    wrong: f64,
+}
+
+/// Tính vốn từ theo nghĩa đã chọn, bỏ trống là không biết. Không có kết quả khi đoán quá nhiều hoặc thiếu câu trả lời.
+fn measure(answers: &HashMap<&str, &str>, day: i64) -> Option<Measure> {
+    let mut tally = [Tally::default(); EDGES.len()];
+    for e in pool() {
+        let Some(&said) = answers.get(e.word) else { continue };
+        let t = &mut tally[e.band];
+        t.asked += 1.0;
+        t.right += f64::from(said == e.senses[0]);
+        t.wrong += f64::from(!said.is_empty() && said != e.senses[0]);
     }
-    let wrong = said[0] / total[0];
-    if wrong > MOST_FALSE {
-        return (wrong, None);
+    if tally.iter().any(|t| t.asked == 0.0) {
+        return None;
     }
-    let mut known = Vec::new();
+    let sum = |f: fn(&Tally) -> f64| tally.iter().map(f).sum::<f64>();
+    if sum(|t| t.wrong) / sum(|t| t.asked) > MOST_WRONG {
+        return None;
+    }
+    let luck = 1.0 / WRONG as f64;
     let (mut mid, mut var) = (0.0, 0.0);
-    for b in 1..=EDGES.len() {
-        let hit = said[b] / total[b];
-        let p = ((hit - wrong) / (1.0 - wrong)).clamp(0.0, 1.0);
+    let mut known = Vec::new();
+    for (band, t) in tally.iter().enumerate() {
+        let p = (t.right - luck * t.wrong) / t.asked;
         // Cộng nửa câu đúng, nửa câu sai, để dải trả lời đúng hết vẫn còn sai số.
-        let soft = (said[b] + 0.5) / (total[b] + 1.0);
-        mid += p * size(b - 1);
-        var += (size(b - 1) / (1.0 - wrong)).powi(2) * soft * (1.0 - soft) / total[b];
-        known.push(p);
+        let (right, wrong) = ((t.right + 0.5) / (t.asked + 1.0), t.wrong / (t.asked + 1.0));
+        let mean = right - luck * wrong;
+        // Tổng dùng số chưa chặn ở 0, nếu không thì đoán bừa ở các dải lạ vẫn được cộng thêm từ.
+        mid += p * size(band);
+        var += size(band).powi(2) * (right + luck * luck * wrong - mean * mean) / t.asked;
+        known.push(p.max(0.0));
     }
     // Khoảng 80%.
     let half = 1.28 * var.sqrt();
     let most = EDGES[EDGES.len() - 1] as f64;
     let round = |x: f64| ((x.clamp(0.0, most) / 100.0).round() * 100.0) as u32;
-    (wrong, Some(Measure { day, known, low: round(mid - half), high: round(mid + half) }))
+    Some(Measure { day, known, low: round(mid - half), high: round(mid + half) })
 }
 
 impl State {
     /// Chấm một lần đo và lưu lại khi đủ tin cậy.
-    pub fn score_words(&mut self, asked: &[&str], yes: &[&str], day: i64) -> Value {
-        let (wrong, m) = measure(asked, yes, day);
-        let fakes: Vec<&&str> = yes.iter().filter(|w| pool().get(**w) == Some(&0)).collect();
+    pub fn score_words(&mut self, answers: &HashMap<&str, &str>, day: i64) -> Value {
+        let missed: Vec<Value> = pool()
+            .iter()
+            .filter(|e| answers.get(e.word).is_some_and(|a| !a.is_empty() && *a != e.senses[0]))
+            .map(|e| json!({"id": e.word, "text": e.senses[0]}))
+            .collect();
+        let m = measure(answers, day);
         let ok = m.is_some();
         if let Some(m) = m {
             self.vocab.retain(|x| x.day != day);
@@ -121,7 +163,7 @@ impl State {
                 self.ensure_plan(day);
             }
         }
-        json!({"ok": ok, "wrong": wrong, "fakes": fakes, "vocab": self.vocab_json()})
+        json!({"ok": ok, "missed": missed, "vocab": self.vocab_json()})
     }
 
     pub fn vocab_json(&self) -> Value {
@@ -155,42 +197,67 @@ mod tests {
     use super::*;
     use crate::engine::Clock;
 
-    fn asked() -> Vec<&'static str> {
-        words(1, 2).into_iter().map(|w| w.0).collect()
+    /// Trả lời đúng mọi từ ở `bands` dải đầu, các từ còn lại do `rest` chọn.
+    fn answers(bands: usize, rest: impl Fn(usize, &Entry) -> &'static str) -> HashMap<&'static str, &'static str> {
+        let asked: Vec<&str> = questions(1, 2).iter().map(|q| q.word).collect();
+        let list = pool().iter().filter(|e| asked.contains(&e.word)).enumerate();
+        list.map(|(i, e)| (e.word, if e.band < bands { e.senses[0] } else { rest(i, e) })).collect()
     }
 
-    fn up_to(band: usize) -> Vec<&'static str> {
-        asked().into_iter().filter(|w| (1..=band).contains(&pool()[w])).collect()
+    fn honest(bands: usize) -> HashMap<&'static str, &'static str> {
+        answers(bands, |_, _| "")
     }
 
     #[test]
     fn a_test_has_every_band_and_changes_with_the_salt() {
-        let w = words(1, 2);
-        assert_eq!(w.len(), EDGES.len() * EACH + FAKES);
-        assert_eq!(w.iter().filter(|x| !x.1).count(), FAKES);
-        assert_ne!(w, words(1, 3));
+        let words = |salt| questions(1, salt).iter().map(|q| q.word).collect::<Vec<_>>();
+        assert_eq!(words(2).len(), EDGES.len() * EACH);
+        assert_ne!(words(2), words(3));
+        let mut places = [0; WRONG + 1];
+        for q in questions(1, 2) {
+            places[q.options.iter().position(|o| *o == q.answer).unwrap()] += 1;
+        }
+        assert!(places.iter().all(|n| (5..=25).contains(n)), "{places:?}");
+    }
+
+    #[test]
+    fn every_word_has_four_different_senses() {
+        assert_eq!(pool().len(), include_str!("../data/do.txt").lines().count());
+        for (i, e) in pool().iter().enumerate() {
+            let mut senses = e.senses.to_vec();
+            senses.sort_unstable();
+            senses.dedup();
+            assert!(senses.len() == WRONG + 1 && senses.iter().all(|s| !s.is_empty() && s.chars().count() <= 30), "{}", e.word);
+            assert!(e.band < EDGES.len() && pool()[..i].iter().all(|x| x.word != e.word), "{}", e.word);
+        }
+        for band in 0..EDGES.len() {
+            assert!(pool().iter().filter(|e| e.band == band).count() >= EACH);
+        }
     }
 
     #[test]
     fn the_estimate_follows_the_known_bands() {
-        let m = measure(&asked(), &up_to(3), 9).1.unwrap();
+        let m = measure(&honest(3), 9).unwrap();
         assert_eq!(m.known, [1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]);
         assert!(m.low < 3000 && m.high > 3000 && m.low >= 1500 && m.high <= 4500, "{m:?}");
-        let all = measure(&asked(), &up_to(7), 9).1.unwrap();
+        let all = measure(&honest(7), 9).unwrap();
         assert!(all.high == 10000 && all.low > 8500, "{all:?}");
     }
 
     #[test]
-    fn guessing_lowers_or_cancels_the_result() {
-        let (w, m) = measure(&asked(), &asked(), 9);
-        assert!(w == 1.0 && m.is_none());
-        let mut some = up_to(3);
-        some.extend(words(1, 2).iter().filter(|x| !x.1).take(4).map(|x| x.0));
-        // Nhận bừa 20% thì phần đoán ở các dải lạ bị trừ hết.
-        some.extend(asked().into_iter().filter(|w| pool()[w] == 5).take(2));
-        let m = measure(&asked(), &some, 9).1.unwrap();
-        assert!(m.known[2] == 1.0 && m.known[4] < 0.1, "{m:?}");
-        assert!(measure(&[], &[], 9).1.is_none());
+    fn lucky_guesses_do_not_raise_the_estimate() {
+        // Từ dải thứ tư trở đi đều đoán: cứ bốn câu trúng một.
+        let guessed = measure(&answers(3, |i, e| e.senses[i % 4]), 9).unwrap();
+        assert_eq!(guessed.known, measure(&honest(3), 9).unwrap().known);
+        assert!(guessed.low < 3000 && guessed.high > 3000, "{guessed:?}");
+    }
+
+    #[test]
+    fn guessing_everything_or_missing_answers_gives_no_result() {
+        assert!(measure(&answers(0, |i, e| e.senses[i % 4]), 9).is_none());
+        assert!(measure(&HashMap::new(), 9).is_none());
+        // Nhận là không biết hết thì vẫn là một kết quả.
+        assert_eq!(measure(&honest(0), 9).unwrap().low, 0);
     }
 
     #[test]
@@ -201,7 +268,7 @@ mod tests {
         assert!(s.new_ids(c.day()).iter().all(|id| !bases().contains_key(id.as_str())));
         let learned = s.new_ids(c.day())[0].clone();
         s.pass(&learned, c);
-        s.score_words(&asked(), &up_to(1), c.day());
+        s.score_words(&honest(1), c.day());
         let new = s.new_ids(c.day());
         assert!(new.contains(&learned));
         let gaps: Vec<usize> = new.iter().filter_map(|id| bases().get(id.as_str()).copied()).collect();
@@ -210,7 +277,7 @@ mod tests {
         assert!(gaps.iter().all(|b| *b == 1), "{gaps:?}");
         assert!(s.vocab_json()["gaps"].as_u64().unwrap() > 100);
         // Biết hết thì không cần bù nữa.
-        s.score_words(&asked(), &up_to(7), c.day());
+        s.score_words(&honest(7), c.day());
         assert!(s.vocab.len() == 1 && s.gaps().is_empty());
     }
 

@@ -24,7 +24,8 @@ Nội dung là thứ người học tin và chép theo. Một nghĩa sai hay m�
 |---|---|---|
 | `phrases.txt` | `mã\|chủ đề\|loại\|cấp\|cụm\|nghĩa\|giải thích tiếng Anh\|câu ví dụ\|dịch câu` | Đủ 9 trường. Nghĩa ≤ 25 ký tự, giải thích ≤ 55, câu ≤ 95. Không trùng mã, không trùng nghĩa. Câu phải chứa cụm. Nhiều chủ đề ngăn bằng dấu phẩy |
 | `cau.txt` | `mã\|câu\|dịch` | Câu ví dụ thứ hai trở đi. Cũng phải chứa cụm |
-| `nen.txt`, `do.txt` | Từ nền và từ của bài đo vốn từ | Cụm trong `nen.txt` phải có chủ đề `core` hoặc `acad` và ít nhất hai câu |
+| `nen.txt` | Từ nền | Cụm phải có chủ đề `core` hoặc `acad` và ít nhất hai câu |
+| `do.txt` | `dải\|từ\|nghĩa đúng\|ba nghĩa sai` của bài đo vốn từ | Nghĩa ≤ 30 ký tự. Nghĩa sai cùng loại từ, dài ngang nghĩa đúng và không đúng với bất kỳ nghĩa nào khác của từ |
 | `readings.json` | Bài đọc theo ngày | 150 đến 300 từ, ít nhất 3 câu hỏi 4 lựa chọn có `why`, ít nhất 6 cụm được đánh dấu |
 | `exams.json` | Đề thi | Mỗi câu một đáp án chắc chắn và lý do dẫn từ bài. Giữ cấu trúc phần và số câu đang có của từng đề |
 | `talks.json` | Hội thoại luyện nói | Người kia nói trước rồi hai bên luân phiên. Mọi chữ của người học phải có trong từ điển phát âm |

@@ -291,7 +291,7 @@ struct PathView: View {
     private var measure: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Đo vốn từ để lộ trình sát hơn").font(.system(size: 16, weight: .semibold))
-            Text("Khoảng 3 phút. App tìm từ thông dụng bạn còn thiếu và xen vào mỗi ngày.").font(.system(size: 16)).foregroundStyle(Color.mist)
+            Text("Khoảng 5 phút. App tìm từ thông dụng bạn còn thiếu và xen vào mỗi ngày.").font(.system(size: 16)).foregroundStyle(Color.mist)
             Button("Đo vốn từ") { measuring = true }.buttonStyle(QuietButton())
         }
         .fixedSize(horizontal: false, vertical: true)

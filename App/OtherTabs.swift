@@ -371,7 +371,7 @@ struct SettingsView: View {
                     Text("Khi xóa, từ bạn tự thêm vẫn được giữ. Đang đăng nhập thì app lưu một bản lên tài khoản trước, và bạn khôi phục được trong mục Sao lưu và khôi phục.").foregroundStyle(Color.mist)
                 }
                 Section {
-                    Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Giọng đọc mẫu là Kokoro-82M của hexgrad (Apache-2.0). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, theo cách hỏi biết hay không biết của Meara và Buxton (1987). Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
+                    Text("IPA lấy từ CMU Pronouncing Dictionary, © Carnegie Mellon University. Chấm phát âm dùng model wav2vec2-base-phones-en của OpenPronounce (giấy phép AGPL-3.0), chạy bằng ONNX Runtime của Microsoft (MIT). Giọng đọc mẫu là Kokoro-82M của hexgrad (Apache-2.0). Thang điểm học từ bộ dữ liệu speechocean762 (CC BY 4.0). Độ khó của từ đối chiếu với CEFR-J Wordlist 1.5 (Yukio Tono, Tokyo University of Foreign Studies) và Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). Từ TOEIC, từ nền thông dụng và từ học thuật chọn theo TOEIC Service List 1.2, New General Service List 1.2 và New Academic Word List 1.2 (Browne, Culligan, Phillips, CC BY-SA 4.0). Từ khó của IELTS, TOEIC và VSTEP chọn bằng cách đếm từ trong bài mẫu các đơn vị tổ chức thi công bố, đối chiếu với bảng mức độ người học biết từ của Brysbaert, Keuleers và Mandera (Đại học Ghent, CC BY-NC-SA 4.0). Đề luyện Reading do app soạn theo định dạng thi, không phải đề thi thật. Bài đo vốn từ lấy từ theo hạng tần suất của New General Service List, nghĩa do AI viết. Từ vựng cho trẻ tham khảo danh sách từ Pre A1 Starters, A1 Movers, A2 Flyers của Cambridge English. Thuật ngữ chuyên ngành đối chiếu với APA Dictionary of Psychology, từ điển của Viện Ung thư Quốc gia Mỹ (NCI), bảng thuật ngữ của NIST và Scrum Guide ở những mục tra được. Định nghĩa, câu ví dụ và bài đọc do AI viết, chưa có chuyên gia kiểm. Nghĩa tra trên mạng khi chưa có khóa AI lấy từ Wiktionary qua freedictionaryapi.com (CC BY-SA 4.0). Phần viết từ mới, chấm câu và soạn bài dùng Gemini của Google.")
                         .font(.footnote).foregroundStyle(Color.mist)
                 } header: {
                     Text("Nguồn").foregroundStyle(Color.mist)
@@ -647,6 +647,8 @@ enum Shots {
         case "vocab": VocabTestView()
         case "vocab-ask": VocabTestView(stage: .asking, at: 20)
         case "vocab-result": VocabTestView(stage: .result)
+        case "vocab-unsure": VocabTestView(stage: .unsure, missed: missedWords)
+        case "vocab-missed": MissedWords(list: missedWords).padding(20).foregroundStyle(Color.cream).frame(maxHeight: .infinity).night()
         case "library-core": LibraryView(category: "core")
         case "wide": WidthGallery(ids: ["v02", "v67", "t110", "m01"])
         case "wide-ask": WidthGallery(ids: ["v02", "v67", "t110", "m01"], kind: "ask")
@@ -668,6 +670,8 @@ enum Shots {
 
     private static let good = Verdict(usesPhrase: true, grammar: true, context: true, corrected: "", comment: "Câu tự nhiên, bạn dùng đúng “put off” với một việc cụ thể.", suggestion: "She keeps putting off her visit to the dentist.")
     private static let bad = Verdict(usesPhrase: true, grammar: false, context: true, corrected: "Yesterday I put off calling my mother.", comment: "Sau “put off” bạn cần dùng động từ thêm -ing, nên “to call” phải đổi thành “calling”.", suggestion: "He put off the meeting until Friday.")
+    static let missedWords = [("landslide", "vụ lở đất"), ("respectively", "theo thứ tự lần lượt"), ("shrewd", "khôn ngoan sắc sảo")].map { Choice(id: $0, text: $1) }
+
     static let sampleDraft = Draft(
         text: "go stargazing", vi: "đi ngắm sao", en: "to go out at night to look at the stars",
         hint: "Dùng khi ra ngoài buổi tối chỉ để ngắm sao.", kind: "c",
@@ -780,8 +784,8 @@ enum Shots {
             case "own": Core.run("own_save", sampleDraft.args)
             case "vocab":
                 let t: TestWords? = Core.call("vocab_words", ["salt": 1])
-                let w = t?.words ?? []
-                Core.run("vocab_score", ["asked": w.map(\.text), "yes": w.filter { $0.real && $0.text.count <= 7 }.map(\.text)])
+                let answers = (t?.words ?? []).map { ($0.text, $0.text.count <= 7 ? $0.answer : "") }
+                Core.run("vocab_score", ["answers": Dictionary(uniqueKeysWithValues: answers)])
             case "exam-draft": Core.run("exam_draft", ["id": "vstep1", "draft": ["parts": [0], "answers": ["1": "A"], "flags": [2], "left": 700, "at": 0]])
             case "exam-done":
                 for (id, parts) in [("ielts1", [0]), ("toeic1", [0, 1, 2])] {
