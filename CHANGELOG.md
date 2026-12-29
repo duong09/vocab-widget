@@ -3,6 +3,13 @@
 Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
 Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
 
+## [0.31] - 2026-12-29
+
+### Thêm
+
+- Từ bạn tự thêm được vẽ hình riêng, hiện trong thẻ, bài học và flashcard. Hình lưu trên iPhone. Cần tài khoản Cloudflare miễn phí, nhập ở Cài đặt, mục Tự vẽ hình cho từ mới.
+- Thẻ của từ tự thêm có nút Vẽ hình khác.
+
 ## [0.30] - 2026-12-29
 
 ### Thêm
@@ -77,6 +84,7 @@ Gồm cả phần của 0.26, vì 0.26 không phát hành riêng.
 - Bóng của khung kính không còn bị cắt vuông góc.
 - Chữ phụ trong Cài đặt đậm hơn, dễ đọc hơn.
 
+[0.31]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-84
 [0.30]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-82
 [0.29]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-81
 [0.28]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-79
