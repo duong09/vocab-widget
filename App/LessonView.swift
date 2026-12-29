@@ -255,7 +255,9 @@ struct SpeakView: View {
                     }
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
                     ListenButtons(text: text).disabled(listening || grading)
-                    if let scored { Fixes(words: scored.words) }
+                    if let scored, !scored.ok || scored.advised {
+                        Advice(score: scored, title: "Chưa đạt, đọc lại nhé", note: "Sửa những âm này trước.") { Voice.say($0) }
+                    }
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 8)
             }
@@ -323,10 +325,12 @@ struct SpeakView: View {
         Voice.stop()
         score = nil
         problem = ""
+        let target = Grader.target(card.id, sentence: sentence ? card.exampleNo ?? 1 : 0)
+        if let target { Task { _ = await Voice.melody(target.text, ipa: target.ipa, saved: true) } }
         tape.start(long: sentence) { audio in
             grading = true
             Task {
-                if let p = await Grader.shared.grade(audio, id: card.id, sentence: sentence ? card.exampleNo ?? 1 : 0) {
+                if let target, let p = await Grader.shared.grade(audio, text: target.text, ipa: target.ipa, sample: await Voice.melody(target.text, ipa: target.ipa, saved: true)) {
                     score = p
                     if p.ok { onPass() }
                 } else {
@@ -344,7 +348,10 @@ struct SpeakView: View {
             Pronunciation.Word(text: String(w), score: 50, missed: false, parts: [.init(text: String(w), score: 50)],
                                sounds: [.init(ipa: "ʒ", score: 22), .init(ipa: "eɪ", score: 64)])
         }
-        return Pronunciation(ok: false, score: 41, words: words, problem: "")
+        let fixes = text.split(separator: " ").prefix(3).map {
+            Pronunciation.Fix(word: String($0), ipa: "ʒ", score: 22, tip: "Rung cổ họng, môi hơi tròn, giữ hơi dài một chút.", said: "Bạn đọc thành /z/.")
+        }
+        return Pronunciation(ok: false, score: 41, words: words, problem: "", fixes: fixes)
     }
 
     private static let example = Pronunciation(
@@ -357,7 +364,9 @@ struct SpeakView: View {
                   parts: [.init(text: "con", score: 84), .init(text: "c", score: 88), .init(text: "l", score: 64), .init(text: "u", score: 85), .init(text: "si", score: 22), .init(text: "on", score: 86)],
                   sounds: [.init(ipa: "k", score: 90), .init(ipa: "l", score: 64), .init(ipa: "ʒ", score: 22)]),
         ],
-        problem: "")
+        problem: "",
+        fixes: [.init(word: "conclusion", ipa: "ʒ", score: 22, tip: "Rung cổ họng, môi hơi tròn, giữ hơi dài một chút.", said: "Bạn đọc thành /z/."),
+                .init(word: "conclusion", ipa: "l", score: 64, tip: "Đầu lưỡi chạm sau răng trên, giữ một chút rồi thả.")])
 }
 
 /// Xanh là đạt, vàng là gần đạt, đỏ là sai.
@@ -424,45 +433,6 @@ struct PhraseMarks: View {
     private var spoken: String {
         let bad = words.filter { w in w.missed || w.parts.contains { $0.score < 80 } }.map(\.text)
         return bad.isEmpty ? text : "\(text). Cần sửa: \(bad.joined(separator: ", "))"
-    }
-}
-
-/// Những âm cần sửa, nặng nhất trước.
-struct Fixes: View {
-    let words: [Pronunciation.Word]
-
-    private struct Fix: Identifiable {
-        let id: Int
-        let word, sound: String
-        let score: Int
-    }
-
-    private var fixes: [Fix] {
-        let missed = words.filter(\.missed).map { ($0.text, "Không nghe thấy", 0) }
-        let sounds = words.filter { !$0.missed }.flatMap { w in w.sounds.filter { $0.score < 80 }.map { (w.text, "/\($0.ipa)/", $0.score) } }
-        return (missed + sounds).sorted { $0.2 < $1.2 }.prefix(6).enumerated().map { Fix(id: $0, word: $1.0, sound: $1.1, score: $1.2) }
-    }
-
-    var body: some View {
-        if !fixes.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Âm cần luyện lại").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.mist)
-                // Xếp hết chiều ngang, không đủ chỗ thì xuống dòng.
-                Flow(gap: 8) {
-                    ForEach(fixes) { f in
-                        HStack(spacing: 8) {
-                            Text(f.sound).font(.system(size: 17, weight: .semibold)).foregroundStyle(shade(f.score))
-                            Text(f.word).font(.system(size: 15)).foregroundStyle(Color.cream)
-                            Text("\(f.score)").font(.system(size: 15, weight: .bold)).foregroundStyle(shade(f.score))
-                        }
-                        .padding(.horizontal, 12).frame(minHeight: 36)
-                        .background(Color.chip, in: .capsule)
-                        .accessibilityElement(children: .combine)
-                    }
-                }
-            }
-            .padding(14).frame(maxWidth: .infinity, alignment: .leading).panel()
-        }
     }
 }
 

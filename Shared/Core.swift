@@ -196,8 +196,27 @@ struct Pronunciation: Decodable {
     let words: [Word]
     let problem: String
     /// Những từ cần sửa, nặng nhất trước, kèm cách sửa.
-    struct Fix: Decodable, Hashable { let word, ipa: String; let score: Int; let tip: String }
+    struct Fix: Decodable, Hashable {
+        let word, ipa: String
+        let score: Int
+        let tip: String
+        /// Bạn đã đọc thành âm gì. Trống khi máy không đủ chắc.
+        var said: String?
+    }
     var fixes: [Fix]?
+    /// Cách nhấn nhá so với giọng mẫu. Không ảnh hưởng tới điểm.
+    struct Melody: Decodable {
+        /// Một âm tiết. `you` và `sample` là độ cao của giọng, từ 0 tới 100.
+        struct Beat: Decodable { let text: String; let word: Int; let strong: Bool; let you, sample: Int; let off: Bool }
+        struct Tip: Decodable, Hashable { let kind, title, text: String }
+        let note: String
+        let beats: [Beat]
+        let tips: [Tip]
+    }
+    /// Trống khi không so được, ví dụ bản ghi quá nhỏ.
+    var melody: Melody?
+    /// Có điều để người học xem trước khi đi tiếp.
+    var advised: Bool { fixes?.isEmpty == false || melody?.tips.isEmpty == false }
     /// Điểm trước khi đổi sang thang 100, chỉ để kiểm tra.
     var raw: Double?
 }

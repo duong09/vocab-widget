@@ -15,6 +15,12 @@ const VOWELS: &str = "ɑæʌɔaɛɝeɪioʊuəɚ";
 /// Chữ chức năng không nhấn trong câu. Chữ một âm tiết khác thì nhấn, vì IPA của app không ghi dấu nhấn cho chúng.
 const LIGHT: &str = " a an the of to and for your from in on at by with as is are was were be been am do does did has have had can could will would shall should may might must i you he she it we they me him her us them my his its our their that than or but if so there ";
 
+/// Chữ chức năng đọc lướt trong câu, ví dụ "the" hay "with".
+pub(crate) fn is_light(word: &str) -> bool {
+    let bare: String = word.to_lowercase().chars().filter(|c| c.is_alphanumeric() || *c == '\'').collect();
+    !bare.is_empty() && LIGHT.contains(&format!(" {bare} "))
+}
+
 fn word(ipa: &str, light: bool) -> String {
     let mut out = String::new();
     let mut mark = if ipa.contains('ˈ') || light { None } else { Some('ˈ') };
@@ -54,12 +60,11 @@ pub fn codes(ipa: &str, text: &str) -> Vec<i64> {
     let mut said = String::new();
     for (i, w) in ws.iter().enumerate() {
         let t = if paired { written[i] } else { "" };
-        let bare: String = t.to_lowercase().chars().filter(|c| c.is_alphanumeric() || *c == '\'').collect();
         if i > 0 {
             said.push(' ');
         }
         // Cụm chỉ có một chữ thì luôn nhấn.
-        said += &word(w, ws.len() > 1 && LIGHT.contains(&format!(" {bare} ")) && !bare.is_empty());
+        said += &word(w, ws.len() > 1 && is_light(t));
         said.extend(t.chars().rev().take_while(|c| !c.is_alphanumeric()).filter(|c| ",.!?;:".contains(*c)).last());
     }
     if !said.is_empty() && !said.ends_with(['.', '!', '?']) {

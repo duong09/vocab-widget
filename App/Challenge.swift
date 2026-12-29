@@ -117,6 +117,7 @@ final class ChallengeRun: ObservableObject {
         problem = ""
         score = nil
         step = .listening
+        if let item { Task { _ = await Voice.melody(item.text, ipa: item.ipa, saved: true) } }
         tape.start(long: (item?.sentence ?? 0) > 0) { [weak self] audio in self?.grade(audio) }
     }
 
@@ -127,7 +128,8 @@ final class ChallengeRun: ObservableObject {
         guard let item else { return }
         step = .grading
         flow = Task {
-            let p = await Grader.shared.grade(audio, id: item.id, sentence: item.sentence)
+            let sample = await Voice.melody(item.text, ipa: item.ipa, saved: true)
+            let p = await Grader.shared.grade(audio, text: item.text, ipa: item.ipa, sample: sample)
             guard !Task.isCancelled else { return }
             guard let p, p.problem.isEmpty else {
                 unheard(p?.problem ?? "Không chấm được bản ghi này. Bạn thử lại nhé.")

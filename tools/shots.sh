@@ -121,8 +121,8 @@ shot 76-exam-review-words exam-reviewwords-ielts1-0
 shot 76-exam-review-tfng exam-review-ielts1-0
 shot 77-talk talk
 WAIT=6 shot 77-talk-run talk-run
-for s in nokey offline preview model listen hidden fix fix-skip reply end; do shot "77-talk-$s" "talk-$s"; done
-for s in first intro ready listen pass retry stage sentence unheard over record; do shot "78-dare-$s" "dare-$s"; done
+for s in nokey offline preview model listen hidden fix melody tips fix-skip reply end; do shot "77-talk-$s" "talk-$s"; done
+for s in first intro ready listen pass tips retry stage sentence unheard over record; do shot "78-dare-$s" "dare-$s"; done
 # Giao diện sáng: mỗi kiểu màn một ảnh, dùng dữ liệu đã có từ các ảnh trên.
 export THEME=light
 light() { shot "90-sang-$1" "$2" "${3:-none}"; }
@@ -157,5 +157,5 @@ light exam-map exam-map-toeic1-30
 light exam-review exam-review-toeic1-31
 light gallery-ask gallery quiz,next
 light talk talk
-for s in preview model fix reply end; do light "talk-$s" "talk-$s"; done
-for s in intro listen pass retry stage unheard record; do light "dare-$s" "dare-$s"; done
+for s in preview model fix melody tips reply end; do light "talk-$s" "talk-$s"; done
+for s in intro listen pass tips retry stage unheard record; do light "dare-$s" "dare-$s"; done
