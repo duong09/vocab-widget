@@ -317,13 +317,20 @@ struct AddWord: View {
 
     private func save() {
         guard let draft else { return }
+        let old = model.card(draft.id)
         let r: Reply? = Core.call("own_save", draft.args)
         guard let id = r?.id, r?.error == nil else {
             problem = r?.error ?? "Không lưu được. Bạn thử lại nhé."
             return
         }
         model.change("today")
-        if draft.id.isEmpty { saved = model.card(id) } else { dismiss() }
+        let card = model.card(id)
+        if let card {
+            // Đổi chữ hay nghĩa thì hình cũ không còn đúng.
+            if let old, old.text != card.text || old.en != card.en { Painter.shared.forget(id) }
+            Painter.shared.fill([card])
+        }
+        if draft.id.isEmpty { saved = card } else { dismiss() }
     }
 
     // MARK: Đã lưu
@@ -331,7 +338,7 @@ struct AddWord: View {
     private func finished(_ c: Card) -> some View {
         VStack(spacing: 14) {
             Spacer()
-            Moon(happy: true, size: 96).padding(.bottom, 10)
+            if c.topic == "own" { OwnPicture(card: c) } else { Moon(happy: true, size: 96).padding(.bottom, 10) }
             Text("Đã đưa vào hôm nay").font(.title(32)).foregroundStyle(Color.snow)
             Text(c.text).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
             if !c.ipa.isEmpty { Text(c.ipa).font(.system(size: 17)).foregroundStyle(Color.mist) }

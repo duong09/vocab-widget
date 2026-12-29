@@ -224,6 +224,7 @@ struct SettingsView: View {
     @State private var unsaved = ""
     @State private var measuring = false
     @State private var hasKey = AI.ready
+    @ObservedObject private var painter = Painter.shared
     @State private var voice = VoiceKind.chosen
     @ObservedObject private var cloud = Cloud.shared
     private static let accountID = "tai-khoan"
@@ -288,6 +289,7 @@ struct SettingsView: View {
             Group {
                 Section {
                     NavigationLink { KeyView() } label: { LabeledContent { Text(hasKey ? "Đã có" : "Chưa có") } label: { Label("Khóa AI miễn phí", systemImage: "key.fill") } }
+                    NavigationLink { PainterKeyView() } label: { LabeledContent { Text(painter.ready ? "Đã bật" : "Chưa bật") } label: { Label("Tự vẽ hình cho từ mới", systemImage: "photo") } }
                 } header: {
                     Text("Viết từ mới và chấm câu").foregroundStyle(Color.mist)
                 } footer: {
@@ -641,6 +643,7 @@ enum Shots {
         case "library-own": NavigationStack { LibraryView(category: "own") }
         case "own": if let c = model.today.new.first(where: { $0.topic == "own" }) { NavigationStack { CardView(card: c) } }
         case "key": NavigationStack { KeyView() }
+        case "paint-key": NavigationStack { PainterKeyView() }
         case "write-good": if let c = model.card("v02") { SentenceView(card: c, text: "I put off my homework because I was tired.", verdict: good) }
         case "write-bad": if let c = model.card("v02") { SentenceView(card: c, text: "Yesterday I put off to call my mother.", verdict: bad) }
         case "write-nokey": if let c = model.card("v02") { SentenceView(card: c) }

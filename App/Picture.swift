@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Tranh minh họa của một cụm, nằm trong thư mục `tranh` của app. Nghĩa trừu tượng thì cụm không có tranh.
+/// Tranh minh họa của một cụm: tranh có sẵn nằm trong thư mục `tranh` của app, hình của từ tự thêm nằm trong máy.
+/// Nghĩa trừu tượng thì cụm có thể không có tranh.
 struct Picture: View {
     let id: String
     var radius: CGFloat = 20
@@ -8,11 +9,37 @@ struct Picture: View {
     private static let cache = NSCache<NSString, UIImage>()
 
     private static func file(_ id: String) -> URL? {
-        Bundle.main.url(forResource: id, withExtension: "webp", subdirectory: "tranh")
+        if let own = drawn(id), FileManager.default.fileExists(atPath: own.path(percentEncoded: false)) { return own }
+        return Bundle.main.url(forResource: id, withExtension: "webp", subdirectory: "tranh")
+    }
+
+    private static let store = try? FileManager.default
+        .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appending(path: "tranh")
+
+    private static func drawn(_ id: String) -> URL? { store?.appending(path: "\(id).jpg") }
+
+    /// Lưu hình vừa vẽ cho một từ tự thêm.
+    static func keep(_ image: UIImage, for id: String) throws {
+        guard let store, let url = drawn(id), let data = image.jpegData(compressionQuality: 0.8) else {
+            throw AIError(text: "Không lưu được hình lên iPhone. Bạn thử lại nhé.")
+        }
+        try FileManager.default.createDirectory(at: store, withIntermediateDirectories: true)
+        try data.write(to: url, options: .atomic)
+        cache.removeObject(forKey: id as NSString)
+    }
+
+    static func drop(_ id: String) {
+        if let url = drawn(id) { try? FileManager.default.removeItem(at: url) }
+        cache.removeObject(forKey: id as NSString)
     }
 
     /// Mã các cụm có tranh, để lõi chọn thẻ đố hình.
-    static let ids: [String] = (Bundle.main.urls(forResourcesWithExtension: "webp", subdirectory: "tranh") ?? [])
+    static var ids: [String] {
+        let own = store.flatMap { try? FileManager.default.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil) } ?? []
+        return bundled + own.map { $0.deletingPathExtension().lastPathComponent }
+    }
+
+    private static let bundled = (Bundle.main.urls(forResourcesWithExtension: "webp", subdirectory: "tranh") ?? [])
         .map { $0.deletingPathExtension().lastPathComponent }
 
     static func has(_ id: String) -> Bool { file(id) != nil }
@@ -38,6 +65,8 @@ struct Picture: View {
 struct Banner: View {
     let id: String
     var height: CGFloat = 220
+    /// Hình của từ tự thêm có thể vẽ xong lúc màn đang mở.
+    @ObservedObject private var painter = Painter.shared
 
     var body: some View {
         if Picture.has(id) { Picture(id: id).frame(maxWidth: .infinity).frame(height: height) }

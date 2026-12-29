@@ -1,31 +1,31 @@
 import Foundation
 import Security
 
-/// Khóa Gemini của người dùng, chỉ nằm trong Keychain của iPhone này, không vào bản sao lưu.
+/// Khóa dịch vụ của người dùng, chỉ nằm trong Keychain của iPhone này, không vào bản sao lưu.
 enum KeyStore {
-    private static let base: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "vn.sumhy.gemini",
-        kSecAttrAccount as String: "key",
-    ]
+    enum Slot: String { case gemini = "vn.sumhy.gemini", cloudflare = "vn.sumhy.cloudflare" }
 
-    static func load() -> String {
-        var q = base
+    private static func base(_ slot: Slot) -> [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: slot.rawValue, kSecAttrAccount as String: "key"]
+    }
+
+    static func load(_ slot: Slot = .gemini) -> String {
+        var q = base(slot)
         q[kSecReturnData as String] = true
         var out: CFTypeRef?
         guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data else { return "" }
         return String(data: d, encoding: .utf8) ?? ""
     }
 
-    static func save(_ key: String) -> Bool {
-        delete()
-        var q = base
+    static func save(_ key: String, _ slot: Slot = .gemini) -> Bool {
+        delete(slot)
+        var q = base(slot)
         q[kSecValueData as String] = Data(key.utf8)
         q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         return SecItemAdd(q as CFDictionary, nil) == errSecSuccess
     }
 
-    static func delete() { SecItemDelete(base as CFDictionary) }
+    static func delete(_ slot: Slot = .gemini) { SecItemDelete(base(slot) as CFDictionary) }
 }
 
 struct AIError: LocalizedError {

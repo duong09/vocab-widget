@@ -31,6 +31,7 @@ struct CardView: View {
                     if AI.ready {
                         Button { open(rewrite: true) } label: { Label("Viết lại cho dễ hiểu hơn", systemImage: "arrow.clockwise") }.buttonStyle(QuietButton())
                     }
+                    OwnPicture(card: card, redo: true)
                     HStack(spacing: 10) {
                         Button { open(rewrite: false) } label: { Label("Sửa", systemImage: "pencil").frame(maxWidth: .infinity) }
                         Button { removing = true } label: { Label("Xóa", systemImage: "trash").frame(maxWidth: .infinity).foregroundStyle(Color.bad) }
@@ -50,6 +51,7 @@ struct CardView: View {
         .confirmationDialog("Xóa “\(card.text)” khỏi từ của bạn? Không khôi phục được.", isPresented: $removing, titleVisibility: .visible) {
             Button("Xóa từ này", role: .destructive) {
                 model.change("own_remove", ["id": card.id])
+                Painter.shared.forget(card.id)
                 dismiss()
             }
         }

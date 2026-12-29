@@ -115,6 +115,7 @@ struct VocabApp: App {
                         await Quiz.shared.refresh(opened: true)
                     }
                     Task { await Cloud.shared.sync() }
+                    Painter.shared.fill(model.library())
                 }
         }
         .backgroundTask(.appRefresh(Board.task)) {

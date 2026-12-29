@@ -47,6 +47,7 @@ shot 55-write-good write-good
 shot 55-write-bad write-bad
 shot 55-write-nokey write-nokey
 shot 56-key key
+shot 56-paint-key paint-key
 shot 04b-goal today-goal
 shot 06-choose round-choose-v02
 shot 06-choose-wrong round-choose-v02-wrong
