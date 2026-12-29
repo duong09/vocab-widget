@@ -1,0 +1,47 @@
+# Vẽ tranh flashcard. Chỉ chạy trên nhánh tranh, kết quả gom vào nhánh tranh-out.
+name: tranh
+on:
+  push:
+    branches: [tranh]
+permissions:
+  contents: write
+jobs:
+  ve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash tools/tranh.sh "$PWD/out" ${{ matrix.part }} 16
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: tranh-${{ matrix.part }}
+          path: out
+          if-no-files-found: ignore
+          retention-days: 7
+  gom:
+    needs: ve
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: tranh-out
+          path: kho
+        continue-on-error: true
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: tranh-*
+          path: moi
+          merge-multiple: true
+      - run: |
+          mkdir -p kho && cd kho
+          [ -d .git ] || { git init -q -b tranh-out; git remote add origin "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git"; }
+          cp ../moi/*.png .
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Tranh của $GITHUB_SHA"
+          git push -q origin HEAD:tranh-out
