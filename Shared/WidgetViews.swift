@@ -40,8 +40,8 @@ struct Fitted<Content: View>: View {
 struct HomeCard: View {
     let entry: Entry
     var compact = false
-    /// Khung ở Màn hình khóa không tự đổi đều được, nên luôn có nút Tiếp.
-    var always = false
+    /// Khung ở Màn hình khóa chỉ để đọc nên không có công tắc hỏi, và không tự đổi đều được nên luôn có nút Tiếp.
+    var board = false
 
     private var card: Card { entry.card }
     private var look: Look { entry.home }
@@ -62,7 +62,7 @@ struct HomeCard: View {
         }
     }
 
-    private var showsNext: Bool { compact && (entry.answered || (always && !entry.asking)) }
+    private var showsNext: Bool { compact && (entry.answered || board) }
 
     private static func wide(_ s: String, _ font: UIFont) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
 
@@ -90,7 +90,7 @@ struct HomeCard: View {
         let title = entry.asking ? entry.question : look.phrase ? look.cased(card.text) : ""
         let size = oneLine(title, width, from: entry.asking ? 20 : 26)
         // Trừ cả khoảng cách hai bên Spacer, nếu không nghĩa vừa khít sẽ bị cắt đuôi.
-        let room = width - SwitchStyle.small.width - 16 - (showsNext ? 68 : 0)
+        let room = width - 8 - (board ? 0 : SwitchStyle.small.width + 8) - (showsNext ? 68 : 0)
         let beside = besideButtons(room)
         // Không đủ một dòng thì phiên âm xuống hẳn dòng dưới, không bị ngắt giữa chừng.
         let gap = Self.wide(slotText, .systemFont(ofSize: 11, weight: .semibold)) > room ? "\n" : "  "
@@ -115,7 +115,7 @@ struct HomeCard: View {
                 }
                 Spacer(minLength: 0)
                 if showsNext { next(height: 30).frame(width: 60) }
-                toggle(SwitchStyle(size: SwitchStyle.small))
+                if !board { toggle(SwitchStyle(size: SwitchStyle.small)) }
             }
             if entry.asking {
                 answers

@@ -117,7 +117,7 @@ struct WidgetTab: View {
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: $board) { Text("Khung to ở Màn hình khóa").font(.system(size: 17, weight: .bold)) }
-                    Text("Khung và widget hiện cùng một cụm. iOS không cho khung tự đổi đều, nên khi bật khung, cả hai đứng ở một cụm lâu hơn. Bấm Tiếp hoặc mở app để đổi cụm, nút chỉ chạy khi máy đã mở khóa. Tắt khung thì widget lại tự đổi đều. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
+                    Text("Khung chỉ để đọc, luôn hiện sẵn nghĩa. Muốn trả lời câu hỏi thì dùng widget ở Màn hình chính hoặc bật Hỏi bằng thông báo. Khung và widget hiện cùng một cụm. iOS không cho khung tự đổi đều, nên khi bật khung, cả hai đứng ở một cụm lâu hơn. Bấm Tiếp hoặc mở app để đổi cụm, nút Tiếp chỉ chạy khi máy đã mở khóa. Tắt khung thì widget lại tự đổi đều. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
                         .font(.system(size: 14)).foregroundStyle(Color.mist)
                     if board, !Board.allowed {
                         Text("Hãy bật Hoạt động trực tiếp cho app Sumhy trong Cài đặt của iPhone.")
@@ -132,7 +132,7 @@ struct WidgetTab: View {
                 QuizPanel(asking: model.today.quizMode)
                 if let entry {
                     label("Màn hình khóa, khung to")
-                    HomeCard(entry: entry, compact: true, always: true)
+                    HomeCard(entry: entry.revealed, compact: true, board: true)
                         .padding(12).frame(height: 160)
                         .background { BoardSky() }
                         .clipShape(.rect(cornerRadius: 24)).padding(.horizontal, -12)
@@ -901,10 +901,10 @@ struct FitGallery: View {
 
     var body: some View {
         VStack(spacing: 6) {
-            board("full", 370, 160, always: true)
-            board("result", 370, 160, always: true)
-            board("ask", 370, 160, always: true)
-            board("full", 321, 148, always: false)
+            medium("full", 370, 160, board: true)
+            medium("result", 370, 160, board: true)
+            medium("ask", 370, 160)
+            medium("full", 321, 148)
             HStack(spacing: 6) {
                 lock("full", 172, 76)
                 lock("full", 157, 72)
@@ -918,8 +918,8 @@ struct FitGallery: View {
         .background(Color(hex: 0x24364F))
     }
 
-    private func board(_ kind: String, _ w: CGFloat, _ h: CGFloat, always: Bool) -> some View {
-        HomeCard(entry: entry(kind), compact: true, always: always).padding(12).frame(width: w, height: h)
+    private func medium(_ kind: String, _ w: CGFloat, _ h: CGFloat, board: Bool = false) -> some View {
+        HomeCard(entry: entry(kind), compact: true, board: board).padding(12).frame(width: w, height: h)
             .background { BoardSky() }.clipShape(.rect(cornerRadius: 24))
     }
 
@@ -928,7 +928,7 @@ struct FitGallery: View {
     }
 }
 
-/// Khung to với cụm từ ngắn tới dài, để kiểm cụm dùng hết chiều ngang rồi mới xuống dòng.
+/// Khung to với cụm từ ngắn tới dài, riêng câu hỏi là widget cỡ vừa vì khung không hỏi. Để kiểm cụm dùng hết chiều ngang rồi mới xuống dòng.
 struct WidthGallery: View {
     @EnvironmentObject private var model: Model
     let ids: [String]
@@ -946,7 +946,7 @@ struct WidthGallery: View {
                 if let c = model.card(id) {
                     let four = ids.compactMap { model.card($0) }.map { Choice(id: $0.id, text: $0.en) }
                     HomeCard(entry: Entry(home: look, lock: look, start: 0, kind: kind, card: c, four: four, two: Array(four.prefix(2)),
-                                          correct: false, advanced: false, quizMode: kind != "full", count: 0, needed: 3), compact: true, always: true)
+                                          correct: false, advanced: false, quizMode: kind != "full", count: 0, needed: 3), compact: true, board: kind != "ask")
                         .padding(12).frame(width: 370, height: 160)
                         .background { BoardSky() }.clipShape(.rect(cornerRadius: 24))
                 }

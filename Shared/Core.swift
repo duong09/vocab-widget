@@ -124,6 +124,13 @@ struct Entry: Codable, Hashable {
     var ending: String { tail ?? "nghĩa là gì?" }
     var asking: Bool { kind == "ask" }
     var answered: Bool { kind == "result" }
+    /// Bản luôn hiện nghĩa, cho khung to: iOS bắt mở khóa máy mới bấm được đáp án ở đó.
+    var revealed: Entry {
+        guard asking else { return self }
+        var e = self
+        e.kind = "full"
+        return e
+    }
     var note: String { answered ? (correct ? "✓ \(count)/\(needed)" : "✕ \(count)/\(needed)") : "" }
 }
 

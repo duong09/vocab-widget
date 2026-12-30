@@ -91,7 +91,7 @@ struct LockBoard: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: BoardAttributes.self) { context in
             let entry = shown(context)
-            HomeCard(entry: entry, compact: true, always: true)
+            HomeCard(entry: entry, compact: true, board: true)
                 .padding(12).frame(height: 160)
                 .background { BoardSky() }
                 // Khung nằm trên Màn hình khóa, để tối cho khỏi chói và khớp chế độ luôn bật.
@@ -104,7 +104,7 @@ struct LockBoard: Widget {
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(entry.card.text).font(.title(24)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
-                        Text(entry.asking ? "Nghĩa là gì?" : entry.card.vi)
+                        Text(entry.card.vi)
                             .font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.glow).lineLimit(1).minimumScaleFactor(0.6)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -121,7 +121,7 @@ struct LockBoard: Widget {
     }
 
     private func shown(_ c: ActivityViewContext<BoardAttributes>) -> Entry {
-        c.isStale ? c.state.later ?? c.state.now : c.state.now
+        (c.isStale ? c.state.later ?? c.state.now : c.state.now).revealed
     }
 
     private func link(_ e: Entry) -> URL? { URL(string: "sumhy://card/\(e.card.id)") }

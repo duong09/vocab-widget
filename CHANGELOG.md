@@ -3,6 +3,12 @@
 Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
 Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
 
+## [0.36] - 2026-12-30
+
+### Sửa
+
+- Khung to ở Màn hình khóa luôn hiện sẵn nghĩa, không còn nút đáp án và công tắc hỏi, nên không phải bấm rồi bị quét mặt. Câu hỏi vẫn có ở widget Màn hình chính và ở thông báo.
+
 ## [0.35] - 2026-12-30
 
 ### Sửa
