@@ -60,7 +60,7 @@ shot 06-recall-wrong round-recall-c17-wrong
 shot 06-recall-plain round-recall-v41
 shot 05-card-picture card-v02
 shot 30-flash flash
-for s in quiz-v02 front-v02 front-v41 back-v02 back-v41 end-v02; do shot "31-flash-$s" "flash-$s"; done
+for s in quiz-v02 seen-v02 front-v02 front-v41 back-v02 back-v41 end-v02; do shot "31-flash-$s" "flash-$s"; done
 shot 07-sentence sentence-i098
 shot 08-scored-sentence scoreds-i098
 shot 08-scored scored
@@ -150,6 +150,7 @@ light choose-wrong round-choose-v02-wrong
 light recall-near round-recall-t009-near
 light flash flash
 light flash-quiz flash-quiz-v02
+light flash-seen flash-seen-v02
 light flash-front flash-front-v41
 light flash-back flash-back-v02
 light flash-end flash-end-v02

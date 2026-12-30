@@ -85,12 +85,19 @@ pub fn word_ipa(phones: &str) -> Option<String> {
 }
 
 /// Chữ thường, bỏ dấu câu hai đầu.
-fn clean(w: &str) -> String {
+pub(crate) fn clean(w: &str) -> String {
     w.replace(['’', '‘'], "'").trim_matches(|c: char| !c.is_alphanumeric()).to_lowercase()
 }
 
 fn pieces(w: &str) -> impl Iterator<Item = &str> {
     w.split('-').filter(|x| !x.is_empty())
+}
+
+/// Cách đọc của một chữ, lấy từ một câu đã có phiên âm. Bỏ qua câu có số chữ và số mục phiên âm khác nhau.
+pub(crate) fn word_in(text: &str, ipa: &str, word: &str) -> Option<String> {
+    let at = text.split_whitespace().position(|w| clean(w) == word)?;
+    let said: Vec<&str> = ipa.trim_matches('/').split_whitespace().collect();
+    (said.len() == text.split_whitespace().count()).then(|| said[at].to_string())
 }
 
 /// Cách đọc của các chữ cần dùng. Từ điển đứng trước, `extra` chỉ bù cho chữ không có trong từ điển.
@@ -127,6 +134,20 @@ impl Sounds {
     pub fn prefer(mut self, usual: &[(&str, &str)]) -> Self {
         self.0.extend(usual.iter().map(|(w, ipa)| (w.to_string(), ipa.to_string())));
         self
+    }
+
+    pub fn get(&self, word: &str) -> Option<String> {
+        self.0.get(word).cloned()
+    }
+
+    pub fn add(&mut self, word: String, ipa: String) {
+        self.0.insert(word, ipa);
+    }
+
+    /// Các chữ chưa biết đọc. Chữ có gạch nối thì tính từng phần.
+    pub fn missing(&self, text: &str) -> Vec<String> {
+        let words: Vec<String> = text.split_whitespace().map(clean).collect();
+        words.iter().filter(|w| !self.0.contains_key(*w)).flat_map(|w| pieces(w)).filter(|x| !self.0.contains_key(*x)).map(String::from).collect()
     }
 
     /// IPA của cả cụm hay cả câu, mỗi chữ một mục. Thiếu một chữ thì để trống, vì chấm phát âm cần đủ.

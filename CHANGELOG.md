@@ -3,6 +3,18 @@
 Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
 Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
 
+## [0.34] - 2026-12-30
+
+### Thêm
+
+- Flashcard đọc cụm khi lật thẻ, có nút Nghe mẫu, Nghe chậm và Nghe câu ví dụ.
+- Giọng đọc mới đọc được cả tên riêng, chữ lạ, số và ký hiệu.
+
+### Sửa
+
+- Flashcard lật qua lại được giữa mặt hình và mặt chữ.
+- Mọi chỗ nghe mẫu và luyện phát âm chỉ dùng giọng đọc mới. Bỏ lựa chọn Giọng của iPhone; ai đang chọn giọng đó thì chuyển sang giọng nữ, đổi được trong Cài đặt.
+
 ## [0.33] - 2026-12-30
 
 ### Thêm
@@ -100,6 +112,7 @@ Gồm cả phần của 0.26, vì 0.26 không phát hành riêng.
 - Bóng của khung kính không còn bị cắt vuông góc.
 - Chữ phụ trong Cài đặt đậm hơn, dễ đọc hơn.
 
+[0.34]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-88
 [0.33]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-87
 [0.32]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-86
 [0.31]: https://github.com/duong09/vocab-widget/releases/tag/ban-thu-84

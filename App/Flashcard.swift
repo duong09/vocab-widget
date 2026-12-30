@@ -9,6 +9,8 @@ struct FlashcardView: View {
         var recalling = false
         var card = ""
         var flipped = false
+        /// Đã lật rồi quay lại mặt hình.
+        var seen = false
         var end = false
     }
 
@@ -33,7 +35,11 @@ struct FlashcardView: View {
     @State private var items: [Item] = []
     @State private var at = 0
     @State private var flipped = false
+    /// Đã xem mặt sau của thẻ này, nên nghe cụm ở mặt hình không còn lộ đáp án.
+    @State private var seen = false
     @State private var picked: String?
+    /// Lần lật tự động sau khi trả lời.
+    @State private var turning: Task<Void, Never>?
     @State private var hinted = false
     @State private var missed: [Item] = []
     /// Cụm vừa bấm lưu hoặc bỏ lưu trong lượt này.
@@ -70,7 +76,12 @@ struct FlashcardView: View {
         .foregroundStyle(Color.cream)
         .night()
         .onAppear(perform: open)
+        // Đọc sẵn từ lúc thẻ hiện ra, để lật là nghe ngay.
+        .task(id: item?.card.id) {
+            if let item { await Voice.prepare(item.card.text) }
+        }
         .onDisappear {
+            turning?.cancel()
             Voice.stop()
             model.reload()
         }
@@ -94,7 +105,7 @@ struct FlashcardView: View {
         }
         .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
         if added > 0 {
-            Text("Bộ này có \(count - added) cụm có hình. App thêm \(added) cụm có hình khác.")
+            Text("Thêm \(added) cụm có hình ở ngoài bộ này.")
                 .font(.system(size: 14)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
         }
         Button(count > 0 ? "Bắt đầu \(count) thẻ" : "Bộ này chưa có thẻ", action: start).buttonStyle(GoldButton()).disabled(count == 0)
@@ -163,15 +174,13 @@ struct FlashcardView: View {
             }
         }
         .id("\(at)-\(flipped)").transition(.flip)
-        if flipped {
-            if let picked {
-                Button("Thẻ tiếp theo") { mark(picked == item.card.id) }.buttonStyle(GoldButton())
-            } else {
-                HStack(spacing: 12) {
-                    Button { mark(false) } label: { Label("Chưa nhớ", systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity, minHeight: 60) }
-                        .buttonStyle(QuietButton())
-                    Button { mark(true) } label: { Label("Đã nhớ", systemImage: "checkmark") }.buttonStyle(GoldButton())
-                }
+        if let picked, flipped || seen {
+            Button("Thẻ tiếp theo") { mark(picked == item.card.id) }.buttonStyle(GoldButton())
+        } else if flipped {
+            HStack(spacing: 12) {
+                Button { mark(false) } label: { Label("Chưa nhớ", systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity, minHeight: 60) }
+                    .buttonStyle(QuietButton())
+                Button { mark(true) } label: { Label("Đã nhớ", systemImage: "checkmark") }.buttonStyle(GoldButton())
             }
         } else if mode == 1 {
             Button("Lật thẻ", action: flip).buttonStyle(GoldButton())
@@ -194,11 +203,8 @@ struct FlashcardView: View {
                         }
                     }
                 }
-                Button(action: flip) {
-                    Label("Chạm vào hình để lật thẻ", systemImage: "rotate.3d")
-                        .font(.system(size: 15)).foregroundStyle(Color.mist).frame(minHeight: 44).contentShape(.rect)
-                }
-                .buttonStyle(.plain)
+                if seen { ListenButtons(text: item.card.text) }
+                turnButton("Chạm vào hình để lật thẻ")
             }
             .padding(16).glass(30, dense: true)
         }
@@ -215,11 +221,23 @@ struct FlashcardView: View {
                 } else {
                     cloze(item.round).padding(.vertical, 40)
                 }
-                HintButton(text: item.card.text, shown: $hinted)
+                if seen {
+                    ListenButtons(text: item.card.text)
+                } else {
+                    HintButton(text: item.card.text, shown: $hinted)
+                }
             }
             .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(16).glass(30, dense: true)
         }
         .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
+    }
+
+    private func turnButton(_ name: String) -> some View {
+        Button(action: flip) {
+            Label(name, systemImage: "rotate.3d")
+                .font(.system(size: 15)).foregroundStyle(Color.mist).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 
     private func cloze(_ round: Round) -> some View {
@@ -236,18 +254,24 @@ struct FlashcardView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 16) {
-                    if Picture.has(card.id) { Picture(id: card.id).frame(width: 110, height: 88) }
+                    if Picture.has(card.id) {
+                        Button(action: flip) { Picture(id: card.id).frame(width: 110, height: 88) }
+                            .buttonStyle(.plain).accessibilityLabel("Lật lại xem hình")
+                    }
                     VStack(alignment: .leading, spacing: 4) {
                         Text(card.text).font(.title(28)).foregroundStyle(Color.snow)
                         if !card.ipa.isEmpty { Text(card.ipa).font(.system(size: 16)).foregroundStyle(Color.mist) }
                     }
                 }
+                ListenButtons(text: card.text)
                 Text(card.en).font(.title(21)).foregroundStyle(Color.gold)
                 Text(card.vi).font(.system(size: 16)).foregroundStyle(Color.mist)
                 Divider().overlay(Color.rule)
                 Text(highlighted(card, color: .gold)).font(.system(size: 17))
                 Text(card.exampleVi).font(.system(size: 15)).foregroundStyle(Color.mist)
-                ListenButtons(text: card.text).padding(.top, 8)
+                Button { Voice.say(card.example) } label: { Label("Nghe câu ví dụ", systemImage: "speaker.wave.2.fill") }
+                    .buttonStyle(QuietButton())
+                turnButton(Picture.has(card.id) ? "Lật lại xem hình" : "Lật lại mặt trước")
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading).padding(20).glass(30, dense: true)
@@ -326,22 +350,32 @@ struct FlashcardView: View {
 
     private func turn(to n: Int) {
         Voice.stop()
+        turning?.cancel()
         at = n
         flipped = false
+        seen = false
         picked = nil
         hinted = false
     }
 
-    private func flip() { withAnimation { flipped = true } }
+    /// Lật qua lại giữa hai mặt. Lật tới mặt có chữ thì đọc cụm luôn.
+    private func flip() {
+        turning?.cancel()
+        withAnimation {
+            flipped.toggle()
+            seen = true
+        }
+        if flipped, let item { Voice.say(item.card.text) }
+    }
 
     /// Trả lời xong thì chờ một nhịp cho người học thấy đúng sai, rồi thẻ tự lật.
     private func choose(_ id: String) {
         guard picked == nil else { return }
         withAnimation(.snappy) { picked = id }
-        let now = at
-        Task {
+        turning = Task {
             try? await Task.sleep(for: .seconds(1))
-            if at == now, stage == .cards, !flipped { flip() }
+            // Đã tự tay lật hoặc sang thẻ khác thì thôi.
+            if !Task.isCancelled, stage == .cards, !flipped { flip() }
         }
     }
 
@@ -371,6 +405,7 @@ struct FlashcardView: View {
         let hand: Hand? = Core.call("flash", ["deck": "saved", "salt": 1])
         deal(hand?.cards.filter { $0.card.id == pose.card } ?? [])
         flipped = pose.flipped
+        seen = pose.seen
         if pose.end {
             missed = items
             stage = .end

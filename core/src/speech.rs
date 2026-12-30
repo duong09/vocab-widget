@@ -52,8 +52,28 @@ fn flap(s: &str) -> String {
         .collect()
 }
 
-/// Mã âm của cả câu. `text` cho biết dấu câu và chữ nào đọc lướt. Trả về rỗng khi có âm lạ hoặc câu quá dài.
-pub fn codes(ipa: &str, text: &str) -> Vec<i64> {
+/// Model chỉ nhận tối đa chừng này mã một lần.
+const LIMIT: usize = 500;
+
+/// Mã âm của cả câu, chia thành nhiều đoạn khi câu quá dài. Ngắt ở dấu câu, không có thì ngắt giữa hai chữ.
+pub fn parts(ipa: &str, text: &str) -> Vec<Vec<i64>> {
+    let all = codes(ipa, text);
+    let mut rest = &all[..];
+    let mut out = Vec::new();
+    while rest.len() > LIMIT {
+        let last = |ok: fn(&i64) -> bool| rest[..LIMIT].iter().rposition(ok).map(|i| i + 1);
+        let cut = last(|c| (3..=6).contains(c)).or_else(|| last(|c| *c == 16)).unwrap_or(LIMIT);
+        out.push(rest[..cut].to_vec());
+        rest = &rest[cut..];
+    }
+    if !rest.is_empty() {
+        out.push(rest.to_vec());
+    }
+    out
+}
+
+/// Mã âm của cả câu. `text` cho biết dấu câu và chữ nào đọc lướt. Trả về rỗng khi có âm lạ.
+fn codes(ipa: &str, text: &str) -> Vec<i64> {
     let ws: Vec<&str> = ipa.trim_matches('/').split(' ').filter(|w| !w.is_empty()).collect();
     let written: Vec<&str> = text.split_whitespace().filter(|w| w.chars().any(char::is_alphanumeric)).collect();
     let paired = written.len() == ws.len();
@@ -72,7 +92,7 @@ pub fn codes(ipa: &str, text: &str) -> Vec<i64> {
     }
     let list: Option<Vec<i64>> =
         said.chars().map(|c| CODES.iter().chain(&MORE).find(|(k, _)| *k == c).map(|(_, n)| *n)).collect();
-    list.filter(|l| l.len() <= 500).unwrap_or_default()
+    list.unwrap_or_default()
 }
 
 #[cfg(test)]
@@ -91,6 +111,15 @@ mod tests {
         assert_eq!(read("ˈbɛtɚ leɪt, ðæn ˈnɛvɚ".replace(',', "").as_str(), "Better late, than never."), "bˈɛTəɹ lˈAt, ðæn nˈɛvəɹ.");
         assert_eq!(read("ˈbʌtən", "button"), "bˈʌtən.");
         assert!(codes("", "").is_empty() && codes("xx", "xx").is_empty());
+    }
+
+    #[test]
+    fn long_text_is_cut_at_punctuation() {
+        let (ipa, text) = (["wi ɡoʊ"; 200].join(" "), ["We go."; 200].join(" "));
+        let cut = parts(&ipa, &text);
+        assert!(cut.len() > 1 && cut.iter().all(|c| c.len() <= LIMIT && c.last() == Some(&4)));
+        assert_eq!(cut.concat(), codes(&ipa, &text));
+        assert!(parts("", "").is_empty());
     }
 
     #[test]

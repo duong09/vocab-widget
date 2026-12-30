@@ -8,6 +8,7 @@ pub mod engine;
 pub mod exam;
 pub mod gop;
 pub mod grade;
+pub mod guess;
 pub mod letters;
 pub mod levels;
 pub mod melody;
@@ -315,27 +316,29 @@ fn own_save(s: &mut State, req: &Value, clock: Clock) -> Value {
     json!({"id": id})
 }
 
-/// Mã âm cho giọng đọc trong app. Ưu tiên phiên âm gửi kèm, rồi phiên âm đã lưu, rồi tới từ điển. Thiếu một chữ thì trả về rỗng và app dùng giọng của iPhone.
+/// Mã âm cho giọng đọc trong app. Ưu tiên phiên âm gửi kèm, rồi phiên âm đã lưu, rồi tới từ điển.
+/// Vẫn thiếu thì đoán theo mặt chữ và báo `guessed`, để app không giữ cách đọc đoán khi đã có phiên âm đúng.
 fn speak(s: &State, req: &Value) -> Value {
     let text = req["text"].as_str().unwrap_or("").trim();
-    if let Some(ipa) = req["ipa"].as_str().filter(|i| !i.is_empty()) {
-        return json!({"codes": speech::codes(ipa, text)});
+    let given = req["ipa"].as_str().unwrap_or("");
+    let own: Vec<&Phrase> = s.own.iter().filter_map(|o| phrases::get(&o.id)).collect();
+    let all = || phrases::all().iter().chain(own.iter().copied());
+    let lines = || all().flat_map(|p| std::iter::once((p.text, p.ipa)).chain(p.samples.iter().map(|x| (x.en, x.ipa))));
+    let saved = lines().find(|(en, _)| *en == text).map_or("", |(_, ipa)| ipa);
+    if let Some(parts) = [given, saved].iter().map(|ipa| speech::parts(ipa, text)).find(|p| !p.is_empty()) {
+        return json!({"parts": parts, "guessed": false});
     }
-    let own = s.own.iter().filter_map(|o| phrases::get(&o.id));
-    let saved = phrases::all().iter().chain(own).find_map(|p| {
-        if p.text == text {
-            return Some(p.ipa.to_string());
-        }
-        p.samples.iter().find(|x| x.en == text).map(|x| x.ipa.to_string())
-    });
-    let ipa = saved.filter(|i| !i.is_empty()).unwrap_or_else(|| {
-        let dict = req["dict"].as_str().and_then(|p| fs::read_to_string(p).ok()).unwrap_or_default();
-        let part = |v: &Value, k: &str| v[k].as_str().unwrap_or("").to_string();
-        let extra: Vec<(String, String)> =
-            req["sounds"].as_array().into_iter().flatten().map(|v| (part(v, "word"), part(v, "phones"))).collect();
-        say::Sounds::new(&dict, &extra, &[text]).ipa(text)
-    });
-    json!({"codes": speech::codes(&ipa, text)})
+    let dict = req["dict"].as_str().and_then(|p| fs::read_to_string(p).ok()).unwrap_or_default();
+    let field = |v: &Value, k: &str| v[k].as_str().unwrap_or("").to_string();
+    let extra: Vec<(String, String)> =
+        req["sounds"].as_array().into_iter().flatten().map(|v| (field(v, "word"), field(v, "phones"))).collect();
+    let parts = speech::parts(&say::Sounds::new(&dict, &extra, &[text]).ipa(text), text);
+    if !parts.is_empty() {
+        return json!({"parts": parts, "guessed": false});
+    }
+    let known = |word: &str| lines().find_map(|(en, ipa)| say::word_in(en, ipa, word));
+    let (ipa, spoken) = guess::read(&dict, &extra, known, text);
+    json!({"parts": speech::parts(&ipa, &spoken), "guessed": true})
 }
 
 /// Cụm đã có trong kho hoặc trong danh sách tự thêm.
@@ -814,8 +817,15 @@ mod tests {
         req(&d, now, json!({"op": "own_remove", "id": id}));
         assert!(req(&d, now, json!({"op": "own_find", "text": "go stargazing"}))["card"].is_null());
         assert_eq!(req(&d, now, json!({"op": "own_find", "text": "put off"}))["card"]["id"], "v02");
-        let said = |text: &str| req(&d, now, json!({"op": "speak", "text": text, "dict": dict.to_string_lossy()}))["codes"].as_array().unwrap().len();
-        assert!(said("put off") > 5 && said("We go.") > 4 && said("We zorb.") == 0);
+        let said = |text: &str| req(&d, now, json!({"op": "speak", "text": text, "dict": dict.to_string_lossy()})).clone();
+        let first = |v: &Value| v["parts"][0].as_array().map_or(0, Vec::len);
+        for text in ["put off", "We go."] {
+            assert!(first(&said(text)) > 4 && said(text)["guessed"] == false, "{text}");
+        }
+        for text in ["We zorb.", "It costs $5 at 7:30 p.m.", "Hoa's chatbots"] {
+            assert!(first(&said(text)) > 4 && said(text)["guessed"] == true, "{text}");
+        }
+        assert_eq!(said("…")["parts"], json!([]));
     }
 
     #[test]

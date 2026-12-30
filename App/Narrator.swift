@@ -3,19 +3,19 @@ import CryptoKit
 
 /// Giọng đọc mẫu người học chọn trong Cài đặt.
 enum VoiceKind: String, CaseIterable, Identifiable {
-    case heart = "af_heart", michael = "am_michael", iphone
+    case heart = "af_heart", michael = "am_michael"
     var id: String { rawValue }
     var name: String {
         switch self {
         case .heart: "Nữ, giọng Mỹ"
         case .michael: "Nam, giọng Mỹ"
-        case .iphone: "Giọng của iPhone"
         }
     }
 
     /// Giọng của người nói chuyện cùng, luôn khác giọng đọc mẫu.
     static var partner: VoiceKind { chosen == .michael ? .heart : .michael }
 
+    /// Ai từng chọn giọng của iPhone ở bản cũ thì chuyển sang giọng nữ.
     static var chosen: VoiceKind {
         get { UserDefaults.standard.string(forKey: "giong-doc").flatMap(VoiceKind.init) ?? .heart }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "giong-doc") }
@@ -28,26 +28,52 @@ actor Narrator {
     private var session: UnsafeMutableRawPointer?
     private var styles: [String: [Float]] = [:]
 
-    private struct Codes: Decodable { let codes: [Int64] }
+    /// Câu dài được chia thành nhiều đoạn. `guessed` là có chữ lạ, lõi đoán cách đọc theo mặt chữ.
+    private struct Script: Decodable {
+        let parts: [[Int64]]
+        let guessed: Bool
+    }
 
-    private static let folder: URL = {
-        let f = URL.cachesDirectory.appending(path: "giong-doc", directoryHint: .isDirectory)
-        try? FileManager.default.createDirectory(at: f, withIntermediateDirectories: true)
-        return f
-    }()
+    private static let folder = URL.cachesDirectory.appending(path: "giong-doc", directoryHint: .isDirectory)
 
-    /// `ipa` để trống thì lõi tự tra. Trả về nil khi không đọc được, ví dụ có chữ ngoài từ điển. Lúc đó app dùng giọng của iPhone.
+    private static func place(_ key: String) -> URL {
+        folder.appending(path: SHA256.hash(data: Data(key.utf8)).prefix(12).map { String(format: "%02x", $0) }.joined() + ".caf")
+    }
+
+    /// `ipa` để trống thì lõi tự tra. Chỉ trả về nil khi câu không có chữ nào đọc được hoặc máy thiếu bộ nhớ.
     func file(_ text: String, voice: VoiceKind, sounds: [Sound], ipa: String = "") -> URL? {
-        guard voice != .iphone else { return nil }
-        let name = SHA256.hash(data: Data("1|\(voice.rawValue)|\(text)\(ipa.isEmpty ? "" : "|" + ipa)".utf8)).prefix(12).map { String(format: "%02x", $0) }.joined()
-        let url = Self.folder.appending(path: name + ".caf")
+        let key = "1|\(voice.rawValue)|\(text)\(ipa.isEmpty ? "" : "|" + ipa)"
+        var url = Self.place(key)
         if FileManager.default.fileExists(atPath: url.path) { return url }
         let args: [String: Any] = [
             "text": text, "ipa": ipa, "dict": Bundle.main.path(forResource: "cmudict", ofType: "txt") ?? "",
             "sounds": sounds.map { ["word": $0.word, "phones": $0.phones] },
         ]
-        guard let c: Codes = Core.call("speak", args), !c.codes.isEmpty, let audio = run(c.codes, voice.rawValue) else { return nil }
+        guard let script: Script = Core.call("speak", args), !script.parts.isEmpty else { return nil }
+        if script.guessed {
+            // Từ này có thể có phiên âm đúng sau khi được lưu, nên file đoán mang tên riêng để không bị dùng lại.
+            url = Self.place("\(key)|\(script.parts)")
+            if FileManager.default.fileExists(atPath: url.path) { return url }
+        }
+        guard let audio = read(script.parts, voice.rawValue) else { return nil }
+        // iOS có thể dọn thư mục này bất cứ lúc nào.
+        try? FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
         return Self.write(audio, to: url) ? url : nil
+    }
+
+    private func read(_ parts: [[Int64]], _ voice: String) -> [Float]? {
+        var audio: [Float] = []
+        for codes in parts {
+            if let piece = run(codes, voice) {
+                audio += piece
+                continue
+            }
+            // Mở lại model rồi thử thêm một lần.
+            rest()
+            guard let piece = run(codes, voice) else { return nil }
+            audio += piece
+        }
+        return audio
     }
 
     /// Trả lại bộ nhớ khi app xuống nền hoặc máy thiếu bộ nhớ.

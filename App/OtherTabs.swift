@@ -332,9 +332,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Giọng đọc mẫu").foregroundStyle(Color.mist)
                 } footer: {
-                    Text(voice == .iphone
-                        ? "App đang dùng giọng \(Voice.name). Muốn hay hơn, mở Cài đặt của iPhone, Trợ năng, Đọc và nói (bản cũ ghi Nội dung được đọc), Giọng nói, Tiếng Anh, rồi tải Ava hoặc Zoe bản Premium."
-                        : "Giọng Kokoro nằm sẵn trong app, miễn phí và không cần mạng. Câu nào nghe lần đầu có thể phải đợi một chút, lần sau nghe ngay.").foregroundStyle(Color.mist)
+                    Text("Giọng Kokoro nằm sẵn trong app, miễn phí và không cần mạng. Câu nào nghe lần đầu có thể phải đợi một chút, lần sau nghe ngay.").foregroundStyle(Color.mist)
                 }
                 Section {
                     LabeledContent("Cách chấm", value: "Ngay trên iPhone")
@@ -725,8 +723,10 @@ enum Shots {
                 out += "\(id)|\(k)|điểm \(p?.score ?? -1)|đọc \(Double(audio.count) / 16000) giây|mất \(took)|\(text)\n"
             }
         }
-        let strange = await Narrator.shared.file("We zorbify it.", voice: .heart, sounds: [])
-        out += "chữ lạ: \(strange == nil ? "dùng giọng iPhone" : "SAI")\n"
+        for text in ["We zorbify it.", "It costs $5 at 7:30 p.m.", "chatbots"] {
+            let url = await Narrator.shared.file(text, voice: .heart, sounds: [])
+            out += "chữ lạ: \(url.flatMap(Tape.lowered).map { "đọc \(Double($0.count) / 16000) giây" } ?? "KHÔNG ĐỌC ĐƯỢC")|\(text)\n"
+        }
         try? out.write(to: dir.appending(path: "giong-doc.txt"), atomically: true, encoding: .utf8)
     }
 
@@ -852,14 +852,14 @@ struct RoundShot: View {
     }
 }
 
-/// `flash` là màn chọn bộ thẻ. `flash-<mặt>-<mã cụm>` là một thẻ: `quiz`, `front`, `back` hoặc `end`.
+/// `flash` là màn chọn bộ thẻ. `flash-<mặt>-<mã cụm>` là một thẻ: `quiz`, `seen`, `front`, `back` hoặc `end`.
 struct FlashShot: View {
     let name: String
 
     var body: some View {
         let p = name.split(separator: "-").map(String.init)
         if p.count > 2 {
-            FlashcardView(pose: .init(recalling: p[1] != "quiz", card: p[2], flipped: p[1] == "back", end: p[1] == "end"))
+            FlashcardView(pose: .init(recalling: !["quiz", "seen"].contains(p[1]), card: p[2], flipped: p[1] == "back", seen: p[1] == "seen", end: p[1] == "end"))
         } else {
             FlashcardView()
         }
