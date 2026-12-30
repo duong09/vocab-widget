@@ -1,6 +1,5 @@
 import SwiftUI
 import UserNotifications
-import WidgetKit
 
 @MainActor
 final class Model: ObservableObject {
@@ -35,7 +34,6 @@ final class Model: ObservableObject {
     /// Làm mới app và widget sau khi dữ liệu đổi.
     func refresh() {
         reload()
-        WidgetCenter.shared.reloadAllTimelines()
         Task {
             await Board.refresh(start: true)
             await Quiz.shared.refresh()
@@ -109,7 +107,6 @@ struct VocabApp: App {
                     }
                     guard now == .active else { return }
                     model.reload()
-                    WidgetCenter.shared.reloadAllTimelines()
                     Task {
                         await Board.refresh(start: true)
                         await Quiz.shared.refresh(opened: true)

@@ -1,3 +1,4 @@
+import ActivityKit
 import SwiftUI
 
 struct LibraryView: View {
@@ -116,7 +117,7 @@ struct WidgetTab: View {
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: $board) { Text("Khung to ở Màn hình khóa").font(.system(size: 17, weight: .bold)) }
-                    Text("Giống widget cỡ vừa ở Màn hình chính. Bấm Tiếp để đổi cụm, nút chỉ chạy khi máy đã mở khóa. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
+                    Text("Khung và widget hiện cùng một cụm. iOS không cho khung tự đổi đều, nên khi bật khung, cả hai đứng ở một cụm lâu hơn. Bấm Tiếp hoặc mở app để đổi cụm, nút chỉ chạy khi máy đã mở khóa. Tắt khung thì widget lại tự đổi đều. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
                         .font(.system(size: 14)).foregroundStyle(Color.mist)
                     if board, !Board.allowed {
                         Text("Hãy bật Hoạt động trực tiếp cho app Sumhy trong Cài đặt của iPhone.")
@@ -617,6 +618,7 @@ enum Shots {
             .padding(20).frame(maxHeight: .infinity).foregroundStyle(Color.cream).night()
         case "settings": Tabs().onAppear { model.settings = true }
         case "settings-account": SettingsView(atAccount: true).onAppear { Cloud.shared.pose("in") }
+        case "held": HeldShot()
         case "customize": NavigationStack { CustomizeView() }
         case "customize-lock": NavigationStack { CustomizeView(onLock: true) }
         case "card": LessonView(cards: Array(model.today.new.prefix(3)))
@@ -952,6 +954,33 @@ struct WidthGallery: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(hex: 0x24364F))
+    }
+}
+
+/// Cụm khung to đang giữ (ở trên) và cụm widget sẽ hiện lúc này, sau 10 phút, sau 1 giờ. Ba dòng cuối phải nằm trong hai dòng đầu.
+struct HeldShot: View {
+    @State private var lines: [String] = []
+    @State private var entry: Entry?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ForEach(lines, id: \.self) { Text($0).font(.system(size: 17)) }
+            if let entry { HomeFrame(entry: entry, compact: true) }
+        }
+        .padding(16).frame(maxWidth: .infinity, maxHeight: .infinity).foregroundStyle(Color.cream).night()
+        .task {
+            await Board.refresh(start: true)
+            guard let state = Activity<BoardAttributes>.activities.first?.content.state, let note = BoardNote.current else {
+                lines = ["Không có khung"]
+                return
+            }
+            entry = state.now
+            lines = ["Khung lúc này: \(state.now.card.text)", "Khung cụm sau: \(state.later?.card.text ?? "không có")"]
+                + [0, 10, 60].map { m in
+                    let shown = note.entries(from: .now + Double(m) * 60).first
+                    return "Widget sau \(m) phút: \(shown?.card.text ?? "không có")"
+                }
+        }
     }
 }
 

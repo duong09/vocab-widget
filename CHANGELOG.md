@@ -3,6 +3,13 @@
 Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
 Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
 
+## [0.35] - 2026-12-30
+
+### Sửa
+
+- Khung to ở Màn hình khóa và widget hiện cùng một cụm. Khi bật khung, widget chờ theo khung nên đổi cụm thưa hơn; tắt khung thì widget lại tự đổi đều.
+- Khung to và widget cỡ vừa có thêm câu dịch của câu ví dụ khi còn chỗ.
+
 ## [0.34] - 2026-12-30
 
 ### Thêm

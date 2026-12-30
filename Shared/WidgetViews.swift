@@ -17,12 +17,15 @@ func highlighted(_ card: Card, color: Color) -> AttributedString {
 struct Fitted<Content: View>: View {
     let scales: [CGFloat]
     let drops: Int
+    /// Các cỡ chữ thử trước tiên với đủ mọi mục (tham số thứ hai là -1), dành cho mục chỉ hiện khi còn chỗ.
+    var full: [CGFloat] = []
     @ViewBuilder let content: (CGFloat, Int) -> Content
 
     private struct Try: Hashable { let scale: CGFloat; let drop: Int }
 
     private var tries: [Try] {
-        scales.map { Try(scale: $0, drop: 0) }
+        full.map { Try(scale: $0, drop: -1) }
+            + scales.map { Try(scale: $0, drop: 0) }
             + (0..<drops).flatMap { d in scales.suffix(3).map { Try(scale: $0, drop: d + 1) } }
     }
 
@@ -117,7 +120,7 @@ struct HomeCard: View {
             if entry.asking {
                 answers
             } else {
-                Fitted(scales: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6], drops: 1) {
+                Fitted(scales: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6], drops: 1, full: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8]) {
                     details($0, drop: $1, beside: beside != nil)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -187,7 +190,7 @@ struct HomeCard: View {
         .buttonStyle(.plain)
     }
 
-    /// `drop` 1 là bỏ câu ví dụ, 2 là bỏ thêm phiên âm. `beside` là nghĩa đã nằm cạnh các nút. Chỉ dùng khi chữ đã nhỏ hết mức mà vẫn không đủ chỗ.
+    /// `drop` -1 là đủ mọi mục, 0 là cỡ vừa bỏ câu dịch, 1 là bỏ câu ví dụ, 2 là bỏ thêm phiên âm. `beside` là nghĩa đã nằm cạnh các nút. Chỉ dùng khi chữ đã nhỏ hết mức mà vẫn không đủ chỗ.
     private func details(_ k: CGFloat, drop: Int, beside: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (compact ? 2 : 6) * k) {
             if look.phrase && !compact { Text(look.cased(card.text)).font(.title(32 * k)).foregroundStyle(Color.snow) }
@@ -196,7 +199,7 @@ struct HomeCard: View {
             if look.definition { Text(look.prefix(card, at: "definition") + card.en).font(.system(size: 16 * k)).foregroundStyle(Color.snow) }
             if look.example && drop < 1 {
                 Text(highlighted(card, color: .gold)).font(.system(size: 16 * k)).foregroundStyle(Color.snow)
-                if !compact { Text(card.exampleVi).font(.system(size: 14 * k)).foregroundStyle(Color.mist) }
+                if !compact || drop < 0 { Text(card.exampleVi).font(.system(size: (compact ? 15 : 14) * k)).foregroundStyle(Color.mist) }
             }
         }
         .fixedSize(horizontal: false, vertical: true)

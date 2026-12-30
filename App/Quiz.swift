@@ -1,6 +1,5 @@
 import SwiftUI
 import UserNotifications
-import WidgetKit
 
 /// Hỏi bằng thông báo. iOS chỉ cho nút trên khung và widget chạy khi máy đã mở khóa,
 /// còn nút của thông báo thì chạy được khi máy đang khóa, nên trả lời không phải quét mặt.
@@ -164,7 +163,6 @@ final class QuizDelegate: NSObject, UNUserNotificationCenterDelegate {
         guard let choice = response.actionIdentifier.split(separator: "|", maxSplits: 1).last,
               response.actionIdentifier.contains("|") else { return }
         await Quiz.shared.answer(card: card, text: info["text"] as? String ?? "", vi: info["vi"] as? String ?? "", choice: String(choice))
-        WidgetCenter.shared.reloadAllTimelines()
         await Board.refresh(start: false)
         NotificationCenter.default.post(name: .vocabChanged, object: nil)
     }

@@ -38,6 +38,10 @@ Làm: trường mới phải là `Optional`.
 Công cụ cài IPA gắn thêm mã nhóm vào App Group và mã app. Viết cứng các tên này thì app và widget đọc hai chỗ khác nhau.
 Làm: dùng cách tìm tên lúc chạy trong `Shared/Core.swift`.
 
+**S6. Khung to lệch cụm với widget.**
+Đã gặp (0.34): widget có lịch 72 mục, còn khung chỉ giữ hai cụm và không tự đổi tiếp khi app không chạy, nên lệch từ lượt thứ ba.
+Làm: khung ghi nội dung đang giữ vào `BoardNote`, widget hiện theo tệp đó. Đổi dữ liệu thì gọi `Board.refresh`, không gọi thẳng `reloadAllTimelines`.
+
 ## Giao diện
 
 **G1. Kính ở nền sáng thành mảng trắng đục, chữ phụ mờ, bóng bị cắt vuông góc.**

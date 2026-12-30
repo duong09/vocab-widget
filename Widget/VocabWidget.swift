@@ -14,13 +14,22 @@ struct Provider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (Moment) -> Void) {
-        completion(moments(count: 1).first ?? placeholder(in: context))
+        completion((BoardNote.current.map(held) ?? moments(count: 1)).first ?? placeholder(in: context))
     }
 
     /// 72 lượt là 6 giờ. Hết lịch thì iOS gọi lại, không cần mở app.
+    /// Đang có khung to thì chỉ hiện những cụm khung giữ. App làm mới khung thì widget được gọi lại.
     func getTimeline(in context: Context, completion: @escaping (Timeline<Moment>) -> Void) {
+        if let note = BoardNote.current {
+            completion(Timeline(entries: held(note), policy: .after(note.until)))
+            return
+        }
         let list = moments(count: 72)
         completion(Timeline(entries: list.isEmpty ? [placeholder(in: context)] : list, policy: .atEnd))
+    }
+
+    private func held(_ note: BoardNote) -> [Moment] {
+        note.entries(from: .now).map { Moment(date: Date(timeIntervalSince1970: $0.start), entry: $0, quizMode: $0.quizMode) }
     }
 
     private func moments(count: Int) -> [Moment] {

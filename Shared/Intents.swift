@@ -1,18 +1,17 @@
 import ActivityKit
 import AppIntents
-import WidgetKit
+import Foundation
 
 extension Notification.Name {
     static let vocabChanged = Notification.Name("vocabChanged")
 }
 
-/// App gắn việc làm mới khung to ở Màn hình khóa vào đây. Nút bấm chạy trong tiến trình của app nên gọi được.
+/// App gắn việc làm mới khung to ở Màn hình khóa và widget vào đây. Nút bấm chạy trong tiến trình của app nên gọi được.
 enum Board {
     @MainActor static var changed: (() async -> Void)?
 }
 
 private func refresh() async {
-    WidgetCenter.shared.reloadAllTimelines()
     await Board.changed?()
     await MainActor.run { NotificationCenter.default.post(name: .vocabChanged, object: nil) }
 }
@@ -77,4 +76,31 @@ struct BoardAttributes: ActivityAttributes {
     }
 
     let started: Date
+}
+
+/// Nội dung khung to đang giữ, ghi ra cho widget hiện y như vậy. Khung không tự đổi quá hai cụm khi app không chạy,
+/// nên widget chờ theo khung, nếu không hai nơi sẽ lệch nhau.
+struct BoardNote: Codable {
+    let state: BoardAttributes.ContentState
+    /// Quá giờ này khung chắc chắn đã biến mất, widget tự đổi cụm trở lại.
+    let until: Date
+
+    private static var file: URL { SharedFolder.place.url.appending(path: "board.json") }
+
+    static var current: BoardNote? {
+        guard let data = try? Data(contentsOf: file), let note = try? JSONDecoder().decode(BoardNote.self, from: data) else { return nil }
+        return note.until > .now ? note : nil
+    }
+
+    /// Không ghi được thì bỏ hẳn tệp cũ, để widget không đứng ở một cụm đã qua.
+    static func save(_ note: BoardNote?) {
+        if let note, let data = try? JSONEncoder().encode(note), (try? data.write(to: file, options: .atomic)) != nil { return }
+        try? FileManager.default.removeItem(at: file)
+    }
+
+    /// Những cụm khung hiện từ lúc `date` trở đi.
+    func entries(from date: Date) -> [Entry] {
+        guard let later = state.later else { return [state.now] }
+        return later.start > date.timeIntervalSince1970 ? [state.now, later] : [later]
+    }
 }
