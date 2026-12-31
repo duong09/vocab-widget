@@ -1,0 +1,81 @@
+v67|0|điểm 100|đọc 1.825 giây|mất 1.417146666 seconds|learn a lesson from
+v67|1|điểm 98|đọc 4.625 giây|mất 3.987884584 seconds|He lost all his files and learned a lesson from it: always keep a copy.
+t110|0|điểm 97|đọc 2.525 giây|mất 2.399256709 seconds|at your earliest convenience
+t110|1|điểm 98|đọc 4.8 giây|mất 3.391495417 seconds|Please sign the form and return it at your earliest convenience.
+t091|0|điểm 100|đọc 1.95 giây|mất 1.443926542 seconds|return on investment
+t091|1|điểm 97|đọc 5.9 giây|mất 4.461366791 seconds|Solar panels give a good return on investment, because they lower your power bill for years.
+v05|0|điểm 96|đọc 1.55 giây|mất 1.070163 seconds|carry out
+v05|1|điểm 98|đọc 5.025 giây|mất 3.685831416 seconds|Scientists carried out a survey on how teenagers use their phones.
+v52|0|điểm 98|đọc 1.8 giây|mất 1.341295125 seconds|pose a threat to
+v52|1|điểm 97|đọc 4.6 giây|mất 3.288284792 seconds|Plastic bags pose a threat to sea turtles, which eat them by mistake.
+p09|0|điểm 96|đọc 1.825 giây|mất 1.407252375 seconds|read a story
+p09|1|điểm 97|đọc 3.625 giây|mất 2.665141125 seconds|I will read you a story after you brush your teeth.
+b11|0|điểm 99|đọc 1.525 giây|mất 1.101808208 seconds|stay with me
+b11|1|điểm 98|đọc 4.025 giây|mất 3.117938625 seconds|"Can you stay with me until I fall asleep?" the little boy asked.
+x043|0|điểm 99|đọc 2.025 giây|mất 1.532102375 seconds|suffer from stress
+x043|1|điểm 97|đọc 4.55 giây|mất 3.940079 seconds|Many students suffer from stress in the weeks before their exams.
+i016|0|điểm 100|đọc 2.1 giây|mất 1.338307083 seconds|artificial intelligence
+i016|1|điểm 97|đọc 5.45 giây|mất 3.849886 seconds|Doctors now use artificial intelligence to find signs of cancer in X-rays.
+i063|0|điểm 98|đọc 2.1 giây|mất 1.34729975 seconds|natural habitat
+i063|1|điểm 97|đọc 5.375 giây|mất 4.829715040999999 seconds|Many elephants have lost their natural habitat because of new farms.
+i110|0|điểm 97|đọc 1.825 giây|mất 1.359753292 seconds|a steady increase
+i110|1|điểm 96|đọc 5.75 giây|mất 4.282608875 seconds|The graph shows a steady increase in tourists, from 2 million to 5 million in ten years.
+t018|0|điểm 98|đọc 1.95 giây|mất 1.839841333 seconds|customer service
+t018|1|điểm 100|đọc 4.875 giây|mất 3.534858291 seconds|I called customer service because my new phone would not turn on.
+t065|0|điểm 100|đọc 1.85 giây|mất 1.546410542 seconds|fasten your seat belt
+t065|1|điểm 99|đọc 4.1 giây|mất 2.652154875 seconds|Fasten your seat belt and stay in your seat until the plane stops.
+t112|0|điểm 98|đọc 1.575 giây|mất 1.076900083 seconds|prior to
+t112|1|điểm 98|đọc 4.175 giây|mất 2.725115417 seconds|Phones must be turned off prior to the start of the exam.
+h036|0|điểm 96|đọc 1.525 giây|mất 1.129832584 seconds|obstinate
+h036|1|điểm 95|đọc 3.525 giây|mất 2.312363166 seconds|The obstinate donkey refused to take another step.
+h083|0|điểm 83|đọc 1.7 giây|mất 1.123733375 seconds|abscond
+h083|1|điểm 98|đọc 5.425 giây|mất 3.826428292 seconds|The manager absconded with the workers' wages and was never seen again.
+h130|0|điểm 100|đọc 1.575 giây|mất 1.193563417 seconds|panacea
+h130|1|điểm 98|đọc 4.85 giây|mất 3.179012125 seconds|Technology is not a panacea for schools; they also need good teachers.
+h177|0|điểm 99|đọc 2.1 giây|mất 1.408981916 seconds|a storm in a teacup
+h177|1|điểm 97|đọc 6.15 giây|mất 4.680765208 seconds|Their argument over a parking space was a storm in a teacup and was soon forgotten.
+c13|0|điểm 100|đọc 1.825 giây|mất 1.237932666 seconds|a wild animal
+c13|1|điểm 99|đọc 4.0 giây|mất 2.839654291 seconds|A tiger is a wild animal, so you cannot keep it at home.
+e16|0|điểm 100|đọc 1.675 giây|mất 1.223166375 seconds|a gap year
+e16|1|điểm 95|đọc 4.45 giây|mất 2.897406417 seconds|She took a gap year to teach English in a small village in Laos.
+m26|0|điểm 97|đọc 1.875 giây|mất 1.270894834 seconds|a primary outcome
+m26|1|điểm 99|đọc 4.0 giây|mất 2.539923459 seconds|The primary outcome was the number of deaths within one year.
+n20|0|điểm 99|đọc 2.025 giây|mất 1.245447875 seconds|back up your files
+n20|1|điểm 98|đọc 5.625 giây|mất 3.673486042 seconds|Back up your files every week, because a hard drive can fail at any time.
+y25|0|điểm 96|đọc 2.025 giây|mất 1.406227666 seconds|regulate your emotions
+y25|1|điểm 97|đọc 4.525 giây|mất 3.173839209 seconds|Slow breathing helps you regulate your emotions before a hard talk.
+k17|0|điểm 98|đọc 2.35 giây|mất 1.65117275 seconds|diplomatic relations
+k17|1|điểm 98|đọc 5.775 giây|mất 4.185918167 seconds|The two countries restored diplomatic relations and reopened their embassies.
+l26|0|điểm 86|đọc 1.675 giây|mất 1.113386833 seconds|run errands
+l26|1|điểm 98|đọc 4.7 giây|mất 3.197567958 seconds|I run errands on Saturday morning: the bank, the market, the pharmacy.
+w27|0|điểm 96|đọc 1.75 giây|mất 1.294373291 seconds|technical debt
+w27|1|điểm 97|đọc 4.55 giây|mất 3.084854 seconds|If we skip the tests again, we add to our technical debt.
+o002|0|điểm 99|đọc 1.825 giây|mất 1.273288667 seconds|ignore a warning
+o002|1|điểm 100|đọc 3.525 giây|mất 2.379955333 seconds|The driver ignored a warning about ice on the bridge.
+o049|0|điểm 100|đọc 1.7 giây|mất 1.12881625 seconds|succeed in
+o049|1|điểm 98|đọc 4.225 giây|mất 2.922633208 seconds|After three tries, he succeeded in opening the box.
+o096|0|điểm 98|đọc 1.925 giây|mất 1.413001583 seconds|accomplish a task
+o096|1|điểm 99|đọc 3.575 giây|mất 2.370923375 seconds|It feels good to accomplish a task before breakfast.
+o143|0|điểm 99|đọc 2.35 giây|mất 1.526430792 seconds|receive compensation
+o143|1|điểm 100|đọc 4.25 giây|mất 2.772180667 seconds|Passengers received compensation for the canceled flight.
+z027|0|điểm 98|đọc 1.9 giây|mất 1.378754208 seconds|quantitative data
+z027|1|điểm 96|đọc 4.125 giây|mất 2.597329875 seconds|The survey gave us quantitative data on daily exercise.
+z074|0|điểm 96|đọc 2.225 giây|mất 1.2070025 seconds|area of expertise
+z074|1|điểm 94|đọc 4.075 giây|mất 2.01469375 seconds|Old maps and globes are her area of expertise.
+u041|0|điểm 100|đọc 1.675 giây|mất 0.806479667 seconds|a wide array of
+u041|1|điểm 99|đọc 3.5 giây|mất 2.0813685 seconds|The market offers a wide array of spices and teas.
+u088|0|điểm 99|đọc 2.45 giây|mất 1.620397458 seconds|relocate to a new office
+u088|1|điểm 99|đọc 4.025 giây|mất 2.778670334 seconds|Our team will relocate to a new office in the spring.
+j047|0|điểm 99|đọc 1.825 giây|mất 1.212057917 seconds|the sales division
+j047|1|điểm 99|đọc 3.0 giây|mất 1.977215667 seconds|The sales division had its best year ever.
+j094|0|điểm 98|đọc 2.35 giây|mất 1.787866125 seconds|maintain high standards
+j094|1|điểm 99|đọc 4.25 giây|mất 2.704705083 seconds|The kitchen staff maintain high standards of cleanliness.
+j141|0|điểm 98|đọc 1.675 giây|mất 1.129195834 seconds|host an event
+j141|1|điểm 99|đọc 3.35 giây|mất 2.281149667 seconds|Our school will host an event for local artists.
+j188|0|điểm 100|đọc 1.95 giây|mất 1.264263417 seconds|be impressed with
+j188|1|điểm 99|đọc 3.05 giây|mất 1.84414675 seconds|The boss was impressed with your report.
+a020|0|điểm 97|đọc 2.0 giây|mất 1.399616625 seconds|modern agriculture
+a020|1|điểm 97|đọc 3.425 giây|mất 2.213983333 seconds|Modern agriculture uses a lot of water.
+chữ lạ: đọc 1.775 giây|We zorbify it.
+chữ lạ: đọc 3.325 giây|It costs $5 at 7:30 p.m.
+chữ lạ: đọc 1.525 giây|chatbots

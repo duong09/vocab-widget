@@ -1,0 +1,195 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded quote v1.0.47
+  Downloaded itoa v1.0.19
+  Downloaded serde_core v1.0.230
+  Downloaded zmij v1.0.23
+  Downloaded unicode-ident v1.0.27
+  Downloaded proc-macro2 v1.0.107
+  Downloaded serde_derive v1.0.230
+  Downloaded serde v1.0.230
+  Downloaded memchr v2.8.4
+  Downloaded serde_json v1.0.157
+  Downloaded syn v3.0.10
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling syn v3.0.10
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling serde_derive v1.0.230
+   Compiling vocab_core v0.1.0 (/Users/runner/work/vocab-widget/vocab-widget/core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.39s
+     Running unittests src/lib.rs (core/target/debug/build/vocab_core/ea9fa29d198cd525/out/vocab_core-ea9fa29d198cd525)
+
+running 151 tests
+test challenge::tests::leaving_keeps_the_same_phrase ... ok
+test challenge::tests::one_spare_try_per_stage_then_the_run_ends ... ok
+test challenge::tests::broken_or_missing_save_still_plays ... ok
+test deck::tests::a_picture_quiz_only_has_cards_with_pictures ... ok
+test challenge::tests::stages_get_harder_then_ask_for_sentences ... ok
+test deck::tests::marking_cards_never_touches_progress ... ok
+test deck::tests::the_later_change_wins_in_any_order ... ok
+test drill::tests::a_group_goes_through_twelve_mixed_rounds ... ok
+test drill::tests::a_lone_phrase_gets_company_while_others_are_due ... ok
+test drill::tests::a_review_mixes_five_phrases ... ok
+test drill::tests::a_wrong_phrase_returns_after_two_others ... ok
+test challenge::tests::nothing_repeats_within_a_run ... ok
+test drill::tests::reviews_ask_for_typing_first ... ok
+test drill::tests::typing_accepts_the_form_in_the_sentence_and_forgives_one_letter ... ok
+test drill::tests::wrong_answers_look_like_the_right_one ... ok
+test engine::tests::a_forgotten_phrase_steps_back_and_returns_within_three_days ... ok
+test engine::tests::a_full_day_grows_for_an_own_word ... ok
+test engine::tests::a_phrase_can_belong_to_many_topics ... ok
+test engine::tests::a_phrase_forgotten_once_gets_back_to_the_usual_waits ... ok
+test engine::tests::changing_goal_keeps_the_first_phrases ... ok
+test engine::tests::default_day_has_ten_new_and_is_stable ... ok
+test engine::tests::each_review_uses_another_example ... ok
+test engine::tests::every_topic_gets_its_turn ... ok
+test engine::tests::full_mode_never_asks_and_repeats_twenty_phrases ... ok
+test deck::tests::a_session_has_every_card_once_and_never_too_many ... ok
+test engine::tests::goal_only_lasts_one_day_and_new_phrases_change ... ok
+test engine::tests::look_always_keeps_the_phrase_or_its_meaning ... ok
+test engine::tests::lowering_the_goal_keeps_learned_phrases ... ok
+test engine::tests::milestones_are_3_7_30_90_180_365_days ... ok
+test engine::tests::old_progress_is_kept ... ok
+test engine::tests::one_lapse_steps_back_only_once_until_relearned ... ok
+test engine::tests::next_goes_to_another_question ... ok
+test engine::tests::own_words_come_first_today_and_until_learned ... ok
+test engine::tests::pace_can_be_changed ... ok
+test engine::tests::passing_pronunciation_sets_the_first_milestone ... ok
+test engine::tests::practice_before_the_milestone_does_not_advance ... ok
+test engine::tests::quiz_mode_asks_every_phrase ... ok
+test engine::tests::streak_restarts_the_next_day_without_losing_class ... ok
+test engine::tests::three_in_a_row_moves_to_the_next_class ... ok
+test engine::tests::three_month_phrases_of_the_old_version_wait_for_six_months ... ok
+test engine::tests::three_right_answers_make_a_new_phrase_learned ... ok
+test engine::tests::timeline_changes_every_five_minutes_and_crosses_midnight ... ok
+test engine::tests::unlearned_phrases_leave_the_review_list_once ... ok
+test engine::tests::widget_questions_use_both_directions ... ok
+test exam::tests::every_exam_follows_its_format ... ok
+test exam::tests::every_question_has_one_answer_and_a_reason ... ok
+test exam::tests::grading_counts_right_wrong_and_skipped ... ok
+test exam::tests::typed_answers_need_the_exact_words ... ok
+test gop::tests::aligns_in_order ... ok
+test gop::tests::every_confusion_is_a_real_sound ... ok
+test gop::tests::missing_sound_is_noticed ... ok
+test gop::tests::names_the_sound_that_was_said_instead ... ok
+test gop::tests::wrong_sound_scores_lower_than_right_sound ... ok
+test grade::tests::a_free_sentence_names_the_words_to_fix ... ok
+test grade::tests::a_whole_sentence_can_be_scored ... ok
+test grade::tests::every_word_has_sounds_that_can_be_scored ... ok
+test grade::tests::fixes_say_what_was_heard ... ok
+test grade::tests::right_phrase_beats_another_phrase ... ok
+test grade::tests::scale_fits_the_network ... ok
+test grade::tests::silence_is_reported ... ok
+test guess::tests::anything_with_letters_can_be_said ... ok
+test guess::tests::works_out_unknown_words ... ok
+test guess::tests::writes_numbers_and_signs_as_words ... ok
+test letters::tests::a_word_splits_into_spoken_syllables ... ok
+test letters::tests::every_letter_gets_a_score ... ok
+test letters::tests::marks_the_letters_of_the_wrong_sound ... ok
+test letters::tests::silent_letters_and_marks_follow_the_sound_before ... ok
+test levels::tests::changing_topics_keeps_cleared_levels ... ok
+test levels::tests::eight_of_ten_opens_the_next_level ... ok
+test engine::tests::options_contain_the_answer_once ... ok
+test levels::tests::levels_cover_every_phrase_once_from_easy_to_hard ... ok
+test melody::tests::a_flat_voice_and_a_long_gap_are_noticed ... ok
+test melody::tests::a_heavy_small_word_is_noticed ... ok
+test melody::tests::a_measured_voice_keeps_its_stress_and_height ... ok
+test melody::tests::a_statement_should_not_end_on_a_rise ... ok
+test melody::tests::consonants_go_with_the_next_vowel_when_english_allows ... ok
+test melody::tests::recordings_of_different_length_are_not_compared ... ok
+test melody::tests::stress_marks_follow_the_vowels ... ok
+test melody::tests::stress_on_the_wrong_syllable_is_named ... ok
+test path::tests::a_backlog_slows_down_but_not_in_the_middle_of_the_day ... ok
+test path::tests::a_close_exam_gives_more_exam_phrases_and_says_so ... ok
+test path::tests::a_new_path_keeps_phrases_learned_today ... ok
+test path::tests::answers_are_counted_once_a_day_for_each_due_phrase ... ok
+test path::tests::every_purpose_has_phrases_and_sets_the_day ... ok
+test path::tests::many_own_words_take_half_of_the_next_day ... ok
+test path::tests::the_pace_follows_the_last_two_weeks ... ok
+test path::tests::two_purposes_give_two_different_days ... ok
+test phrases::tests::data_is_complete ... ok
+test phrases::tests::every_phrase_has_ipa ... ok
+test pitch::tests::follows_low_and_high_voices ... ok
+test pitch::tests::hears_a_rising_voice ... ok
+test pitch::tests::silence_and_noise_have_no_pitch ... ok
+test reading::tests::every_reading_is_complete ... ok
+test reading::tests::todays_reading_is_stable_and_changes_daily ... ok
+test say::tests::matches_the_bundled_ipa ... ok
+test say::tests::whole_sentences_need_every_word ... ok
+test speech::tests::every_bundled_phrase_and_example_can_be_said ... ok
+test speech::tests::long_text_is_cut_at_punctuation ... ok
+test speech::tests::writes_what_the_voice_expects ... ok
+test sync::tests::a_higher_level_wins_over_a_later_wrong_answer ... ok
+test sync::tests::a_new_phone_gets_everything ... ok
+test sync::tests::a_step_back_survives_an_older_copy ... ok
+test sync::tests::clearing_progress_reaches_the_other_phone_but_keeps_own_words ... ok
+test sync::tests::exams_keep_answers_only_for_the_last_try ... ok
+test sync::tests::flashcard_decks_follow_the_learner_to_other_phones ... ok
+test sync::tests::joining_progress_ignores_the_order ... ok
+test sync::tests::order_and_repeats_do_not_matter ... ok
+test sync::tests::removed_words_do_not_come_back_and_same_words_become_one ... ok
+test sync::tests::strange_files_are_refused ... ok
+test sync::tests::words_learned_offline_on_two_phones_are_all_kept ... ok
+test talk::tests::a_good_talk_gets_sounds_for_every_line_of_the_learner ... ok
+test talk::tests::bad_talks_say_what_is_wrong ... ok
+test talk::tests::bundled_talks_follow_the_same_rules ... ok
+test talk::tests::everyday_reading_wins_over_the_dictionary ... ok
+test tests::a_backup_carries_everything_into_a_new_install ... ok
+test tests::a_broken_file_falls_back_to_the_spare ... ok
+test tests::a_path_sets_the_day_and_travels_to_another_phone ... ok
+test tests::a_restore_after_a_reset_brings_the_path_back ... ok
+test tests::a_restore_never_doubles_a_word ... ok
+test tests::a_restore_revives_a_deleted_word_on_every_phone ... ok
+test tests::a_review_runs_through_commands ... ok
+test tests::a_saved_phrase_tells_what_to_read_aloud ... ok
+test tests::a_word_can_be_added_edited_and_removed ... ok
+test tests::an_unreadable_file_is_never_overwritten ... ok
+test tests::another_account_never_mixes_with_the_previous_one ... ok
+test tests::app_and_widget_share_one_state ... ok
+test tests::bad_input_does_not_crash ... ok
+test tests::challenge_goes_through_call_without_touching_progress ... ok
+test tests::flashcards_and_group_lessons_work_through_commands ... ok
+test tests::level_quiz_still_has_its_questions ... ok
+test tests::melody_and_grade_work_through_c ... ok
+test tests::notification_questions_rotate_and_drop_finished_phrases ... ok
+test tests::reading_of_the_day_marks_its_phrases ... ok
+test tests::the_word_test_goes_through_call_and_keeps_the_old_result_when_guessing ... ok
+test tests::two_phones_share_progress_and_a_backup_undoes_a_reset ... ok
+test tests::widget_works_when_the_app_was_not_opened_today ... ok
+test text::tests::blanks_the_phrase ... ok
+test text::tests::finds_inflected_and_split_phrases ... ok
+test text::tests::one_wrong_letter_is_almost_right ... ok
+test text::tests::typed_answers_ignore_case_marks_and_leading_article ... ok
+test tips::tests::every_tip_fits_two_lines ... ok
+test tips::tests::final_sounds_get_their_own_advice ... ok
+test vocab::tests::a_test_has_every_band_and_changes_with_the_salt ... ok
+test vocab::tests::every_base_phrase_exists_and_holds_its_word ... ok
+test vocab::tests::every_word_has_four_different_senses ... ok
+test vocab::tests::gaps_fill_half_of_the_day_and_common_words_come_first ... ok
+test vocab::tests::guessing_everything_or_missing_answers_gives_no_result ... ok
+test vocab::tests::lucky_guesses_do_not_raise_the_estimate ... ok
+test vocab::tests::the_estimate_follows_the_known_bands ... ok
+test drill::tests::every_phrase_gets_four_different_answers_and_a_real_gap ... ok
+test levels::tests::every_quiz_is_answerable ... ok
+
+test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.59s
+
+     Running unittests src/bin/gop_features.rs (core/target/debug/build/vocab_core/33056bcc4548a633/out/gop_features-33056bcc4548a633)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests vocab_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,40 @@
+order|đúng 99|khác câu 8|Hi. Can I have an iced coffee, please?||nhấn nhá 0
+order|đúng 100|khác câu 14|A small one, please. Not too sweet.||nhấn nhá 0
+firstday|đúng 100|khác câu 5|Yes, today is my first day.||nhấn nhá 0
+firstday|đúng 92|khác câu 8|I'm on the sales team.||nhấn nhá 0
+weather|đúng 85|khác câu 9|Yes, it is. I don't want to go out.|to /t/ 24|nhấn nhá 0
+weather|đúng 99|khác câu 5|I hope so. We need some rain.||nhấn nhá 0
+directions|đúng 99|khác câu 11|Yes, please. I'm looking for the train station.||nhấn nhá 0
+directions|đúng 98|khác câu 16|Should I turn left at the bank?||nhấn nhá 0
+weekend|đúng 99|khác câu 5|It was good. I stayed home and cooked.||nhấn nhá 0
+weekend|đúng 99|khác câu 10|I made chicken soup for my family.||nhấn nhá 0
+market|đúng 99|khác câu 9|Good morning. How much are the oranges?||nhấn nhá 0
+market|đúng 84|khác câu 5|Are they sweet?||nhấn nhá 0
+restaurant|đúng 100|khác câu 27|Yes. I'd like the fried rice, please.||nhấn nhá 0
+restaurant|đúng 98|khác câu 12|Just water, please.||nhấn nhá 0
+doctor|đúng 98|khác câu 13|I have a bad headache and a cough.||nhấn nhá 0
+doctor|đúng 100|khác câu 5|Since Monday. I can't sleep well.||nhấn nhá 0
+phone|đúng 95|khác câu 13|Hi, it's Minh. Are you busy now?||nhấn nhá 0
+phone|đúng 93|khác câu 17|Do you want to see a movie tonight?||nhấn nhá 0
+hotel|đúng 99|khác câu 10|Yes, I booked a room for two nights.||nhấn nhá 0
+hotel|đúng 97|khác câu 5|Of course. Here you are.||nhấn nhá 0
+airport|đúng 98|khác câu 5|I'm flying to Singapore.||nhấn nhá 0
+airport|đúng 100|khác câu 13|Just one. This one is my hand luggage.||nhấn nhá 0
+clothes|đúng 95|khác câu 12|Yes. I'm looking for a blue shirt.||nhấn nhá 0
+clothes|đúng 98|khác câu 6|I think I'm a medium.||nhấn nhá 0
+family|đúng 97|khác câu 5|Not really. There are four of us.||nhấn nhá 0
+family|đúng 95|khác câu 7|I have one younger sister.||nhấn nhá 0
+hobby|đúng 100|khác câu 9|I usually listen to music and read books.||nhấn nhá 0
+hobby|đúng 98|khác câu 5|I like slow songs. They help me relax.||nhấn nhá 0
+meeting|đúng 96|khác câu 6|That's a great question. Let me think for a second.||nhấn nhá 0
+meeting|đúng 99|khác câu 8|We finished the first part last week.||nhấn nhá 0
+taxi|đúng 100|khác câu 5|To the city center, please.||nhấn nhá 0
+taxi|đúng 98|khác câu 8|No, I'm here for work.||nhấn nhá 0
+kid|đúng 100|khác câu 7|Let's go home and eat dinner.||nhấn nhá 0
+kid|đúng 98|khác câu 15|We're having rice and fish.||nhấn nhá 0
+birthday|đúng 99|khác câu 11|Nothing special. Why do you ask?||nhấn nhá 0
+birthday|đúng 97|khác câu 5|Of course! What should I bring?||nhấn nhá 0
+sorry|đúng 99|khác câu 21|I'm so sorry. I missed the bus.||nhấn nhá 0
+sorry|đúng 100|khác câu 5|I'll be there in ten minutes.||nhấn nhá 0
+study|đúng 95|khác câu 7|Thank you. I practice every day.||nhấn nhá 0
+study|đúng 100|khác câu 13|I listen first, then I repeat.||nhấn nhá 0
