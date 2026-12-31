@@ -3,6 +3,13 @@
 Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
 Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
 
+## [0.37] - 2026-12-31
+
+### Sửa
+
+- Khung to ở Màn hình khóa hỏi lại được: khi đang bật hỏi, khung hiện câu hỏi với bốn đáp án. Máy còn khóa thì iPhone vẫn bắt mở khóa rồi mới nhận đáp án.
+- Chữ trong khung to hiện đủ, đáp án dài không còn bị cắt thành "…". Câu dịch của câu ví dụ cũng hiện được ở nhiều cụm hơn.
+
 ## [0.36] - 2026-12-30
 
 ### Sửa

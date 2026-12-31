@@ -40,7 +40,7 @@ struct Fitted<Content: View>: View {
 struct HomeCard: View {
     let entry: Entry
     var compact = false
-    /// Khung ở Màn hình khóa chỉ để đọc nên không có công tắc hỏi, và không tự đổi đều được nên luôn có nút Tiếp.
+    /// Khung ở Màn hình khóa. Bỏ công tắc hỏi để dành chỗ cho chữ, và luôn có nút Tiếp vì khung không tự đổi đều được.
     var board = false
 
     private var card: Card { entry.card }
@@ -55,14 +55,16 @@ struct HomeCard: View {
     }
 
     var body: some View {
-        if compact {
+        if board && entry.asking {
+            boardQuestion
+        } else if compact {
             GeometryReader { g in small(g.size.width) }
         } else {
             large
         }
     }
 
-    private var showsNext: Bool { compact && (entry.answered || board) }
+    private var showsNext: Bool { compact && (entry.answered || (board && !entry.asking)) }
 
     private static func wide(_ s: String, _ font: UIFont) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
 
@@ -88,7 +90,7 @@ struct HomeCard: View {
     /// Cỡ vừa và khung to ở Màn hình khóa. Cụm từ có riêng một hàng rộng hết khung, các nút nằm ở hàng dưới, bên phải phiên âm.
     private func small(_ width: CGFloat) -> some View {
         let title = entry.asking ? entry.question : look.phrase ? look.cased(card.text) : ""
-        let size = oneLine(title, width, from: entry.asking ? 20 : 26)
+        let size = oneLine(title, width, from: entry.asking ? 20 : board ? 24 : 26)
         // Trừ cả khoảng cách hai bên Spacer, nếu không nghĩa vừa khít sẽ bị cắt đuôi.
         let room = width - 8 - (board ? 0 : SwitchStyle.small.width + 8) - (showsNext ? 68 : 0)
         let beside = besideButtons(room)
@@ -103,7 +105,7 @@ struct HomeCard: View {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 0) {
                     if entry.asking {
-                        Text(entry.ending).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.gold).lineLimit(1)
+                        ending
                     } else {
                         if !slotText.isEmpty {
                             (Text(note.0.isEmpty ? "" : note.0 + (look.ipa ? gap : "")).fontWeight(.semibold).foregroundColor(note.1)
@@ -120,13 +122,35 @@ struct HomeCard: View {
             if entry.asking {
                 answers
             } else {
-                Fitted(scales: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6], drops: 1, full: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8]) {
+                Fitted(scales: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6], drops: 1, full: [1.3, 1.2, 1.1, 1, 0.95, 0.9, 0.85, 0.8, 0.75]) {
                     details($0, drop: $1, beside: beside != nil)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    /// Câu hỏi trên khung to. Khung đã cao hết mức iOS cho, nên câu hỏi gộp vào một dòng khi vừa, phần còn lại dành cho đáp án.
+    private var boardQuestion: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ViewThatFits(in: .horizontal) {
+                ForEach([22, 20, 18], id: \.self) { size in
+                    HStack(alignment: .firstTextBaseline, spacing: 8) { ask(size); ending }
+                }
+                VStack(alignment: .leading, spacing: 0) { ask(20); ending }
+            }
+            answers
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func ask(_ size: CGFloat) -> some View {
+        Text(entry.question).font(.title(size)).foregroundStyle(Color.snow).lineLimit(1).minimumScaleFactor(0.6)
+    }
+
+    private var ending: some View {
+        Text(entry.ending).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.gold).lineLimit(1)
     }
 
     private func toggle(_ style: SwitchStyle) -> some View {
@@ -167,22 +191,29 @@ struct HomeCard: View {
         .buttonStyle(.plain)
     }
 
-    private var answers: some View {
-        Grid(horizontalSpacing: 8, verticalSpacing: compact ? 5 : 8) {
-            if compact {
-                GridRow { ForEach(entry.four.prefix(2)) { answer($0) } }
-                GridRow { ForEach(entry.four.suffix(2)) { answer($0) } }
-            } else {
-                ForEach(entry.four) { c in GridRow { answer(c) } }
+    @ViewBuilder private var answers: some View {
+        if compact {
+            // Cả bốn đáp án cùng một cỡ chữ, lớn nhất mà không đáp án nào bị cắt.
+            Fitted(scales: [16, 15, 14, 13, 12, 11, 10], drops: 0) { size, _ in
+                Grid(horizontalSpacing: 8, verticalSpacing: 5) {
+                    GridRow { ForEach(entry.four.prefix(2)) { answer($0, size) } }
+                    GridRow { ForEach(entry.four.suffix(2)) { answer($0, size) } }
+                }
+            }
+        } else {
+            Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                ForEach(entry.four) { c in GridRow { answer(c, 17) } }
             }
         }
     }
 
-    private func answer(_ c: Choice) -> some View {
+    private func answer(_ c: Choice, _ size: CGFloat) -> some View {
         Button(intent: AnswerIntent(card: card.id, choice: c.id)) {
             Text(c.text)
-                .font(.system(size: compact ? 15 : 17, weight: .semibold)).foregroundStyle(Color.cream)
-                .lineLimit(compact ? 3 : 2).minimumScaleFactor(compact ? 0.62 : 0.7).multilineTextAlignment(.leading)
+                .font(.system(size: size, weight: .semibold)).foregroundStyle(Color.cream)
+                .lineLimit(compact ? nil : 2).minimumScaleFactor(0.7).multilineTextAlignment(.leading)
+                // Hai hàng chia đều chiều cao, nên phải giữ chỗ cho đáp án nhiều dòng để nó không bị cắt thành "…".
+                .fixedSize(horizontal: false, vertical: board)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 .padding(.horizontal, compact ? 9 : 16)
                 .background(Color.chip, in: .rect(cornerRadius: compact ? 13 : 16))

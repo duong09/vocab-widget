@@ -81,7 +81,7 @@ shot 14d-hoi hoi
 shot 14a-gallery-ask2 gallery next
 shot 14b-gallery-right gallery right
 shot 14c-gallery-wrong gallery next,wrong
-for id in i099 i098 i049 t091 i019 h001; do shot "40-fit-$id" "fit-$id"; done
+for id in i099 i098 i049 t091 i019 h001 x056; do shot "40-fit-$id" "fit-$id"; done
 for id in t110 i138 t093; do shot "43-fitr-$id" "fitr-$id"; done
 for id in i082 i121 i015; do
   shot "41-card-$id" "card-$id"

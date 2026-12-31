@@ -117,7 +117,7 @@ struct WidgetTab: View {
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: $board) { Text("Khung to ở Màn hình khóa").font(.system(size: 17, weight: .bold)) }
-                    Text("Khung chỉ để đọc, luôn hiện sẵn nghĩa. Muốn trả lời câu hỏi thì dùng widget ở Màn hình chính hoặc bật Hỏi bằng thông báo. Khung và widget hiện cùng một cụm. iOS không cho khung tự đổi đều, nên khi bật khung, cả hai đứng ở một cụm lâu hơn. Bấm Tiếp hoặc mở app để đổi cụm, nút Tiếp chỉ chạy khi máy đã mở khóa. Tắt khung thì widget lại tự đổi đều. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
+                    Text("Khung và widget hiện cùng một cụm. Khi đang bật hỏi, khung hiện câu hỏi với bốn đáp án. Nếu máy còn khóa, iPhone bắt mở khóa rồi mới nhận đáp án; muốn trả lời mà không mở khóa thì dùng Hỏi bằng thông báo. iOS không cho khung tự đổi đều, nên khi bật khung, cả hai đứng ở một cụm lâu hơn. Bấm Tiếp hoặc mở app để đổi cụm, nút Tiếp cũng cần mở khóa máy. Tắt khung thì widget lại tự đổi đều. iOS tắt khung sau 8 giờ, mở app là khung hiện lại.")
                         .font(.system(size: 14)).foregroundStyle(Color.mist)
                     if board, !Board.allowed {
                         Text("Hãy bật Hoạt động trực tiếp cho app Sumhy trong Cài đặt của iPhone.")
@@ -132,8 +132,8 @@ struct WidgetTab: View {
                 QuizPanel(asking: model.today.quizMode)
                 if let entry {
                     label("Màn hình khóa, khung to")
-                    HomeCard(entry: entry.revealed, compact: true, board: true)
-                        .padding(12).frame(height: 160)
+                    HomeCard(entry: entry, compact: true, board: true)
+                        .padding(.horizontal, 12).padding(.vertical, 10).frame(height: 160)
                         .background { BoardSky() }
                         .clipShape(.rect(cornerRadius: 24)).padding(.horizontal, -12)
                         .environment(\.colorScheme, .dark)
@@ -654,7 +654,7 @@ enum Shots {
         case "vocab-missed": MissedWords(list: missedWords).padding(20).foregroundStyle(Color.cream).frame(maxHeight: .infinity).night()
         case "library-core": LibraryView(category: "core")
         case "wide": WidthGallery(ids: ["v02", "v67", "t110", "m01"])
-        case "wide-ask": WidthGallery(ids: ["v02", "v67", "t110", "m01"], kind: "ask")
+        case "wide-ask": WidthGallery(ids: ["v02", "x056", "t110", "m01"], kind: "ask")
         case "wide-plain": WidthGallery(ids: ["v02", "v67", "t110", "m01"], look: Look())
         case "wide-result": WidthGallery(ids: ["v02", "v67", "t110", "m01"], kind: "result")
         case "gallery": WidgetGallery()
@@ -903,7 +903,7 @@ struct FitGallery: View {
         VStack(spacing: 6) {
             medium("full", 370, 160, board: true)
             medium("result", 370, 160, board: true)
-            medium("ask", 370, 160)
+            medium("ask", 370, 160, board: true)
             medium("full", 321, 148)
             HStack(spacing: 6) {
                 lock("full", 172, 76)
@@ -919,7 +919,7 @@ struct FitGallery: View {
     }
 
     private func medium(_ kind: String, _ w: CGFloat, _ h: CGFloat, board: Bool = false) -> some View {
-        HomeCard(entry: entry(kind), compact: true, board: board).padding(12).frame(width: w, height: h)
+        HomeCard(entry: entry(kind), compact: true, board: board).padding(.horizontal, 12).padding(.vertical, board ? 10 : 12).frame(width: w, height: h)
             .background { BoardSky() }.clipShape(.rect(cornerRadius: 24))
     }
 
@@ -928,7 +928,7 @@ struct FitGallery: View {
     }
 }
 
-/// Khung to với cụm từ ngắn tới dài, riêng câu hỏi là widget cỡ vừa vì khung không hỏi. Để kiểm cụm dùng hết chiều ngang rồi mới xuống dòng.
+/// Khung to với cụm từ ngắn tới dài. Để kiểm cụm dùng hết chiều ngang rồi mới xuống dòng.
 struct WidthGallery: View {
     @EnvironmentObject private var model: Model
     let ids: [String]
@@ -946,8 +946,8 @@ struct WidthGallery: View {
                 if let c = model.card(id) {
                     let four = ids.compactMap { model.card($0) }.map { Choice(id: $0.id, text: $0.en) }
                     HomeCard(entry: Entry(home: look, lock: look, start: 0, kind: kind, card: c, four: four, two: Array(four.prefix(2)),
-                                          correct: false, advanced: false, quizMode: kind != "full", count: 0, needed: 3), compact: true, board: kind != "ask")
-                        .padding(12).frame(width: 370, height: 160)
+                                          correct: false, advanced: false, quizMode: kind != "full", count: 0, needed: 3), compact: true, board: true)
+                        .padding(.horizontal, 12).padding(.vertical, 10).frame(width: 370, height: 160)
                         .background { BoardSky() }.clipShape(.rect(cornerRadius: 24))
                 }
             }
