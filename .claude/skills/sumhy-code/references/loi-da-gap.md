@@ -17,6 +17,10 @@ Làm: `git add` từng tệp, xem `git status --short` trước khi commit.
 Đã gặp: đổi "đúng 3 lần liên tiếp trong ngày" trên widget thành "tổng cộng 3 lần", rồi phải trả lại luật cũ.
 Làm: luật học là quyết định của người dùng. Có ý tốt hơn thì hỏi.
 
+**L4. Hạ mức nhớ trên máy, đồng bộ lại trả về mức cũ.**
+Gộp tiến độ giữ mức cao hơn, nên chỉ hạ `class` thì bản cũ trên mạng sẽ thắng ở lần gộp sau, kể cả khi chỉ dùng một máy.
+Làm: chỗ nào hạ mức nhớ thì tăng `falls` cùng lúc. `join_progress` xét `falls` trước `class`.
+
 ## Swift và widget
 
 **S1. Lỗi biên dịch chỉ lộ trên GitHub.**

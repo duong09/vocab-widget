@@ -97,7 +97,7 @@ struct WidgetTab: View {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 10) {
                     mode("Hiện đủ", "Luôn hiện các thông tin bạn chọn ở phần tùy chỉnh.", false)
-                    mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi trước: khi cho cụm để chọn nghĩa tiếng Anh, khi cho nghĩa tiếng Việt để chọn cụm tiếng Anh. Đúng 3 lần liên tiếp trong ngày thì cụm mới tính là đã thuộc, cụm đến hạn thì lên mốc.", true)
+                    mode("Kiểm tra trước", "Mỗi lần đổi cụm thì hỏi trước: khi cho cụm để chọn nghĩa tiếng Anh, khi cho nghĩa tiếng Việt để chọn cụm tiếng Anh. Đúng 3 lần liên tiếp trong ngày thì cụm mới tính là đã thuộc, cụm đến hạn thì lên mốc. Trả lời sai cụm đến hạn thì cụm lùi một mốc.", true)
                     Text("Công tắc trên widget: xanh lá là Kiểm tra trước, xám là Hiện đủ.").font(.system(size: 14)).foregroundStyle(Color.mist)
                 }
                 NavigationLink {
@@ -626,7 +626,8 @@ enum Shots {
         case let f where f.hasPrefix("speak-"): if let c = model.card(String(f.dropFirst(6))) { LessonView(cards: [c], pose: .init(step: "speak")) }
         case "scored": if let c = model.card("v41") { LessonView(cards: [c], pose: .init(step: "speak", sample: true)) }
         case "result": LessonView(cards: Array(model.library().filter { ["v02", "l24", "t009"].contains($0.id) }), pose: .init(result: true))
-        case "milestone": if let c = model.today.due.first { MilestoneView(card: c, still: true) }
+        case "milestone": ReviewView(still: true)
+        case "milestone-end": ReviewView(ended: Array(model.today.due.prefix(5)), missed: Set(model.today.due.prefix(1).map(\.id)))
         case let f where f.hasPrefix("fit-"): if let c = model.card(String(f.dropFirst(4))) { FitGallery(card: c) }
         case let f where f.hasPrefix("card-"): if let c = model.card(String(f.dropFirst(5))) { LessonView(cards: [c]) }
         case let f where f.hasPrefix("scored-"): if let c = model.card(String(f.dropFirst(7))) { LessonView(cards: [c], pose: .init(step: "speak", sample: true)) }

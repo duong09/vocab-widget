@@ -88,6 +88,7 @@ for id in i082 i121 i015; do
   shot "42-scored-$id" "scored-$id"
 done
 shot 15-milestone milestone
+shot 15-milestone-end milestone-end
 shot 16-settings settings
 shot 16-settings-account settings-account
 shot 20-practice practice profile
@@ -158,6 +159,7 @@ light flash-end flash-end-v02
 light scored scored
 light result result
 light milestone milestone
+light milestone-end milestone-end
 light quiz-wrong quiz-0-wrong
 light quiz-match quiz-4
 light quiz-pass quiz-pass

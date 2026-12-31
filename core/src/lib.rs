@@ -185,10 +185,19 @@ pub(crate) fn card(p: &Phrase, s: &State, day: i64) -> Value {
         "mute": p.ipa.is_empty(), "exampleMute": example.ipa.is_empty(),
         "rank": g.class,
         "due": s.still_due(p.id, day), "daysLeft": if g.class > 0 && g.class < LAST_CLASS { g.due_day - day } else { -1 },
-        "streak": if g.streak_day == day { g.streak } else { 0 },
+        "streak": s.streak(p.id, day),
         "passedToday": g.class > 0 && g.passed_day == day,
         "saved": s.is_saved(p.id),
     })
+}
+
+/// Câu kế tiếp của lượt ôn, kèm hàng chờ để app gửi lại ở lần sau. Hàng trống là xong lượt.
+fn review(s: &State, req: &Value, day: i64) -> Value {
+    let list: Vec<&str> = req["queue"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+    let queue = s.review_queue(&list, req["last"].as_str().unwrap_or(""), day);
+    let Some(p) = queue.first().and_then(|id| phrases::get(id)) else { return json!({"queue": []}) };
+    let round = s.review_json(p.id, s.streak(p.id, day) as usize, req["salt"].as_u64().unwrap_or(0), day);
+    json!({"queue": queue, "card": card(p, s, day), "round": round})
 }
 
 /// Danh sách mã cụm app gửi vào.
@@ -521,7 +530,7 @@ fn run(s: &mut State, req: &Value, clock: Clock) -> (Value, bool) {
                     let ids: Vec<&str> = req["ids"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
                     s.drill_json(&ids, req["salt"].as_u64().unwrap_or(0), day)
                 }
-                "review" => s.review_json(id, req["count"].as_u64().unwrap_or(0) as usize, req["salt"].as_u64().unwrap_or(0), day),
+                "review" => review(s, req, day),
                 "typed" => phrases::get(id).map_or(json!({"correct": false, "near": false}), |p| drill::typed(p, str_of("text"), str_of("full"))),
                 _ => json!({"error": format!("không có lệnh {other}")}),
             }
@@ -848,7 +857,6 @@ mod tests {
         assert_eq!((&cards["cards"][0]["card"]["id"], &cards["cards"][0]["card"]["saved"]), (&json!("v02"), &json!(true)));
         assert_eq!(cards["cards"][0]["round"]["item"]["options"].as_array().unwrap().len(), 4);
         assert_eq!(ask(json!({"op": "drill", "ids": ["v02", "v10", "v23"]}))["rounds"].as_array().unwrap().len(), 12);
-        assert_eq!(ask(json!({"op": "review", "id": "v02", "count": 0}))["step"], "recall");
         let typed = ask(json!({"op": "typed", "id": "v02", "text": "put of", "full": ""}));
         assert_eq!((&typed["correct"], &typed["near"]), (&json!(false), &json!(true)));
         let after = ask(json!({"op": "today"}));
@@ -856,6 +864,23 @@ mod tests {
         ask(json!({"op": "reset"}));
         assert_eq!(ask(json!({"op": "decks"}))["decks"][3]["count"], 1, "xóa tiến độ vẫn giữ bộ thẻ tự lưu");
         assert_eq!(ask(json!({"op": "today"}))["weak"], 0);
+    }
+
+    #[test]
+    fn a_review_runs_through_commands() {
+        let d = temp("review");
+        let now = 1_800_000_000;
+        let ask = |v: Value| req(&d, now, v);
+        ask(json!({"op": "profile", "level": "B1", "topics": []}));
+        assert_eq!(ask(json!({"op": "review"})), json!({"queue": []}), "chưa có cụm đến hạn");
+        ask(json!({"op": "demo"}));
+        let first = ask(json!({"op": "review"}));
+        let id = first["queue"][0].clone();
+        assert_eq!(first["queue"].as_array().unwrap().len(), 5);
+        assert_eq!((&first["card"]["id"], &first["round"]["id"], &first["round"]["step"]), (&id, &id, &json!("recall")));
+        ask(json!({"op": "answer", "id": id, "choice": id}));
+        let second = ask(json!({"op": "review", "queue": first["queue"], "last": id}));
+        assert_eq!((&second["queue"][0], &second["queue"][4]), (&first["queue"][1], &id));
     }
 
     #[test]
@@ -1106,7 +1131,7 @@ mod tests {
         assert!(call("không phải json")["error"].is_string());
         assert!(req(&d, 0, json!({"op": "lạ"}))["error"].is_string());
         assert!(req(&d, 0, json!({"op": "answer", "id": "zz"}))["error"].is_string());
-        assert!(req(&d, 0, json!({"op": "review", "id": "zz"}))["error"].is_string());
+        assert_eq!(req(&d, 0, json!({"op": "review", "queue": ["zz"], "last": "zz"})), json!({"queue": []}));
         let c = CString::new("{}").unwrap();
         unsafe { vocab_free(vocab_call(c.as_ptr())) };
     }

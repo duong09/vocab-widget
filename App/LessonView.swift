@@ -30,7 +30,7 @@ struct LessonView: View {
 
     /// Hỏi lại từ chừng này lần thì cụm vào bộ Hay quên của flashcard.
     private static let weak = 2
-    private static let again = "Tiếp, cụm này sẽ hỏi lại"
+    fileprivate static let again = "Tiếp, cụm này sẽ hỏi lại"
 
     private struct Drill: Decodable { let rounds: [Round] }
 
@@ -402,104 +402,121 @@ struct PhraseMarks: View {
     }
 }
 
-/// Kiểm tra mốc trong app: tự nhớ lại cụm, chọn giữa các cụm dễ nhầm, rồi điền vào câu. Đúng liền ba lần thì lên mốc.
-struct MilestoneView: View {
+/// Ôn các cụm đến hạn, mỗi lượt khoảng năm cụm hỏi xen kẽ. Cụm nào đúng liền ba lần thì xong. Quên thì lùi một mốc.
+struct ReviewView: View {
+    /// Câu kế tiếp do lõi chọn, kèm các cụm còn phải hỏi.
+    private struct Turn: Decodable {
+        let queue: [String]
+        let card: Card?
+        let round: Round?
+    }
+
     @EnvironmentObject private var model: Model
     @Environment(\.dismiss) private var dismiss
-    @State private var card: Card
-    @State private var round: Round?
-    @State private var asked = 0
-    @State private var count: Int
-    @State private var pending = 0
-    @State private var advanced = false
-    @State private var finished = false
     /// Không tự mở bàn phím khi chụp ảnh kiểm tra.
-    private let still: Bool
-
-    init(card: Card, still: Bool = false) {
-        self.still = still
-        _card = State(initialValue: card)
-        _count = State(initialValue: card.streak)
-        _round = State(initialValue: Self.ask(card, card.streak))
-    }
-
-    private static func ask(_ card: Card, _ count: Int) -> Round? {
-        Core.call("review", ["id": card.id, "count": count, "salt": Int.random(in: 0..<1_000_000)])
-    }
+    var still = false
+    /// Các cụm vừa ôn xong, có thì hiện kết quả.
+    @State var ended: [Card] = []
+    @State var missed: Set<String> = []
+    @State private var turn: Turn?
+    /// Mọi cụm của lượt này, theo thứ tự được hỏi.
+    @State private var group: [String] = []
+    @State private var asked = 0
 
     var body: some View {
         VStack(spacing: 20) {
-            HStack {
-                Button { dismiss() } label: { Image(systemName: "xmark").font(.system(size: 18, weight: .semibold)).frame(width: 44, height: 44) }
-                    .accessibilityLabel("Thoát")
-                Spacer()
-                HStack(spacing: 8) {
-                    ForEach(0..<3) { i in
-                        Circle().fill(i < count ? Color.gold : Color.lamp)
-                            .overlay(Circle().strokeBorder(Color.dim, lineWidth: 1.5)).frame(width: 18, height: 18)
-                    }
-                }
-                .accessibilityElement().accessibilityLabel("Đúng \(count) trên 3 lần")
-                Spacer()
-                Color.clear.frame(width: 44, height: 44)
-            }
-            .foregroundStyle(Color.cream)
-            if finished {
-                ending
-            } else if let round {
-                Text(round.title).font(.system(size: 21, weight: .bold)).foregroundStyle(Color.gold)
-                Group {
-                    if let item = round.item {
-                        ChooseRound(round: round, item: item, again: "Tiếp tục", onAnswer: record, onNext: next)
-                    } else {
-                        TypeRound(card: card, round: round, again: "Tiếp tục", still: still, onAnswer: record, onNext: next)
-                    }
-                }
-                .id(asked)
+            if !ended.isEmpty {
+                StudyHeader(title: "Kết quả") { dismiss() }
+                result
+            } else if let turn, let card = turn.card, let round = turn.round {
+                StudyHeader(title: round.title) { dismiss() } trailing: { streak(card.streak) }
+                StepBar(done: group.count - turn.queue.count, total: group.count, name: "cụm")
+                asking(round, card).id(asked)
             }
         }
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .foregroundStyle(Color.cream)
         .night()
+        .onAppear { if ended.isEmpty, turn == nil { begin() } }
     }
 
-    @ViewBuilder private var ending: some View {
-        Spacer()
-        Text(rankNames[min(card.rank, rankNames.count - 1)]).font(.title(34)).foregroundStyle(Color.snow)
-        Text(card.text).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.gold)
-        Text(advanced ? "Đúng 3 lần liên tiếp nên cụm lên mốc mới." : "Hôm nay cụm này đã đủ 3 lần đúng.")
-            .foregroundStyle(Color.mist)
-        Spacer()
-        if let c = model.today.due.first(where: { $0.id != card.id }) {
-            Button("Cụm tiếp theo") {
-                card = c
-                finished = false
-                ask(c.streak)
+    private func streak(_ count: Int) -> some View {
+        HStack(spacing: 4) {
+            ForEach(0..<3) { i in
+                Circle().fill(i < count ? Color.gold : Color.lamp)
+                    .overlay(Circle().strokeBorder(Color.dim, lineWidth: 1)).frame(width: 10, height: 10)
             }
-            .buttonStyle(GoldButton())
         }
-        Button("Về Hôm nay") { dismiss() }.buttonStyle(QuietButton())
+        .accessibilityElement().accessibilityLabel("Đúng \(count) trên 3 lần")
     }
 
-    private func ask(_ streak: Int) {
-        count = streak
-        round = Self.ask(card, streak)
-        asked += 1
+    @ViewBuilder private func asking(_ round: Round, _ card: Card) -> some View {
+        if let item = round.item {
+            ChooseRound(round: round, item: item, again: LessonView.again, onAnswer: record) { _ in next() }
+        } else {
+            TypeRound(card: card, round: round, again: LessonView.again, still: still, onAnswer: record) { _ in next() }
+        }
+    }
+
+    private func begin() {
+        ended = []
+        missed = []
+        group = []
+        turn = nil
+        next()
     }
 
     /// Ghi ngay lúc trả lời, để thoát giữa chừng không bỏ qua được một lần sai.
     private func record(_ right: Bool) {
-        let a: Answer? = Core.call("answer", ["id": card.id, "choice": right ? card.id : "", "widget": false])
-        advanced = a?.advanced ?? false
-        pending = a?.count ?? 0
+        guard let id = turn?.card?.id else { return }
+        if !right { missed.insert(id) }
+        Core.run("answer", ["id": id, "choice": right ? id : "", "widget": false])
     }
 
-    private func next(_: Bool) {
-        guard pending >= 3 else { return ask(pending) }
-        count = pending
+    private func next() {
+        let args: [String: Any] = ["queue": turn?.queue ?? [], "last": turn?.card?.id ?? "", "salt": Int.random(in: 0..<1_000_000)]
+        guard let t: Turn = Core.call("review", args), !t.queue.isEmpty else { return finish() }
+        group += t.queue.filter { !group.contains($0) }
+        turn = t
+        asked += 1
+    }
+
+    private func finish() {
         model.change("today")
-        if let c = model.card(card.id) { card = c }
-        finished = true
+        let library = model.library()
+        ended = group.compactMap { id in library.first { $0.id == id } }
+        // Cụm đã được ôn hết ở widget hoặc máy khác thì không còn gì để hỏi.
+        if ended.isEmpty { dismiss() }
+    }
+
+    @ViewBuilder private var result: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                Text("Đã ôn \(ended.count) cụm").font(.title(32)).foregroundStyle(Color.snow).padding(.top, 40)
+                Text(missed.isEmpty ? "Bạn nhớ hết các cụm này." : "Cụm bị quên lùi một mốc và được hỏi lại sớm.")
+                    .font(.system(size: 16)).foregroundStyle(Color.mist).multilineTextAlignment(.center)
+                VStack(spacing: 0) {
+                    ForEach(ended) { c in
+                        PictureRow(card: c) { note(c) }
+                        if c.id != ended.last?.id { Divider().overlay(Color.rule).padding(.horizontal, 16) }
+                    }
+                }
+                .padding(.vertical, 4).panel(dense: true)
+            }
+        }
+        .scrollIndicators(.hidden).shadowRoom().scrollBounceBehavior(.basedOnSize)
+        if !model.today.due.isEmpty {
+            Button("Ôn tiếp, còn \(model.today.due.count) cụm", action: begin).buttonStyle(GoldButton())
+        }
+        Button { dismiss() } label: { Text("Về Hôm nay").frame(maxWidth: .infinity) }.buttonStyle(QuietButton())
+    }
+
+    private func note(_ card: Card) -> some View {
+        let forgot = missed.contains(card.id)
+        let name = forgot ? "Vừa quên" : rankNames[min(card.rank, rankNames.count - 1)]
+        return Label(card.daysLeft > 0 ? "\(name), hỏi lại sau \(card.daysLeft) ngày" : name,
+                     systemImage: forgot ? "arrow.triangle.2.circlepath" : "checkmark.circle")
+            .font(.system(size: 14)).foregroundStyle(forgot ? Color.gold : .good)
     }
 }

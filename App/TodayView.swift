@@ -8,7 +8,7 @@ struct TodayView: View {
     @State private var pick = 5
     @State private var lesson: Lot?
     @State private var flashing = false
-    @State private var review: Card?
+    @State private var reviewing = false
     @State var repick = false
     @State private var adding = false
     @State private var reading = false
@@ -38,7 +38,7 @@ struct TodayView: View {
         }
         .fullScreenCover(item: $lesson, onDismiss: model.reload) { LessonView(cards: $0.cards) }
         .fullScreenCover(isPresented: $flashing, onDismiss: model.reload) { FlashcardView() }
-        .fullScreenCover(item: $review, onDismiss: model.reload) { MilestoneView(card: $0) }
+        .fullScreenCover(isPresented: $reviewing, onDismiss: model.reload) { ReviewView() }
         .fullScreenCover(isPresented: $adding, onDismiss: model.reload) { AddWord() }
         .fullScreenCover(isPresented: $reading, onDismiss: model.reload) { ReadingView() }
         .fullScreenCover(isPresented: $measuring, onDismiss: model.reload) { VocabTestView() }
@@ -81,7 +81,7 @@ struct TodayView: View {
                     .buttonStyle(GoldButton()).disabled(t.goal >= 15)
                 }
                 if !t.due.isEmpty {
-                    Button { review = t.due.first } label: {
+                    Button { reviewing = true } label: {
                         row("Đến hạn ôn lại", "\(t.due.count)", .gold).panel()
                     }
                     .buttonStyle(.plain)

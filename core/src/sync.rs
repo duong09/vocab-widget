@@ -110,13 +110,14 @@ pub fn stamp(before: &State, after: &mut State, reset: bool, now: i64) {
     }
 }
 
-/// Mức nhớ chỉ lên chứ không xuống, nên giữ mức cao hơn. Cùng mức thì lấy lần học gần nhất.
+/// Bên đã lùi mốc nhiều lần hơn thì thắng, nếu không bản cũ trên mạng sẽ trả cụm vừa quên về mốc cao.
+/// Lùi bằng nhau thì giữ mức cao hơn, cùng mức thì lấy lần học gần nhất.
 fn join_progress(a: (&Progress, i64), b: (&Progress, i64)) -> (Progress, i64) {
-    let key = |(p, t): (&Progress, i64)| (p.class, t, text_of(&Progress { shown_day: 0, lapses: 0, ..p.clone() }));
+    let key = |(p, t): (&Progress, i64)| (p.falls, p.class, t, text_of(&Progress { shown_day: 0, lapses: 0, ..p.clone() }));
     let (win, lose) = if key(a) >= key(b) { (a, b) } else { (b, a) };
     let mut p = win.0.clone();
     p.shown_day = p.shown_day.max(lose.0.shown_day);
-    if p.class == lose.0.class {
+    if (p.falls, p.class) == (lose.0.falls, lose.0.class) {
         p.lapses = p.lapses.max(lose.0.lapses);
     }
     (p, win.1)
@@ -524,6 +525,40 @@ mod tests {
         assert_eq!((p.class, p.due_day, p.lapses, p.shown_day, t), (4, 60, 0, 9, 10));
         let same = Progress { class: 4, due_day: 30, lapses: 1, ..Default::default() };
         assert_eq!(join_progress((&high, 10), (&same, 99)).0.due_day, 30);
+    }
+
+    #[test]
+    fn a_step_back_survives_an_older_copy() {
+        let mut a = started("a", 7);
+        let id = a.new_ids(DAY0)[0].clone();
+        act(&mut a, clock(0, 1), |s| assert!(s.pass(&id, clock(0, 1))));
+        for d in [3, 7] {
+            for n in 0..3 {
+                act(&mut a, clock(d, n), |s| assert!(s.answer(&id, &id, clock(d, n), false).is_some()));
+            }
+        }
+        let older = joined(&learner("b", 9), &a);
+        assert_eq!(older.prog(&id).class, 3);
+        act(&mut a, clock(30, 0), |s| assert!(s.answer(&id, "x", clock(30, 0), false).is_some()));
+        let (x, y) = (joined(&a, &older), joined(&older, &a));
+        assert_eq!((x.prog(&id).class, y.prog(&id).class), (2, 2));
+        assert_eq!(view(&x), view(&y));
+        assert_eq!(view(&joined(&x, &older)), view(&x), "gộp lại lần nữa không đổi");
+    }
+
+    #[test]
+    fn joining_progress_ignores_the_order() {
+        let p = |falls, class, lapses| Progress { falls, class, lapses, ..Default::default() };
+        let all = [(p(1, 1, 1), 5), (p(0, 1, 3), 9), (p(0, 2, 0), 2), (p(1, 1, 2), 3), (p(1, 3, 0), 1), (p(2, 1, 1), 1)];
+        let join = |a: &(Progress, i64), b: &(Progress, i64)| join_progress((&a.0, a.1), (&b.0, b.1));
+        for a in &all {
+            for b in &all {
+                assert_eq!(join(a, b), join(b, a));
+                for c in &all {
+                    assert_eq!(join(&join(a, b), c), join(a, &join(b, c)));
+                }
+            }
+        }
     }
 
     #[test]

@@ -19,6 +19,8 @@ const GAPS: [i64; 8] = [0, 3, 4, 23, 60, 90, 185, 0];
 pub const LAST_CLASS: u8 = 7;
 /// Cụm hay quên được hỏi thêm tối đa chừng này lần trước mỗi mốc.
 const MAX_LAPSES: u8 = 3;
+/// Cụm vừa quên được hỏi lại chậm nhất sau chừng này ngày.
+const RELEARN_DAYS: i64 = 3;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Clock {
@@ -56,6 +58,8 @@ pub struct Progress {
     /// Mức hay quên: tăng khi trả lời sai lúc đến hạn, giảm khi lên mốc mà không sai.
     pub lapses: u8,
     pub lapse_day: i64,
+    /// Số lần đã lùi mốc. Máy khác còn giữ mốc cũ thì dựa vào số này để biết cụm đã bị quên sau đó, xem `sync`.
+    pub falls: u32,
     /// Số lần ôn đã xong và ngày của lần gần nhất, để mỗi lần ôn dùng một câu ví dụ khác.
     pub reviews: u32,
     pub review_day: i64,
@@ -71,6 +75,27 @@ impl Progress {
         self.class = class.min(LAST_CLASS);
         self.full_day = day + GAPS[self.class as usize];
         self.plan_check(day);
+    }
+
+    /// Đã quên mà chưa ôn xong lại.
+    fn forgotten(&self) -> bool {
+        self.lapse_day > self.review_day
+    }
+
+    /// Quên lúc đến hạn thì lùi một mốc. Sai tiếp trước khi ôn xong lại vẫn là lần quên đó, không lùi thêm.
+    fn miss(&mut self, day: i64) {
+        if !self.forgotten() {
+            self.class = self.class.saturating_sub(1).max(1);
+            self.falls += 1;
+        }
+        self.lapse_day = day;
+        self.lapses = (self.lapses + 1).min(MAX_LAPSES);
+    }
+
+    /// Vừa ôn xong một cụm đã quên: hỏi lại sau 1 đến 3 ngày, nhớ được thì mới lên lại mốc cũ.
+    fn relearn(&mut self, day: i64) {
+        self.full_day = day + (GAPS[self.class as usize] / 2).clamp(1, RELEARN_DAYS);
+        self.due_day = self.full_day;
     }
 
     /// Lần hỏi kế tiếp: đúng ngày tới mốc, hoặc chia đều khoảng chờ khi cụm này hay quên.
@@ -303,6 +328,12 @@ impl State {
     /// Còn phải hỏi hôm nay để lên mốc.
     pub fn still_due(&self, id: &str, day: i64) -> bool {
         self.is_due(id, day) && self.prog(id).done_day != day
+    }
+
+    /// Số lần đúng liên tiếp trong ngày.
+    pub fn streak(&self, id: &str, day: i64) -> u8 {
+        let g = self.prog(id);
+        if g.streak_day == day { g.streak } else { 0 }
     }
 
     /// Câu ví dụ dùng cho cụm này hôm nay. Mỗi lần ôn sang một câu khác, còn trong cùng một ngày thì giữ nguyên.
@@ -581,18 +612,19 @@ impl State {
         g.streak = if correct { (g.streak + 1).min(NEEDED) } else { 0 };
         let missed = !correct && due && g.lapse_day != day;
         if missed {
-            g.lapse_day = day;
-            g.lapses = (g.lapses + 1).min(MAX_LAPSES);
+            g.miss(day);
         }
         let mut advanced = false;
         let mut checked = false;
         if g.streak == NEEDED && g.done_day != day {
             g.done_day = day;
-            if due && day >= g.full_day {
-                if g.lapse_day != day {
-                    g.lapses = g.lapses.saturating_sub(1);
-                }
+            if due && g.forgotten() {
+                g.relearn(day);
+                checked = true;
+            } else if due && day >= g.full_day {
+                // Mới quên thì khoảng chờ này vẫn được chia nhỏ, từ mốc sau mới bớt.
                 g.rise(g.class + 1, day);
+                g.lapses = g.lapses.saturating_sub(1);
                 advanced = true;
                 checked = true;
             } else if due {
@@ -990,11 +1022,9 @@ mod tests {
         for k in 1..=3 {
             let r = s.answer(id, id, at(0, 600 + k * 300), true).unwrap();
             assert_eq!(r.streak, k as u8);
-            assert_eq!(r.advanced, k == 3);
+            assert!(!r.advanced, "hôm nay có một lần sai nên chưa lên mốc");
         }
-        assert_eq!(s.prog(id).class, 2);
-        // Hôm nay có một lần sai, nên app hỏi thêm ở giữa trước khi tới mốc 1 tuần.
-        assert_eq!((s.prog(id).lapses, s.prog(id).due_day, s.prog(id).full_day), (1, at(2, 0).day(), at(4, 0).day()));
+        assert_eq!((s.prog(id).class, s.prog(id).due_day), (1, at(1, 0).day()));
         // Hết ngày hôm đó không hỏi lại cụm này.
         assert!(s.timeline(at(0, 3000), 200).iter().filter(|e| e.phrase.id == id).all(|e| e.kind != Kind::Ask));
     }
@@ -1073,25 +1103,52 @@ mod tests {
         (0..3).map(|_| s.answer(id, id, c, false).unwrap().advanced).last().unwrap()
     }
 
-    #[test]
-    fn forgotten_phrases_get_extra_checks_before_the_milestone() {
+    /// Một cụm đang chờ mốc kế tiếp của `class`, đến hạn đúng ngày 0.
+    fn waiting(class: u8) -> State {
         let mut s = fresh();
-        let id = s.new_ids(at(0, 0).day())[0].clone();
-        learn(&mut s, &id, at(0, 0));
-        three(&mut s, &id, at(3, 0));
-        // Quên ở ngày 7: vẫn lên mốc khi đúng đủ 3 lần, nhưng khoảng chờ 23 ngày kế tiếp được chia đôi.
-        s.answer(&id, "x", at(7, 0), false);
-        s.answer(&id, "x", at(7, 1), false);
-        assert_eq!(s.prog(&id).lapses, 1, "một ngày chỉ tính quên một lần");
-        assert!(three(&mut s, &id, at(7, 2)));
-        assert_eq!(s.prog(&id).due_day, at(18, 0).day());
-        assert!(!three(&mut s, &id, at(18, 0)), "lần hỏi thêm chưa lên mốc");
-        assert_eq!((s.prog(&id).class, s.prog(&id).due_day), (3, at(29, 0).day()));
-        three(&mut s, &id, at(29, 0));
-        assert_eq!(s.prog(&id).due_day, at(30, 0).day());
-        assert!(three(&mut s, &id, at(30, 0)));
-        assert_eq!((s.prog(&id).class, s.prog(&id).lapses), (4, 0), "nhớ lại được thì về lịch thường");
-        assert_eq!(s.prog(&id).due_day, at(90, 0).day());
+        let day = at(0, 0).day();
+        s.progress.insert("v02".into(), Progress { class, passed_day: day - 400, due_day: day, full_day: day, ..Default::default() });
+        s
+    }
+
+    #[test]
+    fn a_forgotten_phrase_steps_back_and_returns_within_three_days() {
+        for (class, back, wait) in [(1, 1, 1), (2, 1, 1), (3, 2, 2), (4, 3, 3), (5, 4, 3), (6, 5, 3)] {
+            let mut s = waiting(class);
+            s.answer("v02", "x", at(0, 0), false);
+            assert!(s.still_due("v02", at(0, 0).day()), "vẫn phải ôn xong trong ngày");
+            assert!(!three(&mut s, "v02", at(0, 1)));
+            assert_eq!((s.prog("v02").class, s.prog("v02").due_day), (back, at(wait, 0).day()), "mốc {class}");
+            assert!(three(&mut s, "v02", at(wait, 0)), "nhớ lại được thì lên lại");
+            let gap = GAPS[back as usize + 1];
+            assert_eq!((s.prog("v02").class, s.prog("v02").due_day), (back + 1, at(wait + gap / 2, 0).day()));
+        }
+    }
+
+    #[test]
+    fn one_lapse_steps_back_only_once_until_relearned() {
+        let mut s = waiting(4);
+        s.answer("v02", "x", at(0, 0), false);
+        s.answer("v02", "x", at(0, 1), false);
+        s.answer("v02", "x", at(1, 0), false);
+        assert_eq!((s.prog("v02").class, s.prog("v02").falls), (3, 1));
+        // Bỏ dở rồi hôm sau mới ôn xong thì vẫn phải qua lần hỏi lại, chưa lên mốc ngay.
+        assert!(!three(&mut s, "v02", at(2, 0)));
+        assert_eq!(s.prog("v02").due_day, at(5, 0).day());
+        s.answer("v02", "x", at(5, 0), false);
+        assert_eq!((s.prog("v02").class, s.prog("v02").falls), (2, 2), "quên lần nữa thì lùi tiếp");
+    }
+
+    #[test]
+    fn a_phrase_forgotten_once_gets_back_to_the_usual_waits() {
+        let mut s = waiting(2);
+        s.answer("v02", "x", at(0, 0), false);
+        three(&mut s, "v02", at(0, 1));
+        assert!(three(&mut s, "v02", at(1, 0)));
+        assert_eq!((s.prog("v02").class, s.prog("v02").due_day), (2, at(3, 0).day()));
+        assert!(!three(&mut s, "v02", at(3, 0)), "lần hỏi thêm chưa lên mốc");
+        assert!(three(&mut s, "v02", at(5, 0)));
+        assert_eq!((s.prog("v02").class, s.prog("v02").lapses, s.prog("v02").due_day), (3, 0, at(28, 0).day()));
     }
 
     #[test]

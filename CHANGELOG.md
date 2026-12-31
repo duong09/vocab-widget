@@ -3,6 +3,16 @@
 Mỗi bản giao cho người dùng có một mục, bản mới ở trên. Ngày theo giờ Việt Nam. Bản có liên kết là bản cài được.
 Các bản trước 0.23 xem trong lịch sử commit của nhánh `app-thu-1`.
 
+## [0.38] - 2026-12-31
+
+### Đổi
+
+- Đến hạn ôn lại hỏi xen kẽ khoảng năm cụm một lượt, không còn hỏi một cụm ba lần liền. Cụm sai được hỏi lại sau hai câu khác. Cuối lượt có danh sách cụm vừa ôn và ngày hỏi lại.
+
+### Sửa
+
+- Cụm bị quên lúc đến hạn lùi một mốc và được hỏi lại sau 1 đến 3 ngày. Trước đây cụm vừa quên vẫn lên mốc, có khi hơn một tháng sau mới hỏi lại. Áp dụng cho cả widget và thông báo. Lịch của các cụm đang chờ không đổi.
+
 ## [0.37] - 2026-12-31
 
 ### Sửa
